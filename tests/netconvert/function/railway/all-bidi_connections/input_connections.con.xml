@@ -1,0 +1,4 @@
+<connections>
+    <connection from="approach" to="main" fromLane="0" toLane="0" allow="rail"/>
+    <connection from="incoming" to="west" fromLane="0" toLane="0"/>
+</connections>

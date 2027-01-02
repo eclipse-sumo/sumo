@@ -1,0 +1,7 @@
+<edges>
+    <edge id="a" from="W" to="C" allow="rail rail_electric" numLanes="2" spreadType="center"/>
+    <edge id="b" from="W" to="C" allow="rail rail_electric" numLanes="2" spreadType="center"/>
+    <edge id="main" from="C" to="E" allow="rail rail_electric" numLanes="2" spreadType="center"/>
+    <edge id="north" from="C" to="N" allow="rail rail_electric" numLanes="2" spreadType="center"/>
+    <edge id="branch" from="C" to="S" allow="rail rail_electric" numLanes="2" spreadType="center"/>
+</edges>

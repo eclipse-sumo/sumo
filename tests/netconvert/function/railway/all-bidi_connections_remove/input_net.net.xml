@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-17T22:31:27.324815+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_nodes.nod.xml"/>
+        <edge-files value="input_edges.edg.xml"/>
+        <connection-files value="input_connections.con.xml"/>
+    </input>
+
+    <output>
+        <write-metadata value="false"/>
+        <output-file value="input_net.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-internal-links value="true"/>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="100.00,2.00" convBoundary="0.00,0.00,200.00,222.00" origBoundary="-100.00,-2.00,100.00,220.00" projParameter="!"/>
+
+    <edge id="approachHead" from="W" to="Wmid" priority="-1" spreadType="center">
+        <lane id="approachHead_0" index="0" allow="rail rail_electric" speed="13.89" length="50.04" shape="0.00,2.00 50.00,0.00"/>
+    </edge>
+    <edge id="approachTail" from="Wmid" to="C" priority="-1" spreadType="center">
+        <lane id="approachTail_0" index="0" allow="rail rail_electric" speed="13.89" length="50.04" shape="50.00,0.00 98.38,1.94"/>
+    </edge>
+    <edge id="branchHead" from="C" to="Nmid" priority="-1" spreadType="center">
+        <lane id="branchHead_0" index="0" allow="rail rail_electric" speed="13.89" length="50.99" shape="117.32,5.46 150.00,12.00"/>
+    </edge>
+    <edge id="branchTail" from="Nmid" to="N" priority="-1" spreadType="center">
+        <lane id="branchTail_0" index="0" allow="rail rail_electric" speed="13.89" length="50.99" shape="150.00,12.00 200.00,22.00"/>
+    </edge>
+    <edge id="japproach" from="JW" to="JC1" priority="-1" spreadType="center">
+        <lane id="japproach_0" index="0" allow="rail rail_electric" speed="13.89" length="100.00" shape="0.00,202.00 100.00,202.00"/>
+    </edge>
+    <edge id="jbranch" from="JC2" to="JN" priority="-1" spreadType="center">
+        <lane id="jbranch_0" index="0" allow="rail rail_electric" speed="13.89" length="97.08" shape="121.50,205.47 200.00,222.00"/>
+    </edge>
+    <edge id="jconnector" from="JC1" to="JC2" priority="-1" spreadType="center">
+        <lane id="jconnector_0" index="0" allow="rail rail_electric" speed="13.89" length="5.00" shape="100.00,202.00 103.33,202.00"/>
+    </edge>
+    <edge id="jmain" from="JC2" to="JE" priority="-1" spreadType="center">
+        <lane id="jmain_0" index="0" allow="rail rail_electric" speed="13.89" length="95.00" shape="121.87,202.00 200.00,202.00"/>
+    </edge>
+    <edge id="main" from="C" to="E" priority="-1" spreadType="center">
+        <lane id="main_0" index="0" allow="rail rail_electric" speed="13.89" length="100.00" shape="117.66,2.00 200.00,2.00"/>
+    </edge>
+
+    <junction id="C" type="priority" x="100.00" y="2.00" incLanes="approachTail_0" intLanes="" shape="117.00,7.03 117.63,3.89 117.66,3.60 117.66,0.40 98.44,0.34 98.31,3.53 102.35,3.80 105.31,4.20 107.72,4.73 110.12,5.38 113.04,6.15">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="E" type="dead_end" x="200.00" y="2.00" incLanes="main_0" intLanes="" shape="200.00,0.40 200.00,3.60"/>
+    <junction id="JC1" type="priority" x="100.00" y="202.00" incLanes="japproach_0" intLanes="" shape="100.00,203.60 100.00,200.40 100.00,203.60">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="JC2" type="priority" x="105.00" y="202.00" incLanes="jconnector_0" intLanes="" shape="121.18,207.04 121.83,203.91 121.87,203.60 121.87,200.40 103.33,200.40 103.33,203.60 107.19,203.72 110.02,204.08 112.33,204.62 114.62,205.32 117.40,206.14">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="JE" type="dead_end" x="200.00" y="202.00" incLanes="jmain_0" intLanes="" shape="200.00,200.40 200.00,203.60"/>
+    <junction id="JN" type="dead_end" x="200.00" y="222.00" incLanes="jbranch_0" intLanes="" shape="200.33,220.43 199.67,223.57"/>
+    <junction id="JW" type="dead_end" x="0.00" y="202.00" incLanes="" intLanes="" shape="0.00,203.60 0.00,200.40"/>
+    <junction id="N" type="dead_end" x="200.00" y="22.00" incLanes="branchTail_0" intLanes="" shape="200.31,20.43 199.69,23.57"/>
+    <junction id="Nmid" type="priority" x="150.00" y="12.00" incLanes="branchHead_0" intLanes="" shape="149.69,13.57 150.31,10.43 149.69,13.57">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="W" type="dead_end" x="0.00" y="2.00" incLanes="" intLanes="" shape="0.06,3.60 -0.06,0.40"/>
+    <junction id="Wmid" type="priority" x="50.00" y="0.00" incLanes="approachHead_0" intLanes="" shape="50.00,1.60 50.13,-1.60 49.87,-1.60">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+
+    <connection from="approachHead" to="approachTail" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="approachTail" to="main" fromLane="0" toLane="0" allow="rail" dir="s" state="M"/>
+    <connection from="branchHead" to="branchTail" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="japproach" to="jconnector" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="jconnector" to="jmain" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>

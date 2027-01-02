@@ -1,0 +1,11 @@
+<edges>
+    <edge id="approachHead" from="W" to="Wmid" allow="rail rail_electric" spreadType="center"/>
+    <edge id="approachTail" from="Wmid" to="C" allow="rail rail_electric" spreadType="center"/>
+    <edge id="main" from="C" to="E" allow="rail rail_electric" spreadType="center"/>
+    <edge id="branchHead" from="C" to="Nmid" allow="rail rail_electric" spreadType="center"/>
+    <edge id="branchTail" from="Nmid" to="N" allow="rail rail_electric" spreadType="center"/>
+    <edge id="japproach" from="JW" to="JC1" allow="rail rail_electric" spreadType="center"/>
+    <edge id="jconnector" from="JC1" to="JC2" allow="rail rail_electric" spreadType="center"/>
+    <edge id="jmain" from="JC2" to="JE" allow="rail rail_electric" spreadType="center"/>
+    <edge id="jbranch" from="JC2" to="JN" allow="rail rail_electric" spreadType="center"/>
+</edges>

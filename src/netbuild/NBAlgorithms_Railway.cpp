@@ -133,7 +133,7 @@ NBRailwayTopologyAnalyzer::repairTopology(NBEdgeCont& ec, NBPTStopCont& sc, NBPT
 
 
 int
-NBRailwayTopologyAnalyzer::makeAllBidi(NBEdgeCont& ec) {
+NBRailwayTopologyAnalyzer::makeAllBidi(NBEdgeCont& ec, std::vector<BidiTrack>& tracks) {
     int numNotCenterEdges = 0;
     int numAddedBidiEdges = 0;
     std::string inputfile = OptionsCont::getOptions().getString("railway.topology.all-bidi.input-file");
@@ -153,18 +153,23 @@ NBRailwayTopologyAnalyzer::makeAllBidi(NBEdgeCont& ec) {
         }
     }
     for (NBEdge* edge : edges) {
-        if (hasRailway(edge->getPermissions())) {
-            // rebuild connections if given from an earlier network
-            edge->invalidateConnections(true);
-            if (!edge->isBidiRail()) {
-                if (edge->getLaneSpreadFunction() == LaneSpreadFunction::CENTER) {
-                    NBEdge* e2 = addBidiEdge(ec, edge, false);
-                    if (e2 != nullptr) {
-                        numAddedBidiEdges++;
-                    }
-                } else {
-                    numNotCenterEdges++;
+        if (hasRailway(edge->getPermissions()) && !edge->isBidiRail()) {
+            if (edge->getLaneSpreadFunction() == LaneSpreadFunction::CENTER) {
+                NBEdge* reverse = addBidiEdge(ec, edge, false);
+                if (reverse != nullptr) {
+                    tracks.push_back({edge, reverse, edge->getNumLanes(), reverse->getNumLanes(), true});
+                    numAddedBidiEdges++;
                 }
+            } else {
+                numNotCenterEdges++;
+            }
+        }
+    }
+    if (numAddedBidiEdges != 0) {
+        for (NBEdge* edge : ec.getAllEdges()) {
+            if (edge->isBidiRail() && edge->getID() < edge->getTurnDestination(true)->getID()) {
+                NBEdge* reverse = edge->getTurnDestination(true);
+                tracks.push_back({edge, reverse, edge->getNumLanes(), reverse->getNumLanes(), false});
             }
         }
     }
@@ -173,6 +178,169 @@ NBRailwayTopologyAnalyzer::makeAllBidi(NBEdgeCont& ec) {
         WRITE_WARNINGF(TL("Ignore % edges because they have the wrong spreadType"), toString(numNotCenterEdges));
     }
     return numAddedBidiEdges;
+}
+
+
+std::vector<NBRailwayTopologyAnalyzer::ReversedConnection>
+NBRailwayTopologyAnalyzer::planReversedConnections(const NBEdgeCont& ec, const std::vector<BidiTrack>& tracks) {
+    if (tracks.empty()) {
+        return {};
+    }
+    const EdgeVector edges = ec.getAllEdges();
+    const std::set<NBEdge*> active(edges.begin(), edges.end());
+    std::map<NBEdge*, std::vector<ReversedLaneRange>> reverseIncoming;
+    std::map<NBEdge*, std::vector<ReversedLaneRange>> reverseOutgoing;
+    std::map<NBEdge*, std::set<int>> addedOutgoing;
+    for (const BidiTrack& track : tracks) {
+        const auto forwardIn = ec.resolveEdgeEndpoint(track.forward, true);
+        const auto reverseOut = ec.resolveEdgeEndpoint(track.reverse, false);
+        const auto reverseIn = ec.resolveEdgeEndpoint(track.reverse, true);
+        const auto forwardOut = ec.resolveEdgeEndpoint(track.forward, false);
+        // Junction transformations can leave several tracks in different lane ranges of one edge.
+        if (active.count(forwardIn.edge) != 0 && active.count(reverseOut.edge) != 0
+                && forwardIn.edge->getToNode() == reverseOut.edge->getFromNode()) {
+            const int lanes = std::min({track.forwardLanes, track.reverseLanes,
+                                       forwardIn.edge->getNumLanes() - forwardIn.laneOffset,
+                                       reverseOut.edge->getNumLanes() - reverseOut.laneOffset});
+            if (lanes > 0) {
+                reverseIncoming[forwardIn.edge].push_back({reverseOut.edge, forwardIn.laneOffset, reverseOut.laneOffset, lanes, track.addedReverse});
+                if (!track.addedReverse) {
+                    reverseOutgoing[reverseOut.edge].push_back({forwardIn.edge, reverseOut.laneOffset, forwardIn.laneOffset, lanes, false});
+                }
+            }
+        }
+        if (active.count(reverseIn.edge) != 0 && active.count(forwardOut.edge) != 0
+                && reverseIn.edge->getToNode() == forwardOut.edge->getFromNode()) {
+            const int lanes = std::min({track.forwardLanes, track.reverseLanes,
+                                       reverseIn.edge->getNumLanes() - reverseIn.laneOffset,
+                                       forwardOut.edge->getNumLanes() - forwardOut.laneOffset});
+            if (lanes > 0) {
+                reverseOutgoing[forwardOut.edge].push_back({reverseIn.edge, forwardOut.laneOffset, reverseIn.laneOffset, lanes, track.addedReverse});
+                if (!track.addedReverse) {
+                    reverseIncoming[reverseIn.edge].push_back({forwardOut.edge, reverseIn.laneOffset, forwardOut.laneOffset, lanes, false});
+                }
+            }
+        }
+        if (track.addedReverse && active.count(reverseOut.edge) != 0) {
+            auto& lanes = addedOutgoing[reverseOut.edge];
+            const int end = MIN2(reverseOut.laneOffset + track.reverseLanes, reverseOut.edge->getNumLanes());
+            for (int lane = reverseOut.laneOffset; lane < end; lane++) {
+                lanes.insert(lane);
+            }
+        }
+    }
+    std::vector<ReversedConnection> connections;
+    std::map<std::pair<NBEdge*, NBEdge*>, std::set<std::pair<int, int>>> excludedLanes;
+    for (NBEdge* from : edges) {
+        const auto reverseTo = reverseIncoming.find(from);
+        if (reverseTo == reverseIncoming.end()) {
+            continue;
+        }
+        bool hasOldContinuation = false;
+        bool hasNewContinuation = false;
+        for (NBEdge* to : from->getToNode()->getOutgoingEdges()) {
+            const auto& reverseEnds = reverseTo->second;
+            if (std::any_of(reverseEnds.begin(), reverseEnds.end(), [to](const ReversedLaneRange& range) {
+                return range.edge == to;
+            })) {
+                continue;
+            }
+            if ((from->getPermissions() & to->getPermissions() & ~SVC_PEDESTRIAN) != 0) {
+                const auto added = addedOutgoing.find(to);
+                if (added != addedOutgoing.end()) {
+                    hasNewContinuation = true;
+                }
+                if (added == addedOutgoing.end() || (int)added->second.size() < to->getNumLanes()) {
+                    hasOldContinuation = true;
+                }
+            }
+            const auto reverseFrom = reverseOutgoing.find(to);
+            if (reverseFrom == reverseOutgoing.end()) {
+                continue;
+            }
+            const bool removed = from->hasConnectionRemoval(to);
+            const bool mirror = !removed && from->isConnectedTo(to, true);
+            if (!mirror && !removed && from->getStep() == NBEdge::EdgeBuildingStep::INIT) {
+                continue;
+            }
+            for (const ReversedLaneRange& fromLanes : reverseEnds) {
+                for (const ReversedLaneRange& toLanes : reverseFrom->second) {
+                    if (!fromLanes.added && !toLanes.added) {
+                        continue;
+                    }
+                    connections.push_back({from, to, fromLanes, toLanes, mirror});
+                    if (!mirror) {
+                        auto& excluded = excludedLanes[{toLanes.edge, fromLanes.edge}];
+                        for (int in = toLanes.reverseStart; in < toLanes.reverseStart + toLanes.count; in++) {
+                            for (int out = fromLanes.reverseStart; out < fromLanes.reverseStart + fromLanes.count; out++) {
+                                excluded.emplace(in, out);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if (hasNewContinuation && !hasOldContinuation && from->getConnections().empty()
+                && from->getStep() == NBEdge::EdgeBuildingStep::LANES2LANES_USER) {
+            from->declareConnectionsAsLoaded(NBEdge::EdgeBuildingStep::INIT);
+        }
+    }
+    // Prevent wholly excluded movements from influencing ordinary lane allocation.
+    for (const auto& exclusion : excludedLanes) {
+        NBEdge* from = exclusion.first.first;
+        NBEdge* to = exclusion.first.second;
+        if (exclusion.second.size() == (size_t)from->getNumLanes() * to->getNumLanes()) {
+            from->removeFromConnections(to, -1, -1, true, false, true);
+        }
+    }
+    return connections;
+}
+
+
+void
+NBRailwayTopologyAnalyzer::applyReversedConnections(const std::vector<ReversedConnection>& connections) {
+    struct ReversedLane {
+        NBEdge* from;
+        NBEdge* to;
+        int fromLane;
+        int toLane;
+        SVCPermissions permissions;
+    };
+    std::vector<ReversedLane> remove;
+    std::vector<ReversedLane> add;
+    for (const ReversedConnection& connection : connections) {
+        NBEdge* from = connection.toLanes.edge;
+        NBEdge* to = connection.fromLanes.edge;
+        if (from->getStep() == NBEdge::EdgeBuildingStep::INIT_REJECT_CONNECTIONS
+                || std::any_of(from->getConnections().begin(), from->getConnections().end(),
+                               [](const NBEdge::Connection& candidate) { return candidate.toEdge == nullptr; })) {
+            continue;
+        }
+        for (const NBEdge::Connection& guessed : from->getConnections()) {
+            if (guessed.toEdge == to && connection.toLanes.containsReverse(guessed.fromLane) && connection.fromLanes.containsReverse(guessed.toLane)) {
+                remove.push_back({from, to, guessed.fromLane, guessed.toLane, SVC_UNSPECIFIED});
+            }
+        }
+        if (connection.mirror) {
+            for (const NBEdge::Connection& original : connection.from->getConnections()) {
+                if (original.toEdge == connection.to && connection.fromLanes.containsOriginal(original.fromLane)
+                        && connection.toLanes.containsOriginal(original.toLane)) {
+                    add.push_back({from, to, connection.toLanes.reverseLane(original.toLane),
+                                   connection.fromLanes.reverseLane(original.fromLane), original.permissions});
+                }
+            }
+        }
+    }
+    for (const ReversedLane& lane : remove) {
+        lane.from->removeFromConnections(lane.to, lane.fromLane, lane.toLane, false, false, true);
+    }
+    for (const ReversedLane& lane : add) {
+        const auto type = lane.from->getStep() == NBEdge::EdgeBuildingStep::LANES2LANES_USER
+                          ? NBEdge::Lane2LaneInfoType::USER : NBEdge::Lane2LaneInfoType::VALIDATED;
+        if (lane.from->addLane2LaneConnection(lane.fromLane, lane.to, lane.toLane, type, true)) {
+            lane.from->getConnectionRef(lane.fromLane, lane.to, lane.toLane).permissions = lane.permissions;
+        }
+    }
 }
 
 
