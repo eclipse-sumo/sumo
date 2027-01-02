@@ -1,0 +1,2 @@
+-1 input_edgedata.xml -2 input_data.xml -o out.xml -e density
+tools/output/netdumpmean.py

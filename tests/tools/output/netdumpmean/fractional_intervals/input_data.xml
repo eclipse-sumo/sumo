@@ -1,0 +1,8 @@
+<meandata>
+    <interval begin="0.250" end="30.5" id="sample">
+        <edge id="A" entered="16" speed="30.0" density="15.0"/>
+    </interval>
+    <interval begin="30.5" end="60.750" id="sample">
+        <edge id="A" entered="18" speed="40.0" density="17.0"/>
+    </interval>
+</meandata>
