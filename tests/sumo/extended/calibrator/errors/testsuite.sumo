@@ -12,3 +12,6 @@ vClass_mismatch_ignore
 
 # see #12403
 2flows_sameInterval_noEnd
+
+# Reject a negative offset that reaches past the start of the lane
+pos_before_start
