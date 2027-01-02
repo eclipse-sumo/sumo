@@ -242,6 +242,12 @@ protected:
     /// @brief The currently parsed route alternatives
     RORouteDef* myCurrentAlternatives;
 
+    /// @brief Whether an external reference set a weight in the current distribution
+    bool myHaveWeightedRouteReference = false;
+
+    /// @brief Whether the current route element provided a probability explicitly
+    bool myActiveRouteHasProbability = false;
+
     /// @brief cached options
     bool myUseTaz;
     bool myWriteJunctions;
