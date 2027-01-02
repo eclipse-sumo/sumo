@@ -496,10 +496,11 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
             e->laneSections.push_back(ls);
             WRITE_WARNING("Edge '" + e->id + "' has to be split as it connects same junctions.")
         }
+        const bool importParking = oc.isSet("parking-output");
         sanitizeWidths(e);
         if (myMinWidth > 0) {
             const double minDist = oc.getFloat("opendrive.curve-resolution");
-            splitMinWidths(e, tc, minDist);
+            splitMinWidths(e, tc, minDist, importParking);
         }
 
         // build along lane sections
@@ -582,6 +583,7 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                 }
                 if (nb.getEdgeCont().wasIgnored("-" + id)) {
                     prevRight = nullptr;
+                    currRight = nullptr;
                 } else {
                     // connect lane sections
                     if (prevRight != nullptr) {
@@ -640,6 +642,7 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                 }
                 if (nb.getEdgeCont().wasIgnored(id)) {
                     prevLeft = nullptr;
+                    currLeft = nullptr;
                 } else {
                     // connect lane sections
                     if (prevLeft != nullptr) {
@@ -657,7 +660,9 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                 }
             }
             (*j).sumoID = id;
-
+            if (importParking) {
+                buildParkingAreas(*j, currRight, currLeft, tc, nb.getParkingCont());
+            }
 
             sB = sE;
             sFrom = sTo;
@@ -977,6 +982,150 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
     // -------------------------
     for (std::map<std::string, OpenDriveEdge*>::iterator i = edges.begin(); i != edges.end(); ++i) {
         delete (*i).second;
+    }
+}
+
+
+void
+NIImporter_OpenDrive::buildParkingAreas(const OpenDriveLaneSection& sec, NBEdge* currRight, NBEdge* currLeft,
+                                        const NBTypeCont& tc, NBParkingCont& pc) {
+    struct ParkingCandidate {
+        NBEdge* edge;
+        int passengerLaneFromLeft;
+        bool onRoad;
+        bool lefthand;
+        double width;
+        int odrLaneID;
+    };
+    auto passengerRankFromLeft = [](const NBEdge * edge, int targetLane) -> int {
+        int rank = 0;
+        for (int i = edge->getNumLanes() - 1; i > targetLane; --i) {
+            if ((edge->getPermissions(i) & SVC_PASSENGER) != 0
+                    && (edge->getLaneWidth(i) == NBEdge::UNSPECIFIED_WIDTH || edge->getLaneWidth(i) > 0)) {
+                ++rank;
+            }
+        }
+        return rank;
+    };
+
+    std::vector<ParkingCandidate> candidates;
+    const std::pair<OpenDriveXMLTag, std::pair<NBEdge*, NBEdge*>> sides[2] = {
+        {OPENDRIVE_TAG_RIGHT, {currRight, currLeft}},
+        {OPENDRIVE_TAG_LEFT, {currLeft, currRight}}
+    };
+    for (const auto& side : sides) {
+        auto it = sec.lanesByDir.find(side.first);
+        if (it == sec.lanesByDir.end()) {
+            continue;
+        }
+        NBEdge* const edge = side.second.first;
+        NBEdge* const oppositeEdge = side.second.second;
+        std::vector<OpenDriveLane> lanes = it->second;
+        std::sort(lanes.begin(), lanes.end(), LaneSorter());
+
+        for (int i = 0; i < (int)lanes.size(); ++i) {
+            const OpenDriveLane& odl = lanes[i];
+            if (odl.type != "parking") {
+                continue;
+            }
+            const auto lp = sec.laneMap.find(odl.id);
+            if (lp != sec.laneMap.end()) {
+                // parking lane is kept on edge
+                if (edge == nullptr) {
+                    continue;
+                }
+                const int sumoLane = lp->second;
+                if ((edge->getPermissions(sumoLane) & SVC_PASSENGER) == 0) {
+                    continue;
+                }
+                const double width = edge->getLaneWidth(sumoLane);
+                if (width != NBEdge::UNSPECIFIED_WIDTH && width <= 0) {
+                    continue;
+                }
+                candidates.push_back({
+                    edge,
+                    passengerRankFromLeft(edge, sumoLane),
+                    true,
+                    false,
+                    width > 0 ? width : 0,
+                    odl.id
+                });
+            } else {
+                // parking lane was discarded (e.g. via custom type map)
+                if (odl.permission > 0 && (odl.permission & SVC_PASSENGER) == 0) {
+                    continue;
+                }
+                const double typeWidth = tc.getEdgeTypeWidth(odl.type);
+                if (odl.width != NBEdge::UNSPECIFIED_WIDTH) {
+                    if (odl.width <= 0 || (myMinWidth > 0 && odl.width < myMinWidth && (typeWidth <= 0 || odl.width < typeWidth))) {
+                        continue;
+                    }
+                }
+                const double width = (myImportWidths && odl.width != NBEdge::UNSPECIFIED_WIDTH) ? odl.width : (typeWidth > 0 ? typeWidth : 0);
+                if (edge != nullptr) {
+                    int adjSumoLane = -1;
+                    bool lefthand = false;
+                    // search inward first (parking is to the right of an inner passenger lane)
+                    for (int k = i - 1; k >= 0; --k) {
+                        const auto adj = sec.laneMap.find(lanes[k].id);
+                        if (adj != sec.laneMap.end() && (edge->getPermissions(adj->second) & SVC_PASSENGER) != 0) {
+                            adjSumoLane = adj->second;
+                            lefthand = false;
+                            break;
+                        }
+                    }
+                    if (adjSumoLane < 0) {
+                        // search outward (parking is to the left of an outer passenger lane)
+                        for (int k = i + 1; k < (int)lanes.size(); ++k) {
+                            const auto adj = sec.laneMap.find(lanes[k].id);
+                            if (adj != sec.laneMap.end() && (edge->getPermissions(adj->second) & SVC_PASSENGER) != 0) {
+                                adjSumoLane = adj->second;
+                                lefthand = true;
+                                break;
+                            }
+                        }
+                    }
+                    if (adjSumoLane >= 0) {
+                        candidates.push_back({
+                            edge,
+                            passengerRankFromLeft(edge, adjSumoLane),
+                            false,
+                            lefthand,
+                            width,
+                            odl.id
+                        });
+                    }
+                } else if (oppositeEdge != nullptr) {
+                    // one-way road with discarded parking lane on the opposite side of the reference line
+                    int adjSumoLane = -1;
+                    for (int k = oppositeEdge->getNumLanes() - 1; k >= 0; --k) {
+                        if ((oppositeEdge->getPermissions(k) & SVC_PASSENGER) != 0) {
+                            adjSumoLane = k;
+                            break;
+                        }
+                    }
+                    if (adjSumoLane >= 0) {
+                        candidates.push_back({
+                            oppositeEdge,
+                            passengerRankFromLeft(oppositeEdge, adjSumoLane),
+                            false,
+                            true,
+                            width,
+                            odl.id
+                        });
+                    }
+                }
+            }
+        }
+    }
+
+    std::map<NBEdge*, int> edgeCount;
+    for (const ParkingCandidate& c : candidates) {
+        edgeCount[c.edge]++;
+    }
+    for (const ParkingCandidate& c : candidates) {
+        const std::string paID = edgeCount[c.edge] > 1 ? c.edge->getID() + "_" + toString(c.odrLaneID) : c.edge->getID();
+        pc.push_back(NBParking(paID, c.edge->getID(), "", c.passengerLaneFromLeft, c.onRoad, c.lefthand, c.width, 0));
     }
 }
 
@@ -2961,7 +3110,7 @@ NIImporter_OpenDrive::sanitizeWidths(std::vector<OpenDriveLane>& lanes, double l
 
 
 void
-NIImporter_OpenDrive::splitMinWidths(OpenDriveEdge* e, const NBTypeCont& tc, double minDist) {
+NIImporter_OpenDrive::splitMinWidths(OpenDriveEdge* e, const NBTypeCont& tc, double minDist, bool importParking) {
     std::vector<OpenDriveLaneSection> newSections;
 #ifdef DEBUG_VARIABLE_WIDTHS
     if (DEBUG_COND(e)) {
@@ -2980,10 +3129,10 @@ NIImporter_OpenDrive::splitMinWidths(OpenDriveEdge* e, const NBTypeCont& tc, dou
         }
 #endif
         if (sec.rightLaneNumber > 0) {
-            findWidthSplit(tc, sec.lanesByDir[OPENDRIVE_TAG_RIGHT], section, sec.sOrig, sectionEnd, splitPositions);
+            findWidthSplit(tc, sec.lanesByDir[OPENDRIVE_TAG_RIGHT], section, sec.sOrig, sectionEnd, splitPositions, importParking);
         }
         if (sec.leftLaneNumber > 0) {
-            findWidthSplit(tc, sec.lanesByDir[OPENDRIVE_TAG_LEFT], section, sec.sOrig, sectionEnd, splitPositions);
+            findWidthSplit(tc, sec.lanesByDir[OPENDRIVE_TAG_LEFT], section, sec.sOrig, sectionEnd, splitPositions, importParking);
         }
         newSections.push_back(sec);
         std::sort(splitPositions.begin(), splitPositions.end());
@@ -3056,11 +3205,13 @@ NIImporter_OpenDrive::splitMinWidths(OpenDriveEdge* e, const NBTypeCont& tc, dou
 void
 NIImporter_OpenDrive::findWidthSplit(const NBTypeCont& tc, std::vector<OpenDriveLane>& lanes,
                                      int section, double sectionStart, double sectionEnd,
-                                     std::vector<double>& splitPositions) {
+                                     std::vector<double>& splitPositions, bool importParking) {
     UNUSED_PARAMETER(section);
     for (const OpenDriveLane& l : lanes) {
         const SVCPermissions permissions = tc.getEdgeTypePermissions(l.type) & ~SVC_VULNERABLE;
-        if (l.widthData.size() > 0 && tc.knows(l.type) && !tc.getEdgeTypeShallBeDiscarded(l.type) && permissions != 0) {
+        if (l.widthData.size() > 0
+                && ((tc.knows(l.type) && !tc.getEdgeTypeShallBeDiscarded(l.type) && permissions != 0)
+                    || (importParking && l.type == "parking"))) {
             double sPrev = l.widthData.front().s;
             double wPrev = l.widthData.front().computeAt(sPrev);
 #ifdef DEBUG_VARIABLE_WIDTHS

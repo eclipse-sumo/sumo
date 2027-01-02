@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-15T07:34:58.866329+00:00 by Eclipse SUMO netconvert v1_29_0+0375-7ac04d8c142
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <type-files value="/dev/shm/agy/worktrees/w-9053/data/typemap/opendriveNetconvert.typ.xml,input_types.typ.xml"/>
+        <opendrive-files value="opendrive.xodr"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+        <parking-output value="additional.xml"/>
+    </output>
+
+    <processing>
+        <geometry.remove value="true"/>
+    </processing>
+
+    <junctions>
+        <no-turnarounds.except-deadend value="true"/>
+    </junctions>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <parkingArea id="-1" lane="-1_0" roadsideCapacity="6" width="2.50"/>
+    <parkingArea id="1" lane="1_0" roadsideCapacity="6" width="2.50"/>
+    <parkingArea id="-2#1" lane="-2#1_0" roadsideCapacity="5" width="2.40"/>
+    <parkingArea id="-3" lane="-3_0" roadsideCapacity="6" width="2.50" lefthand="true"/>
+    <parkingArea id="-4_-1" lane="-4_0" roadsideCapacity="6" width="2.50" lefthand="true"/>
+    <parkingArea id="-4_-3" lane="-4_0" roadsideCapacity="6" width="2.50"/>
+    <parkingArea id="-6" lane="-6_0" roadsideCapacity="6" width="2.50" lefthand="true"/>
+</additional>

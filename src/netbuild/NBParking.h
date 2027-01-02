@@ -44,10 +44,17 @@ class NBParking : public Named {
 public:
     /**@brief Constructor
     * @param[in] id The id of the parking area
-    * @param[in] edgeId The edge id of the parking area
+    * @param[in] edgeID The edge id of the parking area
     * @param[in] name The optional verbose description of the parking area
+    * @param[in] passengerLaneFromLeft Rank of target passenger lane from the left (-1 for rightmost passenger lane)
+    * @param[in] onRoad Whether vehicles park on the lane itself
+    * @param[in] lefthand Whether the parking area is located on the opposite side of the lane
+    * @param[in] width The optional width of the parking spaces (0 for SUMO default)
+    * @param[in] cornerDistance Margin to leave free at both ends of the edge in meters
     */
-    NBParking(const std::string& id, const std::string& edgeID, const std::string& name = "");
+    NBParking(const std::string& id, const std::string& edgeID, const std::string& name = "",
+              int passengerLaneFromLeft = -1, bool onRoad = false, bool lefthand = false,
+              double width = 0, int cornerDistance = 5);
 
     void write(OutputDevice& device, NBEdgeCont& ec) const;
 
@@ -58,6 +65,11 @@ public:
 private:
     std::string myEdgeID;
     std::string myName;
+    int myPassengerLaneFromLeft;
+    bool myOnRoad;
+    bool myLefthand;
+    double myWidth;
+    int myCornerDistance;
 
 };
 
