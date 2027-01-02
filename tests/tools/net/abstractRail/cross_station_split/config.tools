@@ -1,0 +1,5 @@
+[collate_file]
+additional:net.taz.xml
+
+[run_dependent_text]
+errors:UserWarning: Module 'rtree' not available{LINES 2}

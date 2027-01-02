@@ -1,0 +1,8 @@
+<nodes>
+    <node id="west" x="-150" y="0"/>
+    <node id="east" x="150" y="0"/>
+    <node id="north" x="0" y="150" z="8"/>
+    <node id="south" x="0" y="-150" z="8"/>
+    <node id="west2" x="-150" y="-12"/>
+    <node id="east2" x="150" y="-12"/>
+</nodes>

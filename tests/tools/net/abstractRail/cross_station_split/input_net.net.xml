@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-04T04:25:38.166497+00:00 by Eclipse SUMO netconvert 1.28.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="crossing.nod.xml"/>
+        <edge-files value="crossing.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="input_net.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="150.00,150.00" convBoundary="0.00,0.00,300.00,300.00" origBoundary="-150.00,-150.00,150.00,150.00" projParameter="!"/>
+
+    <edge id="-H" from="east" to="west" priority="-1" spreadType="center" bidi="H">
+        <lane id="-H_0" index="0" allow="rail" speed="30.00" length="300.00" shape="300.00,150.00 0.00,150.00"/>
+    </edge>
+    <edge id="-V" from="north" to="south" priority="-1" spreadType="center" bidi="V">
+        <lane id="-V_0" index="0" allow="rail" speed="30.00" length="300.00" shape="150.00,300.00,8.00 150.00,0.00,8.00"/>
+    </edge>
+    <edge id="H" from="west" to="east" priority="-1" spreadType="center" bidi="-H">
+        <lane id="H_0" index="0" allow="rail" speed="30.00" length="300.00" shape="0.00,150.00 300.00,150.00"/>
+    </edge>
+    <edge id="H2" from="west2" to="east2" priority="-1" spreadType="center">
+        <lane id="H2_0" index="0" allow="rail" speed="30.00" length="300.00" shape="0.00,138.00 300.00,138.00"/>
+    </edge>
+    <edge id="V" from="south" to="north" priority="-1" spreadType="center" bidi="-V">
+        <lane id="V_0" index="0" allow="rail" speed="30.00" length="300.00" shape="150.00,0.00,8.00 150.00,300.00,8.00"/>
+    </edge>
+
+    <junction id="east" type="dead_end" x="300.00" y="150.00" incLanes="H_0" intLanes="" shape="300.00,148.40 300.00,151.60 300.00,148.40 300.00,151.60"/>
+    <junction id="east2" type="dead_end" x="300.00" y="138.00" incLanes="H2_0" intLanes="" shape="300.00,136.40 300.00,139.60"/>
+    <junction id="north" type="dead_end" x="150.00" y="300.00" z="8.00" incLanes="V_0" intLanes="" shape="151.60,300.00,8.00 148.40,300.00,8.00 151.60,300.00,8.00 148.40,300.00,8.00"/>
+    <junction id="south" type="dead_end" x="150.00" y="0.00" z="8.00" incLanes="-V_0" intLanes="" shape="148.40,0.00,8.00 151.60,0.00,8.00 148.40,0.00,8.00 151.60,0.00,8.00"/>
+    <junction id="west" type="dead_end" x="0.00" y="150.00" incLanes="-H_0" intLanes="" shape="0.00,151.60 0.00,148.40 0.00,151.60 0.00,148.40"/>
+    <junction id="west2" type="dead_end" x="0.00" y="138.00" incLanes="" intLanes="" shape="0.00,139.60 0.00,136.40"/>
+
+</net>

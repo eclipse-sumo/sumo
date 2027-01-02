@@ -7,6 +7,9 @@ horizontal
 orthogonal
 no_stops
 
+# keep the two lines through a cross-type station in separate regions
+cross_station_split
+
 # see #17023
 stops_on_bidi
 

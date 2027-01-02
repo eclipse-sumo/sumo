@@ -1,0 +1,8 @@
+Creating region file 'net.taz.xml'
+Reading net
+Processing region 'Cross (1)' with 2 edges
+Starting optimization with 7 inequalities
+Optimization succeeded after 0.002166271209716797s (score=0.4)
+Processing region 'Cross (2)' with 1 edges
+Starting optimization with 2 inequalities
+Optimization succeeded after 0.0012073516845703125s (score=0.0)
