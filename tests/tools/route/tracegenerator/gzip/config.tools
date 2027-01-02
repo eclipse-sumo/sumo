@@ -1,0 +1,5 @@
+[collate_file]
+tracefile:tracefile_out.txt.gz
+
+[collate_script]
+tracefile:$SUMO_HOME/tests/unzip.py
