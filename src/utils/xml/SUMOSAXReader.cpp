@@ -217,15 +217,12 @@ SUMOSAXReader::LocalSchemaResolver::resolveEntity(const XMLCh* const /* publicId
     const std::string url = XMLSubSys::transcode(systemId);
     const std::string::size_type pos = url.find("/xsd/");
     if (pos != std::string::npos) {
-        const char* sumoPath = std::getenv("SUMO_HOME");
-        // no need for a warning if SUMO_HOME is not set, global preparsing should have done it.
-        if (sumoPath != nullptr) {
-            const std::string file = sumoPath + std::string("/data") + url.substr(pos);
-            if (FileHelpers::isReadable(file)) {
-                XMLCh* t = XERCES_CPP_NAMESPACE::XMLString::transcode(file.c_str());
-                XERCES_CPP_NAMESPACE::InputSource* const result = new XERCES_CPP_NAMESPACE::LocalFileInputSource(t);
-                XERCES_CPP_NAMESPACE::XMLString::release(&t);
-                return result;
+        const std::string schemaDirectory = XMLSubSys::getLocalSchemaDirectory();
+        if (!schemaDirectory.empty()) {
+            const std::string file = schemaDirectory + url.substr(pos + 5);
+            const auto localFile = XMLSubSys::getLocalSchemaFile(file);
+            if (!localFile.empty()) {
+                return new XERCES_CPP_NAMESPACE::LocalFileInputSource(localFile.c_str());
             } else {
                 WRITE_WARNING("Cannot read local schema '" + file + (myHaveFallback ? "', will try website lookup." : "', XML validation will fail."));
             }

@@ -150,6 +150,12 @@ public:
      */
     static std::string transcode(const XMLCh* const data, int length = -1);
 
+    /// @brief Returns the UTF-8 path to the bundled schemas, if known, with a trailing separator.
+    static std::string getLocalSchemaDirectory();
+
+    /// @brief Returns a readable local schema path in Xerces' native encoding.
+    static std::basic_string<XMLCh> getLocalSchemaFile(const std::string& file);
+
 
 private:
     static std::string warnLocalScheme(const std::string& newScheme, const bool haveSUMO_HOME);
