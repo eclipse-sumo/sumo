@@ -1,0 +1,7 @@
+<viewsettings>
+    <viewport zoom="400" x="505" y="385"/>
+    <scheme name="real world">
+        <additionals addFullName_show="1"/>
+    </scheme>
+    <snapshot file="out.png" time="5"/>
+</viewsettings>

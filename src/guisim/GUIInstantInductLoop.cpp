@@ -107,6 +107,12 @@ GUIInstantInductLoop::MyWrapper::getParameterWindow(GUIMainWindow& app,
 }
 
 
+const std::string
+GUIInstantInductLoop::MyWrapper::getOptionalName() const {
+    return myDetector.myName;
+}
+
+
 void
 GUIInstantInductLoop::MyWrapper::drawGL(const GUIVisualizationSettings& s) const {
     GLHelper::pushName(getGlID());
@@ -156,6 +162,9 @@ GUIInstantInductLoop::MyWrapper::drawGL(const GUIVisualizationSettings& s) const
     }
     GLHelper::popMatrix();
     drawName(getCenteringBoundary().getCenter(), s.scale, s.addName);
+    if (s.addFullName.show(this) && myDetector.myName != "") {
+        GLHelper::drawTextSettings(s.addFullName, myDetector.myName, getCenteringBoundary().getCenter(), s.scale, s.angle, GLO_MAX - getType());
+    }
     GLHelper::popName();
 }
 

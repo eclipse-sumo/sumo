@@ -241,6 +241,16 @@ public:
     /// Returns the rerouting probability given by the user
     double getUserProbability() const;
 
+    /// @brief Sets the value of the attribute "name"
+    void setName(const std::string& name) {
+        myName = name;
+    }
+
+    /// @brief Returns the value of the attribute "name"
+    const std::string& getMyName() const {
+        return myName;
+    }
+
     /// @brief Returns the configured probability of a routeProbReroute entry in an active interval, or -1 if absent
     double getRouteProbability(SUMOTime time, const std::string& routeID) const;
 
@@ -366,6 +376,9 @@ protected:
 
     /// The probability and the user-given probability
     double myProbability, myUserProbability;
+
+    /// @brief The descriptive name
+    std::string myName;
 
     /// Information whether the current rerouting probability is the user-given
     bool myAmInUserMode;

@@ -329,6 +329,12 @@ GUITriggeredRerouter::getParameterWindow(GUIMainWindow&,
 }
 
 
+const std::string
+GUITriggeredRerouter::getOptionalName() const {
+    return getMyName();
+}
+
+
 void
 GUITriggeredRerouter::drawGL(const GUIVisualizationSettings& s) const {
     UNUSED_PARAMETER(s);
@@ -579,6 +585,9 @@ GUITriggeredRerouter::GUITriggeredRerouterEdge::drawGL(const GUIVisualizationSet
     }
     if (myEdgeType == REROUTER_TRIGGER_EDGE && s.addName.show(myParent)) {
         GLHelper::drawTextSettings(s.addName, myParent->getMicrosimID(), myFGPositions.back(), s.scale, s.angle);
+    }
+    if (myEdgeType == REROUTER_TRIGGER_EDGE && s.addFullName.show(myParent) && myParent->getMyName() != "" && !myFGPositions.empty()) {
+        GLHelper::drawTextSettings(s.addFullName, myParent->getMyName(), myFGPositions.back(), s.scale, s.angle, GLO_MAX - getType());
     }
 }
 

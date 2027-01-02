@@ -84,6 +84,9 @@ public:
          */
         GUIParameterTableWindow* getParameterWindow(GUIMainWindow& app, GUISUMOAbstractView& parent) override;
 
+        /// @brief Returns the value of the attribute "name"
+        const std::string getOptionalName() const override;
+
         /** @brief Draws the object
          *
          * @param[in] s Current visualization settings

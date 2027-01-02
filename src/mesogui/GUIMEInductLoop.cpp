@@ -95,6 +95,7 @@ GUIMEInductLoop::MyWrapper::getParameterWindow(GUIMainWindow& app,
         GUISUMOAbstractView& /* parent */) {
     GUIParameterTableWindow* ret = new GUIParameterTableWindow(app, *this);
     // add items
+    ret->mkItem(TL("name"), false, myDetector.myName);
     /*
     ret->mkItem("flow [veh/h]", true,
         new FuncBinding_IntParam<GUIMEInductLoop, double>(
@@ -118,6 +119,12 @@ GUIMEInductLoop::MyWrapper::getParameterWindow(GUIMainWindow& app,
     // close building
     ret->closeBuilding();
     return ret;
+}
+
+
+const std::string
+GUIMEInductLoop::MyWrapper::getOptionalName() const {
+    return myDetector.myName;
 }
 
 
@@ -171,6 +178,9 @@ GUIMEInductLoop::MyWrapper::drawGL(const GUIVisualizationSettings& s) const {
     }
     GLHelper::popMatrix();
     drawName(getCenteringBoundary().getCenter(), s.scale, s.addName);
+    if (s.addFullName.show(this) && myDetector.myName != "") {
+        GLHelper::drawTextSettings(s.addFullName, myDetector.myName, getCenteringBoundary().getCenter(), s.scale, s.angle, GLO_MAX - getType());
+    }
     GLHelper::popName();
 }
 

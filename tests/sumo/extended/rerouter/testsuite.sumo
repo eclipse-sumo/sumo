@@ -96,3 +96,6 @@ destProb
 closing_disallow_misleading_alternative
 closing_disallows_dest
 errors
+
+# an empty name must not prevent loading the rerouter
+empty_name
