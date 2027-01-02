@@ -1198,9 +1198,15 @@ NBNode::computeLogic(const NBEdgeCont& ec) {
 
 
 void
-NBNode::computeLogic2(bool checkLaneFoes) {
+NBNode::computeLogic2(bool checkLaneFoes, const std::string& noChangeDistance) {
     if (myRequest != nullptr) {
         myRequest->computeLogic(checkLaneFoes);
+        if (checkLaneFoes && !noChangeDistance.empty()
+                && (myType == SumoXMLNodeType::PRIORITY || myType == SumoXMLNodeType::PRIORITY_STOP)) {
+            for (NBEdge* approach : myRequest->getLaneFoeApproaches()) {
+                approach->setParameter(SUMO_PARAM_LANE_CHANGE_PROHIBIT_DISTANCE, noChangeDistance);
+            }
+        }
     }
 }
 

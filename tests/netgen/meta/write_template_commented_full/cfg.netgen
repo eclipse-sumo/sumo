@@ -681,6 +681,9 @@
         <!-- Allow driving onto a multi-lane road if there are foes on other lanes (everywhere) -->
         <check-lane-foes.all value="false" type="BOOL"/>
 
+        <!-- Prohibit lane changes within this distance (m) on priority approaches affected by lane-specific foes -->
+        <check-lane-foes.no-change-distance value="0" type="FLOAT"/>
+
     </junctions>
 
     <pedestrian>

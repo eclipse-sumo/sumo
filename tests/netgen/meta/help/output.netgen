@@ -482,6 +482,9 @@ Junctions Options:
   --check-lane-foes.all                Allow driving onto a multi-lane road if
                                         there are foes on other lanes
                                         (everywhere)
+  --check-lane-foes.no-change-distance FLOAT  Prohibit lane changes within this
+                                        distance (m) on priority approaches
+                                        affected by lane-specific foes
 
 Pedestrian Options:
   --sidewalks.guess                    Guess pedestrian sidewalks based on edge
