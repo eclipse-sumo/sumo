@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-26T12:54:55.092670+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_nodes.nod.xml"/>
+        <edge-files value="input_edges.edg.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <processing>
+        <add-fringe-connectors value="taxi"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-75.00,0.00" convBoundary="0.00,0.00,186.00,273.00" origBoundary="75.00,0.00,261.00,273.00" projParameter="!"/>
+
+    <edge id=":n4_0" function="internal">
+        <lane id=":n4_0_0" index="0" disallow="taxi" speed="7.28" length="15.50" shape="179.14,39.72 183.77,41.48 186.70,44.03 187.64,47.06 186.29,50.27"/>
+    </edge>
+    <edge id=":n4_1" function="internal">
+        <lane id=":n4_1_0" index="0" allow="taxi" speed="4.72" length="9.35" shape="181.32,46.25 184.07,45.39 185.82,45.77 186.56,47.40 186.29,50.27"/>
+    </edge>
+    <edge id=":n4_2" function="internal">
+        <lane id=":n4_2_0" index="0" disallow="taxi" speed="3.62" length="4.43" shape="181.63,46.50 182.59,45.91 183.59,46.22 184.15,47.11 183.80,48.26"/>
+    </edge>
+    <edge id=":n9_0" function="internal">
+        <lane id=":n9_0_0" index="0" allow="taxi" speed="4.72" length="9.35" shape="3.73,276.02 0.98,276.88 -0.77,276.49 -1.51,274.87 -1.24,271.99"/>
+    </edge>
+
+    <edge id="e0_4" from="n0" to="n4" priority="9">
+        <lane id="e0_4_0" index="0" disallow="taxi" speed="13.89" length="192.97" shape="71.69,205.09 181.63,46.50"/>
+    </edge>
+    <edge id="e1_4" from="n1" to="n4" priority="8">
+        <lane id="e1_4_0" index="0" disallow="taxi" speed="13.89" length="177.63" shape="6.37,-1.56 179.14,39.72"/>
+    </edge>
+    <edge id="e4_9" from="n4" to="n9" priority="8">
+        <lane id="e4_9_0" index="0" speed="13.89" length="290.33" shape="186.29,50.27 3.73,276.02"/>
+        <lane id="e4_9_1" index="1" speed="13.89" length="290.33" shape="183.80,48.26 1.24,274.01"/>
+    </edge>
+    <edge id="e4_9_connector" from="n9" to="n4" priority="8" length="295.80">
+        <lane id="e4_9_connector_0" index="0" allow="taxi" speed="13.89" length="295.80" shape="-1.24,271.99 181.32,46.25"/>
+        <param key="fringeConnector" value="true"/>
+    </edge>
+
+    <junction id="n0" type="dead_end" x="73.00" y="206.00" incLanes="" intLanes="" shape="73.00,206.00 70.37,204.18"/>
+    <junction id="n1" type="dead_end" x="6.00" y="0.00" incLanes="" intLanes="" shape="6.00,0.00 6.74,-3.11"/>
+    <junction id="n4" type="priority" x="186.00" y="43.00" incLanes="e1_4_0 e4_9_connector_0 e0_4_0" intLanes=":n4_0_0 :n4_1_0 :n4_2_0" shape="179.51,38.16 178.77,41.27 180.68,42.15 181.12,42.79 181.21,43.56 180.97,44.46 180.38,45.49 187.53,51.28 189.42,48.31 190.02,45.65 189.33,43.31 187.34,41.28 184.07,39.56">
+        <request index="0" response="000" foes="010" cont="0"/>
+        <request index="1" response="101" foes="101" cont="0"/>
+        <request index="2" response="000" foes="010" cont="0"/>
+    </junction>
+    <junction id="n9" type="priority" x="0.00" y="273.00" incLanes="e4_9_0 e4_9_1" intLanes=":n9_0_0" shape="4.98,277.02 0.00,273.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+
+    <connection from="e0_4" to="e4_9" fromLane="0" toLane="1" via=":n4_2_0" dir="r" state="M"/>
+    <connection from="e1_4" to="e4_9" fromLane="0" toLane="0" via=":n4_0_0" dir="l" state="M"/>
+    <connection from="e4_9" to="e4_9_connector" fromLane="0" toLane="0" via=":n9_0_0" dir="t" state="M"/>
+    <connection from="e4_9_connector" to="e4_9" fromLane="0" toLane="0" via=":n4_1_0" dir="t" state="m"/>
+
+    <connection from=":n4_0" to="e4_9" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":n4_1" to="e4_9" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":n4_2" to="e4_9" fromLane="0" toLane="1" dir="r" state="M"/>
+    <connection from=":n9_0" to="e4_9_connector" fromLane="0" toLane="0" dir="t" state="M"/>
+
+</net>

@@ -1,0 +1,9 @@
+<nodes>
+    <node id="center" x="0" y="0"/>
+    <node id="west" x="-100" y="0"/>
+    <node id="east" x="300" y="0"/>
+    <node id="north" x="0" y="100"/>
+    <node id="south" x="0" y="-100"/>
+    <node id="exit" x="100" y="100"/>
+    <node id="path" x="-50" y="50"/>
+</nodes>

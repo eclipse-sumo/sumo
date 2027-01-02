@@ -413,6 +413,25 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
     // check whether any not previously setable connections may be set now
     myEdgeCont.recheckPostProcessConnections();
 
+    const auto guessFringe = [&]() {
+        before = PROGRESS_BEGIN_TIME_MESSAGE(TL("Guessing Network fringe"));
+        const int numGuessed = myNodeCont.guessFringe();
+        if (numGuessed > 0) {
+            WRITE_MESSAGEF(TL(" Guessed % fringe nodes."), toString(numGuessed));
+        }
+        PROGRESS_TIME_MESSAGE(before);
+    };
+    const bool addFringeConnectors = mayAddOrRemove && oc.exists("add-fringe-connectors") && oc.isSet("add-fringe-connectors");
+    if (addFringeConnectors) {
+        // connected dead ends cannot be recognized as fringe afterwards
+        if (oc.getBool("fringe.guess")) {
+            guessFringe();
+        }
+        const int numAdded = myEdgeCont.addFringeConnectors(parseVehicleClasses(oc.getStringVector("add-fringe-connectors")),
+                             oc.getFloat("add-fringe-connectors.factor"));
+        WRITE_MESSAGEF(TL("Added % fringe connectors."), toString(numAdded));
+    }
+
     // remap ids if wished
     if (mayAddOrRemove) {
         const bool numericalIDs = oc.getBool("numerical-ids");
@@ -437,6 +456,8 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
 
     // GEOMETRY COMPUTATION
     //
+    // the connectors must not influence the shapes of nodes and other edges
+    myEdgeCont.detachFringeConnectors();
     before = PROGRESS_BEGIN_TIME_MESSAGE(TL("Sorting nodes' edges"));
     NBNodesEdgesSorter::sortNodesEdges(myNodeCont);
     PROGRESS_TIME_MESSAGE(before);
@@ -456,6 +477,7 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
     // resort edges based on the node and edge shapes
     NBNodesEdgesSorter::sortNodesEdges(myNodeCont, true);
     NBTurningDirectionsComputer::computeTurnDirections(myNodeCont, false);
+    myEdgeCont.attachFringeConnectors();
 
     // APPLY SPEED MODIFICATIONS
     if (oc.exists("speed.offset")) {
@@ -519,6 +541,8 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
     before = PROGRESS_BEGIN_TIME_MESSAGE(TL("Computing priorities"));
     NBEdgePriorityComputer::computeEdgePriorities(myNodeCont);
     PROGRESS_TIME_MESSAGE(before);
+    // the connectors must not influence the other connections
+    myEdgeCont.detachFringeConnectors();
     //
     before = PROGRESS_BEGIN_TIME_MESSAGE(TL("Computing approached edges"));
     myEdgeCont.computeEdge2Edges(oc.getBool("no-left-connections"));
@@ -543,13 +567,8 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
     myEdgeCont.sortOutgoingLanesConnections();
     PROGRESS_TIME_MESSAGE(before);
     //
-    if (oc.getBool("fringe.guess")) {
-        before = PROGRESS_BEGIN_TIME_MESSAGE(TL("Guessing Network fringe"));
-        const int numGuessed = myNodeCont.guessFringe();
-        if (numGuessed > 0) {
-            WRITE_MESSAGEF(TL(" Guessed % fringe nodes."), toString(numGuessed));
-        }
-        PROGRESS_TIME_MESSAGE(before);
+    if (oc.getBool("fringe.guess") && !addFringeConnectors) {
+        guessFringe();
     }
     //
     before = PROGRESS_BEGIN_TIME_MESSAGE(TL("Processing turnarounds"));
@@ -573,6 +592,7 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
     before = PROGRESS_BEGIN_TIME_MESSAGE(TL("Rechecking of lane endings"));
     myEdgeCont.recheckLanes();
     PROGRESS_TIME_MESSAGE(before);
+    myEdgeCont.connectFringeConnectors(myTLLCont);
 
     if (myNetworkHaveCrossings && !oc.getBool("no-internal-links")) {
         for (std::map<std::string, NBNode*>::const_iterator i = myNodeCont.begin(); i != myNodeCont.end(); ++i) {

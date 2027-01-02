@@ -1,0 +1,19 @@
+<edges>
+    <edge id="WC" from="west" to="center" priority="3" speed="20" numLanes="2">
+        <lane index="0" allow="bus"/>
+    </edge>
+    <edge id="CW" from="center" to="west" priority="3" speed="20"/>
+    <edge id="EC" from="east" to="center" priority="3" speed="20"/>
+    <edge id="CE" from="center" to="east" priority="3" speed="20"/>
+    <edge id="NC" from="north" to="center" priority="1"/>
+    <edge id="CN" from="center" to="north" priority="1"/>
+    <edge id="SC" from="south" to="center" priority="1"/>
+    <edge id="CS" from="center" to="south" priority="1"/>
+    <!-- one-way exit -->
+    <edge id="CX" from="center" to="exit" priority="2"/>
+    <!-- a footpath beyond the exit does not help the connector classes -->
+    <edge id="XP" from="exit" to="path" allow="pedestrian"/>
+    <!-- does not allow any of the connector classes -->
+    <edge id="CP" from="center" to="path" priority="3" allow="pedestrian"/>
+    <edge id="PC" from="path" to="center" priority="3" allow="pedestrian"/>
+</edges>

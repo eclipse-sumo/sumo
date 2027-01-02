@@ -1,0 +1,7 @@
+<edges>
+    <edge id="AB" from="A" to="B" allow="taxi"/>
+    <edge id="AB_connector" from="B" to="C" allow="taxi">
+        <param key="fringeConnector" value="true"/>
+    </edge>
+    <edge id="CD" from="C" to="D" allow="taxi"/>
+</edges>

@@ -193,6 +193,12 @@ NBRequest::computeLeftOutgoingLinkCrossings(NBEdge* from, NBEdge* to) {
 }
 
 
+bool
+NBRequest::usesFringeConnector(const NBEdge* const from, const NBEdge* const to) {
+    return from->hasParameter(NBEdge::FRINGE_CONNECTOR) || to->hasParameter(NBEdge::FRINGE_CONNECTOR);
+}
+
+
 void
 NBRequest::setBlocking(NBEdge* from1, NBEdge* to1,
                        NBEdge* from2, NBEdge* to2) {
@@ -214,6 +220,14 @@ NBRequest::setBlocking(NBEdge* from1, NBEdge* to1,
     // mark the crossings as done
     myDone[idx1][idx2] = true;
     myDone[idx2][idx1] = true;
+    // connections with a fringe connector yield to all other connections
+    if (from1->isConnectedTo(to1) && from2->isConnectedTo(to2)) {
+        const bool connector1 = usesFringeConnector(from1, to1);
+        if (connector1 != usesFringeConnector(from2, to2)) {
+            myForbids[connector1 ? idx2 : idx1][connector1 ? idx1 : idx2] = true;
+            return;
+        }
+    }
     // special case all-way stop
     if (myJunction->getType() == SumoXMLNodeType::ALLWAY_STOP) {
         // all ways forbid each other. Conflict resolution happens via arrival time
@@ -674,7 +688,8 @@ NBRequest::getResponseString(const NBEdge* const from, const NBEdge::Connection&
         idx = getIndex(from, to);
     }
     std::string result;
-    const bool zipper = myJunction->getType() == SumoXMLNodeType::ZIPPER;
+    const bool connector = usesFringeConnector(from, to);
+    const bool zipper = myJunction->getType() == SumoXMLNodeType::ZIPPER && !connector;
     // crossings
     auto crossings = myJunction->getCrossings();
     for (std::vector<NBNode::Crossing*>::const_reverse_iterator i = crossings.rbegin(); i != crossings.rend(); i++) {
@@ -710,7 +725,12 @@ NBRequest::getResponseString(const NBEdge* const from, const NBEdge::Connection&
                     } else {
                         result += '0';
                     }
+                } else if (!connector && !myJunction->isTLControlled()
+                           && usesFringeConnector(*i, connected[k].toEdge)) {
+                    // the connection with the fringe connector yields (see setBlocking)
+                    result += '0';
                 } else {
+                    const bool yieldAsConnector = connector && !usesFringeConnector(*i, connected[k].toEdge);
                     assert(connected[k].toEdge != 0);
                     const int idx2 = getIndex(*i, connected[k].toEdge);
                     assert(k < (int) connected.size());
@@ -742,8 +762,9 @@ NBRequest::getResponseString(const NBEdge* const from, const NBEdge::Connection&
                                                   || laneConflict(from, to, toLane, *i, connected[k].toEdge, connected[k].toLane));
                     if (((myForbids[idx2][idx] || (zipper && myForbids[idx][idx2])) && hasLaneConflict && !bidiConflict(*i, connected[k], from, c, false))
                             || rightTurnConflict(from, c, *i, connected[k])
+                            || (yieldAsConnector && rightTurnConflict(*i, connected[k], from, c))
                             || mergeConflict(from, c, *i, connected[k], zipper)
-                            || oppositeLeftTurnConflict(from, c, *i, connected[k], zipper)
+                            || oppositeLeftTurnConflict(from, c, *i, connected[k], zipper || yieldAsConnector)
                             || indirectLeftTurnConflict(from, c, *i, connected[k], zipper)
                             || bidiConflict(from, c, *i, connected[k], false)
                             // the extra conflict could be specific to another connection within the same signal group
@@ -847,7 +868,7 @@ NBRequest::mergeConflict(const NBEdge* from, const NBEdge::Connection& con,
         }
         const bool bike = from->getPermissions(con.fromLane) == SVC_BICYCLE;
         const bool prohibitorBike = prohibitorFrom->getPermissions(prohibitorCon.fromLane) == SVC_BICYCLE;
-        if (myOutgoing.size() == 1) {
+        if (NBNode::getSingleEdge(myOutgoing) != nullptr) {
             // at on-ramp like situations, right lane should yield
             return bike || (con.fromLane < prohibitorCon.fromLane && !prohibitorBike);
         } else {
@@ -858,7 +879,7 @@ NBRequest::mergeConflict(const NBEdge* from, const NBEdge::Connection& con,
             if (dir == LinkDirection::RIGHT || dir == LinkDirection::PARTRIGHT) {
                 return con.fromLane > prohibitorCon.fromLane;
             } else {
-                if (myIncoming.size() == 1) {
+                if (NBNode::getSingleEdge(myIncoming) != nullptr) {
                     // at off-ramp like situations, right lane should pass unless it's a bicycle lane
                     return bike || (con.fromLane > prohibitorCon.fromLane && !prohibitorBike);
                 } else {
@@ -1174,6 +1195,10 @@ NBRequest::resetCooperating() {
     // map from edge to list of incoming edges
     std::map<const NBEdge*, std::vector<const NBEdge*> > incomingEdges;
     for (const NBEdge* const e : myIncoming) {
+        if (e->hasParameter(NBEdge::FRINGE_CONNECTOR)) {
+            // yields to all other connections and does not influence them
+            continue;
+        }
         for (const NBEdge::Connection& con : e->getConnections()) {
             incomingCount[con.toEdge]++;
             approachedLanes[con.toEdge].insert(con.toLane);

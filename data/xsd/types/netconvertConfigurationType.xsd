@@ -155,6 +155,8 @@
             <xsd:element name="opposites.guess.fix-lengths" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="fringe.guess" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="fringe.guess.speed-threshold" type="floatOptionType" minOccurs="0"/>
+            <xsd:element name="add-fringe-connectors" type="strArrayOptionType" minOccurs="0"/>
+            <xsd:element name="add-fringe-connectors.factor" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="lefthand" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="edges.join" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="speed.offset" type="floatOptionType" minOccurs="0"/>

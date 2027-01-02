@@ -1,0 +1,6 @@
+<tlLogics>
+    <tlLogic id="B" type="static" programID="0" offset="0">
+        <phase duration="30" state="G"/>
+        <phase duration="20" state="r"/>
+    </tlLogic>
+</tlLogics>

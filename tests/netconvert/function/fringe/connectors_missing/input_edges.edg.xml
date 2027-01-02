@@ -1,0 +1,7 @@
+<edges>
+    <edge id="AB" from="A" to="B"/>
+    <edge id="BC" from="B" to="C"/>
+    <edge id="CA" from="C" to="A"/>
+    <!-- no edge starts at another dead end -->
+    <edge id="BD" from="B" to="D"/>
+</edges>

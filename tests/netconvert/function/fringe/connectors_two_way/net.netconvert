@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-26T12:54:54.774069+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_nodes.nod.xml"/>
+        <edge-files value="input_edges.edg.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <processing>
+        <add-fringe-connectors value="taxi"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,250.00,30.00" origBoundary="0.00,0.00,250.00,30.00" projParameter="!"/>
+
+    <edge id=":A_0" function="internal">
+        <lane id=":A_0_0" index="0" allow="taxi" speed="4.99" length="10.29" shape="0.00,4.80 -2.62,3.73 -3.39,1.40 -2.47,-0.82 -0.00,-1.61"/>
+    </edge>
+    <edge id=":A_1" function="internal">
+        <lane id=":A_1_0" index="0" speed="3.65" length="4.67" shape="0.00,1.60 -1.20,0.80 -1.60,0.00 -1.20,-0.80 0.00,-1.60"/>
+    </edge>
+    <edge id=":A_2" function="internal">
+        <lane id=":A_2_0" index="0" allow="taxi" speed="4.73" length="9.02" shape="0.00,1.61 -1.99,0.43 -2.66,-1.75 -2.00,-3.86 0.00,-4.80"/>
+    </edge>
+    <edge id=":B_0" function="internal">
+        <lane id=":B_0_0" index="0" speed="13.89" length="56.41" shape="150.36,14.97 135.39,11.44 123.05,8.16 110.62,5.74 95.37,4.80"/>
+        <lane id=":B_0_1" index="1" speed="13.89" length="56.41" shape="150.99,11.83 135.85,8.27 123.37,4.98 110.79,2.55 95.37,1.60"/>
+    </edge>
+    <edge id=":B_2" function="internal">
+        <lane id=":B_2_0" index="0" speed="6.57" length="2.06" shape="150.99,11.83 149.29,10.65"/>
+    </edge>
+    <edge id=":B_3" function="internal">
+        <lane id=":B_3_0" index="0" speed="3.65" length="1.44" shape="150.99,11.83 149.97,10.81"/>
+    </edge>
+    <edge id=":B_10" function="internal">
+        <lane id=":B_10_0" index="0" speed="6.57" length="16.86" shape="149.29,10.65 147.08,9.11 146.23,4.56 148.17,0.29 152.63,-1.60"/>
+    </edge>
+    <edge id=":B_11" function="internal">
+        <lane id=":B_11_0" index="0" speed="3.65" length="3.23" shape="149.97,10.81 149.73,9.95 150.28,9.24 151.61,8.69"/>
+    </edge>
+    <edge id=":B_4" function="internal">
+        <lane id=":B_4_0" index="0" speed="4.03" length="5.78" shape="152.63,1.60 151.22,2.15 150.65,3.40 150.97,4.74 152.24,5.55"/>
+    </edge>
+    <edge id=":B_5" function="internal">
+        <lane id=":B_5_0" index="0" speed="13.89" length="57.27" shape="152.63,1.60 95.37,1.60"/>
+    </edge>
+    <edge id=":B_6" function="internal">
+        <lane id=":B_6_0" index="0" speed="3.65" length="4.67" shape="152.63,1.60 151.43,0.80 151.03,0.00 151.43,-0.80 152.63,-1.60"/>
+    </edge>
+    <edge id=":B_7" function="internal">
+        <lane id=":B_7_0" index="0" speed="13.89" length="57.36" shape="95.37,-4.80 152.63,-1.60"/>
+    </edge>
+    <edge id=":B_8" function="internal">
+        <lane id=":B_8_0" index="0" speed="13.89" length="57.35" shape="95.37,-1.60 110.96,-0.65 123.68,1.79 136.31,5.11 151.61,8.69"/>
+    </edge>
+    <edge id=":B_9" function="internal">
+        <lane id=":B_9_0" index="0" speed="3.65" length="1.44" shape="95.37,-1.60 96.57,-0.80"/>
+    </edge>
+    <edge id=":B_12" function="internal">
+        <lane id=":B_12_0" index="0" speed="3.65" length="3.23" shape="96.57,-0.80 96.97,0.00 96.57,0.80 95.37,1.60"/>
+    </edge>
+    <edge id=":C_0" function="internal">
+        <lane id=":C_0_0" index="0" allow="taxi" speed="13.89" length="0.27" shape="200.00,-1.60 200.00,-1.87"/>
+    </edge>
+    <edge id=":C_1" function="internal">
+        <lane id=":C_1_0" index="0" speed="3.65" length="4.67" shape="200.00,-1.60 201.20,-0.80 201.60,0.00 201.20,0.80 200.00,1.60"/>
+    </edge>
+    <edge id=":D_0" function="internal">
+        <lane id=":D_0_0" index="0" allow="taxi" speed="4.39" length="7.58" shape="250.94,25.29 251.93,26.49 251.89,28.69 251.07,30.76 249.69,31.57"/>
+    </edge>
+    <edge id=":D_1" function="internal">
+        <lane id=":D_1_0" index="0" speed="3.65" length="4.67" shape="250.31,28.43 251.33,29.45 251.57,30.31 251.02,31.02 249.69,31.57"/>
+    </edge>
+    <edge id=":D_2" function="internal">
+        <lane id=":D_2_0" index="0" allow="taxi" speed="4.57" length="7.61" shape="250.33,28.33 251.22,29.86 251.19,32.10 250.42,34.05 249.06,34.71"/>
+    </edge>
+    <edge id=":D_3" function="internal">
+        <lane id=":D_3_0" index="0" allow="taxi" speed="4.93" length="10.14" shape="250.31,28.43 252.54,29.75 252.97,32.10 251.76,34.18 249.06,34.71"/>
+    </edge>
+
+    <edge id="AB" from="A" to="B" priority="3">
+        <lane id="AB_0" index="0" speed="13.89" length="95.37" shape="0.00,-4.80 95.37,-4.80"/>
+        <lane id="AB_1" index="1" speed="13.89" length="95.37" shape="0.00,-1.60 95.37,-1.60"/>
+    </edge>
+    <edge id="BA" from="B" to="A" priority="3">
+        <lane id="BA_0" index="0" speed="13.89" length="95.37" shape="95.37,4.80 0.00,4.80"/>
+        <lane id="BA_1" index="1" speed="13.89" length="95.37" shape="95.37,1.60 0.00,1.60"/>
+    </edge>
+    <edge id="BA_connector" from="A" to="D" priority="3" length="251.79">
+        <lane id="BA_connector_0" index="0" allow="taxi" speed="13.89" length="251.79" shape="-0.00,-1.61 250.31,28.43"/>
+        <param key="fringeConnector" value="true"/>
+    </edge>
+    <edge id="BC" from="B" to="C" priority="-1">
+        <lane id="BC_0" index="0" speed="13.89" length="47.37" shape="152.63,-1.60 200.00,-1.60"/>
+    </edge>
+    <edge id="BC_connector" from="C" to="D" priority="-1" length="58.31">
+        <lane id="BC_connector_0" index="0" allow="taxi" speed="13.89" length="58.31" shape="200.00,-1.87 250.33,28.33"/>
+        <param key="fringeConnector" value="true"/>
+    </edge>
+    <edge id="BD" from="B" to="D" priority="3">
+        <lane id="BD_0" index="0" speed="13.89" length="100.65" shape="152.24,5.55 250.94,25.29"/>
+        <lane id="BD_1" index="1" speed="13.89" length="100.65" shape="151.61,8.69 250.31,28.43"/>
+    </edge>
+    <edge id="BD_connector" from="D" to="A" priority="3" length="251.79">
+        <lane id="BD_connector_0" index="0" allow="taxi" speed="13.89" length="251.79" shape="249.69,31.57 0.00,1.61"/>
+        <param key="fringeConnector" value="true"/>
+    </edge>
+    <edge id="CB" from="C" to="B" priority="-1">
+        <lane id="CB_0" index="0" speed="13.89" length="47.37" shape="200.00,1.60 152.63,1.60"/>
+    </edge>
+    <edge id="DB" from="D" to="B" priority="3">
+        <lane id="DB_0" index="0" speed="13.89" length="100.65" shape="249.06,34.71 150.36,14.97"/>
+        <lane id="DB_1" index="1" speed="13.89" length="100.65" shape="249.69,31.57 150.99,11.83"/>
+    </edge>
+
+    <junction id="A" type="priority" x="0.00" y="0.00" incLanes="BA_0 BA_1 BD_connector_0" intLanes=":A_0_0 :A_1_0 :A_2_0" shape="0.00,0.00 0.00,6.40 0.00,0.00">
+        <request index="0" response="000" foes="000" cont="0"/>
+        <request index="1" response="000" foes="000" cont="0"/>
+        <request index="2" response="000" foes="000" cont="0"/>
+    </junction>
+    <junction id="B" type="priority" x="100.00" y="0.00" incLanes="DB_0 DB_1 CB_0 AB_0 AB_1" intLanes=":B_0_0 :B_0_1 :B_10_0 :B_11_0 :B_4_0 :B_5_0 :B_6_0 :B_7_0 :B_8_0 :B_12_0" shape="150.05,16.54 152.56,3.98 152.63,3.20 152.63,-3.20 95.37,-6.40 95.37,6.40">
+        <request index="0" response="0000000000" foes="1000100000" cont="0"/>
+        <request index="1" response="0000000000" foes="1000100000" cont="0"/>
+        <request index="2" response="0110000000" foes="0111100000" cont="1"/>
+        <request index="3" response="0100000000" foes="0100000000" cont="1"/>
+        <request index="4" response="0000000000" foes="0000000000" cont="0"/>
+        <request index="5" response="0100000111" foes="1100000111" cont="0"/>
+        <request index="6" response="0010000100" foes="0010000100" cont="0"/>
+        <request index="7" response="0000000000" foes="0001000100" cont="0"/>
+        <request index="8" response="0000000000" foes="0000101100" cont="0"/>
+        <request index="9" response="0000100011" foes="0000100011" cont="1"/>
+    </junction>
+    <junction id="C" type="priority" x="200.00" y="0.00" incLanes="BC_0" intLanes=":C_0_0 :C_1_0" shape="200.00,0.00 200.00,-3.20 200.00,0.00">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="D" type="priority" x="250.00" y="30.00" incLanes="BD_0 BD_1 BC_connector_0 BA_connector_0" intLanes=":D_0_0 :D_1_0 :D_2_0 :D_3_0" shape="250.00,30.00 251.26,23.72 250.00,30.00">
+        <request index="0" response="0000" foes="0100" cont="0"/>
+        <request index="1" response="0000" foes="0000" cont="0"/>
+        <request index="2" response="0001" foes="1001" cont="0"/>
+        <request index="3" response="0100" foes="0100" cont="0"/>
+    </junction>
+
+    <junction id=":B_10_0" type="internal" x="149.29" y="10.65" incLanes=":B_2_0 AB_0 AB_1" intLanes=":B_5_0 :B_6_0 :B_7_0 :B_8_0"/>
+    <junction id=":B_11_0" type="internal" x="149.97" y="10.81" incLanes=":B_3_0 AB_1 CB_0" intLanes=":B_4_0 :B_8_0"/>
+    <junction id=":B_12_0" type="internal" x="96.57" y="-0.80" incLanes=":B_9_0 CB_0 DB_0 DB_1" intLanes=":B_0_0 :B_0_1 :B_5_0"/>
+
+    <connection from="AB" to="BC" fromLane="0" toLane="0" via=":B_7_0" dir="s" state="M"/>
+    <connection from="AB" to="BD" fromLane="1" toLane="1" via=":B_8_0" dir="L" state="M"/>
+    <connection from="AB" to="BA" fromLane="1" toLane="1" via=":B_9_0" dir="t" state="m"/>
+    <connection from="BA" to="BA_connector" fromLane="0" toLane="0" via=":A_0_0" dir="r" state="M"/>
+    <connection from="BA" to="AB" fromLane="1" toLane="1" via=":A_1_0" dir="t" state="M"/>
+    <connection from="BA_connector" to="DB" fromLane="0" toLane="0" via=":D_3_0" dir="r" state="m"/>
+    <connection from="BC" to="BC_connector" fromLane="0" toLane="0" via=":C_0_0" dir="s" state="M"/>
+    <connection from="BC" to="CB" fromLane="0" toLane="0" via=":C_1_0" dir="t" state="M"/>
+    <connection from="BC_connector" to="DB" fromLane="0" toLane="0" via=":D_2_0" dir="l" state="m"/>
+    <connection from="BD" to="BD_connector" fromLane="0" toLane="0" via=":D_0_0" dir="l" state="M"/>
+    <connection from="BD" to="DB" fromLane="1" toLane="1" via=":D_1_0" dir="t" state="M"/>
+    <connection from="BD_connector" to="AB" fromLane="0" toLane="0" via=":A_2_0" dir="l" state="M"/>
+    <connection from="CB" to="BD" fromLane="0" toLane="0" via=":B_4_0" dir="r" state="M"/>
+    <connection from="CB" to="BA" fromLane="0" toLane="1" via=":B_5_0" dir="s" state="m"/>
+    <connection from="CB" to="BC" fromLane="0" toLane="0" via=":B_6_0" dir="t" state="m"/>
+    <connection from="DB" to="BA" fromLane="0" toLane="0" via=":B_0_0" dir="s" state="M"/>
+    <connection from="DB" to="BA" fromLane="1" toLane="1" via=":B_0_1" dir="s" state="M"/>
+    <connection from="DB" to="BC" fromLane="1" toLane="0" via=":B_2_0" dir="l" state="m"/>
+    <connection from="DB" to="BD" fromLane="1" toLane="1" via=":B_3_0" dir="t" state="m"/>
+
+    <connection from=":A_0" to="BA_connector" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":A_1" to="AB" fromLane="0" toLane="1" dir="t" state="M"/>
+    <connection from=":A_2" to="AB" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":B_0" to="BA" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":B_0" to="BA" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":B_2" to="BC" fromLane="0" toLane="0" via=":B_10_0" dir="l" state="m"/>
+    <connection from=":B_10" to="BC" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":B_3" to="BD" fromLane="0" toLane="1" via=":B_11_0" dir="t" state="m"/>
+    <connection from=":B_11" to="BD" fromLane="0" toLane="1" dir="t" state="M"/>
+    <connection from=":B_4" to="BD" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":B_5" to="BA" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from=":B_6" to="BC" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":B_7" to="BC" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":B_8" to="BD" fromLane="0" toLane="1" dir="L" state="M"/>
+    <connection from=":B_9" to="BA" fromLane="0" toLane="1" via=":B_12_0" dir="t" state="m"/>
+    <connection from=":B_12" to="BA" fromLane="0" toLane="1" dir="t" state="M"/>
+    <connection from=":C_0" to="BC_connector" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":C_1" to="CB" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":D_0" to="BD_connector" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":D_1" to="DB" fromLane="0" toLane="1" dir="t" state="M"/>
+    <connection from=":D_2" to="DB" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":D_3" to="DB" fromLane="0" toLane="0" dir="r" state="M"/>
+
+</net>

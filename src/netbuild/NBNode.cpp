@@ -279,6 +279,55 @@ NBNode::ApproachingDivider::spread(int numLanes, int dest) const {
 
 
 /* -------------------------------------------------------------------------
+ * NBNode::FringeConnectorHider-definitions
+ * ----------------------------------------------------------------------- */
+NBNode::FringeConnectorHider::FringeConnectorHider(NBNode* node, SVCPermissions keep) :
+    myNode(node) {
+    const auto hidden = [keep](const NBEdge * const e) {
+        return e->hasParameter(NBEdge::FRINGE_CONNECTOR) && (e->getPermissions() & keep) == 0;
+    };
+    if (std::none_of(node->myAllEdges.begin(), node->myAllEdges.end(), hidden)) {
+        return;
+    }
+    myIncoming = node->myIncomingEdges;
+    myOutgoing = node->myOutgoingEdges;
+    myAll = node->myAllEdges;
+    for (EdgeVector* const edges : {
+                &node->myIncomingEdges, &node->myOutgoingEdges, &node->myAllEdges
+            }) {
+        edges->erase(std::remove_if(edges->begin(), edges->end(), hidden), edges->end());
+    }
+}
+
+
+void
+NBNode::FringeConnectorHider::keepOrder() {
+    // the hidden edges are appended to the current ones
+    const auto update = [](EdgeVector & saved, const EdgeVector & current) {
+        EdgeVector result = current;
+        for (NBEdge* const e : saved) {
+            if (std::find(current.begin(), current.end(), e) == current.end()) {
+                result.push_back(e);
+            }
+        }
+        saved = result;
+    };
+    update(myIncoming, myNode->myIncomingEdges);
+    update(myOutgoing, myNode->myOutgoingEdges);
+    update(myAll, myNode->myAllEdges);
+}
+
+
+NBNode::FringeConnectorHider::~FringeConnectorHider() {
+    if (!myAll.empty()) {
+        myNode->myIncomingEdges = myIncoming;
+        myNode->myOutgoingEdges = myOutgoing;
+        myNode->myAllEdges = myAll;
+    }
+}
+
+
+/* -------------------------------------------------------------------------
  * NBNode::Crossing-methods
  * ----------------------------------------------------------------------- */
 NBNode::Crossing::Crossing(const NBNode* _node, const EdgeVector& _edges, double _width, bool _priority, int _customTLIndex, int _customTLIndex2, const PositionVector& _customShape) :
@@ -1024,19 +1073,36 @@ NBNode::computeInternalLaneShape(const NBEdge* fromE, const NBEdge::Connection& 
 
 bool
 NBNode::isConstantWidthTransition() const {
-    return (myIncomingEdges.size() == 1
-            && myOutgoingEdges.size() == 1
-            && myIncomingEdges[0]->getNumLanes() != myOutgoingEdges[0]->getNumLanes()
-            && myIncomingEdges[0]->getTotalWidth() == myOutgoingEdges[0]->getTotalWidth());
+    const NBEdge* const in = getSingleEdge(myIncomingEdges);
+    const NBEdge* const out = getSingleEdge(myOutgoingEdges);
+    return (in != nullptr
+            && out != nullptr
+            && in->getNumLanes() != out->getNumLanes()
+            && in->getTotalWidth() == out->getTotalWidth());
+}
+
+
+const NBEdge*
+NBNode::getSingleEdge(const EdgeVector& edges) {
+    const NBEdge* result = nullptr;
+    for (const NBEdge* const e : edges) {
+        if (!e->hasParameter(NBEdge::FRINGE_CONNECTOR)) {
+            if (result != nullptr) {
+                return nullptr;
+            }
+            result = e;
+        }
+    }
+    return result;
 }
 
 void
 NBNode::displaceShapeAtWidthChange(const NBEdge* from, const NBEdge::Connection& con,
                                    PositionVector& fromShape, PositionVector& toShape) const {
-    if (isConstantWidthTransition()) {
+    if (isConstantWidthTransition() && !NBRequest::usesFringeConnector(from, con.toEdge)) {
         // displace shapes
-        NBEdge* in = myIncomingEdges[0];
-        NBEdge* out = myOutgoingEdges[0];
+        const NBEdge* const in = from;
+        const NBEdge* const out = con.toEdge;
         double outCenter = out->getLaneWidth(con.toLane) / 2;
         for (int i = 0; i < con.toLane; ++i) {
             outCenter += out->getLaneWidth(i);
@@ -1085,6 +1151,10 @@ NBNode::needsCont(const NBEdge* fromE, const NBEdge* otherFromE,
     const NBEdge* toE = c.toEdge;
     const NBEdge* otherToE = otherC.toEdge;
 
+    if (NBRequest::usesFringeConnector(otherFromE, otherToE) && !NBRequest::usesFringeConnector(fromE, toE)) {
+        // connections with a fringe connector yield to all other connections
+        return false;
+    }
     if (!checkOnlyTLS) {
         if (myType == SumoXMLNodeType::RIGHT_BEFORE_LEFT
                 || myType == SumoXMLNodeType::LEFT_BEFORE_RIGHT
@@ -1302,6 +1372,7 @@ NBNode::computeNodeShape(double mismatchThreshold) {
     if (myHaveCustomPoly) {
         return;
     }
+    const FringeConnectorHider hider(this);
     if (myIncomingEdges.size() == 0 && myOutgoingEdges.size() == 0) {
         // may be an intermediate step during network editing
         myPoly.clear();
@@ -2558,6 +2629,10 @@ NBNode::getNextCompatibleOutgoing(const NBEdge* incoming, SVCPermissions vehPerm
             // @note we use myAllEdges to stop at the incoming edge
             continue;
         }
+        if ((*i)->hasParameter(NBEdge::FRINGE_CONNECTOR) && !(*itOut)->hasParameter(NBEdge::FRINGE_CONNECTOR)) {
+            // fringe connectors do not influence the directions of other connections
+            continue;
+        }
         if (incoming->isTurningDirectionAt(*i)) {
             return nullptr;
         }
@@ -2742,8 +2817,15 @@ NBNode::getLinkState(const NBEdge* incoming, const NBEdge* outgoing, int fromLan
 bool
 NBNode::zipperConflict(const NBEdge* incoming, const NBEdge* outgoing, int fromLane, int toLane) const {
     if (mustBrake(incoming, outgoing, fromLane, toLane, false)) {
+        if (NBRequest::usesFringeConnector(incoming, outgoing)) {
+            // yields to all other connections
+            return false;
+        }
         // there should be another connection with the same target (not just some intersecting trajectories)
         for (const NBEdge* in : getIncomingEdges()) {
+            if (in->hasParameter(NBEdge::FRINGE_CONNECTOR)) {
+                continue;
+            }
             for (const NBEdge::Connection& c : in->getConnections()) {
                 if ((in != incoming || c.fromLane != fromLane) && c.toEdge == outgoing && c.toLane == toLane) {
                     return true;
@@ -2804,6 +2886,11 @@ NBNode::checkIsRemovableReporting(std::string& reason) const {
     }
     if (myCrossings.size() != 0) {
         reason = "crossing";
+        return false;
+    }
+    if (hasFringeConnector()) {
+        // must not become part of a real road
+        reason = "fringe connector";
         return false;
     }
     EdgeVector::const_iterator i;
@@ -2955,6 +3042,7 @@ NBNode::isDistrict() const {
 
 int
 NBNode::guessCrossings() {
+    const FringeConnectorHider hider(this, SVC_PEDESTRIAN);
 #ifdef DEBUG_PED_STRUCTURES
     gDebugFlag1 = DEBUGCOND;
 #endif
@@ -3169,6 +3257,7 @@ NBNode::forbidsPedestriansAfter(std::vector<std::pair<NBEdge*, bool> > normalize
 
 void
 NBNode::buildCrossingsAndWalkingAreas() {
+    const FringeConnectorHider hider(this, SVC_PEDESTRIAN);
     buildCrossings();
     buildWalkingAreas(OptionsCont::getOptions().getInt("junctions.corner-detail"),
                       OptionsCont::getOptions().getFloat("walkingareas.join-dist"));
@@ -4419,12 +4508,81 @@ NBNode::extraConflict(int index, int foeIndex) const {
 }
 
 
+bool
+NBNode::hasFringeConnector() const {
+    return std::any_of(myAllEdges.begin(), myAllEdges.end(), [](const NBEdge * const e) {
+        return e->hasParameter(NBEdge::FRINGE_CONNECTOR);
+    });
+}
+
+
+void
+NBNode::sortFringeConnectors() {
+    const std::vector<EdgeVector*> containers({&myIncomingEdges, &myOutgoingEdges, &myAllEdges});
+    std::vector<EdgeVector> orders;
+    for (const EdgeVector* const edges : containers) {
+        orders.push_back(*edges);
+    }
+    sortEdgesByAngle();
+    for (int i = 0; i < (int)containers.size(); i++) {
+        EdgeVector& edges = *containers[i];
+        const auto last = std::find_if(edges.rbegin(), edges.rend(), [](const NBEdge * const e) {
+            return !e->hasParameter(NBEdge::FRINGE_CONNECTOR);
+        });
+        if (last == edges.rend()) {
+            continue;
+        }
+        // each connector follows the same edge as in the (circular) order by angle
+        const NBEdge* previous = *last;
+        std::map<const NBEdge*, EdgeVector> following;
+        for (NBEdge* const e : edges) {
+            if (e->hasParameter(NBEdge::FRINGE_CONNECTOR)) {
+                following[previous].push_back(e);
+            } else {
+                previous = e;
+            }
+        }
+        edges.clear();
+        for (NBEdge* const e : orders[i]) {
+            if (!e->hasParameter(NBEdge::FRINGE_CONNECTOR)) {
+                edges.push_back(e);
+                edges.insert(edges.end(), following[e].begin(), following[e].end());
+            }
+        }
+    }
+    std::sort(myCrossings.begin(), myCrossings.end(), NBNodesEdgesSorter::crossing_by_junction_angle_sorter(this, myAllEdges));
+}
+
+
 void
 NBNode::sortEdges(bool useNodeShape) {
+    if (hasFringeConnector()) {
+        // fringe connectors must not influence the order of the other edges
+        {
+            FringeConnectorHider hider(this);
+            sortEdges(useNodeShape);
+            hider.keepOrder();
+        }
+        sortFringeConnectors();
+        return;
+    }
+    const EdgeVector allEdgesOriginal = myAllEdges;
+    sortEdgesByAngle();
+    if (useNodeShape && myAllEdges != allEdgesOriginal) {
+        // sorting order changed after node shape was computed.
+        computeNodeShape(-1);
+        for (NBEdge* e : myAllEdges) {
+            e->computeEdgeShape();
+        }
+    }
+}
+
+
+void
+NBNode::sortEdgesByAngle() {
     if (myAllEdges.size() == 0) {
         return;
     }
-    EdgeVector allEdgesOriginal = myAllEdges;
     EdgeVector& allEdges = myAllEdges;
     EdgeVector& incoming = myIncomingEdges;
     EdgeVector& outgoing = myOutgoingEdges;
@@ -4459,7 +4617,7 @@ NBNode::sortEdges(bool useNodeShape) {
     }
 #ifdef DEBUG_EDGE_SORTING
     if (DEBUGCOND) {
-        std::cout << "sortedEdges (useNodeShape=" << useNodeShape << "):\n";
+        std::cout << "sortedEdges:\n";
         for (NBEdge* e : allEdges) {
             std::cout << "  " << e->getID()
                       << " angleToCenter=" << e->getAngleAtNodeToCenter(this)
@@ -4493,14 +4651,6 @@ NBNode::sortEdges(bool useNodeShape) {
     //        std::cout << "  " << toString((*it)->edges) << "\n";
     //    }
     //}
-
-    if (useNodeShape && myAllEdges != allEdgesOriginal) {
-        // sorting order changed after node shape was computed.
-        computeNodeShape(-1);
-        for (NBEdge* e : myAllEdges) {
-            e->computeEdgeShape();
-        }
-    }
 }
 
 std::vector<std::pair<Position, std::string> >

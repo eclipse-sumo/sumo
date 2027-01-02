@@ -1,0 +1,9 @@
+<edges>
+    <edge id="AB" from="A" to="B" sidewalkWidth="2"/>
+    <edge id="BA" from="B" to="A" sidewalkWidth="2"/>
+    <edge id="DE" from="D" to="E" sidewalkWidth="2"/>
+    <edge id="ED" from="E" to="D" sidewalkWidth="2"/>
+    <!-- footpaths continue at the dead ends of the roads -->
+    <edge id="BC" from="B" to="C" allow="pedestrian"/>
+    <edge id="BD" from="B" to="D" allow="pedestrian"/>
+</edges>

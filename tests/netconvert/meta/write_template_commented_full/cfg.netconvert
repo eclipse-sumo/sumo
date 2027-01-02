@@ -378,6 +378,12 @@
         <!-- Guess disconnected edges above the given speed as outer fringe -->
         <fringe.guess.speed-threshold value="13.8889" type="FLOAT"/>
 
+        <!-- Connect each edge that leaves the network at a dead end to an edge entering at a dead end with a new edge for the vClasses in STR[] -->
+        <add-fringe-connectors value="" type="STR[]"/>
+
+        <!-- Set the length of fringe connectors to their straight-line distance multiplied by FLOAT -->
+        <add-fringe-connectors.factor value="1" type="FLOAT"/>
+
         <!-- Assumes left-hand traffic on the network -->
         <lefthand value="false" type="BOOL"/>
 

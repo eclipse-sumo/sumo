@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-26T13:45:42.627305+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_nodes.nod.xml"/>
+        <edge-files value="input_edges.edg.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <processing>
+        <geometry.remove value="true"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,200.00,100.00" origBoundary="0.00,0.00,200.00,100.00" projParameter="!"/>
+
+    <edge id=":B_0" function="internal">
+        <lane id=":B_0_0" index="0" allow="taxi" speed="3.91" length="2.60" shape="100.00,-1.60 100.72,-1.51 101.21,-1.21 101.51,-0.72 101.60,0.00"/>
+    </edge>
+    <edge id=":C_0" function="internal">
+        <lane id=":C_0_0" index="0" allow="taxi" speed="3.73" length="2.26" shape="101.60,100.00 101.35,99.75 100.80,99.20 100.25,98.65 100.00,98.40"/>
+    </edge>
+
+    <edge id="AB" from="A" to="B" priority="-1">
+        <lane id="AB_0" index="0" allow="taxi" speed="13.89" length="100.00" shape="0.00,-1.60 100.00,-1.60"/>
+    </edge>
+    <edge id="AB_connector" from="B" to="C" priority="-1">
+        <lane id="AB_connector_0" index="0" allow="taxi" speed="13.89" length="100.00" shape="101.60,0.00 101.60,100.00"/>
+        <param key="fringeConnector" value="true"/>
+    </edge>
+    <edge id="CD" from="C" to="D" priority="-1">
+        <lane id="CD_0" index="0" allow="taxi" speed="13.89" length="100.00" shape="100.00,98.40 200.00,98.40"/>
+    </edge>
+
+    <junction id="A" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-3.20"/>
+    <junction id="B" type="priority" x="100.00" y="0.00" incLanes="AB_0" intLanes=":B_0_0" shape="100.00,-3.20 100.00,0.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="C" type="priority" x="100.00" y="100.00" incLanes="AB_connector_0" intLanes=":C_0_0" shape="100.00,100.00 100.00,96.80">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="D" type="dead_end" x="200.00" y="100.00" incLanes="CD_0" intLanes="" shape="200.00,96.80 200.00,100.00"/>
+
+    <connection from="AB" to="AB_connector" fromLane="0" toLane="0" via=":B_0_0" dir="l" state="M"/>
+    <connection from="AB_connector" to="CD" fromLane="0" toLane="0" via=":C_0_0" dir="r" state="M"/>
+
+    <connection from=":B_0" to="AB_connector" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":C_0" to="CD" fromLane="0" toLane="0" dir="r" state="M"/>
+
+</net>

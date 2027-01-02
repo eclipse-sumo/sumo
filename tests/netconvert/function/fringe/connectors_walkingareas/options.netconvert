@@ -1,0 +1,5 @@
+-n input_nodes.nod.xml
+-e input_edges.edg.xml
+--walkingareas
+--add-fringe-connectors taxi
+-o net.net.xml

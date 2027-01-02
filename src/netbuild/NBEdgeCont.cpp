@@ -40,6 +40,7 @@
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/iodevices/OutputDevice.h>
 #include <utils/options/OptionsCont.h>
+#include "NBAlgorithms.h"
 #include "NBNetBuilder.h"
 #include "NBEdgeCont.h"
 #include "NBNodeCont.h"
@@ -2305,6 +2306,178 @@ NBEdgeCont::removeEdgesBySpeed(NBDistrictCont& dc) {
         erase(dc, edge);
     }
     return numRemoved;
+}
+
+
+int
+NBEdgeCont::addFringeConnectors(SVCPermissions permissions, double lengthFactor) {
+    // the given classes that cannot enter and leave the node or can only return to the neighbor they came from
+    const auto deadEndClasses = [permissions](const NBNode * const n) {
+        SVCPermissions arriving = 0;
+        SVCPermissions leaving = 0;
+        std::map<const NBNode*, SVCPermissions> neighbors;
+        for (const NBEdge* const e : n->getIncomingEdges()) {
+            arriving |= e->getPermissions();
+            neighbors[e->getFromNode()] |= e->getPermissions();
+        }
+        for (const NBEdge* const e : n->getOutgoingEdges()) {
+            leaving |= e->getPermissions();
+            neighbors[e->getToNode()] |= e->getPermissions();
+        }
+        SVCPermissions anyNeighbor = 0;
+        SVCPermissions severalNeighbors = 0;
+        for (const auto& item : neighbors) {
+            severalNeighbors |= anyNeighbor & item.second;
+            anyNeighbor |= item.second;
+        }
+        return permissions & ~(arriving & leaving & severalNeighbors);
+    };
+    // the rightmost lane that allows all of the classes, otherwise as many lanes as needed to cover them
+    const auto connectionLanes = [](const NBEdge * const e, SVCPermissions classes) {
+        std::vector<int> result;
+        SVCPermissions uncovered = classes;
+        for (int lane = 0; lane < e->getNumLanes(); lane++) {
+            const SVCPermissions allowed = e->getPermissions(lane);
+            if ((allowed & classes) == classes) {
+                return std::vector<int>({lane});
+            }
+            if ((allowed & uncovered) != 0) {
+                result.push_back(lane);
+                uncovered &= ~allowed;
+            }
+        }
+        return result;
+    };
+    // collect all candidates and their classes before the first insertion changes the topology
+    std::vector<std::pair<NBEdge*, SVCPermissions> > exits;
+    std::vector<std::pair<NBEdge*, SVCPermissions> > entries;
+    for (const auto& item : myEdges) {
+        NBEdge* const edge = item.second;
+        if (edge->hasParameter(NBEdge::FRINGE_CONNECTOR)) {
+            continue;
+        }
+        SVCPermissions exitClasses = edge->getPermissions() & deadEndClasses(edge->getToNode());
+        // connectors may exist if the network is processed again
+        for (const NBEdge::Connection& c : edge->getConnections()) {
+            if (c.toEdge != nullptr && c.toEdge->hasParameter(NBEdge::FRINGE_CONNECTOR)) {
+                exitClasses &= ~c.toEdge->getPermissions();
+            }
+        }
+        if (exitClasses != 0) {
+            exits.push_back({edge, exitClasses});
+        }
+        const SVCPermissions entryClasses = edge->getPermissions() & deadEndClasses(edge->getFromNode());
+        if (entryClasses != 0) {
+            entries.push_back({edge, entryClasses});
+        }
+    }
+    for (const auto& exitItem : exits) {
+        NBEdge* const exit = exitItem.first;
+        NBNode* const from = exit->getToNode();
+        SVCPermissions unconnected = exitItem.second;
+        // each class is led to its best entry, classes with the same entry share a connector
+        while (unconnected != 0) {
+            NBEdge* best = nullptr;
+            SVCPermissions classes = 0;
+            std::pair<int, double> bestCost; // priority difference, distance
+            for (const auto& entryItem : entries) {
+                NBEdge* const entry = entryItem.first;
+                const std::pair<int, double> cost(abs(entry->getPriority() - exit->getPriority()),
+                                                  from->getPosition().distanceTo(entry->getFromNode()->getPosition()));
+                if (cost.second > POSITION_EPS && (entryItem.second & unconnected) != 0
+                        && (best == nullptr || cost < bestCost)) {
+                    best = entry;
+                    classes = entryItem.second & unconnected;
+                    bestCost = cost;
+                }
+            }
+            if (best == nullptr) {
+                WRITE_WARNINGF(TL("Could not add a fringe connector for edge '%' and vClasses '%'."),
+                               exit->getID(), getVehicleClassNames(unconnected));
+                break;
+            }
+            unconnected &= ~classes;
+            const std::string baseID = exit->getID() + "_connector";
+            std::string id = baseID;
+            for (int i = 1; retrieve(id) != nullptr; i++) {
+                id = baseID + "." + toString(i);
+            }
+            NBEdge* const connector = new NBEdge(id, from, best->getFromNode(), "", exit->getSpeed(), NBEdge::UNSPECIFIED_FRICTION,
+                                                 1, exit->getPriority(), NBEdge::UNSPECIFIED_WIDTH, NBEdge::UNSPECIFIED_OFFSET,
+                                                 LaneSpreadFunction::RIGHT);
+            // the connector is wanted even if it does not pass the input filters
+            insert(connector, true);
+            connector->setPermissions(classes);
+            connector->setParameter(NBEdge::FRINGE_CONNECTOR, "true");
+            connector->setLoadedLength(bestCost.second * lengthFactor);
+            for (const int lane : connectionLanes(best, classes)) {
+                connector->addLane2LaneConnection(0, best, lane, NBEdge::Lane2LaneInfoType::USER);
+            }
+            myFringeConnectors.push_back({exit, connectionLanes(exit, classes), connector});
+        }
+    }
+    return (int)myFringeConnectors.size();
+}
+
+
+void
+NBEdgeCont::detachFringeConnectors() {
+    for (const FringeConnector& fc : myFringeConnectors) {
+        myEdges.erase(fc.connector->getID());
+        for (NBNode* const n : {fc.connector->getFromNode(), fc.connector->getToNode()}) {
+            n->removeEdge(fc.connector, false);
+            for (NBEdge* const e : n->getIncomingEdges()) {
+                if (e->getTurnDestination(true) == fc.connector) {
+                    e->setTurningDestination(nullptr);
+                }
+            }
+        }
+    }
+}
+
+
+void
+NBEdgeCont::attachFringeConnectors() {
+    for (const FringeConnector& fc : myFringeConnectors) {
+        myEdges[fc.connector->getID()] = fc.connector;
+        fc.connector->getFromNode()->addOutgoingEdge(fc.connector);
+        fc.connector->getToNode()->addIncomingEdge(fc.connector);
+    }
+    for (const FringeConnector& fc : myFringeConnectors) {
+        fc.connector->computeLaneShapes();
+        fc.connector->computeEdgeShape();
+    }
+    for (const FringeConnector& fc : myFringeConnectors) {
+        for (NBNode* const n : {fc.connector->getFromNode(), fc.connector->getToNode()}) {
+            // the turnarounds and the order of the other edges must not change
+            NBTurningDirectionsComputer::computeTurnDirectionsForNode(n, false, true);
+            n->sortFringeConnectors();
+        }
+    }
+}
+
+
+void
+NBEdgeCont::connectFringeConnectors(NBTrafficLightLogicCont& tlc) {
+    attachFringeConnectors();
+    for (const FringeConnector& fc : myFringeConnectors) {
+        for (const int lane : fc.exitLanes) {
+            fc.exit->addLane2LaneConnection(lane, fc.connector, 0, NBEdge::Lane2LaneInfoType::USER, true);
+        }
+    }
+    for (const FringeConnector& fc : myFringeConnectors) {
+        // loaded programs must include the new connections
+        fc.connector->getFromNode()->invalidateTLS(tlc, true, false);
+        fc.connector->getToNode()->invalidateTLS(tlc, true, false);
+        // keep the usual order with the turnaround at the end
+        fc.exit->sortOutgoingConnectionsByAngle();
+        std::vector<NBEdge::Connection>& connections = fc.exit->getConnections();
+        const NBEdge* const turn = fc.exit->getTurnDestination();
+        std::stable_partition(connections.begin(), connections.end(), [turn](const NBEdge::Connection & c) {
+            return c.toEdge != turn;
+        });
+    }
+    myFringeConnectors.clear();
 }
 
 

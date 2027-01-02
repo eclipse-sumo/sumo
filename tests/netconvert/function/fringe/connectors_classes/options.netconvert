@@ -1,0 +1,4 @@
+-n input_nodes.nod.xml
+-e input_edges.edg.xml
+--add-fringe-connectors bus,coach,delivery,taxi
+--plain-output-prefix plain

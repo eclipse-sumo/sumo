@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-26T12:54:55.232180+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_nodes.nod.xml"/>
+        <edge-files value="input_edges.edg.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <processing>
+        <add-fringe-connectors value="taxi"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="1000.00,1200.00" convBoundary="0.00,0.00,1600.00,1500.00" origBoundary="-1000.00,-1200.00,600.00,300.00" projParameter="!"/>
+
+    <edge id=":A_0" function="internal">
+        <lane id=":A_0_0" index="0" disallow="taxi" speed="6.53" length="9.09" shape="1001.60,1192.80 1001.93,1195.31 1002.95,1197.05 1004.69,1198.07 1007.20,1198.40"/>
+    </edge>
+    <edge id=":A_1" function="internal">
+        <lane id=":A_1_0" index="0" disallow="taxi" speed="7.40" length="11.97" shape="1001.60,1192.80 1001.40,1196.48 1000.60,1199.25 998.90,1200.99 996.00,1201.60"/>
+    </edge>
+    <edge id=":A_2" function="internal">
+        <lane id=":A_2_0" index="0" disallow="taxi" speed="13.89" length="11.20" shape="996.00,1198.40 1007.20,1198.40"/>
+    </edge>
+    <edge id=":A_3" function="internal">
+        <lane id=":A_3_0" index="0" disallow="taxi" speed="3.65" length="4.67" shape="996.00,1198.40 997.20,1199.20 997.60,1200.00 997.20,1200.80 996.00,1201.60"/>
+    </edge>
+    <edge id=":A_4" function="internal">
+        <lane id=":A_4_0" index="0" allow="taxi" speed="6.95" length="10.44" shape="998.40,1202.97 999.31,1201.29 1001.56,1199.83 1004.43,1198.79 1007.20,1198.40"/>
+    </edge>
+    <edge id=":A_5" function="internal">
+        <lane id=":A_5_0" index="0" allow="taxi" speed="4.73" length="9.42" shape="1001.60,1201.60 1001.80,1198.70 1002.80,1197.20 1004.60,1197.10 1007.20,1198.40"/>
+    </edge>
+    <edge id=":E_0" function="internal">
+        <lane id=":E_0_0" index="0" allow="taxi" speed="3.65" length="4.67" shape="1200.00,1198.40 1201.20,1199.20 1201.60,1200.00 1201.20,1200.80 1200.00,1201.60"/>
+    </edge>
+    <edge id=":J_0" function="internal">
+        <lane id=":J_0_0" index="0" allow="taxi" speed="13.89" length="5.71" shape="992.80,195.20 994.20,195.70 995.02,196.80 995.83,197.90 997.23,198.40"/>
+    </edge>
+    <edge id=":J_1" function="internal">
+        <lane id=":J_1_0" index="0" disallow="taxi" speed="7.40" length="11.97" shape="992.80,198.40 995.70,197.79 997.40,196.05 998.20,193.28 998.40,189.60"/>
+    </edge>
+    <edge id=":L_0" function="internal">
+        <lane id=":L_0_0" index="0" allow="taxi" speed="3.65" length="4.67" shape="1400.00,201.60 1398.80,200.80 1398.40,200.00 1398.80,199.20 1400.00,198.40"/>
+    </edge>
+    <edge id=":L_1" function="internal">
+        <lane id=":L_1_0" index="0" allow="taxi" speed="13.89" length="0.10" shape="1400.00,198.40 1400.00,198.40"/>
+    </edge>
+    <edge id=":M_0" function="internal">
+        <lane id=":M_0_0" index="0" allow="taxi" speed="3.65" length="4.67" shape="1600.00,198.40 1601.20,199.20 1601.60,200.00 1601.20,200.80 1600.00,201.60"/>
+    </edge>
+    <edge id=":N_0" function="internal">
+        <lane id=":N_0_0" index="0" allow="taxi" speed="3.91" length="2.60" shape="1000.00,1501.60 999.28,1501.51 998.79,1501.21 998.49,1500.72 998.40,1500.00"/>
+    </edge>
+    <edge id=":W_0" function="internal">
+        <lane id=":W_0_0" index="0" disallow="taxi" speed="3.65" length="4.67" shape="800.00,1201.60 798.80,1200.80 798.40,1200.00 798.80,1199.20 800.00,1198.40"/>
+    </edge>
+
+    <edge id="AE" from="A" to="E" priority="9">
+        <lane id="AE_0" index="0" speed="13.89" length="192.80" shape="1007.20,1198.40 1200.00,1198.40"/>
+    </edge>
+    <edge id="AE_connector" from="E" to="A" priority="9" length="200.00">
+        <lane id="AE_connector_0" index="0" allow="taxi" speed="13.89" length="200.00" shape="1200.00,1201.60 1001.60,1201.60"/>
+        <param key="fringeConnector" value="true"/>
+    </edge>
+    <edge id="AW" from="A" to="W" priority="5">
+        <lane id="AW_0" index="0" disallow="taxi" speed="13.89" length="196.00" shape="996.00,1201.60 800.00,1201.60"/>
+    </edge>
+    <edge id="HJ" from="H" to="J" priority="1">
+        <lane id="HJ_0" index="0" allow="taxi" speed="13.89" length="992.80" shape="0.00,195.20 992.80,195.20"/>
+        <lane id="HJ_1" index="1" disallow="taxi" speed="13.89" length="992.80" shape="0.00,198.40 992.80,198.40"/>
+    </edge>
+    <edge id="HJ_connector" from="J" to="L" priority="1" length="400.00">
+        <lane id="HJ_connector_0" index="0" allow="taxi" speed="13.89" length="400.00" shape="997.23,198.40 1400.00,198.40"/>
+        <param key="fringeConnector" value="true"/>
+    </edge>
+    <edge id="JK" from="J" to="K" priority="1">
+        <lane id="JK_0" index="0" disallow="taxi" speed="13.89" length="189.60" shape="998.40,189.60 998.40,0.00"/>
+    </edge>
+    <edge id="LM" from="L" to="M" priority="1">
+        <lane id="LM_0" index="0" speed="13.89" length="200.00" shape="1400.00,198.40 1600.00,198.40"/>
+    </edge>
+    <edge id="LM_connector" from="M" to="L" priority="1" length="200.00">
+        <lane id="LM_connector_0" index="0" allow="taxi" speed="13.89" length="200.00" shape="1600.00,201.60 1400.00,201.60"/>
+        <param key="fringeConnector" value="true"/>
+    </edge>
+    <edge id="QN" from="Q" to="N" priority="9">
+        <lane id="QN_0" index="0" speed="13.89" length="400.00" shape="1400.00,1501.60 1000.00,1501.60"/>
+    </edge>
+    <edge id="QN_connector" from="N" to="A" priority="9" length="300.00">
+        <lane id="QN_connector_0" index="0" allow="taxi" speed="13.89" length="300.00" shape="998.40,1500.00 998.40,1202.97"/>
+        <param key="fringeConnector" value="true"/>
+    </edge>
+    <edge id="SA" from="S" to="A" priority="2">
+        <lane id="SA_0" index="0" disallow="taxi" speed="13.89" length="192.80" shape="1001.60,1000.00 1001.60,1192.80"/>
+    </edge>
+    <edge id="WA" from="W" to="A" priority="5">
+        <lane id="WA_0" index="0" disallow="taxi" speed="13.89" length="196.00" shape="800.00,1198.40 996.00,1198.40"/>
+    </edge>
+
+    <junction id="A" type="priority" x="1000.00" y="1200.00" incLanes="SA_0 WA_0 QN_connector_0 AE_connector_0" intLanes=":A_0_0 :A_1_0 :A_2_0 :A_3_0 :A_4_0 :A_5_0" shape="1007.20,1200.00 1007.20,1196.80 1004.98,1196.36 1004.20,1195.80 1003.64,1195.02 1003.31,1194.02 1003.20,1192.80 1000.00,1192.80 999.56,1195.02 999.00,1195.80 998.22,1196.36 997.22,1196.69 996.00,1196.80 996.00,1203.20 998.45,1202.96 1000.20,1202.37 1003.00,1200.83 1004.75,1200.24">
+        <request index="0" response="000100" foes="110100" cont="0"/>
+        <request index="1" response="000100" foes="011100" cont="0"/>
+        <request index="2" response="000000" foes="110011" cont="0"/>
+        <request index="3" response="000010" foes="000010" cont="0"/>
+        <request index="4" response="000111" foes="100111" cont="0"/>
+        <request index="5" response="010101" foes="010101" cont="0"/>
+    </junction>
+    <junction id="E" type="priority" x="1200.00" y="1200.00" incLanes="AE_0" intLanes=":E_0_0" shape="1200.00,1196.80 1200.00,1200.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="H" type="dead_end" x="0.00" y="200.00" incLanes="" intLanes="" shape="0.00,200.00 0.00,193.60"/>
+    <junction id="J" type="priority" x="1000.00" y="200.00" incLanes="HJ_0 HJ_1" intLanes=":J_0_0 :J_1_0" shape="1000.00,189.60 996.80,189.60 996.36,191.82 995.80,192.60 995.02,193.16 994.02,193.49 992.80,193.60 992.80,200.00 995.00,199.71 996.80,198.84 998.20,197.40 999.20,195.38 999.80,192.78">
+        <request index="0" response="10" foes="10" cont="0"/>
+        <request index="1" response="00" foes="01" cont="0"/>
+    </junction>
+    <junction id="K" type="dead_end" x="1000.00" y="0.00" incLanes="JK_0" intLanes="" shape="996.80,0.00 1000.00,0.00"/>
+    <junction id="L" type="priority" x="1400.00" y="200.00" incLanes="LM_connector_0 HJ_connector_0" intLanes=":L_0_0 :L_1_0" shape="1400.00,200.00 1400.00,196.80">
+        <request index="0" response="10" foes="10" cont="0"/>
+        <request index="1" response="00" foes="01" cont="0"/>
+    </junction>
+    <junction id="M" type="priority" x="1600.00" y="200.00" incLanes="LM_0" intLanes=":M_0_0" shape="1600.00,196.80 1600.00,200.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="N" type="priority" x="1000.00" y="1500.00" incLanes="QN_0" intLanes=":N_0_0" shape="1000.00,1503.20 1000.00,1500.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="Q" type="dead_end" x="1400.00" y="1500.00" incLanes="" intLanes="" shape="1400.00,1500.00 1400.00,1503.20"/>
+    <junction id="S" type="dead_end" x="1000.00" y="1000.00" incLanes="" intLanes="" shape="1000.00,1000.00 1003.20,1000.00"/>
+    <junction id="W" type="priority" x="800.00" y="1200.00" incLanes="AW_0" intLanes=":W_0_0" shape="800.00,1200.00 800.00,1203.20 800.00,1200.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+
+    <connection from="AE" to="AE_connector" fromLane="0" toLane="0" via=":E_0_0" dir="t" state="M"/>
+    <connection from="AE_connector" to="AE" fromLane="0" toLane="0" via=":A_5_0" dir="t" state="m"/>
+    <connection from="AW" to="WA" fromLane="0" toLane="0" via=":W_0_0" dir="t" state="M"/>
+    <connection from="HJ" to="HJ_connector" fromLane="0" toLane="0" via=":J_0_0" dir="s" state="m"/>
+    <connection from="HJ" to="JK" fromLane="1" toLane="0" via=":J_1_0" dir="r" state="M"/>
+    <connection from="HJ_connector" to="LM" fromLane="0" toLane="0" via=":L_1_0" dir="s" state="M"/>
+    <connection from="LM" to="LM_connector" fromLane="0" toLane="0" via=":M_0_0" dir="t" state="M"/>
+    <connection from="LM_connector" to="LM" fromLane="0" toLane="0" via=":L_0_0" dir="t" state="m"/>
+    <connection from="QN" to="QN_connector" fromLane="0" toLane="0" via=":N_0_0" dir="l" state="M"/>
+    <connection from="QN_connector" to="AE" fromLane="0" toLane="0" via=":A_4_0" dir="l" state="m"/>
+    <connection from="SA" to="AE" fromLane="0" toLane="0" via=":A_0_0" dir="r" state="m"/>
+    <connection from="SA" to="AW" fromLane="0" toLane="0" via=":A_1_0" dir="l" state="m"/>
+    <connection from="WA" to="AE" fromLane="0" toLane="0" via=":A_2_0" dir="s" state="M"/>
+    <connection from="WA" to="AW" fromLane="0" toLane="0" via=":A_3_0" dir="t" state="m"/>
+
+    <connection from=":A_0" to="AE" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":A_1" to="AW" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":A_2" to="AE" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":A_3" to="AW" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":A_4" to="AE" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":A_5" to="AE" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":E_0" to="AE_connector" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":J_0" to="HJ_connector" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J_1" to="JK" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":L_0" to="LM" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":L_1" to="LM" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":M_0" to="LM_connector" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":N_0" to="QN_connector" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":W_0" to="WA" fromLane="0" toLane="0" dir="t" state="M"/>
+
+</net>

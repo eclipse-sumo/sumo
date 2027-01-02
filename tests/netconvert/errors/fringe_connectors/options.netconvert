@@ -1,0 +1,1 @@
+-e input_edges.edg.xml -n input_nodes.nod.xml -o net.net.xml --add-fringe-connectors error-vclass --add-fringe-connectors.factor 0
