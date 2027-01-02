@@ -28,7 +28,6 @@ libv8-dev
 libxerces-c-dev
 libxrandr-dev
 maven
-mkdocs
 mono-mcs
 pipx
 plantuml
