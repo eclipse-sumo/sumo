@@ -321,6 +321,9 @@
         <!-- Write stop output for stops which have not ended at simulation end -->
         <stop-output.write-unfinished value="false" type="BOOL"/>
 
+        <!-- Write stop output for stops skipped during rerouting -->
+        <stop-output.write-skipped value="false" type="BOOL"/>
+
         <!-- Write collision information into FILE -->
         <collision-output value="" type="FILE"/>
 

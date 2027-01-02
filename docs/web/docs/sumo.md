@@ -160,6 +160,7 @@ configuration:
 | **--lanechange-output.xy** {{DT_BOOL}} | Record coordinates of lane change manoeuvres; *default:* **false** |
 | **--stop-output** {{DT_FILE}} | Record stops and loading/unloading of passenger and containers for all vehicles into FILE |
 | **--stop-output.write-unfinished** {{DT_BOOL}} | Write stop output for stops which have not ended at simulation end; *default:* **false** |
+| **--stop-output.write-skipped** {{DT_BOOL}} | Write stop output for stops skipped during rerouting; *default:* **false** |
 | **--collision-output** {{DT_FILE}} | Write collision information into FILE |
 | **--edgedata-output** {{DT_FILE}} | Write aggregated traffic statistics for all edges into FILE |
 | **--lanedata-output** {{DT_FILE}} | Write aggregated traffic statistics for all lanes into FILE |

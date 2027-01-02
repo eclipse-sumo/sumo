@@ -204,6 +204,8 @@ Output Options:
                                         vehicles into FILE
   --stop-output.write-unfinished       Write stop output for stops which have
                                         not ended at simulation end
+  --stop-output.write-skipped          Write stop output for stops skipped
+                                        during rerouting
   --collision-output FILE              Write collision information into FILE
   --edgedata-output FILE               Write aggregated traffic statistics for
                                         all edges into FILE
