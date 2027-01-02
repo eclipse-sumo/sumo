@@ -137,7 +137,7 @@ def main(options):
     elif options.allow != "":
         allowDisallow = ' allow="%s"' % ' '.join(options.allow.split(','))
 
-    with open(options.outfile, 'w') as outf:
+    with sumolib.miscutils.openz(os.path.abspath(options.outfile), 'w') as outf:
         sumolib.writeXMLHeader(outf, "$Id$", "additional", options=options)
 
         rerouterEdges = findNotifcationEdges(options, net, set(closedEdges))
