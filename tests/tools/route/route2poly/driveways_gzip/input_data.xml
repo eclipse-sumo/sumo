@@ -1,0 +1,7 @@
+<railSignalBlocks>
+    <railSignal id="signal">
+        <link index="0">
+            <driveWay id="signal.0" edges="4/1to3/1 3/1to2/1"/>
+        </link>
+    </railSignal>
+</railSignalBlocks>

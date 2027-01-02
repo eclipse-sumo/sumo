@@ -24,3 +24,6 @@ standalone
 
 # test generating polygons from a route file
 standalone_scaleWidth
+
+# check compressed driveway polygon output
+driveways_gzip
