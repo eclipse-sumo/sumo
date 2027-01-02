@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-03-18T09:38:40.717759+01:00 by Eclipse SUMO duarouter v1_26_0+0681-24276172851
+<!-- generated on 2026-12-03T20:14:50.290284+00:00 by Eclipse SUMO duarouter v1.28.0
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -24,6 +24,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <write-license value="true"/>
     </output>
 
+    <processing>
+        <repair value="true"/>
+    </processing>
+
     <report>
         <xml-validation value="never"/>
         <no-step-log value="true"/>
@@ -33,12 +37,17 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <route id="r0" edges="beg middle end rend"/>
-    <vehicle id="0" depart="0.00" route="r0">
-        <stop lane="middle_0"/>
+    <route id="r0" edges="beg middle end rend">
+        <stop lane="middle_0" arrival="12.00" until="20.00"/>
+    </route>
+    <vehicle id="0" depart="0.00" route="r0"/>
+    <vehicle id="1" depart="5.00" route="r0">
+        <stop lane="end_0" until="90.00"/>
     </vehicle>
-    <vehicle id="1" depart="0.00" route="r0">
-        <stop lane="middle_0"/>
-        <stop lane="end_0"/>
+    <route id="r1" edges="beg middle end rend">
+        <stop lane="middle_0" arrival="32.00" until="40.00"/>
+    </route>
+    <vehicle id="2" depart="6.00" route="r1">
+        <stop lane="beg_0" duration="1.00" index="0"/>
     </vehicle>
 </routes>

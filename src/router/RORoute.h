@@ -177,7 +177,7 @@ public:
     writeXMLDefinition(OutputDevice& dev, const ROVehicle* const veh,
                        const bool withCosts, const bool asAlternatives,
                        const bool withExitTimes, const bool withLength,
-                       const std::string& id = "") const;
+                       const std::string& id = "", const StopParVector* stops = nullptr) const;
 
     /** @brief add additional vehicles/probability
      */
@@ -194,6 +194,9 @@ public:
     /** @brief Adapts the until and arrival time of all stops by the given offset
      */
     void addStopOffset(const SUMOTime offset);
+
+    /// @brief Write the stops of a named route or its vehicle in their original insertion order.
+    static void writeNamedRouteStops(OutputDevice& dev, const StopParVector& stops);
 
     /// @brief return edges that shall be written in the route definition
     ConstROEdgeVector getNormalEdges() const;
