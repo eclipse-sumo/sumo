@@ -202,9 +202,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <busStop id="655312126" name="John-F.-Kennedy-Platz" lane="51353826#2_0" startPos="28.37" endPos="43.37" friendlyPos="true"/>
     <busStop id="7843078879" name="John-F.-Kennedy-Platz" lane="5059167#2_0" startPos="47.77" endPos="62.77" friendlyPos="true">
         <access lane="-23130263#0_0" pos="39.58" length="117.49" friendlyPos="1"/>
+        <access lane="18963300#0_0" pos="0.00" length="123.26" friendlyPos="1"/>
         <access lane="19040765#1_0" pos="116.57" length="114.28" friendlyPos="1"/>
         <access lane="23130263#0_0" pos="0.00" length="112.71" friendlyPos="1"/>
-        <access lane="316682910#0_0" pos="22.25" length="64.90" friendlyPos="1"/>
-        <access lane="316682910#1_0" pos="17.68" length="59.20" friendlyPos="1"/>
+        <access lane="23130263#1_0" pos="0.00" length="128.94" friendlyPos="1"/>
     </busStop>
 </additional>
