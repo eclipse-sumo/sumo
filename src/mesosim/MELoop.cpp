@@ -49,7 +49,8 @@ long long int MELoop::LeaderEvent::myEventCounter(0);
 MELoop::MELoop(const SUMOTime recheckInterval) : myFullRecheckInterval(recheckInterval), myLinkRecheckInterval(TIME2STEPS(1)) {
     myInterpolateMesoPos = MSGlobals::gMesoInterpolatePos && (
                                OptionsCont::getOptions().isSet("fcd-output") ||
-                               OptionsCont::getOptions().isSet("queue-output"));
+                               OptionsCont::getOptions().isSet("queue-output") ||
+                               OptionsCont::getOptions().isSet("netstate-dump"));
 }
 
 MELoop::~MELoop() {

@@ -6,3 +6,6 @@ queue_small_jam
 
 # effect of interpolation on actuated-tls induction loops (#20817)
 actuated
+
+# Keep netstate interpolation independent of other position outputs
+netstate_only
