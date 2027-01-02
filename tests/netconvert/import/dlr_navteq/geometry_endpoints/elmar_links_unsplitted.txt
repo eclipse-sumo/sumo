@@ -1,0 +1,4 @@
+# Format matches Extraction version: V6.5
+displaced2	A	B	displaced2	107.75	100000000000	3	-1	3	6	11	50	50	-1	-1	-1	-1	-1	-1	-1	1	-1	-1	-1	0
+displaced3	B	C	displaced3	111.98	100000000000	3	-1	3	6	11	50	50	-1	-1	-1	-1	-1	-1	-1	1	-1	-1	-1	0
+regular	B	D	-1	100.00	100000000000	3	-1	3	6	11	50	50	-1	-1	-1	-1	-1	-1	-1	1	-1	-1	-1	0
