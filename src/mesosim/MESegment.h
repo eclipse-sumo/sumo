@@ -501,9 +501,7 @@ public:
      */
     std::vector<const MEVehicle*> getVehicles() const;
 
-    /** @brief returns flow based on headway
-     * @note: returns magic number 10000 when headway cannot be computed
-     */
+    /// @brief returns exponentially smoothed vehicle flow across this segment [veh/h]
     double getFlow() const;
 
     /// @brief whether the given segment is 0 or encodes vaporization
@@ -577,6 +575,9 @@ protected:
 
     /// @brief whether a leader in any queue is blocked
     bool hasBlockedLeader() const;
+
+    /// @brief update exponentially smoothed segment flow rate for a vehicle entry or exit
+    void updateFlow(SUMOTime time, double delta);
 
     /** @brief compute a value for myJamThreshold
      * if jamThresh is negative, compute a value which allows free flow at mySpeed
@@ -699,6 +700,12 @@ protected:
 
     /// @brief The time step of the last interpolated position update
     mutable SUMOTime myMesoPositionUpdateTime = SUMOTime_MIN;
+
+    /// @brief exponentially smoothed vehicle flow rate across this segment [veh/s]
+    double myFlow = 0.;
+
+    /// @brief timestamp of the last flow rate update
+    SUMOTime myLastFlowUpdate = SUMOTime_MIN;
 
 private:
     /// @brief Distance from the start of the edge for position interpolation

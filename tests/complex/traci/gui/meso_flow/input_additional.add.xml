@@ -1,0 +1,13 @@
+<additional>
+    <tlLogic id="0" type="static" programID="short" offset="0">
+        <phase duration="8" state="GGggrrrrGGggrrrr"/>
+        <phase duration="2" state="yyggrrrryyggrrrr"/>
+        <phase duration="3" state="rrGGrrrrrrGGrrrr"/>
+        <phase duration="2" state="rryyrrrrrryyrrrr"/>
+        <phase duration="5" state="rrrrGGggrrrrGGgg"/>
+        <phase duration="2" state="rrrryyggrrrryygg"/>
+        <phase duration="3" state="rrrrrrGGrrrrrrGG"/>
+        <phase duration="2" state="rrrrrryyrrrrrryy"/>
+    </tlLogic>
+    <edgeData id="ed" freq="180" begin="270" end="450" file="edgedata.xml"/>
+</additional>

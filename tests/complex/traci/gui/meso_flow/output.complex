@@ -1,0 +1,10 @@
+streetwise 1si_seg0 consistent
+streetwise 1si_seg1 consistent
+streetwise 2o consistent
+streetwise 3si low
+edgedata 1si consistent
+edgedata 2o consistent
+segmentwise 1si_seg0 consistent
+segmentwise 1si_seg1 consistent
+segmentwise 2o consistent
+segmentwise 3si low

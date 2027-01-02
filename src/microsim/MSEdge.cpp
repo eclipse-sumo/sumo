@@ -1762,14 +1762,16 @@ MSEdge::getOccupancy() const {
 
 double
 MSEdge::getFlow() const {
-    if (myLanes->size() == 0) {
+    if (myLanes->size() == 0 || !MSGlobals::gUseMesoSim) {
         return 0;
     }
     double flow = 0;
+    double length = 0;
     for (MESegment* segment = MSGlobals::gMesoNet->getSegmentForEdge(*this); segment != nullptr; segment = segment->getNextSegment()) {
-        flow += (double) segment->getCarNumber() * segment->getMeanSpeed();
+        flow += segment->getFlow() * segment->getLength();
+        length += segment->getLength();
     }
-    return 3600 * flow / (*myLanes)[0]->getLength();
+    return length > 0 ? flow / length : 0;
 }
 
 
