@@ -1,0 +1,2 @@
+--save-template out.toolcfg
+tools/net/xmlnodes_applyOffset.py

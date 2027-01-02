@@ -1,0 +1,5 @@
+<configuration>
+    <nodes value="None" type="file" help="Node file to shift" category="input" required="true" positional="true"/>
+    <xoffset value="None" type="float" help="Offset to add to every x coordinate" category="processing" required="true" positional="true"/>
+    <yoffset value="None" type="float" help="Offset to add to every y coordinate" category="processing" required="true" positional="true"/>
+</configuration>
