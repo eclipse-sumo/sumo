@@ -2253,6 +2253,7 @@ MSLink::getZipperSpeed(const MSVehicle* ego, const double dist, double vSafe,
         const MSVehicle* foe = dynamic_cast<const MSVehicle*>(item);
         assert(foe != 0);
         const ApproachingVehicleInformation* aviPtr = nullptr;
+        const MSLink* approached = foeLink;
         if (uniqueFoeLink) {
             aviPtr = foeLink->getApproachingPtr(foe);
         } else {
@@ -2260,6 +2261,7 @@ MSLink::getZipperSpeed(const MSVehicle* ego, const double dist, double vSafe,
             for (MSLink* fl : myFoeLinks) {
                 aviPtr = fl->getApproachingPtr(foe);
                 if (aviPtr != nullptr) {
+                    approached = fl;
                     break;
                 }
             }
@@ -2327,7 +2329,14 @@ MSLink::getZipperSpeed(const MSVehicle* ego, const double dist, double vSafe,
         const double gap = dist - foe->getVehicleType().getLength() - ego->getVehicleType().getMinGap() - foeDist;
         const double vFollow = ego->getCarFollowModel().followSpeed(
                                    ego, ego->getSpeed(), gap, avi.speed, foe->getCarFollowModel().getMaxDecel(), foe);
-        const double vSafeGap = MAX2(vFollow, ego->getSpeed() + ACCEL2SPEED(a));
+        // the time-based acceleration (a) ignores the speed difference at the junction. Limit it so that
+        // ego can still slow down to the junction speed of foe (never demanding more than normal deceleration)
+        // (the leader is a virtual one at the junction. Do not pass foe because this would overwrite the perceived gap to foe)
+        const double uJunction = MIN2(uEnd, approached->getViaLaneOrLane()->getVehicleMaxSpeed(foe));
+        const double vJunction = ego->getCarFollowModel().followSpeed(
+                                     ego, ego->getSpeed(), dist, uJunction, foe->getCarFollowModel().getMaxDecel(), nullptr, MSCFModel::CalcReason::FUTURE);
+        const double vLimit = MAX2(vJunction, ego->getSpeed() - ACCEL2SPEED(ego->getCarFollowModel().getMaxDecel()));
+        const double vSafeGap = MAX2(vFollow, MIN2(ego->getSpeed() + ACCEL2SPEED(a), vLimit));
 
         // scale behavior based on ego time to link (te)
         const double w = MIN2(1.0, te / 10);
@@ -2354,6 +2363,7 @@ MSLink::getZipperSpeed(const MSVehicle* ego, const double dist, double vSafe,
                                              << " vAccel=" << vAccel
                                              << " vDecel=" << vDecel
                                              << " vEnd=" << vEnd
+                                             << " vJunction=" << vJunction
                                              << " vSafeGap=" << vSafeGap
                                              << " vFollow=" << vFollow
                                              << " w=" << w
