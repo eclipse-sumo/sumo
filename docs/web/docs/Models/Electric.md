@@ -180,6 +180,7 @@ chargingStation as defined below:
 
 There are two variants of the charging station output. One lists values for all time steps whereas the other
 aggregates the data into charging events (thus related to the whole time a vehicle was connected to the charging station).
+Both variants use the [charging station output schema](https://sumo.dlr.de/xsd/chargingstations_file.xsd).
 
 ### Full report
 
@@ -255,8 +256,8 @@ the following structure:
 
 ```xml
 <chargingstations-export>
-    <chargingEvent chargingStation="CS1" vehicle="veh0" type="ElectricVehicle1" totalEnergyChargedIntoVehicle="15.83" chargingBegin="12.00" chargingEnd="17.00" actualBatteryCapacity="12968.22" maximumBatteryCapacity="35000.00" minPower="10000.00" maxPower="10000.00" minCharge="2.64" maxCharge="2.64" minEfficiency="0.95" maxEfficiency="0.95" />
-    <chargingEvent chargingStation="CS1" vehicle="veh1" type="ElectricVehicle1" totalEnergyChargedIntoVehicle="5.28" chargingBegin="17.00" chargingEnd="18.00" actualBatteryCapacity="12978.72" maximumBatteryCapacity="35000.00" minPower="10000.00" maxPower="10000.00" minCharge="2.64" maxCharge="2.64" minEfficiency="0.95" maxEfficiency="0.95" />
+    <chargingEvent chargingStationId="CS1" vehicle="veh0" type="ElectricVehicle1" totalEnergyChargedIntoVehicle="15.83" chargingBegin="12.00" chargingEnd="17.00" actualBatteryCapacity="12968.22" maximumBatteryCapacity="35000.00" minPower="10000.00" maxPower="10000.00" minCharge="2.64" maxCharge="2.64" minEfficiency="0.95" maxEfficiency="0.95" />
+    <chargingEvent chargingStationId="CS1" vehicle="veh1" type="ElectricVehicle1" totalEnergyChargedIntoVehicle="5.28" chargingBegin="17.00" chargingEnd="18.00" actualBatteryCapacity="12978.72" maximumBatteryCapacity="35000.00" minPower="10000.00" maxPower="10000.00" minCharge="2.64" maxCharge="2.64" minEfficiency="0.95" maxEfficiency="0.95" />
     ...
 
 </chargingstations-export>
@@ -268,6 +269,7 @@ Attributes with the same name can be looked up in the [table above](#full_report
 
 | Name               | Type   | Description                                                      |
 | ------------------ | ------ | ---------------------------------------------------------------- |
+| chargingStationId  | string | Charging station where the event occurred                         |
 | minPower           | float  | Minimum charging power during the charging event                 |
 | maxPower           | float  | Maximum charging power during the charging event                 |
 | minCharge          | float  | Minimum charged energy in one time step of the charging event    |

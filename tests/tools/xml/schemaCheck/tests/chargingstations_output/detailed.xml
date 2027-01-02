@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<chargingstations-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/chargingstations_file.xsd"><chargingStation id="CS1" totalEnergyCharged="63.33" chargingSteps="48">
+        <vehicle id="veh0" type="ElectricVehicle1" totalEnergyChargedIntoVehicle="18.47" chargingBegin="00:00:06.00" chargingEnd="00:00:12.50">
+            <step time="00:00:06.00" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="1.32" power="10000.00" efficiency="0.95" actualBatteryCapacity="13004.98" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:06.50" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="2.64" power="10000.00" efficiency="0.95" actualBatteryCapacity="13006.29" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:07.00" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="3.96" power="10000.00" efficiency="0.95" actualBatteryCapacity="13007.61" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:07.50" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="5.28" power="10000.00" efficiency="0.95" actualBatteryCapacity="13008.92" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:08.00" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="6.60" power="10000.00" efficiency="0.95" actualBatteryCapacity="13010.23" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:08.50" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="7.92" power="10000.00" efficiency="0.95" actualBatteryCapacity="13011.55" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:09.00" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="9.24" power="10000.00" efficiency="0.95" actualBatteryCapacity="13012.86" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:09.50" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="10.56" power="10000.00" efficiency="0.95" actualBatteryCapacity="13014.18" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:10.00" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="11.88" power="10000.00" efficiency="0.95" actualBatteryCapacity="13015.49" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:10.50" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="13.19" power="10000.00" efficiency="0.95" actualBatteryCapacity="13016.80" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:11.00" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="14.51" power="10000.00" efficiency="0.95" actualBatteryCapacity="13018.12" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:11.50" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="15.83" power="10000.00" efficiency="0.95" actualBatteryCapacity="13019.43" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:12.00" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="17.15" power="10000.00" efficiency="0.95" actualBatteryCapacity="13020.75" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:12.50" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="18.47" power="10000.00" efficiency="0.95" actualBatteryCapacity="13022.06" maximumBatteryCapacity="35000.00"/>
+        </vehicle>
+        <vehicle id="veh1" type="ElectricVehicle2" totalEnergyChargedIntoVehicle="18.47" chargingBegin="00:00:17.50" chargingEnd="00:00:24.00">
+            <step time="00:00:17.50" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="19.79" power="10000.00" efficiency="0.95" actualBatteryCapacity="11959.89" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:18.00" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="21.11" power="10000.00" efficiency="0.95" actualBatteryCapacity="11961.21" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:18.50" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="22.43" power="10000.00" efficiency="0.95" actualBatteryCapacity="11962.52" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:19.00" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="23.75" power="10000.00" efficiency="0.95" actualBatteryCapacity="11963.84" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:19.50" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="25.07" power="10000.00" efficiency="0.95" actualBatteryCapacity="11965.15" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:20.00" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="26.39" power="10000.00" efficiency="0.95" actualBatteryCapacity="11966.46" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:20.50" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="27.71" power="10000.00" efficiency="0.95" actualBatteryCapacity="11967.78" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:21.00" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="30.35" power="10000.00" efficiency="0.95" actualBatteryCapacity="11969.09" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:21.50" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="32.99" power="10000.00" efficiency="0.95" actualBatteryCapacity="11970.41" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:22.00" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="35.62" power="10000.00" efficiency="0.95" actualBatteryCapacity="11971.72" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:22.50" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="38.26" power="10000.00" efficiency="0.95" actualBatteryCapacity="11973.03" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:23.00" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="40.90" power="10000.00" efficiency="0.95" actualBatteryCapacity="11974.35" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:23.50" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="43.54" power="10000.00" efficiency="0.95" actualBatteryCapacity="11975.66" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:24.00" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="46.18" power="10000.00" efficiency="0.95" actualBatteryCapacity="11976.98" maximumBatteryCapacity="35000.00"/>
+        </vehicle>
+        <vehicle id="veh2" type="ElectricVehicle2" totalEnergyChargedIntoVehicle="26.39" chargingBegin="00:00:20.50" chargingEnd="00:00:30.00">
+            <step time="00:00:20.50" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="29.03" power="10000.00" efficiency="0.95" actualBatteryCapacity="9981.73" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:21.00" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="31.67" power="10000.00" efficiency="0.95" actualBatteryCapacity="9983.04" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:21.50" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="34.31" power="10000.00" efficiency="0.95" actualBatteryCapacity="9984.35" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:22.00" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="36.94" power="10000.00" efficiency="0.95" actualBatteryCapacity="9985.67" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:22.50" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="39.58" power="10000.00" efficiency="0.95" actualBatteryCapacity="9986.98" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:23.00" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="42.22" power="10000.00" efficiency="0.95" actualBatteryCapacity="9988.30" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:23.50" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="44.86" power="10000.00" efficiency="0.95" actualBatteryCapacity="9989.61" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:24.00" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="47.50" power="10000.00" efficiency="0.95" actualBatteryCapacity="9990.92" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:24.50" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="48.82" power="10000.00" efficiency="0.95" actualBatteryCapacity="9992.24" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:25.00" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="50.14" power="10000.00" efficiency="0.95" actualBatteryCapacity="9993.55" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:25.50" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="51.46" power="10000.00" efficiency="0.95" actualBatteryCapacity="9994.87" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:26.00" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="52.78" power="10000.00" efficiency="0.95" actualBatteryCapacity="9996.18" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:26.50" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="54.10" power="10000.00" efficiency="0.95" actualBatteryCapacity="9997.49" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:27.00" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="55.42" power="10000.00" efficiency="0.95" actualBatteryCapacity="9998.81" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:27.50" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="56.74" power="10000.00" efficiency="0.95" actualBatteryCapacity="10000.12" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:28.00" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="58.06" power="10000.00" efficiency="0.95" actualBatteryCapacity="10001.43" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:28.50" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="59.37" power="10000.00" efficiency="0.95" actualBatteryCapacity="10002.75" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:29.00" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="60.69" power="10000.00" efficiency="0.95" actualBatteryCapacity="10004.06" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:29.50" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="62.01" power="10000.00" efficiency="0.95" actualBatteryCapacity="10005.38" maximumBatteryCapacity="35000.00"/>
+            <step time="00:00:30.00" chargingStatus="chargingStopped" energyCharged="1.32" partialCharge="63.33" power="10000.00" efficiency="0.95" actualBatteryCapacity="10006.69" maximumBatteryCapacity="35000.00"/>
+        </vehicle>
+    </chargingStation>
+    </chargingstations-export>
