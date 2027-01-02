@@ -119,6 +119,15 @@ GUILoadThread::run() {
             myEventQue.push_back(new GUIEvent_Message(TLF("Loading '%'.", myFile)));
             myEventThrow.signal();
         }
+        for (const auto& input : myInputFiles) {
+            oc.resetWritable(input.first);
+            if (!oc.set(input.first, input.second)) {
+                throw ProcessError();
+            }
+            if (input.second.empty()) {
+                oc.resetDefault(input.first);
+            }
+        }
         myTitle = myFile;
         if (!myAmLibsumo) {
             // within gui-based applications, nothing is reported to the console
@@ -261,10 +270,23 @@ GUILoadThread::submitEndAndCleanup(GUINet* net,
 void
 GUILoadThread::loadConfigOrNet(const std::string& file) {
     myFile = file;
+    myInputFiles.clear();
     if (myFile != "") {
         OptionsIO::setArgs(0, nullptr);
     }
     start();
+}
+
+
+void
+GUILoadThread::setInputFiles(const std::string& routeFiles, const std::string& additionalFiles) {
+    myInputFiles = {{"route-files", routeFiles}, {"additional-files", additionalFiles}};
+}
+
+
+bool
+GUILoadThread::hasInputFileOverrides() const {
+    return !myInputFiles.empty();
 }
 
 

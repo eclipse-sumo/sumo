@@ -11,6 +11,8 @@ set(gui_dialogs_STAT_SRCS
    GUIDialog_HallOfFame.h
    GUIDialog_GLObjChooser.cpp
    GUIDialog_GLObjChooser.h
+   GUIDialog_SimulationInputs.cpp
+   GUIDialog_SimulationInputs.h
    GUIDialog_VehicleStops.cpp
    GUIDialog_VehicleStops.h
 )

@@ -23,6 +23,8 @@
 #pragma once
 #include <config.h>
 
+#include <map>
+
 #include <utils/common/SUMOTime.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/foxtools/MFXSingleEventThread.h>
@@ -60,6 +62,11 @@ public:
     /// begins the loading of the given file
     void loadConfigOrNet(const std::string& file);
 
+    /// Override the inputs when reloading the current network.
+    void setInputFiles(const std::string& routeFiles, const std::string& additionalFiles);
+
+    bool hasInputFileOverrides() const;
+
     /// Retrieves messages from the loading module
     void retrieveMessage(const MsgHandler::MsgType type, const std::string& msg);
 
@@ -82,6 +89,9 @@ protected:
 
     /// the path to load the simulation from
     std::string myFile;
+
+    /// Input options chosen for the current network.
+    std::map<std::string, std::string> myInputFiles;
 
     /// the title string for the application
     std::string myTitle;
