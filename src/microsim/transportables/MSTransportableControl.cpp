@@ -117,6 +117,7 @@ MSTransportableControl::add(MSTransportable* transportable) {
         myWaiting4Departure[step].push_back(transportable);
         myLoadedNumber++;
         myWaitingForDepartureNumber++;
+        MSNet::getInstance()->getVehicleControl().advanceVTypeSequence(param.vtypeid, &transportable->getVehicleType());
         return true;
     }
     return false;

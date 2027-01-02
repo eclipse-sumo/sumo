@@ -1,0 +1,15 @@
+<additional>
+    <vType id="a" length="4"/>
+    <vType id="b" length="8"/>
+    <vTypeDistribution id="dist" deterministic="4" vTypes="a b" probabilities="0.5 0.5"/>
+
+    <vType id="p" vClass="pedestrian"/>
+    <vType id="q" vClass="pedestrian"/>
+    <vTypeDistribution id="personDist" deterministic="4" vTypes="p q" probabilities="0.5 0.5"/>
+    <vTypeDistribution id="tripDist" deterministic="10" vTypes="a b" probabilities="0.7 0.3"/>
+    <vType id="slow" maxSpeed="1"/>
+    <vTypeDistribution id="mixedDist" deterministic="4" vTypes="slow a" probabilities="0.5 0.5"/>
+    <vType id="train" vClass="rail"/>
+    <vTypeDistribution id="railDist" deterministic="4" vTypes="train a" probabilities="0.5 0.5"/>
+    <vTypeDistribution id="DEFAULT_VEHTYPE" deterministic="10" vTypes="a b" probabilities="0.7 0.3"/>
+</additional>

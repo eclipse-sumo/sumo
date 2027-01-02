@@ -95,7 +95,9 @@ MSInsertionControl::addFlow(SUMOVehicleParameter* const pars, int index) {
 double
 MSInsertionControl::initScale(const std::string vtypeid) {
     MSVehicleControl& vc = MSNet::getInstance()->getVehicleControl();
-    if (vc.hasVTypeDistribution(vtypeid)) {
+    if (vc.hasVTypeSequence(vtypeid)) {
+        return vc.getVTypeScale(vtypeid, nullptr);
+    } else if (vc.hasVTypeDistribution(vtypeid)) {
         double result = -1;
         const RandomDistributor<MSVehicleType*>* dist = vc.getVTypeDistribution(vtypeid);
         for (const MSVehicleType* t : dist->getVals()) {
@@ -235,7 +237,7 @@ MSInsertionControl::determineCandidates(SUMOTime time) {
     for (std::vector<Flow>::iterator i = myFlows.begin(); i != myFlows.end();) {
         MSVehicleType* vtype = nullptr;
         SUMOVehicleParameter* const pars = i->pars;
-        double typeScale = i->scale;
+        double typeScale = vehControl.hasVTypeSequence(pars->vtypeid) ? vehControl.getVTypeScale(pars->vtypeid, nullptr) : i->scale;
         if (typeScale < 0) {
             // must sample from distribution to determine scale value
             vtype = vehControl.getVType(pars->vtypeid, MSRouteHandler::getParsingRNG());
@@ -282,6 +284,9 @@ MSInsertionControl::determineCandidates(SUMOTime time) {
                         quotaPars->id = pars->id + "." + toString(i->index);
                         quotaPars->depart = pars->repetitionProbability > 0 ? time :
                                             pars->depart + pars->repetitionsDone * pars->repetitionTotalOffset + computeRandomDepartOffset();
+                        if (vehControl.hasVTypeSequence(pars->vtypeid)) {
+                            vtype = vehControl.getVType(pars->vtypeid);
+                        }
                         SUMOVehicle* const quotaVehicle = vehControl.buildVehicle(quotaPars, route, vtype, !MSGlobals::gCheckRoutes);
                         vehControl.addVehicle(quotaPars->id, quotaVehicle);
                         if (pars->departProcedure == DepartDefinition::GIVEN || pars->departProcedure == DepartDefinition::BEGIN) {

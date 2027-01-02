@@ -1,0 +1,28 @@
+ Retrying in 1 seconds
+length of dist [4.0, 4.0, 4.0]
+added0 a
+added1 b
+added2 a
+added3 b
+person0 p
+person1 q
+person2 p
+person3 q
+setType added0 a
+setType person0 p
+setType added1 b
+setType person1 q
+setType added2 a
+setType person2 p
+setType added3 b
+setType person3 q
+trip a b a a a b a a b a
+defaultTrip a b a a a b a a b a
+Departure speed for vehicle 'mixed0' is too high for the vehicle type 'slow'.
+mixed1 a
+Departure speed for vehicle 'mixed2' is too high for the vehicle type 'slow'.
+mixed3 a
+Could not build dummy route for vehicle class: 'rail'
+noRoute1 a
+Could not build dummy route for vehicle class: 'rail'
+noRoute3 a

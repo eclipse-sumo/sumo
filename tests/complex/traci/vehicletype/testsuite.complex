@@ -9,3 +9,6 @@ mass
 
 # a speed factor distribution which cannot be sampled is rejected
 setSpeedFactor_invalid
+
+# types of deterministic type distributions assigned by TraCI
+deterministic_distribution

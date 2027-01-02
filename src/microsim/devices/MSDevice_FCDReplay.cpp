@@ -413,6 +413,10 @@ MSDevice_FCDReplay::FCDHandler::updateTrafficObjects(const SUMOTime intervalStar
                 delete params;
                 throw ProcessError(TLF("Unknown vType '%'.", vType));
             }
+            params->vtypeid = vType;
+            if (vType != DEFAULT_PEDTYPE_ID && vType != DEFAULT_VTYPE_ID) {
+                params->parametersSet |= VEHPARS_VTYPE_SET;
+            }
             if (routeEdges.front() == nullptr) {
                 if (isPerson) {
                     WRITE_WARNINGF(TL("No edge in fcd replay file for person '%' at time %."), id, time2string(t.front().time));

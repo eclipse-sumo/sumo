@@ -1,0 +1,9 @@
+<additional>
+    <vType id="a" sigma="0"/>
+    <vType id="b" sigma="0"/>
+    <vTypeDistribution id="dist" deterministic="4" vTypes="a b" probabilities="0.75 0.25"/>
+
+    <calibrator id="c1" edge="merge" pos="0" output="detector.xml">
+        <flow begin="0" end="3600" type="dist"/>
+    </calibrator>
+</additional>

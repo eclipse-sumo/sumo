@@ -192,6 +192,8 @@ METriggeredCalibrator::execute(SUMOTime currentTime) {
                 } catch (const ProcessError& e) {
                     if (!MSGlobals::gCheckRoutes) {
                         WRITE_WARNING(e.what());
+                        // a deterministic distribution must not offer the same type again
+                        vc.advanceVTypeSequence(pars->vtypeid, vtype);
                         vehicle = nullptr;
                         break;
                     } else {

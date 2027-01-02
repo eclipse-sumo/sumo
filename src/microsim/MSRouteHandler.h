@@ -220,6 +220,12 @@ protected:
     /// @brief The currently parsed distribution of vehicle types (probability->vehicle type)
     RandomDistributor<MSVehicleType*>* myCurrentVTypeDistribution;
 
+    /// @brief The value of attribute deterministic of the current vehicle type distribution
+    int myCurrentVTypeSequenceLength = -1;
+
+    /// @brief The position in the sequence of the current vehicle type distribution (only when loading a state)
+    std::vector<double> myCurrentVTypeSequenceState;
+
     /// @brief The id of the currently parsed vehicle type distribution
     std::string myCurrentVTypeDistributionID;
 

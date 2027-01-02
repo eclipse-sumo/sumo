@@ -327,9 +327,9 @@ MSDevice_ToC::MSDevice_ToC(SUMOVehicle& holder, const std::string& id, const std
 
     // Eventually instantiate given vTypes from distributions
     if (myState == ToCState::MANUAL && automatedVTypeIsDist) {
-        myAutomatedTypeID = vehCtrl.getVType(myAutomatedTypeID, MSRouteHandler::getParsingRNG())->getID();
+        myAutomatedTypeID = vehCtrl.drawVType(myAutomatedTypeID, MSRouteHandler::getParsingRNG())->getID();
     } else if (myState == ToCState::AUTOMATED && manualVTypeIsDist) {
-        myManualTypeID = vehCtrl.getVType(myManualTypeID, MSRouteHandler::getParsingRNG())->getID();
+        myManualTypeID = vehCtrl.drawVType(myManualTypeID, MSRouteHandler::getParsingRNG())->getID();
     }
 
     // register at static instance container

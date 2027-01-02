@@ -1,0 +1,9 @@
+<routes>
+    <route id="r0" edges="beg beg2 merge end"/>
+    <route id="r1" edges="merge end"/>
+    <flow id="flow" route="r0" begin="0" end="80" number="8"/>
+    <vehicle id="lc" route="r1" depart="100" departLane="1">
+        <stop lane="merge_2" endPos="-1" duration="1"/>
+    </vehicle>
+    <vehicle id="last" route="r1" depart="110"/>
+</routes>

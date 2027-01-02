@@ -26,6 +26,7 @@
 #include <string>
 #include <map>
 #include <set>
+#include <vector>
 #ifdef HAVE_FOX
 #include <utils/foxtools/fxheader.h>
 #include <utils/foxtools/MFXSynchQue.h>
@@ -438,6 +439,45 @@ public:
     MSVehicleType* getVType(const std::string& id = DEFAULT_VTYPE_ID, SumoRNG* rng = nullptr, bool readOnly = false);
 
 
+    /** @brief Assigns types of a distribution in a fixed sequence instead of drawing them randomly
+     *
+     * Any n consecutive types contain each member in proportion to its
+     * probability. The scale of the members changes their shares.
+     * getVType returns the next member without advancing.
+     *
+     * @param[in] id The id of the distribution
+     * @param[in] n The length of the sequence
+     */
+    void setVTypeSequence(const std::string& id, const int n);
+
+    /// @brief Restores the position in the sequence from a saved state
+    void setVTypeSequenceState(const std::string& id, const std::vector<double>& credit);
+
+    /// @brief Whether the types of the distribution with the given id are assigned in a fixed sequence
+    bool hasVTypeSequence(const std::string& id) const {
+        return myVTypeSequences.count(id) > 0;
+    }
+
+    /** @brief Advances the sequence after a type was assigned (no effect for other ids)
+     * @param[in] id The id of the distribution
+     * @param[in] type The assigned member
+     * @param[in] undo Whether an earlier assignment of the type shall be taken back
+     */
+    void advanceVTypeSequence(const std::string& id, const MSVehicleType* type, const bool undo = false);
+
+    /** @brief Returns the scale for objects that are defined with the given type or distribution id
+     *
+     * This is the scale of the given type. For a deterministic distribution it is
+     * the mean scale of the members because their shares already follow their scale.
+     */
+    double getVTypeScale(const std::string& id, const MSVehicleType* type) const;
+
+    /// @brief Returns the type like getVType and advances the sequence of a deterministic distribution
+    MSVehicleType* assignVType(const std::string& id);
+
+    /// @brief Returns the type like getVType but draws randomly from every distribution (also from a deterministic one)
+    MSVehicleType* drawVType(const std::string& id, SumoRNG* rng = nullptr);
+
     /** @brief Inserts ids of all known vehicle types and vehicle type distributions to the given vector
      * @param[in] into The vector to fill with ids
      */
@@ -690,6 +730,23 @@ private:
     typedef std::map< std::string, RandomDistributor<MSVehicleType*>* > VTypeDistDictType;
     /// @brief A distribution of vehicle types (probability->vehicle type)
     VTypeDistDictType myVTypeDistDict;
+
+    /// @brief The sequence of a deterministic vehicle type distribution
+    struct VTypeSequence {
+        /// @brief how often each member is assigned per period (without scaling)
+        std::vector<int> counts;
+        /// @brief the credit of each member in the smooth weighted round-robin
+        std::vector<double> credit;
+    };
+
+    /// @brief Returns the count of each member multiplied by its scale
+    static std::vector<double> getVTypeWeights(const RandomDistributor<MSVehicleType*>& dist, const VTypeSequence& seq);
+
+    /// @brief Returns the index of the next member in the sequence
+    static int getNextVTypeIndex(const RandomDistributor<MSVehicleType*>& dist, const VTypeSequence& seq);
+
+    /// @brief Sequences of the deterministic vehicle type distributions
+    std::map<std::string, VTypeSequence> myVTypeSequences;
 
     /// @brief Inverse lookup from vehicle type to distributions it is a member of
     std::map<std::string, std::set<std::string>> myVTypeToDist;

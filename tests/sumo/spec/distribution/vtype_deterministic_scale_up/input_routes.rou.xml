@@ -1,0 +1,21 @@
+<routes>
+    <vType id="a" sigma="0"/>
+    <vType id="b" sigma="0"/>
+    <vType id="p" vClass="pedestrian"/>
+    <vType id="q" vClass="pedestrian"/>
+    <route id="r" edges="beg end"/>
+
+    <vTypeDistribution id="vehDist" deterministic="10" vTypes="a b" probabilities="0.7 0.3"/>
+    <vTypeDistribution id="flowDist" deterministic="2" vTypes="a b"/>
+    <vTypeDistribution id="personDist" deterministic="5" vTypes="p q" probabilities="0.6 0.4"/>
+
+    <personFlow id="persons" type="personDist" begin="0" end="50" number="5">
+        <walk edges="beg end"/>
+    </personFlow>
+    <vehicle id="v0" type="vehDist" route="r" depart="0"/>
+    <vehicle id="v1" type="vehDist" route="r" depart="1"/>
+    <vehicle id="v2" type="vehDist" route="r" depart="2"/>
+    <vehicle id="v3" type="vehDist" route="r" depart="3"/>
+    <vehicle id="v4" type="vehDist" route="r" depart="4"/>
+    <flow id="flow" type="flowDist" route="r" begin="10" end="60" probability="0.1"/>
+</routes>

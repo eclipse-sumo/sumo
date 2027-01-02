@@ -1,0 +1,8 @@
+<routes>
+    <route id="r" edges="WC CE"/>
+    <vTypeDistribution id="routeDist" deterministic="3" vTypes="half a" probabilities="0.3334 0.6666"/>
+    <flow id="add" type="addDist" route="r" begin="0" end="200" number="10"/>
+    <!-- the device draws its other type from addDist also while loading the state -->
+    <flow id="toc" type="manual" route="r" begin="5" end="205" number="10"/>
+    <flow id="route" type="routeDist" route="r" begin="10" end="210" number="10"/>
+</routes>
