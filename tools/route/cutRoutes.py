@@ -486,8 +486,10 @@ def missingEdges(areaEdges, edges, missingEdgeOccurrences):
 
 def write_trip(file, vehicle):
     edges = vehicle.route[0].edges.split()
-    file.write(u'    <trip depart="%s" id="%s" from="%s" to="%s" type="%s"' %
-               (vehicle.depart, vehicle.id, edges[0], edges[-1], vehicle.type))
+    file.write(u'    <trip depart="%s" id="%s" from="%s" to="%s"' %
+               (vehicle.depart, vehicle.id, edges[0], edges[-1]))
+    if vehicle.type is not None:
+        file.write(u' type="%s"' % vehicle.type)
     if vehicle.departLane:
         file.write(u' departLane="%s"' % vehicle.departLane)
     if vehicle.departSpeed:
