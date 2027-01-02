@@ -56,8 +56,8 @@ error dynamics.
 | Parameter                                | Type  | Default                     | Description          |
 | ---------------------------------------- | ----- | --------------------------- | ---------------------------------------- |
 | initialAwareness                         | float | 1.0                         | The initial awareness assigned to the driver state. At awareness 1, the device does not produce any perception errors! |
-| errorTimeScaleCoefficient                | float | 100.0                       | Time scale constant that controls the time scale of the underlying error process.   |
-| errorNoiseIntensityCoefficient           | float | 0.2                         | Noise intensity constant that controls the noise intensity of the underlying error process.  |
+| errorTimeScaleCoefficient                | float | 100.0                       | Time scale constant that controls the time scale of both error processes.   |
+| errorNoiseIntensityCoefficient           | float | 0.2                         | Noise intensity constant that controls the noise intensity of both error processes.  |
 | speedDifferenceErrorCoefficient          | float | 0.15                        | Scaling coefficient for the error applied to the speed difference input of the car-following model. |
 | headwayErrorCoefficient                  | float | 0.75                        | Scaling coefficient for the error applied to the distance input of the car-following model.  |
 | freeSpeedErrorCoefficient                | float | 0.0                         | Scaling coefficient for the error applied to free driving speed  |
@@ -69,31 +69,20 @@ error dynamics.
 
 
 # Modeling of Perception Errors
-An underlying
-[Ornstein-Uhlenbeck](https://en.wikipedia.org/wiki/Ornstein%E2%80%93Uhlenbeck_process)
-process drives the errors which are applied to the inputs of the
-car-following model perception. The characteristic time scale and
-driving noise intensity of the process are determined by the driver
-state awareness, which is meant to function as an interface between the
-traffic situation and the driver state dynamics. We have
+Two independent [Ornstein-Uhlenbeck](https://en.wikipedia.org/wiki/Ornstein%E2%80%93Uhlenbeck_process) processes model perception errors. One process affects the perceived speed difference to the leader. The other affects both the perceived headway and the free driving speed. Driver awareness determines the time scale and noise intensity of both processes.
 
 - `errorTimeScale = errorTimeScaleCoefficient*awareness(t)`
 - `errorNoiseIntensity = errorNoiseIntensityCoefficient*(1.-awareness(t))`
 
-The error's state `error(t)` at time t is scaled and added to input
-parameters of the car-following model as described below.
+Each process contributes its current state to the corresponding car-following inputs. The TraCI parameter `device.driverstate.errorState` returns the headway error state. Setting this parameter assigns the value to both processes.
 
 
 ## Leader speed difference and gap errors
 
-- `perceivedSpeedDifference = trueSpeedDifference + speedDifferenceErrorCoefficient * headway(t) * error(t)`
-- `perceivedHeadway = trueHeadway + headwayErrorCoefficient * headway(t) * error(t)`
+- `perceivedSpeedDifference = trueSpeedDifference + speedDifferenceErrorCoefficient * headway(t) * speedDifferenceError(t)`
+- `perceivedHeadway = trueHeadway + headwayErrorCoefficient * headway(t) * headwayError(t)`
 
-Note that the state `error(t)` of the error process is not directly
-scaled with the awareness, which only controls the errors indirectly by
-affecting the processes parameters. Further, the scale of the perception
-error is assumed to grow linearly with the distance to the perceived
-object.
+Each perception error grows linearly with the distance to the perceived object for a given error state.
 
 Finally, the driver state induces an update of the input to the
 car-following model only if the perceived values have changed to a
@@ -113,7 +102,7 @@ Here, the expected quantities are
 The `freeSpeedErrorCoefficient` can be used to model imprecision in the perception of the drivers own speed and thereby induce fluctuations in free flow speed.
 The error model is:
 
-`perceivedSpeed = speed + myFreeSpeedErrorCoefficient * error(t) * sqrt(speed)`
+`perceivedSpeed = speed + freeSpeedErrorCoefficient * headwayError(t) * sqrt(speed)`
 
 # Supported carFollowModels
 
