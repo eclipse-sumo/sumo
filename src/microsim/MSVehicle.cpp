@@ -88,6 +88,7 @@
 #include "MSRoute.h"
 #include "MSLeaderInfo.h"
 #include "MSDriverState.h"
+#include <microsim/cfmodels/MSCFModel_Rail.h>
 #include "MSVehicle.h"
 
 
@@ -3173,6 +3174,12 @@ MSVehicle::slowDownForSchedule(double vMinComfortable) const {
         const double radicand = 4 * t * t * b * b - 8 * s * b;
         const double x = radicand >= 0 ? t * b - sqrt(radicand) * 0.5 : vSlowDownMin;
         double vSlowDown = x < vSlowDownMin ? vSlowDownMin : x;
+        const MSCFModel& cfModel = getCarFollowModel();
+        if (cfModel.getModelID() == SUMO_TAG_CF_RAIL
+                && getVehicleType().getParameter().getParameter("speedFactorPremature.coast") == "true") {
+            // Avoid braking just to delay the scheduled arrival. The regular stop plan still enforces the stop.
+            vSlowDown = MAX2(vSlowDown, static_cast<const MSCFModel_Rail&>(cfModel).coastNextSpeed(getSpeed(), this));
+        }
 #ifdef DEBUG_PLAN_MOVE
         if (DEBUG_COND) {
             std::cout << SIMTIME << " veh=" << getID() << " ad=" << arrivalDelay << " t=" << t << " vsm=" << vSlowDownMin

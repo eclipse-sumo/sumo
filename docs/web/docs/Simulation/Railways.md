@@ -396,6 +396,8 @@ The length of a train has several important effects on a railway simulation:
 
 ## Train Schedules
 
+A train with the Rail car-following model and a positive `speedFactorPremature` can coast when it is ahead of schedule. Add `<param key="speedFactorPremature.coast" value="true"/>` inside its `vType` to enable this. The train can slow under rolling resistance, grade, and curve resistance as it approaches the stop. Normal braking still applies for the stop, signals, and speed limits. The train may arrive early when coasting alone produces a shorter trip than the scheduled arrival time allows.
+
 Train schedules are defined in the same way as for any other type of [public transport](Public_Transport.md#public_transport_schedules).
 For long-distance trains that pass stations or other operation control points without scheduled stops, it may be useful to add [waypoints](../Definition_of_Vehicles%2C_Vehicle_Types%2C_and_Routes.md#waypoints) to their route. This facilitates computing intermediate edges between stops and results in additional data points for [stop-output](Output/StopOutput.md).
 

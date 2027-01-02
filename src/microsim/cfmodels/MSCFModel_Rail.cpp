@@ -310,6 +310,22 @@ MSCFModel_Rail::getCurveResistance(const MSVehicle* veh) const {
 }
 
 
+double
+MSCFModel_Rail::getResistance(double speed, const MSVehicle* veh) const {
+    const double rolling = myTrainParams.getResistance(speed);
+    const double grade = getWeight(veh) * GRAVITY * sin(DEG2RAD(veh->getSlope()));
+    const double curve = getWeight(veh) * getCurveResistance(veh);
+    return rolling + grade + curve;
+}
+
+
+double
+MSCFModel_Rail::coastNextSpeed(double speed, const MSVehicle* veh) const {
+    const double acceleration = -getResistance(speed, veh) / getRotWeight(veh);
+    return MAX2(0., speed + ACCEL2SPEED(acceleration));
+}
+
+
 double MSCFModel_Rail::maxNextSpeed(double speed, const MSVehicle* const veh) const {
 
     if (speed >= myTrainParams.vmax) {
@@ -318,13 +334,7 @@ double MSCFModel_Rail::maxNextSpeed(double speed, const MSVehicle* const veh) co
 
     double targetSpeed = myTrainParams.vmax;
 
-    double res = myTrainParams.getResistance(speed); // kN
-
-    double slope = veh->getSlope();
-    double gr = getWeight(veh) * GRAVITY * sin(DEG2RAD(slope)); //kN
-    double cr = getWeight(veh) * getCurveResistance(veh); //kN
-
-    double totalRes = res + gr + cr; //kN
+    const double totalRes = getResistance(speed, veh); // kN
 
     double trac = myTrainParams.getTraction(speed); // kN
     double a;
@@ -349,11 +359,7 @@ double MSCFModel_Rail::maxNextSpeed(double speed, const MSVehicle* const veh) co
 
 double MSCFModel_Rail::minNextSpeed(double speed, const MSVehicle* const veh) const {
 
-    const double slope = veh->getSlope();
-    const double gr = getWeight(veh) * GRAVITY * sin(DEG2RAD(slope)); //kN
-    const double cr = getWeight(veh) * getCurveResistance(veh);
-    const double res = myTrainParams.getResistance(speed); // kN
-    const double totalRes = res + gr + cr; //kN
+    const double totalRes = getResistance(speed, veh); // kN
     const double a = myTrainParams.decl + totalRes / getRotWeight(veh);
     const double vMin = speed - ACCEL2SPEED(a);
     if (MSGlobals::gSemiImplicitEulerUpdate) {

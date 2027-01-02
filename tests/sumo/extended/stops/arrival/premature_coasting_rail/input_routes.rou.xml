@@ -1,0 +1,8 @@
+<routes>
+    <vType id="train" vClass="rail" carFollowModel="Rail" trainType="RB425" speedFactorPremature="0.5">
+        <param key="speedFactorPremature.coast" value="true"/>
+    </vType>
+    <trip id="train" type="train" depart="0" departSpeed="max" from="E1" to="E2">
+        <stop busStop="bs_1" duration="10" arrival="270"/>
+    </trip>
+</routes>
