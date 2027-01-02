@@ -422,6 +422,7 @@ NIImporter_OpenStreetMap::load(const OptionsCont& oc, NBNetBuilder& nb) {
             }
             SumoXMLTag element = isRailway(n->permissions) ? SUMO_TAG_TRAIN_STOP : SUMO_TAG_BUS_STOP;
             std::shared_ptr<NBPTStop> ptStop = std::make_shared<NBPTStop>(element, toString(n->id), ptPos, "", "", n->ptStopLength, n->name, n->permissions);
+            copyStopTags(*n, *ptStop);
             nb.getPTStopCont().insert(ptStop, true);
         }
     }
@@ -430,6 +431,19 @@ NIImporter_OpenStreetMap::load(const OptionsCont& oc, NBNetBuilder& nb) {
 // ---------------------------------------------------------------------------
 // definitions of NIImporter_OpenStreetMap-methods
 // ---------------------------------------------------------------------------
+
+void
+NIImporter_OpenStreetMap::copyStopTags(const NIOSMNode& node, NBPTStop& stop) {
+    if (!myAllAttributes) {
+        return;
+    }
+    for (const auto& parameter : node.getParametersMap()) {
+        if (myExtraAttributes.empty() || myExtraAttributes.count(parameter.first) != 0) {
+            stop.setParameter(parameter.first, parameter.second);
+        }
+    }
+}
+
 
 NBNode*
 NIImporter_OpenStreetMap::insertNodeChecking(long long int id, NBNodeCont& nc, NBTrafficLightLogicCont& tlsc) {
@@ -606,6 +620,7 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
                 }
                 SumoXMLTag element = isRailway(n->permissions) ? SUMO_TAG_TRAIN_STOP : SUMO_TAG_BUS_STOP;
                 ptStops.push_back(std::make_shared<NBPTStop>(element, toString(n->id), ptPos, id, toString(e->id), n->ptStopLength, n->name, n->permissions));
+                copyStopTags(*n, *ptStops.back());
                 sc.insert(ptStops.back());
             }
         }
@@ -3374,6 +3389,7 @@ NIImporter_OpenStreetMap::RelationHandler::myEndElement(int element) {
                     }
                     const SumoXMLTag stopElement = isRailway(n->permissions) ? SUMO_TAG_TRAIN_STOP : SUMO_TAG_BUS_STOP;
                     ptStop = std::make_shared<NBPTStop>(stopElement, toString(n->id), ptPos, "", "", n->ptStopLength, n->name, n->permissions);
+                    copyStopTags(*n, *ptStop);
                     myNBPTStopCont->insert(ptStop);
                     if (myStopAreas.count(n->id)) {
                         ptStop->setIsMultipleStopPositions(false, myStopAreas[n->id]);
