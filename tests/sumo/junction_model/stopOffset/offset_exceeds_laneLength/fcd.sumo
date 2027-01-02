@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-11-24T23:40:53.286256+01:00 by Eclipse SUMO sumo v1_28_0+0824-dcae2a50ffe
+<!-- generated on 2026-12-26T09:30:17.603294+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -1824,97 +1824,97 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="car1" x="81.65" y="68.40" angle="66.92" type="car" speed="12.25" pos="36.48" lane="E_1" slope="0.00"/>
     </timestep>
     <timestep time="67.00">
-        <vehicle id="bike0" x="80.89" y="65.78" angle="66.79" type="bike" speed="5.56" pos="34.76" lane="E_1" slope="0.00"/>
+        <vehicle id="bike0" x="80.86" y="65.83" angle="64.55" type="bike" speed="5.56" pos="34.76" lane="E_1" slope="0.00"/>
         <vehicle id="bike1" x="89.80" y="66.37" angle="66.92" type="bike" speed="5.56" pos="43.19" lane="E_0" slope="0.00"/>
         <vehicle id="bike2" x="88.69" y="68.97" angle="66.92" type="bike" speed="5.56" pos="43.19" lane="E_0" slope="0.00"/>
         <vehicle id="car1" x="84.54" y="69.63" angle="66.93" type="car" speed="12.90" pos="39.62" lane="E_1" slope="0.00"/>
     </timestep>
     <timestep time="67.25">
-        <vehicle id="bike0" x="82.17" y="66.32" angle="66.91" type="bike" speed="5.56" pos="36.15" lane="E_1" slope="0.00"/>
+        <vehicle id="bike0" x="82.09" y="66.49" angle="62.14" type="bike" speed="5.56" pos="36.15" lane="E_1" slope="0.00"/>
         <vehicle id="bike1" x="91.07" y="66.92" angle="66.92" type="bike" speed="5.56" pos="44.57" lane="E_0" slope="0.00"/>
         <vehicle id="bike2" x="89.97" y="69.52" angle="66.92" type="bike" speed="5.56" pos="44.57" lane="E_0" slope="0.00"/>
         <vehicle id="car1" x="87.58" y="70.93" angle="66.93" type="car" speed="13.55" pos="42.93" lane="E_1" slope="0.00"/>
     </timestep>
     <timestep time="67.50">
-        <vehicle id="bike0" x="83.44" y="66.87" angle="66.92" type="bike" speed="5.56" pos="37.53" lane="E_1" slope="0.00"/>
+        <vehicle id="bike0" x="83.35" y="67.10" angle="64.06" type="bike" speed="5.56" pos="37.53" lane="E_1" slope="0.00"/>
         <vehicle id="bike1" x="92.35" y="67.46" angle="66.92" type="bike" speed="5.56" pos="45.96" lane="E_0" slope="0.00"/>
         <vehicle id="bike2" x="91.24" y="70.06" angle="66.92" type="bike" speed="5.56" pos="45.96" lane="E_0" slope="0.00"/>
         <vehicle id="car1" x="90.73" y="72.27" angle="66.93" type="car" speed="13.89" pos="46.36" lane="E_1" slope="0.00"/>
     </timestep>
     <timestep time="67.75">
-        <vehicle id="bike0" x="84.72" y="67.41" angle="66.93" type="bike" speed="5.56" pos="38.92" lane="E_1" slope="0.00"/>
+        <vehicle id="bike0" x="84.62" y="67.65" angle="66.10" type="bike" speed="5.56" pos="38.92" lane="E_1" slope="0.00"/>
         <vehicle id="bike1" x="93.63" y="68.00" angle="66.92" type="bike" speed="5.56" pos="47.35" lane="E_0" slope="0.00"/>
         <vehicle id="bike2" x="92.52" y="70.60" angle="66.92" type="bike" speed="5.56" pos="47.35" lane="E_0" slope="0.00"/>
         <vehicle id="car1" x="93.93" y="73.63" angle="66.93" type="car" speed="13.89" pos="49.83" lane="E_1" slope="0.00"/>
     </timestep>
     <timestep time="68.00">
-        <vehicle id="bike0" x="86.00" y="67.95" angle="66.93" type="bike" speed="5.56" pos="40.31" lane="E_1" slope="0.00"/>
+        <vehicle id="bike0" x="85.90" y="68.20" angle="66.82" type="bike" speed="5.56" pos="40.31" lane="E_1" slope="0.00"/>
         <vehicle id="bike1" x="94.91" y="68.55" angle="66.92" type="bike" speed="5.56" pos="48.74" lane="E_0" slope="0.00"/>
         <vehicle id="bike2" x="93.80" y="71.15" angle="66.92" type="bike" speed="5.56" pos="48.74" lane="E_0" slope="0.00"/>
         <vehicle id="car1" x="97.12" y="74.99" angle="66.93" type="car" speed="13.89" pos="53.31" lane="E_1" slope="0.00"/>
     </timestep>
     <timestep time="68.25">
-        <vehicle id="bike0" x="87.28" y="68.50" angle="66.93" type="bike" speed="5.56" pos="41.70" lane="E_1" slope="0.00"/>
+        <vehicle id="bike0" x="87.17" y="68.74" angle="66.91" type="bike" speed="5.56" pos="41.70" lane="E_1" slope="0.00"/>
         <vehicle id="bike1" x="96.18" y="69.09" angle="66.92" type="bike" speed="5.56" pos="50.13" lane="E_0" slope="0.00"/>
         <vehicle id="bike2" x="95.08" y="71.69" angle="66.92" type="bike" speed="5.56" pos="50.13" lane="E_0" slope="0.00"/>
         <vehicle id="car1" x="100.32" y="76.36" angle="66.93" type="car" speed="13.89" pos="56.78" lane="E_1" slope="0.00"/>
     </timestep>
     <timestep time="68.50">
-        <vehicle id="bike0" x="88.56" y="69.04" angle="66.93" type="bike" speed="5.56" pos="43.09" lane="E_1" slope="0.00"/>
+        <vehicle id="bike0" x="88.45" y="69.28" angle="66.92" type="bike" speed="5.56" pos="43.09" lane="E_1" slope="0.00"/>
         <vehicle id="bike1" x="97.46" y="69.64" angle="66.92" type="bike" speed="5.56" pos="51.52" lane="E_0" slope="0.00"/>
         <vehicle id="bike2" x="96.35" y="72.24" angle="66.92" type="bike" speed="5.56" pos="51.52" lane="E_0" slope="0.00"/>
         <vehicle id="car1" x="103.51" y="77.72" angle="66.93" type="car" speed="13.89" pos="60.25" lane="E_1" slope="0.00"/>
     </timestep>
     <timestep time="68.75">
-        <vehicle id="bike0" x="89.83" y="69.59" angle="66.93" type="bike" speed="5.56" pos="44.48" lane="E_1" slope="0.00"/>
+        <vehicle id="bike0" x="89.73" y="69.83" angle="66.93" type="bike" speed="5.56" pos="44.48" lane="E_1" slope="0.00"/>
         <vehicle id="bike1" x="98.74" y="70.18" angle="66.92" type="bike" speed="5.56" pos="52.91" lane="E_0" slope="0.00"/>
         <vehicle id="bike2" x="97.63" y="72.78" angle="66.92" type="bike" speed="5.56" pos="52.91" lane="E_0" slope="0.00"/>
         <vehicle id="car1" x="106.71" y="79.08" angle="66.93" type="car" speed="13.89" pos="63.72" lane="E_1" slope="0.00"/>
     </timestep>
     <timestep time="69.00">
-        <vehicle id="bike0" x="91.11" y="70.13" angle="66.93" type="bike" speed="5.56" pos="45.87" lane="E_1" slope="0.00"/>
+        <vehicle id="bike0" x="91.01" y="70.37" angle="66.93" type="bike" speed="5.56" pos="45.87" lane="E_1" slope="0.00"/>
         <vehicle id="bike1" x="100.02" y="70.73" angle="66.92" type="bike" speed="5.56" pos="54.30" lane="E_0" slope="0.00"/>
         <vehicle id="bike2" x="98.91" y="73.33" angle="66.92" type="bike" speed="5.56" pos="54.30" lane="E_0" slope="0.00"/>
         <vehicle id="car1" x="109.90" y="80.44" angle="66.93" type="car" speed="13.89" pos="67.20" lane="E_1" slope="0.00"/>
     </timestep>
     <timestep time="69.25">
-        <vehicle id="bike0" x="92.36" y="70.73" angle="64.69" type="bike" speed="5.56" pos="47.26" lane="E_1" slope="0.00"/>
+        <vehicle id="bike0" x="92.29" y="70.92" angle="66.93" type="bike" speed="5.56" pos="47.26" lane="E_1" slope="0.00"/>
         <vehicle id="bike1" x="101.29" y="71.27" angle="66.92" type="bike" speed="5.56" pos="55.69" lane="E_0" slope="0.00"/>
         <vehicle id="bike2" x="100.19" y="73.87" angle="66.92" type="bike" speed="5.56" pos="55.69" lane="E_0" slope="0.00"/>
         <vehicle id="car1" x="113.10" y="81.80" angle="66.93" type="car" speed="13.89" pos="70.67" lane="E_1" slope="0.00"/>
     </timestep>
     <timestep time="69.50">
-        <vehicle id="bike0" x="93.59" y="71.39" angle="62.16" type="bike" speed="5.56" pos="48.65" lane="E_1" slope="0.00"/>
+        <vehicle id="bike0" x="93.56" y="71.46" angle="66.93" type="bike" speed="5.56" pos="48.65" lane="E_1" slope="0.00"/>
         <vehicle id="bike1" x="102.57" y="71.82" angle="66.92" type="bike" speed="5.56" pos="57.07" lane="E_0" slope="0.00"/>
         <vehicle id="bike2" x="101.47" y="74.41" angle="66.92" type="bike" speed="5.56" pos="57.07" lane="E_0" slope="0.00"/>
         <vehicle id="car1" x="116.29" y="83.16" angle="66.93" type="car" speed="13.89" pos="74.14" lane="E_1" slope="0.00"/>
     </timestep>
     <timestep time="69.75">
-        <vehicle id="bike0" x="94.85" y="71.99" angle="64.06" type="bike" speed="5.56" pos="50.03" lane="E_1" slope="0.00"/>
+        <vehicle id="bike0" x="94.84" y="72.01" angle="66.93" type="bike" speed="5.56" pos="50.03" lane="E_1" slope="0.00"/>
         <vehicle id="bike1" x="103.85" y="72.36" angle="66.92" type="bike" speed="5.56" pos="58.46" lane="E_0" slope="0.00"/>
         <vehicle id="bike2" x="102.74" y="74.96" angle="66.92" type="bike" speed="5.56" pos="58.46" lane="E_0" slope="0.00"/>
         <vehicle id="car1" x="119.49" y="84.52" angle="66.93" type="car" speed="13.89" pos="77.61" lane="E_1" slope="0.00"/>
     </timestep>
     <timestep time="70.00">
-        <vehicle id="bike0" x="96.12" y="72.55" angle="66.10" type="bike" speed="5.56" pos="51.42" lane="E_1" slope="0.00"/>
+        <vehicle id="bike0" x="96.12" y="72.55" angle="66.93" type="bike" speed="5.56" pos="51.42" lane="E_1" slope="0.00"/>
         <vehicle id="bike1" x="105.13" y="72.90" angle="66.92" type="bike" speed="5.56" pos="59.85" lane="E_0" slope="0.00"/>
         <vehicle id="bike2" x="104.02" y="75.50" angle="66.92" type="bike" speed="5.56" pos="59.85" lane="E_0" slope="0.00"/>
         <vehicle id="car1" x="122.68" y="85.88" angle="66.93" type="car" speed="13.89" pos="81.09" lane="E_1" slope="0.00"/>
     </timestep>
     <timestep time="70.25">
-        <vehicle id="bike0" x="97.40" y="73.10" angle="66.82" type="bike" speed="5.56" pos="52.81" lane="E_1" slope="0.00"/>
+        <vehicle id="bike0" x="97.40" y="73.10" angle="66.93" type="bike" speed="5.56" pos="52.81" lane="E_1" slope="0.00"/>
         <vehicle id="bike1" x="106.41" y="73.45" angle="66.92" type="bike" speed="5.56" pos="61.24" lane="E_0" slope="0.00"/>
         <vehicle id="bike2" x="105.30" y="76.05" angle="66.92" type="bike" speed="5.56" pos="61.24" lane="E_0" slope="0.00"/>
         <vehicle id="car1" x="125.88" y="87.24" angle="66.93" type="car" speed="13.89" pos="84.56" lane="E_1" slope="0.00"/>
     </timestep>
     <timestep time="70.50">
-        <vehicle id="bike0" x="98.67" y="73.64" angle="66.91" type="bike" speed="5.56" pos="54.20" lane="E_1" slope="0.00"/>
+        <vehicle id="bike0" x="98.67" y="73.64" angle="66.93" type="bike" speed="5.56" pos="54.20" lane="E_1" slope="0.00"/>
         <vehicle id="bike1" x="107.68" y="73.99" angle="66.92" type="bike" speed="5.56" pos="62.63" lane="E_0" slope="0.00"/>
         <vehicle id="bike2" x="106.58" y="76.59" angle="66.92" type="bike" speed="5.56" pos="62.63" lane="E_0" slope="0.00"/>
         <vehicle id="car1" x="129.07" y="88.60" angle="66.93" type="car" speed="13.89" pos="88.03" lane="E_1" slope="0.00"/>
     </timestep>
     <timestep time="70.75">
-        <vehicle id="bike0" x="99.95" y="74.18" angle="66.92" type="bike" speed="5.56" pos="55.59" lane="E_1" slope="0.00"/>
+        <vehicle id="bike0" x="99.95" y="74.18" angle="66.93" type="bike" speed="5.56" pos="55.59" lane="E_1" slope="0.00"/>
         <vehicle id="bike1" x="108.96" y="74.54" angle="66.92" type="bike" speed="5.56" pos="64.02" lane="E_0" slope="0.00"/>
         <vehicle id="bike2" x="107.85" y="77.14" angle="66.92" type="bike" speed="5.56" pos="64.02" lane="E_0" slope="0.00"/>
         <vehicle id="car1" x="132.26" y="89.96" angle="66.93" type="car" speed="13.89" pos="91.50" lane="E_1" slope="0.00"/>

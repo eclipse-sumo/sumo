@@ -6,11 +6,11 @@ Warning: Teleporting vehicle 'v.0'; waited too long (yield), lane='E1_1', time=3
 Warning: Vehicle 'v.0' ends teleporting on edge 'E4', time=324.00.
 Warning: Vehicle 'b.4' ends teleporting on edge 'E3', time=324.00.
 Warning: Vehicle 'v.4' ends teleporting on edge 'E4', time=356.00.
-Warning: Teleporting vehicle 'b.1'; waited too long (wrong lane), lane='-E1_0', time=628.00.
-Warning: Vehicle 'b.1' ends teleporting on edge 'E3', time=628.00.
-Warning: Teleporting vehicle 'v.9'; waited too long (wrong lane), lane='E1_0', time=633.00.
-Warning: Vehicle 'v.9' ends teleporting on edge 'E4', time=633.00.
-Warning: Teleporting vehicle 'b.8'; waited too long (yield), lane='-E2_1', time=634.00.
-Warning: Teleporting vehicle 'v.7'; waited too long (yield), lane='E0_1', time=639.00.
-Warning: Vehicle 'b.8' ends teleporting on edge 'E3', time=671.00.
-Warning: Vehicle 'v.7' ends teleporting on edge 'E4', time=676.00.
+Warning: Teleporting vehicle 'v.9'; waited too long (wrong lane), lane='E1_0', time=636.00.
+Warning: Vehicle 'v.9' ends teleporting on edge 'E4', time=636.00.
+Warning: Teleporting vehicle 'v.1'; waited too long (wrong lane), lane='E1_0', time=649.00.
+Warning: Vehicle 'v.1' ends teleporting on edge 'E4', time=649.00.
+Warning: Teleporting vehicle 'v.5'; waited too long (yield), lane='E1_1', time=653.00.
+Warning: Teleporting vehicle 'b.5'; waited too long (yield), lane='-E1_1', time=653.00.
+Warning: Vehicle 'v.5' ends teleporting on edge 'E4', time=653.00.
+Warning: Vehicle 'b.5' ends teleporting on edge 'E3', time=653.00.

@@ -1,0 +1,12 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+   <vType id="ego" sigma="0" lcKeepRight="0"/>
+
+   <variableSpeedSign id="right" lanes="beg_0">
+       <step time="0" speed="13"/>
+   </variableSpeedSign>
+   <!-- relative speed gain on the left lane: 3.7% until time 60, 5.8% afterwards -->
+   <variableSpeedSign id="left" lanes="beg_1">
+       <step time="0" speed="13.5"/>
+       <step time="60" speed="13.8"/>
+   </variableSpeedSign>
+</additional>

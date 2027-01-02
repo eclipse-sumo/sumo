@@ -1,2 +1,6 @@
-Warning: Teleporting vehicle 'v.11'; waited too long (blocked), lane='beg_1', time=404.00.
-Warning: Vehicle 'v.11' teleports beyond arrival edge 'beg', time=404.00.
+Warning: Teleporting vehicle 'v.38'; waited too long (blocked), lane='beg_1', time=484.00.
+Warning: Vehicle 'v.38' teleports beyond arrival edge 'beg', time=484.00.
+Warning: Teleporting vehicle 'v.37'; waited too long (blocked), lane='beg_1', time=490.00.
+Warning: Vehicle 'v.37' teleports beyond arrival edge 'beg', time=490.00.
+Warning: Teleporting vehicle 'v.41'; waited too long (blocked), lane='beg_1', time=492.00.
+Warning: Vehicle 'v.41' teleports beyond arrival edge 'beg', time=492.00.

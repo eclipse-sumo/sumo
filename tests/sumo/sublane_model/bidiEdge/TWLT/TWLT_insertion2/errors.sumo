@@ -1,48 +1,55 @@
 Warning: Teleporting vehicle 'a.15'; waited too long (wrong lane), lane='-E1_0', time=623.00.
 Warning: Vehicle 'a.15' ends teleporting on edge 'E3', time=623.00.
+Warning: Teleporting vehicle 'a.21'; waited too long (yield), lane='-E2_1', time=642.00.
+Warning: Teleporting vehicle 'b.19'; waited too long (yield), lane='E1_1', time=654.00.
+Warning: Vehicle 'b.19' ends teleporting on edge 'E4', time=654.00.
+Warning: Teleporting vehicle 'a.20'; waited too long (yield), lane='-E1_1', time=655.00.
 Warning: Teleporting vehicle 'a.26'; waited too long (jam), lane='-E2_0', time=655.00.
-Warning: Teleporting vehicle 'a.20'; waited too long (yield), lane='-E1_1', time=661.00.
-Warning: Teleporting vehicle 'b.19'; waited too long (yield), lane='E1_1', time=661.00.
-Warning: Vehicle 'a.20' ends teleporting on edge 'E3', time=661.00.
-Warning: Vehicle 'b.19' ends teleporting on edge 'E4', time=661.00.
-Warning: Teleporting vehicle 'b.20'; waited too long (yield), lane='E1_1', time=662.00.
-Warning: Vehicle 'b.20' ends teleporting on edge 'E4', time=663.00.
+Warning: Vehicle 'a.20' ends teleporting on edge 'E3', time=655.00.
+Warning: Vehicle 'a.27'; frontal collision with vehicle 'b.22', lane='-E1_1', gap=-1.22, latGap=-0.70, time=671.00, stage=laneChange.
+Warning: Vehicle 'a.21' ends teleporting on edge 'E3', time=679.00.
 Warning: Vehicle 'a.26' ends teleporting on edge 'E3', time=692.00.
-Warning: Vehicle 'a.22'; frontal collision with vehicle 'b.22', lane='-E1_1', gap=-0.41, latGap=-0.60, time=713.00, stage=laneChange.
-Warning: Vehicle 'a.22'; frontal collision with vehicle 'b.22', lane='-E1_1', gap=-0.41, latGap=-0.60, time=717.00, stage=laneChange.
-Warning: Teleporting vehicle 'a.29'; waited too long (jam), lane='-E2_0', time=961.00.
-Warning: Teleporting vehicle 'a.30'; waited too long (jam), lane='-E2_0', time=962.00.
-Warning: Teleporting vehicle 'a.31'; waited too long (jam), lane='-E2_0', time=963.00.
-Warning: Teleporting vehicle 'a.32'; waited too long (jam), lane='-E2_0', time=964.00.
-Warning: Teleporting vehicle 'a.23'; waited too long (yield), lane='-E2_1', time=969.00.
-Warning: Teleporting vehicle 'b.21'; waited too long (wrong lane), lane='E1_0', time=997.00.
-Warning: Vehicle 'b.21' ends teleporting on edge 'E4', time=997.00.
-Warning: Vehicle 'a.29' ends teleporting on edge 'E3', time=998.00.
-Warning: Vehicle 'a.30' ends teleporting on edge 'E3', time=1000.00.
-Warning: Vehicle 'a.31' ends teleporting on edge 'E3', time=1002.00.
-Warning: Vehicle 'a.32' ends teleporting on edge 'E3', time=1004.00.
-Warning: Teleporting vehicle 'b.22'; waited too long (yield), lane='E1_1', time=1013.00.
-Warning: Teleporting vehicle 'c.83'; waited too long (jam), lane='E0_0', time=1016.00.
-Warning: Teleporting vehicle 'a.17'; waited too long (yield), lane=':J1_2_0', time=1023.00.
-Warning: Teleporting vehicle 'b.23'; waited too long (wrong lane), lane='E1_0', time=1323.00.
-Warning: Teleporting vehicle 'a.25'; waited too long (yield), lane='-E2_1', time=1335.00.
-Warning: Teleporting vehicle 'a.34'; waited too long (yield), lane=':J1_2_0', time=1341.00.
-Warning: Teleporting vehicle 'a.38'; waited too long (wrong lane), lane='-E1_0', time=1347.00.
-Warning: Teleporting vehicle 'a.40'; waited too long (jam), lane='-E2_0', time=1351.00.
-Warning: Teleporting vehicle 'a.41'; waited too long (jam), lane='-E2_0', time=1354.00.
-Warning: Teleporting vehicle 'a.42'; waited too long (jam), lane='-E2_0', time=1356.00.
-Warning: Teleporting vehicle 'a.43'; waited too long (jam), lane='-E2_0', time=1358.00.
-Warning: Vehicle 'a.43' teleports beyond arrival edge 'E3', time=1398.00.
-Warning: Vehicle 'b.27'; frontal collision with vehicle 'a.82', lane='E1_1', gap=-0.84, latGap=-0.70, time=1506.00, stage=laneChange.
-Warning: Teleporting vehicle 'b.24'; waited too long (wrong lane), lane='E1_0', time=1777.00.
-Warning: Teleporting vehicle 'b.25'; waited too long (wrong lane), lane='E1_0', time=1780.00.
-Warning: Teleporting vehicle 'b.29'; waited too long (yield), lane='E1_1', time=1812.00.
-Warning: Teleporting vehicle 'a.82'; waited too long (yield), lane='-E1_1', time=1812.00.
-Warning: Teleporting vehicle 'a.93'; waited too long (wrong lane), lane='-E1_0', time=1827.00.
-Warning: Teleporting vehicle 'b.26'; waited too long (wrong lane), lane='E1_0', time=2129.00.
-Warning: Teleporting vehicle 'b.27'; waited too long (wrong lane), lane='E1_0', time=2434.00.
-Warning: Vehicle 'b.32'; frontal collision with vehicle 'a.89', lane='E1_1', gap=-2.21, latGap=-0.60, time=2438.00, stage=laneChange.
-Warning: Teleporting vehicle 'b.28'; waited too long (wrong lane), lane='E1_0', time=2740.00.
-Warning: 13 total messages of type: Teleporting vehicle '%'; waited too long (jam), lane='%', time=%.
-Warning: 18 total messages of type: Teleporting vehicle '%'; waited too long (yield), lane='%', time=%.
-Warning: 40 total messages of type: Vehicle '%' ends teleporting on edge '%', time=%.
+Warning: Teleporting vehicle 'a.22'; waited too long (yield), lane='-E2_1', time=947.00.
+Warning: Teleporting vehicle 'a.23'; waited too long (yield), lane='-E2_1', time=949.00.
+Warning: Teleporting vehicle 'a.24'; waited too long (yield), lane='-E2_1', time=951.00.
+Warning: Teleporting vehicle 'a.25'; waited too long (yield), lane='-E2_1', time=952.00.
+Warning: Teleporting vehicle 'a.30'; waited too long (yield), lane='-E2_1', time=955.00.
+Warning: Teleporting vehicle 'a.19'; waited too long (wrong lane), lane='-E1_0', time=963.00.
+Warning: Vehicle 'a.19' ends teleporting on edge 'E3', time=963.00.
+Warning: Teleporting vehicle 'b.22'; waited too long (yield), lane=':J2_7_0', time=982.00.
+Warning: Vehicle 'b.22' ends teleporting on edge 'E4', time=982.00.
+Warning: Vehicle 'a.22' ends teleporting on edge 'E3', time=984.00.
+Warning: Vehicle 'a.23' ends teleporting on edge 'E3', time=986.00.
+Warning: Vehicle 'a.24' ends teleporting on edge 'E3', time=988.00.
+Warning: Teleporting vehicle 'a.16'; waited too long (wrong lane), lane='-E1_0', time=1268.00.
+Warning: Teleporting vehicle 'a.32'; waited too long (yield), lane='-E2_1', time=1289.00.
+Warning: Teleporting vehicle 'a.27'; waited too long (wrong lane), lane='-E1_0', time=1630.00.
+Warning: Vehicle 'a.42'; frontal collision with vehicle 'b.32', lane='-E1_1', gap=-0.94, latGap=-0.60, time=1652.00, stage=laneChange.
+Warning: Vehicle 'a.42'; frontal collision with vehicle 'b.33', lane='-E1_1', gap=-0.91, latGap=-0.60, time=1658.00, stage=laneChange.
+Warning: Teleporting vehicle 'a.31'; waited too long (wrong lane), lane='-E1_0', time=1986.00.
+Warning: Teleporting vehicle 'a.47'; waited too long (jam), lane='-E2_0', time=1995.00.
+Warning: Teleporting vehicle 'a.49'; waited too long (jam), lane='-E2_0', time=2007.00.
+Warning: Vehicle 'b.41'; frontal collision with vehicle 'a.50', lane='E1_1', gap=-2.48, latGap=-0.70, time=2022.00, stage=laneChange.
+Warning: Vehicle 'b.41'; frontal collision with vehicle 'a.55', lane='E1_1', gap=-1.33, latGap=-0.60, time=2053.00, stage=laneChange.
+Warning: Teleporting vehicle 'b.37'; waited too long (wrong lane), lane='E1_0', time=2301.00.
+Warning: Teleporting vehicle 'a.64'; waited too long (jam), lane='-E2_0', time=2359.00.
+Warning: Teleporting vehicle 'b.38'; waited too long (wrong lane), lane='E1_0', time=2680.00.
+Warning: Teleporting vehicle 'a.70'; waited too long (jam), lane='-E2_0', time=2695.00.
+Warning: Teleporting vehicle 'a.71'; waited too long (jam), lane='-E2_0', time=2697.00.
+Warning: Teleporting vehicle 'a.72'; waited too long (jam), lane='-E2_0', time=2699.00.
+Warning: Teleporting vehicle 'a.73'; waited too long (jam), lane='-E2_0', time=2702.00.
+Warning: Teleporting vehicle 'a.74'; waited too long (jam), lane='-E2_0', time=2704.00.
+Warning: Teleporting vehicle 'b.39'; waited too long (wrong lane), lane='E1_0', time=2986.00.
+Warning: Teleporting vehicle 'a.68'; waited too long (wrong lane), lane='-E1_0', time=2992.00.
+Warning: Teleporting vehicle 'a.62'; waited too long (jam), lane=':J2_3_1', time=2995.00.
+Warning: Vehicle 'b.44'; frontal collision with vehicle 'a.65', lane='E1_1', gap=-1.51, latGap=-0.70, time=3020.00, stage=laneChange.
+Warning: Vehicle 'b.45'; frontal collision with vehicle 'a.67', lane='E1_1', gap=-0.94, latGap=-0.60, time=3036.00, stage=laneChange.
+Warning: Vehicle 'b.44'; frontal collision with vehicle 'a.78', lane='E1_1', gap=-1.41, latGap=-0.70, time=3048.00, stage=laneChange.
+Warning: Vehicle 'b.44'; frontal collision with vehicle 'a.82', lane='E1_1', gap=-2.41, latGap=-0.70, time=3059.00, stage=laneChange.
+Warning: Vehicle 'b.45'; frontal collision with vehicle 'a.89', lane='E1_1', gap=-2.34, latGap=-0.70, time=3070.00, stage=laneChange.
+Warning: Vehicle 'b.44'; frontal collision with vehicle 'a.91', lane='E1_1', gap=-0.90, latGap=-0.70, time=3099.00, stage=laneChange.
+Warning: Vehicle 'b.44'; frontal collision with vehicle 'a.94', lane='E1_1', gap=-2.36, latGap=-0.70, time=3110.00, stage=laneChange.
+Warning: Teleporting vehicle 'b.40'; waited too long (wrong lane), lane='E1_0', time=3291.00.
+Warning: 12 total messages of type: Teleporting vehicle '%'; waited too long (wrong lane), lane='%', time=%.
+Warning: 30 total messages of type: Teleporting vehicle '%'; waited too long (yield), lane='%', time=%.
+Warning: 52 total messages of type: Vehicle '%' ends teleporting on edge '%', time=%.

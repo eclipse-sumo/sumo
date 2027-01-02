@@ -9,3 +9,5 @@ Warning: Vehicle 'v.723' ends teleporting on edge '2.9', time=346.00.
 Warning: Vehicle 'v.834' ends teleporting on edge '2.9', time=346.00.
 Warning: Teleporting vehicle 'v.1000'; waited too long (jam), lane='2_0', time=348.00.
 Warning: Vehicle 'v.1000' ends teleporting on edge '2.9', time=351.00.
+Warning: Vehicle 'v.4500'; side collision with vehicle 'v.5056', lane='1_1', gap=-3.58, latGap=-0.05, time=391.00, stage=laneChange.
+Warning: Vehicle 'v.4667'; side collision with vehicle 'v.5389', lane='1_1', gap=-0.47, latGap=-0.05, time=398.00, stage=laneChange.

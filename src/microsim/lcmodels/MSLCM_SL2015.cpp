@@ -1656,6 +1656,13 @@ MSLCM_SL2015::_wantsChangeSublane(
             }
         }
     }
+    // a gain which is too small to be perceived does not motivate changing
+    if (maxGainRight > 0 && maxGainRight <= GAIN_PERCEPTION_THRESHOLD) {
+        maxGainRight = 0;
+    }
+    if (maxGainLeft > 0 && maxGainLeft <= GAIN_PERCEPTION_THRESHOLD) {
+        maxGainLeft = 0;
+    }
     // updated change probabilities
     if (maxGainRight != -std::numeric_limits<double>::max()) {
 #ifdef DEBUG_WANTSCHANGE
