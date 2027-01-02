@@ -1078,6 +1078,13 @@ add_test(exampletest ${Python_EXECUTABLE} ${CMAKE_SOURCE_DIR}/docs/examples/runA
 set_tests_properties(exampletest PROPERTIES TIMEOUT 300)
 find_package(Git)
 if (GIT_FOUND)
+    set(DIST_DOC_DIRS docs/userdoc docs/pydoc)
+    if (TARGET javadoc)
+        list(APPEND DIST_DOC_DIRS docs/javadoc)
+    endif ()
+    if (TARGET man)
+        list(APPEND DIST_DOC_DIRS docs/man)
+    endif ()
     add_custom_target(dist
         COMMAND rm -rf sumo-${PACKAGE_VERSION} sumo-${PACKAGE_VERSION}.zip sumo-src-${PACKAGE_VERSION}.tar.gz sumo-src-${PACKAGE_VERSION}.zip sumo-gui-macos-${PACKAGE_VERSION}.zip
         COMMAND ${GIT_EXECUTABLE} archive --prefix sumo-${PACKAGE_VERSION}/ -o sumo-${PACKAGE_VERSION}.zip HEAD
@@ -1092,7 +1099,7 @@ if (GIT_FOUND)
         COMMAND cp ${CMAKE_BINARY_DIR}/src/version.h sumo-${PACKAGE_VERSION}/include
         COMMAND zip -rq sumo-src-${PACKAGE_VERSION}.zip sumo-${PACKAGE_VERSION}
         COMMAND tar -czf sumo-src-${PACKAGE_VERSION}.tar.gz sumo-${PACKAGE_VERSION}
-        COMMAND cp -a docs/userdoc docs/pydoc docs/javadoc docs/man sumo-${PACKAGE_VERSION}/docs
+        COMMAND cp -a ${DIST_DOC_DIRS} sumo-${PACKAGE_VERSION}/docs
         COMMAND rm -r sumo-${PACKAGE_VERSION}/docs/web/docs/images
         COMMAND ln -s ../../userdoc/images sumo-${PACKAGE_VERSION}/docs/web/docs/images
         COMMAND tar -czf sumo_${PACKAGE_VERSION}.orig.tar.gz --exclude "*.jar" sumo-${PACKAGE_VERSION}
