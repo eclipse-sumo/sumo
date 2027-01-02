@@ -332,6 +332,7 @@ NBLoadedSUMOTLDef::patchIfCrossingsAdded() {
     }
     const int numNormalLinks = noLinksAll;
     int oldCrossings = 0;
+    int maxCrossingIndex = -1;
     // collect crossings
     bool customIndex = false;
     std::vector<NBNode::Crossing*> crossings;
@@ -339,10 +340,16 @@ NBLoadedSUMOTLDef::patchIfCrossingsAdded() {
         const std::vector<NBNode::Crossing*>& c = (*i)->getCrossings();
         // set tl indices for crossings
         customIndex |= (*i)->setCrossingTLIndices(getID(), noLinksAll);
-        copy(c.begin(), c.end(), std::back_inserter(crossings));
-        noLinksAll += (int)c.size();
+        for (NBNode::Crossing* crossing : c) {
+            if (!crossing->uncontrolled) {
+                crossings.push_back(crossing);
+                ++noLinksAll;
+                maxCrossingIndex = MAX3(maxCrossingIndex, crossing->tlLinkIndex, crossing->tlLinkIndex2);
+            }
+        }
         oldCrossings += (*i)->numCrossingsFromSumoNet();
     }
+    noLinksAll = MAX2(noLinksAll, maxCrossingIndex + 1);
     if ((int)crossings.size() != oldCrossings) {
         std::vector<NBTrafficLightLogic::PhaseDefinition> phases = myTLLogic->getPhases();
         // do not rebuilt crossing states there are custom indices and the state string is long enough
@@ -354,7 +361,7 @@ NBLoadedSUMOTLDef::patchIfCrossingsAdded() {
             EdgeVector toEdges(numNormalLinks, (NBEdge*)nullptr);
             std::vector<int> fromLanes(size, 0);
             collectEdgeVectors(fromEdges, toEdges, fromLanes);
-            const std::string crossingDefaultState(crossings.size(), 'r');
+            const std::string crossingDefaultState(noLinksAll - numNormalLinks, 'r');
 
             // rebuild the logic (see NBOwnTLDef.cpp::myCompute)
             NBTrafficLightLogic* newLogic = new NBTrafficLightLogic(getID(), getProgramID(), 0, myOffset, myType);
@@ -622,7 +629,7 @@ NBLoadedSUMOTLDef::hasValidIndices() const {
     }
     for (NBNode* n : myControlledNodes) {
         for (NBNode::Crossing* c : n->getCrossings()) {
-            if (c->tlLinkIndex == NBConnection::InvalidTlIndex) {
+            if (!c->uncontrolled && c->tlLinkIndex == NBConnection::InvalidTlIndex) {
                 return false;
             }
         }
@@ -756,6 +763,9 @@ NBLoadedSUMOTLDef::ungroupSignals() {
     }
     for (NBNode* n : myControlledNodes) {
         for (NBNode::Crossing* c : n->getCrossings()) {
+            if (c->uncontrolled) {
+                continue;
+            }
             states.push_back(getStates(c->tlLinkIndex));
             c->customTLIndex = index++;
             if (c->tlLinkIndex2 != NBConnection::InvalidTlIndex) {

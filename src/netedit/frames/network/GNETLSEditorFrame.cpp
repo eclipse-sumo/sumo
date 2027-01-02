@@ -392,6 +392,9 @@ GNETLSEditorFrame::buildInternalLanes(const NBTrafficLightDefinition* tlDef) {
         // iterate over crossings
         for (const auto& nbn : tlDef->getNodes()) {
             for (const auto& crossing : nbn->getCrossings()) {
+                if (crossing->uncontrolled) {
+                    continue;
+                }
                 if (crossing->tlLinkIndex2 > 0 && crossing->tlLinkIndex2 != crossing->tlLinkIndex) {
                     // draw both directions
                     PositionVector forward = crossing->shape;
@@ -1756,7 +1759,7 @@ GNETLSEditorFrame::TLSPrograms::onCmdSaveChanges(FXObject*, FXSelector, void*) {
             // synchronize crossing tl-indices in case they were changed (via onCmdCleanStates)
             for (const auto& gc : junction->getGNECrossings()) {
                 NBNode::Crossing* c = gc->getNBCrossing();
-                if (c) {
+                if (c && !c->uncontrolled) {
                     gc->setAttribute(SUMO_ATTR_TLLINKINDEX, toString(c->tlLinkIndex), undoList);
                     gc->setAttribute(SUMO_ATTR_TLLINKINDEX2, toString(c->tlLinkIndex2), undoList);
                 }
@@ -2462,8 +2465,10 @@ GNETLSEditorFrame::TLSPhases::buildDefaultPhase(const int row) {
     std::set<int> crossingIndices;
     for (const auto& node : myTLSEditorParent->myEditedDef->getNodes()) {
         for (const auto& crossing : node->getCrossings()) {
-            crossingIndices.insert(crossing->tlLinkIndex);
-            crossingIndices.insert(crossing->tlLinkIndex2);
+            if (!crossing->uncontrolled) {
+                crossingIndices.insert(crossing->tlLinkIndex);
+                crossingIndices.insert(crossing->tlLinkIndex2);
+            }
         }
     }
     // smart adapations for new state

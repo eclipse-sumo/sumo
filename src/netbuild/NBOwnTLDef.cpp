@@ -22,6 +22,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
 #include <vector>
 #include <cassert>
 #include <iterator>
@@ -381,7 +382,9 @@ NBOwnTLDef::computeLogicAndConts(int brakingTimeSeconds, bool onlyConts) {
         const std::vector<NBNode::Crossing*>& c = node->getCrossings();
         node->setCrossingTLIndices(getID(), totalNumLinks, onlyConts);
         totalNumLinks = MAX2(totalNumLinks, maxCrossingIndex(node) + 1);
-        copy(c.begin(), c.end(), std::back_inserter(crossings));
+        std::copy_if(c.begin(), c.end(), std::back_inserter(crossings), [](const NBNode::Crossing* crossing) {
+            return !crossing->uncontrolled;
+        });
     }
 
     NBTrafficLightLogic* logic = new NBTrafficLightLogic(getID(), getProgramID(), totalNumLinks, myOffset, myType);

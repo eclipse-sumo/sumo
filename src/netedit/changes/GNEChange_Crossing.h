@@ -43,9 +43,11 @@ public:
      * @param[in] priority boolean with the priority of crossing
      * @param[in] check if in the moment of change connection was selected
      * @param[in] forward Whether to create/delete (true/false)
+     * @param[in] uncontrolled Whether the crossing is excluded from the traffic light program
      */
     GNEChange_Crossing(GNEJunction* junctionParent, const std::vector<NBEdge*>& edges, double width,
-                       bool priority, int customTLIndex, int customTLIndex2, const PositionVector& customShape, bool selected, bool forward);
+                       bool priority, int customTLIndex, int customTLIndex2, const PositionVector& customShape,
+                       bool selected, bool forward, bool uncontrolled = false);
 
     /**@brief Constructor for creating/deleting an crossing based on an existing object
      */
@@ -81,6 +83,9 @@ private:
 
     /// @brief priority of GNECrossing
     bool myPriority;
+
+    /// @brief whether the crossing is excluded from the traffic light program
+    bool myUncontrolled;
 
     /// @brief custom index of GNECrossing
     int myCustomTLIndex;

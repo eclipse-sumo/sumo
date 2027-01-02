@@ -28,6 +28,12 @@ customTLIndex2
 # 4 arm junction with 1 crossing
 1_crossing
 
+# 4 arm junction with a signal-controlled and an uncontrolled crossing
+mixed_signal_control
+
+# Re-enable control without sharing the other crossing's assigned link index
+mixed_signal_control_reenable
+
 # 4 arm junction with 1 crossing (with custom shape)
 1_customshape
 
