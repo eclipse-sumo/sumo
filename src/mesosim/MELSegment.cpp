@@ -47,7 +47,7 @@
 #include "MELoop.h"
 #include "MELSegment.h"
 
-#define DEFAULT_VEH_LENGTH_WITH_GAP (SUMOVTypeParameter::getDefault().length + SUMOVTypeParameter::getDefault().minGap)
+#define DEFAULT_VEH_LENGTH_WITH_GAP (SUMOVTypeParameter::getDefaultLengthWithGap())
 
 //#define DEBUG_OPENED
 //#define DEBUG_JAMTHRESHOLD
