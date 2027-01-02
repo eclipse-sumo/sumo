@@ -348,6 +348,9 @@ def check_and_compare(stem, xml_path, other_path, label, skip_cols):
         return False, False
 
     ok, notes = compare(df_xml, df_other, skip_cols=skip_cols)
+    if ok and label == "parquet" and stem == "emissions" and df_other["timestep_time"].dtype != "float64":
+        ok = False
+        notes.append("emissions timestep_time must be float64")
     for note in notes:
         print(f"  note: {note}")
     if ok:
