@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-04T08:00:56.955154+00:00 by Eclipse SUMO netconvert v1.28.0
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <opendrive-files value="opendrive.xodr"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+        <plain-output-prefix value="plain"/>
+    </output>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <formats>
+        <opendrive.curve-resolution value="10"/>
+        <opendrive.position-ids value="true"/>
+    </formats>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<edges version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="-1.0.00" from="1.begin" to="1.23.75" priority="1" type="driving" numLanes="1" shape="0.00,0.00 9.98,0.50 19.87,1.99 23.50,2.92" length="23.75" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone">
+        <lane index="0" speed="20.00" type="driving"/>
+    </edge>
+    <edge id="-1.23.75" from="1.23.75" to="1.80.00" priority="1" type="driving" numLanes="1" shape="23.50,2.92 29.55,4.47 38.94,7.89 47.94,12.24 56.46,17.47 64.42,23.52 71.74,30.33" length="56.25" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone">
+        <lane index="0" speed="10.00" type="driving"/>
+    </edge>
+    <edge id="-1.80.00" from="1.80.00" to="1.end" priority="1" type="driving" numLanes="1" speed="13.89" shape="71.74,30.33 78.33,37.84 84.15,45.97 89.12,54.64 93.20,63.76" length="40.00" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone"/>
+    <edge id="-2.0.00" from="2.begin" to="2.end" priority="1" type="driving" numLanes="1" speed="13.89" length="100.00" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone"/>
+    <edge id="1.0.00" from="1.23.75" to="1.begin" priority="1" type="driving" numLanes="1" speed="13.89" shape="23.50,2.92 19.87,1.99 9.98,0.50 0.00,0.00" length="23.75" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone"/>
+    <edge id="1.23.75" from="1.80.00" to="1.23.75" priority="1" type="driving" numLanes="1" speed="13.89" shape="71.74,30.33 64.42,23.52 56.46,17.47 47.94,12.24 38.94,7.89 29.55,4.47 23.50,2.92" length="56.25" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone"/>
+    <edge id="1.80.00" from="1.end" to="1.80.00" priority="1" type="driving" numLanes="1" speed="13.89" shape="93.20,63.76 89.12,54.64 84.15,45.97 78.33,37.84 71.74,30.33" length="40.00" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone"/>
+</edges>

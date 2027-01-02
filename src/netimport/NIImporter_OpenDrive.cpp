@@ -466,8 +466,7 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
         NBNode* sTo = e->to;
         int priorityR = e->getPriority(OPENDRIVE_TAG_RIGHT);
         int priorityL = e->getPriority(OPENDRIVE_TAG_LEFT);
-        double sB = 0;
-        double sE = e->length;
+        double sectionStart = 0;
         // 0-length geometries are possible if only the inner points are represented
         PositionVector geomWithOffset = e->geom;
         if (e->laneOffsets.size() > 0) {
@@ -505,20 +504,20 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
         // build along lane sections
         int sectionIndex = 0;
         for (std::vector<OpenDriveLaneSection>::iterator j = e->laneSections.begin(); j != e->laneSections.end(); ++j) {
+            const bool lastSection = j + 1 == e->laneSections.end();
+            const double sectionEnd = lastSection ? e->length : (j + 1)->s;
+            const double sectionLength = sectionEnd - sectionStart;
             // add internal node if needed
-            if (j == e->laneSections.end() - 1) {
+            if (lastSection) {
                 sTo = e->to;
-                sE = e->length / cF;
             } else {
-                double nextS = (j + 1)->s;
-                const std::string nodeID = e->id + (positionIDs ? "." + toString(nextS) : "#" + toString(sectionIndex + 1));
-                sTo = new NBNode(nodeID, geomWithOffset.positionAtOffset(nextS));
+                const std::string nodeID = e->id + (positionIDs ? "." + toString(sectionEnd) : "#" + toString(sectionIndex + 1));
+                sTo = new NBNode(nodeID, geomWithOffset.positionAtOffset(sectionEnd));
                 if (!nb.getNodeCont().insert(sTo)) {
                     throw ProcessError(TLF("Could not add node '%'.", sTo->getID()));
                 }
-                sE = nextS / cF;
             }
-            const PositionVector geom = geomWithOffset.getSubpart2D(sB, sE).simplified2(false);
+            const PositionVector geom = geomWithOffset.getSubpart2D(sectionStart / cF, sectionEnd / cF).simplified2(false);
             std::string id = e->id;
             if (positionIDs) {
                 if (sFrom != e->from || sTo != e->to) {
@@ -531,7 +530,7 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
             }
 #ifdef DEBUG_VARIABLE_WIDTHS
             if (DEBUG_COND(e)) {
-                std::cout << " id=" << id << " sB=" << sB << " sE=" << sE << " geom=" << geom << "\n";
+                std::cout << " id=" << id << " sB=" << sectionStart / cF << " sE=" << sectionEnd / cF << " geom=" << geom << "\n";
             }
 #endif
 
@@ -556,6 +555,7 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                 PositionVector laneGeom = rightGeom;
                 currRight = new NBEdge("-" + id, sFrom, sTo, (*j).rightType, defaultSpeed, NBEdge::UNSPECIFIED_FRICTION, (*j).rightLaneNumber, priorityR,
                                        NBEdge::UNSPECIFIED_WIDTH, NBEdge::UNSPECIFIED_OFFSET, rightGeom, LaneSpreadFunction::RIGHT, e->streetName, "", true);
+                currRight->setLoadedLength(sectionLength);
                 lanesBuilt = true;
                 std::vector<OpenDriveLane>& lanes = (*j).lanesByDir[OPENDRIVE_TAG_RIGHT];
                 std::sort(lanes.begin(), lanes.end(), LaneSorter());
@@ -614,6 +614,7 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
 #endif
                 currLeft = new NBEdge(id, sTo, sFrom, (*j).leftType, defaultSpeed, NBEdge::UNSPECIFIED_FRICTION, (*j).leftLaneNumber, priorityL,
                                       NBEdge::UNSPECIFIED_WIDTH, NBEdge::UNSPECIFIED_OFFSET, leftGeom.reverse(), LaneSpreadFunction::RIGHT, e->streetName, "", true);
+                currLeft->setLoadedLength(sectionLength);
                 lanesBuilt = true;
                 std::vector<OpenDriveLane>& lanes = (*j).lanesByDir[OPENDRIVE_TAG_LEFT];
                 std::sort(lanes.begin(), lanes.end(), LaneSorter());
@@ -659,7 +660,7 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
             (*j).sumoID = id;
 
 
-            sB = sE;
+            sectionStart = sectionEnd;
             sFrom = sTo;
         }
         if (oc.isSet("polygon-output")) {

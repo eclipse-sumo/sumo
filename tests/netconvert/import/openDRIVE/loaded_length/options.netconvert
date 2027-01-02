@@ -1,0 +1,1 @@
+--opendrive opendrive.xodr --opendrive.position-ids --opendrive.curve-resolution 10 --no-turnarounds --output net.net.xml --plain-output-prefix plain
