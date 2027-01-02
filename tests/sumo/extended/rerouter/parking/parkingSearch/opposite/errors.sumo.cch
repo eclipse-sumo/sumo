@@ -1,0 +1,2 @@
+Warning: Teleporting vehicle 'ego.28'; collision with vehicle 'ego.27', lane='A3B3_0', gap=-0.35, time=144.00, stage=move.
+Warning: Vehicle 'ego.28' ends teleporting on edge 'B3B2', time=144.00.

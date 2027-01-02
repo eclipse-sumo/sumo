@@ -1,0 +1,15 @@
+<routes>
+    <vType id="slow" sigma="0" speedDev="0" maxSpeed="2"/>
+    <vType id="slower" sigma="0" speedDev="0" maxSpeed="5"/>
+    <vType id="car" sigma="0" speedDev="0" maxSpeed="14"/>
+    <route id="straight" edges="VODUGES_beg VODUGES_end end2"/>
+    <route id="far" edges="end2"/>
+
+    <!-- stands behind the next junction and must not prevent returning to the own lane -->
+    <vehicle id="parked" type="car" route="far" depart="0" departPos="5">
+        <stop lane="end2_0" endPos="10" duration="100"/>
+    </vehicle>
+    <vehicle id="slow" type="slow" route="straight" depart="0" departPos="15" departSpeed="max"/>
+    <vehicle id="leader" type="slower" route="straight" depart="0" departPos="45" departSpeed="max"/>
+    <vehicle id="overtaking" type="car" route="straight" depart="4" departPos="0" departSpeed="max"/>
+</routes>

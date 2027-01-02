@@ -1,0 +1,16 @@
+<routes>
+    <vType id="car" sigma="0" speedDev="0"/>
+    <!-- turns around at junction B1 onto the lane which ego uses for overtaking -->
+    <vehicle id="turning" type="car" depart="0" departPos="77" departSpeed="4.6" speedFactor="0.44" insertionChecks="none">
+        <route edges="B0B1 B1B0"/>
+    </vehicle>
+    <vehicle id="fast" type="car" depart="0" departPos="65" departSpeed="4.6" speedFactor="1.47" insertionChecks="none">
+        <route edges="B0B1"/>
+    </vehicle>
+    <vehicle id="ego" type="car" depart="0" departPos="53" departSpeed="4.6" speedFactor="1.24" insertionChecks="none">
+        <route edges="B0B1 B1B2 B2B3"/>
+    </vehicle>
+    <vehicle id="follower" type="car" depart="0" departPos="29" departSpeed="4.6" speedFactor="1.11" insertionChecks="none">
+        <route edges="B0B1"/>
+    </vehicle>
+</routes>

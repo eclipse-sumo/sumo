@@ -1,0 +1,17 @@
+<routes>
+    <vType id="car" sigma="0" speedDev="0" maxSpeed="14"/>
+    <vType id="fast" sigma="0" speedDev="0" maxSpeed="25"/>
+    <!-- leaves the road at junction C -->
+    <route id="turn_at_junction" edges="WC CS"/>
+    <!-- edge EN also leads to the overtaking lane by the minor edge a_minor, but this vehicle takes the major edge -->
+    <route id="major" edges="EN major CW"/>
+
+    <vehicle id="stopped0" type="car" route="turn_at_junction" depart="0" departPos="200">
+        <stop lane="WC_0" endPos="210" duration="100"/>
+    </vehicle>
+    <vehicle id="stopped1" type="car" route="turn_at_junction" depart="0" departPos="216">
+        <stop lane="WC_0" endPos="226" duration="100"/>
+    </vehicle>
+    <vehicle id="overtaking" type="car" route="turn_at_junction" depart="1" departPos="60" departSpeed="max"/>
+    <vehicle id="oncoming" type="fast" route="major" depart="2" departPos="0" departSpeed="max"/>
+</routes>

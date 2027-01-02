@@ -23,3 +23,30 @@ ticket10314
 
 # stuck without bluelight
 ticket16501
+
+# yield to a vehicle that turns onto the opposite lane where the overtaking vehicle leaves the road
+ticket12114_turning
+
+# return to the own lane if a vehicle turns onto the opposite lane during the maneuver
+ticket12114_turning_on_opposite
+
+# yield to an oncoming vehicle whose edge also leads to the opposite lane by a minor edge
+ticket12114_turning_merge
+
+# return to the own lane although a vehicle stands behind the next junction
+ticket12114_return
+
+# do not overtake a vehicle which turns around onto the opposite lane
+ticket12114_turnaround
+
+# overtake although a vehicle behind ego will turn around at the next junction
+ticket12114_turnaround_behind
+
+# overtake although the leader will return on the opposite lane after passing the next junction
+ticket12114_turnaround_later
+
+# overtake although a stopped vehicle in front of the leader will turn around at the next junction
+ticket12114_turnaround_stopped
+
+# do not change to the opposite side next to a vehicle that overlaps across the junction
+ticket12114_follower

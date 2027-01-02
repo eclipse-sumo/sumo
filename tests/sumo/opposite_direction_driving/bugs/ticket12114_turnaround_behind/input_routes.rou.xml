@@ -1,0 +1,14 @@
+<routes>
+    <vType id="car" sigma="0" speedDev="0"/>
+    <vType id="slow" sigma="0" speedDev="0" maxSpeed="5"/>
+    <!-- turns around ahead of ego but drives behind ego and must not prevent overtaking -->
+    <vehicle id="turning" type="car" depart="0" departPos="35">
+        <route edges="B0B1 B1B2 B2B1"/>
+    </vehicle>
+    <vehicle id="leader" type="slow" depart="0" departPos="20">
+        <route edges="B1B2 B2B3 B3A3"/>
+    </vehicle>
+    <vehicle id="ego" type="car" depart="0" departPos="6">
+        <route edges="B1B2 B2B3 B3A3"/>
+    </vehicle>
+</routes>

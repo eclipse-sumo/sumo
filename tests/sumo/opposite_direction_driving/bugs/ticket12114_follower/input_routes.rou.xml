@@ -1,0 +1,12 @@
+<routes>
+    <vType id="car" sigma="0" speedDev="0" maxSpeed="14"/>
+    <vType id="slower" sigma="0" speedDev="0" maxSpeed="10"/>
+    <route id="straight" edges="VODUGES_beg VODUGES_end end2"/>
+    <route id="behind_junction" edges="VODUGES_end end2"/>
+
+    <vehicle id="parked" type="car" route="behind_junction" depart="0" departPos="6">
+        <stop lane="VODUGES_end_0" endPos="12" duration="100"/>
+    </vehicle>
+    <vehicle id="first" type="car" route="straight" depart="2" departPos="0" departSpeed="max"/>
+    <vehicle id="second" type="slower" route="straight" depart="4" departPos="40" departSpeed="max"/>
+</routes>

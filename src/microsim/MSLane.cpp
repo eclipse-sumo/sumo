@@ -3975,9 +3975,17 @@ MSLane::getFollowersOnConsecutive(const MSVehicle* ego, double backOffset,
         }
         std::vector<MSLane::IncomingLaneInfo> newFound;
         std::vector<MSLane::IncomingLaneInfo> toExamine = myIncomingLanes;
+        // for each lane in toExamine the edge that its vehicles must enter next to be oncoming.
+        // This is only set in front of a minor or turnaround link. The search does not extend beyond
+        // the road leading to that link because the effort would grow with every junction
+        std::vector<const MSEdge*> newTurnEdges;
+        std::vector<const MSEdge*> turnEdges(toExamine.size(), nullptr);
         while (toExamine.size() != 0) {
             for (std::vector<MSLane::IncomingLaneInfo>::iterator it = toExamine.begin(); it != toExamine.end(); ++it) {
                 MSLane* next = (*it).lane;
+                const MSEdge* const turnEdge = turnEdges[it - toExamine.begin()];
+                // vehicles behind ego cannot meet it head-on after turning. The search ends on the edge of ego
+                const bool turnOnEgoEdge = turnEdge != nullptr && &next->getEdge() == ego->getEdge();
                 searchDist = maxSearchDist
                              ? MAX2(searchDist, next->getMaximumBrakeDist() - backOffset)
                              : MIN2(searchDist, next->getMaximumBrakeDist() - backOffset);
@@ -4023,8 +4031,25 @@ MSLane::getFollowersOnConsecutive(const MSVehicle* ego, double backOffset,
                 }
 #endif
 
+                const MSVehicle* turning = nullptr;
+                if (turnEdge != nullptr) {
+                    // the foremost vehicle that will turn towards the searched lane.
+                    // A stopped vehicle is not yet on the searched lane and is assumed to remain stopped
+                    const double egoForwardPos = (ego->getLane()->isInternal()
+                                                  ? std::numeric_limits<double>::max()
+                                                  : (ego->getLaneChangeModel().isOpposite()
+                                                     ? ego->getLane()->getOppositePos(ego->getPositionOnLane())
+                                                     : ego->getPositionOnLane()));
+                    for (AnyVehicleIterator veh = next->anyVehiclesUpstreamBegin(); veh != next->anyVehiclesUpstreamEnd() && turning == nullptr; ++veh) {
+                        if (*veh != ego && (*veh)->isFrontOnLane(next) && !(*veh)->isStopped()
+                                && (!turnOnEgoEdge || (*veh)->getPositionOnLane() > egoForwardPos)
+                                && (*veh)->succEdge(1) == turnEdge) {
+                            turning = *veh;
+                        }
+                    }
+                }
                 // without vehicles on next, first and firstFront are empty and add no follower
-                if (*next->anyVehiclesUpstreamBegin() != nullptr) {
+                if (turnEdge != nullptr ? turning != nullptr : *next->anyVehiclesUpstreamBegin() != nullptr) {
                     MSLeaderInfo first = next->getFirstVehicleInformation(nullptr, 0, false, std::numeric_limits<double>::max(), false);
                     MSLeaderInfo firstFront = next->getFirstVehicleInformation(nullptr, 0, true);
 #ifdef DEBUG_CONTEXT
@@ -4033,7 +4058,7 @@ MSLane::getFollowersOnConsecutive(const MSVehicle* ego, double backOffset,
                     }
 #endif
                     for (int i = 0; i < first.numSublanes(); ++i) {
-                        const MSVehicle* v = first[i] == ego ? firstFront[i] : first[i];
+                        const MSVehicle* v = turnEdge != nullptr ? turning : (first[i] == ego ? firstFront[i] : first[i]);
                         double agap = 0;
 
                         if (v != nullptr && v != ego) {
@@ -4096,13 +4121,35 @@ MSLane::getFollowersOnConsecutive(const MSVehicle* ego, double backOffset,
                         }
                     }
                 }
-                if ((*it).length < searchDist) {
+                if ((*it).length < searchDist && !turnOnEgoEdge && (turnEdge == nullptr || next->isInternal())) {
                     const std::vector<MSLane::IncomingLaneInfo>& followers = next->getIncomingLanes();
                     for (std::vector<MSLane::IncomingLaneInfo>::const_iterator j = followers.begin(); j != followers.end(); ++j) {
-                        if (std::find(visited.begin(), visited.end(), (*j).lane) == visited.end() && (((*j).viaLink->havePriority() && !(*j).viaLink->isTurnaround())
-                                || mLinkMode == MinorLinkMode::FOLLOW_ALWAYS
-                                || (mLinkMode == MinorLinkMode::FOLLOW_ONCOMING && (*j).viaLink->getDirection() == LinkDirection::STRAIGHT))) {
-                            visited.push_back((*j).lane);
+                        const bool followAll = (((*j).viaLink->havePriority() && !(*j).viaLink->isTurnaround())
+                                                || mLinkMode == MinorLinkMode::FOLLOW_ALWAYS
+                                                || (mLinkMode == MinorLinkMode::FOLLOW_ONCOMING && (*j).viaLink->getDirection() == LinkDirection::STRAIGHT));
+                        bool followTurning = !followAll && mLinkMode == MinorLinkMode::FOLLOW_ONCOMING;
+                        if (followTurning && !(*j).viaLink->isTurnaround()) {
+                            // vehicles from a minor road must yield if ego passes their junction straight on the other side.
+                            // Otherwise they do not see ego and must be treated as oncoming
+                            const MSEdge* const forward = (*j).viaLink->getLane()->getEdge().getOppositeEdge();
+                            const std::vector<MSLane*>& conts = ego->getBestLanesContinuation();
+                            followTurning = std::adjacent_find(conts.begin(), conts.end(), [forward](const MSLane * a, const MSLane * b) {
+                                if (a == nullptr || &a->getEdge() != forward) {
+                                    return false;
+                                }
+                                const MSLink* const link = a->getLinkTo(b);
+                                return link != nullptr && link->getDirection() == LinkDirection::STRAIGHT;
+                            }) == conts.end();
+                        }
+                        // a lane that is examined for turning vehicles only is not marked as visited.
+                        // Another path may still require all of its vehicles
+                        const bool onlyTurning = turnEdge != nullptr || followTurning;
+                        if ((followAll || followTurning)
+                                && std::find(visited.begin(), visited.end(), (*j).lane) == visited.end()) {
+                            if (!onlyTurning) {
+                                visited.push_back((*j).lane);
+                            }
+                            newTurnEdges.push_back(turnEdge != nullptr || !followTurning ? turnEdge : &(*j).viaLink->getLane()->getEdge());
                             MSLane::IncomingLaneInfo ili;
                             ili.lane = (*j).lane;
                             ili.length = (*j).length + (*it).length;
@@ -4114,6 +4161,8 @@ MSLane::getFollowersOnConsecutive(const MSVehicle* ego, double backOffset,
             }
             toExamine.clear();
             swap(newFound, toExamine);
+            turnEdges.clear();
+            swap(newTurnEdges, turnEdges);
         }
         //return result;
 
@@ -4576,6 +4625,9 @@ MSLane::getOppositeFollower(const MSVehicle* ego) const {
         std::pair<MSVehicle*, double> result = getLeader(ego, vehPos, std::vector<MSLane*>());
         double dist = getMaximumBrakeDist() + getOppositePos(ego->getPositionOnLane() - getLength());
         MSLane* next = const_cast<MSLane*>(this);
+        // a vehicle on the following lanes that drives against the flow may have
+        // passed the back of ego while still overlapping it
+        double overlap = 0;
         while (result.first == nullptr && dist > 0) {
             // cannot call getLeadersOnConsecutive because succLinkSec doesn't
             // uses the vehicle's route and doesn't work on the opposite side
@@ -4585,9 +4637,12 @@ MSLane::getOppositeFollower(const MSVehicle* ego) const {
                 break;
             }
             dist -= next->getLength();
-            result = next->getLeader(ego, vehPos, std::vector<MSLane*>());
+            overlap = ego->getVehicleType().getLength();
+            result = next->getLeader(ego, vehPos - overlap, std::vector<MSLane*>());
         }
         if (result.first != nullptr) {
+            // the gap is measured from the back of ego
+            result.second -= overlap;
             if (result.first->getLaneChangeModel().isOpposite()) {
                 result.second -= result.first->getVehicleType().getLength();
             } else {

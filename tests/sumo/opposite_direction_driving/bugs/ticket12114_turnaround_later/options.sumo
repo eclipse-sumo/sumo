@@ -1,0 +1,1 @@
+--no-step-log --no-duration-log --net-file=net3.net.xml --routes=input_routes.rou.xml --lanechange-output lanechanges.xml --lateral-resolution 0.8 --end 15
