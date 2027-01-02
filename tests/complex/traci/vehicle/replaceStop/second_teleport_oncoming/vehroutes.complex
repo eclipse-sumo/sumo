@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-10-18 09:31:26 by Eclipse SUMO sumo Version v1_21_0+0426-2a6d434165c
+<!-- generated on 2026-12-07T02:25:06.022614+00:00 by Eclipse SUMO sumo v1_29_0+0074-6ecfa7b9691c
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -15,6 +15,8 @@
 
     <processing>
         <time-to-teleport.disconnected value="1"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
     </processing>
 
     <routing>
@@ -26,7 +28,7 @@
     </report>
 
     <traci_server>
-        <remote-port value="45085"/>
+        <remote-port value="36039"/>
     </traci_server>
 
 </sumoConfiguration>
@@ -37,10 +39,10 @@
         <route edges="D2C2 C2C3"/>
     </vehicle>
 
-    <vehicle id="ego" type="train" depart="0.00" arrival="319.00">
+    <vehicle id="ego" type="train" depart="0.00" arrival="335.00">
         <routeDistribution>
             <route replacedOnEdge="A0A1" reason="traci:replaceStop" replacedAtTime="5.00" probability="0" edges="A0A1 A1B1 B1C1 C1D1 D1D2 D2D3"/>
-            <route edges="A0A1 A1B1 B2C2 C2D2 D2D1 D1C1 C1D1 D1D2 D2D3"/>
+            <route edges="A0A1 A1B1 B2C2 C2D2 D2D1 D1D0 D0C0 C0C1 C1D1 D1D2 D2D3"/>
         </routeDistribution>
         <stop busStop="busStop_A1B1" duration="60.00"/>
         <stop edge="A1B1" speed="1000.00" jump="0.00"/>

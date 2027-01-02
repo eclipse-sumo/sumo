@@ -122,8 +122,7 @@ The resulting distance is returned.
 | :-------------------: | :--------------------: | :-----------------: | :--------: | :-----------------: | :--------------: | :-----------------: | :----------: | :-----------------: | :----------------: | :------------------: | :----------------------: |
 | value type *compound* | item number (always 5) | value type *string* | start edge | value type *string* | destination edge | value type *string* | vehicle type | value type *double* | departure time (s) | value type *integer* | routing mode (see below) |
 
-!!! caution
-    Routing mode shall be used to specify which data source to use for estimation of edge travel times. This is not yet implemented and the same data sources as for command [vehicle.rerouteTraveltime is used](../Simulation/Routing.md#travel-time_values_for_routing).
+The routing mode selects the [source of edge travel times](../Simulation/Routing.md#travel-time_values_for_routing). Route queries for rail vehicles on bidirectional networks account for the track length required to [reverse direction](../Simulation/Railways.md#reversing_direction).
 
 The following response is returned:
 

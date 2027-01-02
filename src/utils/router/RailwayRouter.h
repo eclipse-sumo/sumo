@@ -23,10 +23,9 @@
 #include <string>
 #include <vector>
 #include <algorithm>
+#include <functional>
+#include <mutex>
 #include <assert.h>
-#ifdef HAVE_FOX
-#include <utils/foxtools/fxheader.h>
-#endif
 #include <utils/common/MsgHandler.h>
 #include <utils/common/SUMOTime.h>
 #include <utils/common/ToString.h>
@@ -70,23 +69,23 @@ private:
 
 
     typedef RailEdge<E, V> _RailEdge;
-    typedef SUMOAbstractRouter<_RailEdge, V> _InternalRouter;
-    typedef DijkstraRouter<_RailEdge, V> _InternalDijkstra;
+    using Operation = typename SUMOAbstractRouter<E, V>::Operation;
+    using RailOperation = std::function<double(const _RailEdge*, const V*, double)>;
+    using _InternalDijkstra = DijkstraRouter<_RailEdge, V, RailOperation>;
     typedef std::map<const E*, RouterProhibition> Prohibitions;
 
 public:
 
     /// Constructor
-    RailwayRouter(const std::vector<E*>& edges, bool unbuildIsWarning, typename SUMOAbstractRouter<E, V>::Operation effortOperation,
-                  typename SUMOAbstractRouter<E, V>::Operation ttOperation = nullptr, bool silent = false,
+    RailwayRouter(const std::vector<E*>& edges, bool unbuildIsWarning, Operation effortOperation,
+                  Operation ttOperation = nullptr, bool silent = false,
                   bool havePermissions = false, const bool haveRestrictions = false, double maxTrainLength = 5000,
                   double reversalPenalty = 60) :
         SUMOAbstractRouter<E, V>("RailwayRouter", unbuildIsWarning, effortOperation, ttOperation, havePermissions, haveRestrictions),
         myInternalRouter(nullptr), myOriginal(nullptr), mySilent(silent),
         myMaxTrainLength(maxTrainLength),
-        myLastFrom(nullptr) {
-        myReversalPenalty = reversalPenalty;
-        myStaticOperation = effortOperation;
+        myLastFrom(nullptr),
+        myReversalPenalty(reversalPenalty) {
         for (const E* const edge : edges) {
             myInitialEdges.push_back(edge->getRailwayRoutingEdge());
         }
@@ -97,8 +96,13 @@ public:
         delete myInternalRouter;
     }
 
-    SUMOAbstractRouter<E, V>* clone() {
-        return new RailwayRouter<E, V>(this);
+    RailwayRouter* clone() override {
+        return cloneWithEffort(this->myOperation);
+    }
+
+    /// @brief Shares the railway graph and uses a separate effort source.
+    RailwayRouter* cloneWithEffort(Operation effortOperation) {
+        return new RailwayRouter(this, effortOperation);
     }
 
     /** @brief Builds the route between the given edges using the minimum effort at the given time
@@ -114,7 +118,7 @@ public:
 
     void prohibit(const Prohibitions& toProhibit) {
         ensureInternalRouter();
-        typename _InternalRouter::Prohibitions _toProhibit;
+        typename _InternalDijkstra::Prohibitions _toProhibit;
         for (auto item : toProhibit) {
             _toProhibit[item.first->getRailwayRoutingEdge()] = item.second;
         }
@@ -160,18 +164,24 @@ public:
     }
 
 private:
-    RailwayRouter(RailwayRouter* other) :
+    RailwayRouter(RailwayRouter* other, Operation effortOperation) :
         SUMOAbstractRouter<E, V>(other),
         myInternalRouter(nullptr),
-        myOriginal(other),
+        myOriginal(other->myOriginal == nullptr ? other : other->myOriginal),
         mySilent(other->mySilent),
-        myMaxTrainLength(other->myMaxTrainLength)
-    {}
+        myMaxTrainLength(other->myMaxTrainLength),
+        myLastFrom(nullptr),
+        myReversalPenalty(other->myReversalPenalty) {
+        this->myOperation = effortOperation;
+    }
 
     void ensureInternalRouter() {
         if (myInternalRouter == nullptr) {
-            myInternalRouter = new _InternalDijkstra(getRailEdges(), this->myErrorMsgHandler == MsgHandler::getWarningInstance(), &getTravelTimeStatic,
-                    nullptr, mySilent, nullptr, this->myHavePermissions, this->myHaveRestrictions);
+            const auto computeEffort = [this](const _RailEdge* edge, const V* vehicle, double time) {
+                return getRailEffort(edge, vehicle, time);
+            };
+            myInternalRouter = new _InternalDijkstra(getRailEdges(), this->myErrorMsgHandler == MsgHandler::getWarningInstance(),
+                    computeEffort, nullptr, mySilent, nullptr, this->myHavePermissions, this->myHaveRestrictions);
         }
     }
 
@@ -277,9 +287,7 @@ private:
         if (myOriginal != nullptr) {
             return myOriginal->getRailEdges();
         }
-#ifdef HAVE_FOX
-        FXMutexLock locker(myLock);
-#endif
+        const std::lock_guard<std::mutex> lock(myLock);
         if (myRailEdges.empty()) {
             myRailEdges = myInitialEdges;
             int numericalID = myInitialEdges.back()->getNumericalID() + 1;
@@ -290,9 +298,9 @@ private:
         return myRailEdges;
     }
 
-    static inline double getTravelTimeStatic(const RailEdge<E, V>* const edge, const V* const veh, double time) {
+    double getRailEffort(const _RailEdge* edge, const V* veh, double time) const {
         if (edge->getOriginal() != nullptr) {
-            return (*myStaticOperation)(edge->getOriginal(), veh, time);
+            return this->myOperation(edge->getOriginal(), veh, time);
         } else {
             // turnaround edge
             if (edge->isVirtual()) {
@@ -304,7 +312,7 @@ private:
                 double result = 0;
                 repl.pop_back(); // last edge must not be used fully
                 for (const E* e : repl) {
-                    result += (*myStaticOperation)(e, veh, time + result);
+                    result += this->myOperation(e, veh, time + result);
                     seenDist += e->getLength();
                 }
                 const double lengthOnLastEdge = MAX2(0.0, veh->getLength() - seenDist);
@@ -344,7 +352,7 @@ private:
     }
 
 private:
-    _InternalRouter* myInternalRouter;
+    _InternalDijkstra* myInternalRouter;
     RailwayRouter<E, V>* const myOriginal;
     /// @brief a RailEdge for every existing edge, filled on construction (but not in clones)
     std::vector<_RailEdge*> myInitialEdges;
@@ -359,26 +367,14 @@ private:
     /// @brief track previous edge for correct bulk routing
     const E* myLastFrom;
 
-#ifdef HAVE_FOX
-    /// The mutex used to avoid concurrent updates of myRailEdges
-    mutable FXMutex myLock;
-#endif
+    /// @brief Protects the graph during lazy initialization.
+    std::mutex myLock;
 
-    /// @brief The object's operation to perform. (hack)
-    static typename SUMOAbstractRouter<E, V>::Operation myStaticOperation;
-
-    static double myReversalPenalty;
-    static double myReversalPenaltyFactor;
+    const double myReversalPenalty;
+    static constexpr double myReversalPenaltyFactor = 0.2; // 1/v
 
 private:
     /// @brief Invalidated assignment operator
     RailwayRouter& operator=(const RailwayRouter& s);
 
 };
-
-template<class E, class V>
-typename SUMOAbstractRouter<E, V>::Operation RailwayRouter<E, V>::myStaticOperation(nullptr);
-template<class E, class V>
-double RailwayRouter<E, V>::myReversalPenalty(60);
-template<class E, class V>
-double RailwayRouter<E, V>::myReversalPenaltyFactor(0.2); // 1/v
