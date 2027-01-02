@@ -110,11 +110,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </lanes>
         <objects>
             <object id=":cluster_21487209_3831343134_c2" type="crosswalk" s="0.00000000" t="0.00000000" hdg="0.00000000" length="4.00000000" width="6.40000000">
-                <outline id="0" fillType="concrete" outer="true" closed="false" laneType="border">
-                    <cornerLocal u="2.00000081" v="-3.20000044" z="0.00000000" height="0.00000000" id="0"/>
-                    <cornerLocal u="1.99999919" v="3.20000144" z="0.00000000" height="0.00000000" id="1"/>
-                    <cornerLocal u="-2.00000081" v="3.20000044" z="0.00000000" height="0.00000000" id="2"/>
-                    <cornerLocal u="-1.99999919" v="-3.20000144" z="0.00000000" height="0.00000000" id="3"/>
+                <outline id="0" fillType="concrete" outer="true" closed="true" laneType="border">
+                    <cornerLocal u="0.00000140" v="-3.20000125" z="0.00000000" height="0.00000000" id="0"/>
+                    <cornerLocal u="-0.00000021" v="3.20000063" z="0.00000000" height="0.00000000" id="1"/>
+                    <cornerLocal u="-4.00000021" v="3.19999962" z="0.00000000" height="0.00000000" id="2"/>
+                    <cornerLocal u="-3.99999860" v="-3.20000226" z="0.00000000" height="0.00000000" id="3"/>
+                    <cornerLocal u="0.00000140" v="-3.20000125" z="0.00000000" height="0.00000000" id="4"/>
                 </outline>
             </object>
         </objects>
@@ -514,11 +515,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </lanes>
         <objects>
             <object id=":29219440_c2" type="crosswalk" s="0.00000000" t="0.00000000" hdg="0.00000000" length="4.00000000" width="6.40000000">
-                <outline id="0" fillType="concrete" outer="true" closed="false" laneType="border">
-                    <cornerLocal u="2.00000000" v="-3.20000000" z="0.00000000" height="0.00000000" id="0"/>
-                    <cornerLocal u="2.00000000" v="3.20000000" z="0.00000000" height="0.00000000" id="1"/>
-                    <cornerLocal u="-2.00000000" v="3.20000000" z="0.00000000" height="0.00000000" id="2"/>
-                    <cornerLocal u="-2.00000000" v="-3.20000000" z="0.00000000" height="0.00000000" id="3"/>
+                <outline id="0" fillType="concrete" outer="true" closed="true" laneType="border">
+                    <cornerLocal u="0.00000000" v="-3.20000000" z="0.00000000" height="0.00000000" id="0"/>
+                    <cornerLocal u="-0.00000000" v="3.20000000" z="0.00000000" height="0.00000000" id="1"/>
+                    <cornerLocal u="-4.00000000" v="3.20000000" z="0.00000000" height="0.00000000" id="2"/>
+                    <cornerLocal u="-4.00000000" v="-3.20000000" z="0.00000000" height="0.00000000" id="3"/>
+                    <cornerLocal u="0.00000000" v="-3.20000000" z="0.00000000" height="0.00000000" id="4"/>
                 </outline>
             </object>
         </objects>
@@ -585,11 +587,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </lanes>
         <objects>
             <object id=":3182529377_c0" type="crosswalk" s="0.00000000" t="0.00000000" hdg="0.00000000" length="4.00000000" width="8.40000000">
-                <outline id="0" fillType="concrete" outer="true" closed="false" laneType="border">
-                    <cornerLocal u="2.00000000" v="-4.20000000" z="0.00000000" height="0.00000000" id="0"/>
-                    <cornerLocal u="2.00000000" v="4.20000000" z="0.00000000" height="0.00000000" id="1"/>
-                    <cornerLocal u="-2.00000000" v="4.20000000" z="0.00000000" height="0.00000000" id="2"/>
-                    <cornerLocal u="-2.00000000" v="-4.20000000" z="0.00000000" height="0.00000000" id="3"/>
+                <outline id="0" fillType="concrete" outer="true" closed="true" laneType="border">
+                    <cornerLocal u="-0.49744717" v="-4.20000000" z="0.00000000" height="0.00000000" id="0"/>
+                    <cornerLocal u="-0.49744717" v="4.20000000" z="0.00000000" height="0.00000000" id="1"/>
+                    <cornerLocal u="-4.49744717" v="4.20000000" z="0.00000000" height="0.00000000" id="2"/>
+                    <cornerLocal u="-4.49744717" v="-4.20000000" z="0.00000000" height="0.00000000" id="3"/>
+                    <cornerLocal u="-0.49744717" v="-4.20000000" z="0.00000000" height="0.00000000" id="4"/>
                 </outline>
             </object>
         </objects>
@@ -643,11 +646,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </lanes>
         <objects>
             <object id=":cluster_1827996421_1827996431_1827996455_2121324874_#10more_c0" type="crosswalk" s="0.00000000" t="0.00000000" hdg="0.00000000" length="4.00000000" width="8.40000000">
-                <outline id="0" fillType="concrete" outer="true" closed="false" laneType="border">
-                    <cornerLocal u="2.00000000" v="-4.20000000" z="0.00000000" height="0.00000000" id="0"/>
-                    <cornerLocal u="2.00000000" v="4.20000000" z="0.00000000" height="0.00000000" id="1"/>
-                    <cornerLocal u="-2.00000000" v="4.20000000" z="0.00000000" height="0.00000000" id="2"/>
-                    <cornerLocal u="-2.00000000" v="-4.20000000" z="0.00000000" height="0.00000000" id="3"/>
+                <outline id="0" fillType="concrete" outer="true" closed="true" laneType="border">
+                    <cornerLocal u="-0.00000000" v="-4.20000000" z="0.00000000" height="0.00000000" id="0"/>
+                    <cornerLocal u="0.00000000" v="4.20000000" z="0.00000000" height="0.00000000" id="1"/>
+                    <cornerLocal u="-4.00000000" v="4.20000000" z="0.00000000" height="0.00000000" id="2"/>
+                    <cornerLocal u="-4.00000000" v="-4.20000000" z="0.00000000" height="0.00000000" id="3"/>
+                    <cornerLocal u="-0.00000000" v="-4.20000000" z="0.00000000" height="0.00000000" id="4"/>
                 </outline>
             </object>
         </objects>
@@ -1063,11 +1067,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </lanes>
         <objects>
             <object id=":cluster_3792418585_3792418767_c0" type="crosswalk" s="0.00000000" t="0.00000000" hdg="0.00000000" length="4.00000000" width="6.03000000">
-                <outline id="0" fillType="concrete" outer="true" closed="false" laneType="border">
-                    <cornerLocal u="1.97609671" v="-3.03203516" z="0.00000000" height="0.00000000" id="0"/>
-                    <cornerLocal u="2.02377835" v="3.00041940" z="0.00000000" height="0.00000000" id="1"/>
-                    <cornerLocal u="-1.97609671" v="3.03203516" z="0.00000000" height="0.00000000" id="2"/>
-                    <cornerLocal u="-2.02377835" v="-3.00041940" z="0.00000000" height="0.00000000" id="3"/>
+                <outline id="0" fillType="concrete" outer="true" closed="true" laneType="border">
+                    <cornerLocal u="-0.58339276" v="-3.21580788" z="0.00000000" height="0.00000000" id="0"/>
+                    <cornerLocal u="-0.53571112" v="2.81664668" z="0.00000000" height="0.00000000" id="1"/>
+                    <cornerLocal u="-4.53558617" v="2.84826244" z="0.00000000" height="0.00000000" id="2"/>
+                    <cornerLocal u="-4.58326781" v="-3.18419212" z="0.00000000" height="0.00000000" id="3"/>
+                    <cornerLocal u="-0.58339276" v="-3.21580788" z="0.00000000" height="0.00000000" id="4"/>
                 </outline>
             </object>
         </objects>
@@ -1108,11 +1113,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </lanes>
         <objects>
             <object id=":cluster_4565322441_5397577486_768038174_863119413_c1" type="crosswalk" s="64.44904409" t="0.00000000" hdg="0.00000000" length="4.00000000" width="3.20000000">
-                <outline id="0" fillType="concrete" outer="true" closed="false" laneType="border">
-                    <cornerLocal u="-2.00000000" v="1.60000000" z="0.00000000" height="0.00000000" id="0"/>
-                    <cornerLocal u="-2.00000000" v="-1.60000000" z="0.00000000" height="0.00000000" id="1"/>
-                    <cornerLocal u="2.00000000" v="-1.60000000" z="0.00000000" height="0.00000000" id="2"/>
-                    <cornerLocal u="2.00000000" v="1.60000000" z="0.00000000" height="0.00000000" id="3"/>
+                <outline id="0" fillType="concrete" outer="true" closed="true" laneType="border">
+                    <cornerLocal u="0.00000000" v="-0.00000000" z="0.00000000" height="0.00000000" id="0"/>
+                    <cornerLocal u="-0.00000000" v="-3.20000000" z="0.00000000" height="0.00000000" id="1"/>
+                    <cornerLocal u="4.00000000" v="-3.20000000" z="0.00000000" height="0.00000000" id="2"/>
+                    <cornerLocal u="4.00000000" v="0.00000000" z="0.00000000" height="0.00000000" id="3"/>
+                    <cornerLocal u="0.00000000" v="-0.00000000" z="0.00000000" height="0.00000000" id="4"/>
                 </outline>
             </object>
         </objects>
@@ -1223,11 +1229,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 </outline>
             </object>
             <object id=":cluster_1827996511_1827996525_c0" type="crosswalk" s="0.00000000" t="0.00000000" hdg="0.00000000" length="4.00000000" width="5.57000000">
-                <outline id="0" fillType="concrete" outer="true" closed="false" laneType="border">
-                    <cornerLocal u="1.99916194" v="-2.78444428" z="0.00000000" height="0.00000000" id="0"/>
-                    <cornerLocal u="2.00083788" v="2.78324024" z="0.00000000" height="0.00000000" id="1"/>
-                    <cornerLocal u="-1.99916194" v="2.78444428" z="0.00000000" height="0.00000000" id="2"/>
-                    <cornerLocal u="-2.00083788" v="-2.78324024" z="0.00000000" height="0.00000000" id="3"/>
+                <outline id="0" fillType="concrete" outer="true" closed="true" laneType="border">
+                    <cornerLocal u="-0.60753549" v="-3.20060202" z="0.00000000" height="0.00000000" id="0"/>
+                    <cornerLocal u="-0.60585956" v="2.36708250" z="0.00000000" height="0.00000000" id="1"/>
+                    <cornerLocal u="-4.60585937" v="2.36828654" z="0.00000000" height="0.00000000" id="2"/>
+                    <cornerLocal u="-4.60753531" v="-3.19939798" z="0.00000000" height="0.00000000" id="3"/>
+                    <cornerLocal u="-0.60753549" v="-3.20060202" z="0.00000000" height="0.00000000" id="4"/>
                 </outline>
             </object>
         </objects>
@@ -1290,11 +1297,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </lanes>
         <objects>
             <object id=":cluster_1827996436_1827996440_c0" type="crosswalk" s="0.00000000" t="0.00000000" hdg="0.00000000" length="4.00000000" width="5.96000000">
-                <outline id="0" fillType="concrete" outer="true" closed="false" laneType="border">
-                    <cornerLocal u="1.99528278" v="-2.98104735" z="0.00000000" height="0.00000000" id="0"/>
-                    <cornerLocal u="2.00471221" v="2.97471438" z="0.00000000" height="0.00000000" id="1"/>
-                    <cornerLocal u="-1.99528278" v="2.98104735" z="0.00000000" height="0.00000000" id="2"/>
-                    <cornerLocal u="-2.00471221" v="-2.97471438" z="0.00000000" height="0.00000000" id="3"/>
+                <outline id="0" fillType="concrete" outer="true" closed="true" laneType="border">
+                    <cornerLocal u="-0.54545612" v="-3.20316649" z="0.00000000" height="0.00000000" id="0"/>
+                    <cornerLocal u="-0.53602668" v="2.75259525" z="0.00000000" height="0.00000000" id="1"/>
+                    <cornerLocal u="-4.53602167" v="2.75892822" z="0.00000000" height="0.00000000" id="2"/>
+                    <cornerLocal u="-4.54545110" v="-3.19683351" z="0.00000000" height="0.00000000" id="3"/>
+                    <cornerLocal u="-0.54545612" v="-3.20316649" z="0.00000000" height="0.00000000" id="4"/>
                 </outline>
             </object>
         </objects>
@@ -1403,11 +1411,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </lanes>
         <objects>
             <object id=":cluster_4565322441_5397577486_768038174_863119413_c0" type="crosswalk" s="0.00000000" t="0.00000000" hdg="0.00000000" length="4.00000000" width="3.20000000">
-                <outline id="0" fillType="concrete" outer="true" closed="false" laneType="border">
-                    <cornerLocal u="2.00000000" v="-1.60000000" z="0.00000000" height="0.00000000" id="0"/>
-                    <cornerLocal u="2.00000000" v="1.60000000" z="0.00000000" height="0.00000000" id="1"/>
-                    <cornerLocal u="-2.00000000" v="1.60000000" z="0.00000000" height="0.00000000" id="2"/>
-                    <cornerLocal u="-2.00000000" v="-1.60000000" z="0.00000000" height="0.00000000" id="3"/>
+                <outline id="0" fillType="concrete" outer="true" closed="true" laneType="border">
+                    <cornerLocal u="-0.00000000" v="-3.20000000" z="0.00000000" height="0.00000000" id="0"/>
+                    <cornerLocal u="0.00000000" v="0.00000000" z="0.00000000" height="0.00000000" id="1"/>
+                    <cornerLocal u="-4.00000000" v="0.00000000" z="0.00000000" height="0.00000000" id="2"/>
+                    <cornerLocal u="-4.00000000" v="-3.20000000" z="0.00000000" height="0.00000000" id="3"/>
+                    <cornerLocal u="-0.00000000" v="-3.20000000" z="0.00000000" height="0.00000000" id="4"/>
                 </outline>
             </object>
         </objects>
@@ -2100,11 +2109,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <objects>
             <object id="1827996462" type="natural.tree" name="" s="67.81504315" t="-13.20442023" hdg="0"/>
             <object id=":cluster_1827996421_1827996431_1827996455_2121324874_#10more_c5" type="crosswalk" s="72.60777213" t="0.00000000" hdg="0.00000000" length="4.00000000" width="10.60000000">
-                <outline id="0" fillType="concrete" outer="true" closed="false" laneType="border">
-                    <cornerLocal u="-1.99999870" v="5.30000061" z="0.00000000" height="0.00000000" id="0"/>
-                    <cornerLocal u="-2.00000130" v="-5.29999963" z="0.00000000" height="0.00000000" id="1"/>
-                    <cornerLocal u="1.99999870" v="-5.30000061" z="0.00000000" height="0.00000000" id="2"/>
-                    <cornerLocal u="2.00000130" v="5.29999963" z="0.00000000" height="0.00000000" id="3"/>
+                <outline id="0" fillType="concrete" outer="true" closed="true" laneType="border">
+                    <cornerLocal u="-0.00000000" v="0.00000049" z="0.00000000" height="0.00000000" id="0"/>
+                    <cornerLocal u="-0.00000259" v="-10.59999975" z="0.00000000" height="0.00000000" id="1"/>
+                    <cornerLocal u="3.99999741" v="-10.60000073" z="0.00000000" height="0.00000000" id="2"/>
+                    <cornerLocal u="4.00000000" v="-0.00000049" z="0.00000000" height="0.00000000" id="3"/>
+                    <cornerLocal u="-0.00000000" v="0.00000049" z="0.00000000" height="0.00000000" id="4"/>
                 </outline>
             </object>
         </objects>
@@ -2606,11 +2616,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </lanes>
         <objects>
             <object id=":cluster_1827996421_1827996431_1827996455_2121324874_#10more_c1" type="crosswalk" s="79.92651718" t="0.00000000" hdg="0.00000000" length="4.00000000" width="16.00000000">
-                <outline id="0" fillType="concrete" outer="true" closed="false" laneType="border">
-                    <cornerLocal u="-1.99999949" v="8.00000017" z="0.00000000" height="0.00000000" id="0"/>
-                    <cornerLocal u="-2.00000051" v="-7.99999992" z="0.00000000" height="0.00000000" id="1"/>
-                    <cornerLocal u="1.99999949" v="-8.00000017" z="0.00000000" height="0.00000000" id="2"/>
-                    <cornerLocal u="2.00000051" v="7.99999992" z="0.00000000" height="0.00000000" id="3"/>
+                <outline id="0" fillType="concrete" outer="true" closed="true" laneType="border">
+                    <cornerLocal u="-0.00000000" v="0.00000013" z="0.00000000" height="0.00000000" id="0"/>
+                    <cornerLocal u="-0.00000102" v="-15.99999996" z="0.00000000" height="0.00000000" id="1"/>
+                    <cornerLocal u="3.99999898" v="-16.00000021" z="0.00000000" height="0.00000000" id="2"/>
+                    <cornerLocal u="4.00000000" v="-0.00000013" z="0.00000000" height="0.00000000" id="3"/>
+                    <cornerLocal u="-0.00000000" v="0.00000013" z="0.00000000" height="0.00000000" id="4"/>
                 </outline>
             </object>
         </objects>
@@ -2703,11 +2714,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </lanes>
         <objects>
             <object id=":cluster_1827996421_1827996431_1827996455_2121324874_#10more_c3" type="crosswalk" s="62.91622977" t="0.00000000" hdg="0.00000000" length="4.00000000" width="7.90000000">
-                <outline id="0" fillType="concrete" outer="true" closed="false" laneType="border">
-                    <cornerLocal u="-1.99999958" v="3.95000029" z="0.00000000" height="0.00000000" id="0"/>
-                    <cornerLocal u="-2.00000042" v="-3.94999986" z="0.00000000" height="0.00000000" id="1"/>
-                    <cornerLocal u="1.99999958" v="-3.95000029" z="0.00000000" height="0.00000000" id="2"/>
-                    <cornerLocal u="2.00000042" v="3.94999986" z="0.00000000" height="0.00000000" id="3"/>
+                <outline id="0" fillType="concrete" outer="true" closed="true" laneType="border">
+                    <cornerLocal u="0.00000000" v="0.00000022" z="0.00000000" height="0.00000000" id="0"/>
+                    <cornerLocal u="-0.00000085" v="-7.89999994" z="0.00000000" height="0.00000000" id="1"/>
+                    <cornerLocal u="3.99999915" v="-7.90000037" z="0.00000000" height="0.00000000" id="2"/>
+                    <cornerLocal u="4.00000000" v="-0.00000022" z="0.00000000" height="0.00000000" id="3"/>
+                    <cornerLocal u="0.00000000" v="0.00000022" z="0.00000000" height="0.00000000" id="4"/>
                 </outline>
             </object>
         </objects>
@@ -3235,11 +3247,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </lanes>
         <objects>
             <object id=":cluster_1827996421_1827996431_1827996455_2121324874_#10more_c2" type="crosswalk" s="0.00000000" t="0.00000000" hdg="0.00000000" length="4.00000000" width="6.40000000">
-                <outline id="0" fillType="concrete" outer="true" closed="false" laneType="border">
-                    <cornerLocal u="2.00000000" v="-3.20000000" z="0.00000000" height="0.00000000" id="0"/>
-                    <cornerLocal u="2.00000000" v="3.20000000" z="0.00000000" height="0.00000000" id="1"/>
-                    <cornerLocal u="-2.00000000" v="3.20000000" z="0.00000000" height="0.00000000" id="2"/>
-                    <cornerLocal u="-2.00000000" v="-3.20000000" z="0.00000000" height="0.00000000" id="3"/>
+                <outline id="0" fillType="concrete" outer="true" closed="true" laneType="border">
+                    <cornerLocal u="0.00000000" v="-6.40000000" z="0.00000000" height="0.00000000" id="0"/>
+                    <cornerLocal u="-0.00000000" v="0.00000000" z="0.00000000" height="0.00000000" id="1"/>
+                    <cornerLocal u="-4.00000000" v="-0.00000000" z="0.00000000" height="0.00000000" id="2"/>
+                    <cornerLocal u="-4.00000000" v="-6.40000000" z="0.00000000" height="0.00000000" id="3"/>
+                    <cornerLocal u="0.00000000" v="-6.40000000" z="0.00000000" height="0.00000000" id="4"/>
                 </outline>
             </object>
         </objects>
@@ -4516,11 +4529,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </lanes>
         <objects>
             <object id=":cluster_21487209_3831343134_c0" type="crosswalk" s="0.00000000" t="0.00000000" hdg="0.00000000" length="4.00000000" width="6.40000000">
-                <outline id="0" fillType="concrete" outer="true" closed="false" laneType="border">
-                    <cornerLocal u="2.00000000" v="-3.20000000" z="0.00000000" height="0.00000000" id="0"/>
-                    <cornerLocal u="2.00000000" v="3.20000000" z="0.00000000" height="0.00000000" id="1"/>
-                    <cornerLocal u="-2.00000000" v="3.20000000" z="0.00000000" height="0.00000000" id="2"/>
-                    <cornerLocal u="-2.00000000" v="-3.20000000" z="0.00000000" height="0.00000000" id="3"/>
+                <outline id="0" fillType="concrete" outer="true" closed="true" laneType="border">
+                    <cornerLocal u="0.00000000" v="-3.20000000" z="0.00000000" height="0.00000000" id="0"/>
+                    <cornerLocal u="-0.00000000" v="3.20000000" z="0.00000000" height="0.00000000" id="1"/>
+                    <cornerLocal u="-4.00000000" v="3.20000000" z="0.00000000" height="0.00000000" id="2"/>
+                    <cornerLocal u="-4.00000000" v="-3.20000000" z="0.00000000" height="0.00000000" id="3"/>
+                    <cornerLocal u="0.00000000" v="-3.20000000" z="0.00000000" height="0.00000000" id="4"/>
                 </outline>
             </object>
         </objects>
@@ -5444,11 +5458,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </lanes>
         <objects>
             <object id=":cluster_1827996421_1827996431_1827996455_2121324874_#10more_c4" type="crosswalk" s="0.00000000" t="0.00000000" hdg="0.00000000" length="4.00000000" width="7.90000000">
-                <outline id="0" fillType="concrete" outer="true" closed="false" laneType="border">
-                    <cornerLocal u="2.00000007" v="-3.94999998" z="0.00000000" height="0.00000000" id="0"/>
-                    <cornerLocal u="1.99999993" v="3.95000005" z="0.00000000" height="0.00000000" id="1"/>
-                    <cornerLocal u="-2.00000007" v="3.94999998" z="0.00000000" height="0.00000000" id="2"/>
-                    <cornerLocal u="-1.99999993" v="-3.95000005" z="0.00000000" height="0.00000000" id="3"/>
+                <outline id="0" fillType="concrete" outer="true" closed="true" laneType="border">
+                    <cornerLocal u="0.00000015" v="-7.89999999" z="0.00000000" height="0.00000000" id="0"/>
+                    <cornerLocal u="-0.00000000" v="0.00000004" z="0.00000000" height="0.00000000" id="1"/>
+                    <cornerLocal u="-4.00000000" v="-0.00000004" z="0.00000000" height="0.00000000" id="2"/>
+                    <cornerLocal u="-3.99999985" v="-7.90000007" z="0.00000000" height="0.00000000" id="3"/>
+                    <cornerLocal u="0.00000015" v="-7.89999999" z="0.00000000" height="0.00000000" id="4"/>
                 </outline>
             </object>
         </objects>
@@ -5624,11 +5639,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </lanes>
         <objects>
             <object id=":341340978_c0" type="crosswalk" s="0.00000000" t="0.00000000" hdg="0.00000000" length="4.00000000" width="8.40000000">
-                <outline id="0" fillType="concrete" outer="true" closed="false" laneType="border">
-                    <cornerLocal u="2.00000000" v="-4.20000000" z="0.00000000" height="0.00000000" id="0"/>
-                    <cornerLocal u="2.00000000" v="4.20000000" z="0.00000000" height="0.00000000" id="1"/>
-                    <cornerLocal u="-2.00000000" v="4.20000000" z="0.00000000" height="0.00000000" id="2"/>
-                    <cornerLocal u="-2.00000000" v="-4.20000000" z="0.00000000" height="0.00000000" id="3"/>
+                <outline id="0" fillType="concrete" outer="true" closed="true" laneType="border">
+                    <cornerLocal u="-0.00000000" v="-4.20000000" z="0.00000000" height="0.00000000" id="0"/>
+                    <cornerLocal u="-0.00000000" v="4.20000000" z="0.00000000" height="0.00000000" id="1"/>
+                    <cornerLocal u="-4.00000000" v="4.20000000" z="0.00000000" height="0.00000000" id="2"/>
+                    <cornerLocal u="-4.00000000" v="-4.20000000" z="0.00000000" height="0.00000000" id="3"/>
+                    <cornerLocal u="-0.00000000" v="-4.20000000" z="0.00000000" height="0.00000000" id="4"/>
                 </outline>
             </object>
         </objects>
@@ -6376,11 +6392,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </lanes>
         <objects>
             <object id=":29219440_c0" type="crosswalk" s="0.00000000" t="0.00000000" hdg="0.00000000" length="4.00000000" width="6.40000000">
-                <outline id="0" fillType="concrete" outer="true" closed="false" laneType="border">
-                    <cornerLocal u="2.00000064" v="-3.19999998" z="0.00000000" height="0.00000000" id="0"/>
-                    <cornerLocal u="1.99999936" v="3.20000078" z="0.00000000" height="0.00000000" id="1"/>
-                    <cornerLocal u="-2.00000064" v="3.19999998" z="0.00000000" height="0.00000000" id="2"/>
-                    <cornerLocal u="-1.99999936" v="-3.20000078" z="0.00000000" height="0.00000000" id="3"/>
+                <outline id="0" fillType="concrete" outer="true" closed="true" laneType="border">
+                    <cornerLocal u="0.00000065" v="-3.20000041" z="0.00000000" height="0.00000000" id="0"/>
+                    <cornerLocal u="-0.00000063" v="3.20000036" z="0.00000000" height="0.00000000" id="1"/>
+                    <cornerLocal u="-4.00000063" v="3.19999956" z="0.00000000" height="0.00000000" id="2"/>
+                    <cornerLocal u="-3.99999935" v="-3.20000121" z="0.00000000" height="0.00000000" id="3"/>
+                    <cornerLocal u="0.00000065" v="-3.20000041" z="0.00000000" height="0.00000000" id="4"/>
                 </outline>
             </object>
         </objects>
@@ -6536,19 +6553,21 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </lanes>
         <objects>
             <object id=":2480337678_c0" type="crosswalk" s="0.00000000" t="0.00000000" hdg="0.00000000" length="4.00000000" width="7.40000000">
-                <outline id="0" fillType="concrete" outer="true" closed="false" laneType="border">
-                    <cornerLocal u="2.00000000" v="-3.70000000" z="0.00000000" height="0.00000000" id="0"/>
-                    <cornerLocal u="2.00000000" v="3.70000000" z="0.00000000" height="0.00000000" id="1"/>
-                    <cornerLocal u="-2.00000000" v="3.70000000" z="0.00000000" height="0.00000000" id="2"/>
-                    <cornerLocal u="-2.00000000" v="-3.70000000" z="0.00000000" height="0.00000000" id="3"/>
+                <outline id="0" fillType="concrete" outer="true" closed="true" laneType="border">
+                    <cornerLocal u="-0.70612075" v="-7.40000000" z="0.00000000" height="0.00000000" id="0"/>
+                    <cornerLocal u="-0.70612075" v="-0.00000000" z="0.00000000" height="0.00000000" id="1"/>
+                    <cornerLocal u="-4.70612075" v="0.00000000" z="0.00000000" height="0.00000000" id="2"/>
+                    <cornerLocal u="-4.70612075" v="-7.40000000" z="0.00000000" height="0.00000000" id="3"/>
+                    <cornerLocal u="-0.70612075" v="-7.40000000" z="0.00000000" height="0.00000000" id="4"/>
                 </outline>
             </object>
             <object id=":cluster_21487209_3831343134_c3" type="crosswalk" s="4.72563156" t="0.00000000" hdg="0.00000000" length="4.00000000" width="7.40000000">
-                <outline id="0" fillType="concrete" outer="true" closed="false" laneType="border">
-                    <cornerLocal u="-2.00000000" v="3.70000000" z="0.00000000" height="0.00000000" id="0"/>
-                    <cornerLocal u="-2.00000000" v="-3.70000000" z="0.00000000" height="0.00000000" id="1"/>
-                    <cornerLocal u="2.00000000" v="-3.70000000" z="0.00000000" height="0.00000000" id="2"/>
-                    <cornerLocal u="2.00000000" v="3.70000000" z="0.00000000" height="0.00000000" id="3"/>
+                <outline id="0" fillType="concrete" outer="true" closed="true" laneType="border">
+                    <cornerLocal u="-0.00000000" v="0.00000000" z="0.00000000" height="0.00000000" id="0"/>
+                    <cornerLocal u="-0.00000000" v="-7.40000000" z="0.00000000" height="0.00000000" id="1"/>
+                    <cornerLocal u="4.00000000" v="-7.40000000" z="0.00000000" height="0.00000000" id="2"/>
+                    <cornerLocal u="4.00000000" v="-0.00000000" z="0.00000000" height="0.00000000" id="3"/>
+                    <cornerLocal u="-0.00000000" v="0.00000000" z="0.00000000" height="0.00000000" id="4"/>
                 </outline>
             </object>
         </objects>
@@ -6939,19 +6958,21 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </lanes>
         <objects>
             <object id=":cluster_21487209_3831343134_c1" type="crosswalk" s="0.00000000" t="0.00000000" hdg="0.00000000" length="4.00000000" width="7.40000000">
-                <outline id="0" fillType="concrete" outer="true" closed="false" laneType="border">
-                    <cornerLocal u="2.00000000" v="-3.70000000" z="0.00000000" height="0.00000000" id="0"/>
-                    <cornerLocal u="2.00000000" v="3.70000000" z="0.00000000" height="0.00000000" id="1"/>
-                    <cornerLocal u="-2.00000000" v="3.70000000" z="0.00000000" height="0.00000000" id="2"/>
-                    <cornerLocal u="-2.00000000" v="-3.70000000" z="0.00000000" height="0.00000000" id="3"/>
+                <outline id="0" fillType="concrete" outer="true" closed="true" laneType="border">
+                    <cornerLocal u="0.00000000" v="-7.40000000" z="0.00000000" height="0.00000000" id="0"/>
+                    <cornerLocal u="0.00000000" v="0.00000000" z="0.00000000" height="0.00000000" id="1"/>
+                    <cornerLocal u="-4.00000000" v="-0.00000000" z="0.00000000" height="0.00000000" id="2"/>
+                    <cornerLocal u="-4.00000000" v="-7.40000000" z="0.00000000" height="0.00000000" id="3"/>
+                    <cornerLocal u="0.00000000" v="-7.40000000" z="0.00000000" height="0.00000000" id="4"/>
                 </outline>
             </object>
             <object id=":cluster_4566145593_4566145594_5747234975_768074054_c0" type="crosswalk" s="11.29432460" t="0.00000000" hdg="0.00000000" length="4.00000000" width="7.40000000">
-                <outline id="0" fillType="concrete" outer="true" closed="false" laneType="border">
-                    <cornerLocal u="-2.00000000" v="3.70000000" z="0.00000000" height="0.00000000" id="0"/>
-                    <cornerLocal u="-2.00000000" v="-3.70000000" z="0.00000000" height="0.00000000" id="1"/>
-                    <cornerLocal u="2.00000000" v="-3.70000000" z="0.00000000" height="0.00000000" id="2"/>
-                    <cornerLocal u="2.00000000" v="3.70000000" z="0.00000000" height="0.00000000" id="3"/>
+                <outline id="0" fillType="concrete" outer="true" closed="true" laneType="border">
+                    <cornerLocal u="-0.00000000" v="-0.00000000" z="0.00000000" height="0.00000000" id="0"/>
+                    <cornerLocal u="0.00000000" v="-7.40000000" z="0.00000000" height="0.00000000" id="1"/>
+                    <cornerLocal u="4.00000000" v="-7.40000000" z="0.00000000" height="0.00000000" id="2"/>
+                    <cornerLocal u="4.00000000" v="0.00000000" z="0.00000000" height="0.00000000" id="3"/>
+                    <cornerLocal u="-0.00000000" v="-0.00000000" z="0.00000000" height="0.00000000" id="4"/>
                 </outline>
             </object>
         </objects>
@@ -7011,19 +7032,21 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </lanes>
         <objects>
             <object id=":29219440_c3" type="crosswalk" s="0.00000000" t="0.00000000" hdg="0.00000000" length="4.00000000" width="7.40000000">
-                <outline id="0" fillType="concrete" outer="true" closed="false" laneType="border">
-                    <cornerLocal u="2.00000000" v="-3.70000000" z="0.00000000" height="0.00000000" id="0"/>
-                    <cornerLocal u="2.00000000" v="3.70000000" z="0.00000000" height="0.00000000" id="1"/>
-                    <cornerLocal u="-2.00000000" v="3.70000000" z="0.00000000" height="0.00000000" id="2"/>
-                    <cornerLocal u="-2.00000000" v="-3.70000000" z="0.00000000" height="0.00000000" id="3"/>
+                <outline id="0" fillType="concrete" outer="true" closed="true" laneType="border">
+                    <cornerLocal u="-0.00000000" v="-7.40000000" z="0.00000000" height="0.00000000" id="0"/>
+                    <cornerLocal u="0.00000000" v="-0.00000000" z="0.00000000" height="0.00000000" id="1"/>
+                    <cornerLocal u="-4.00000000" v="0.00000000" z="0.00000000" height="0.00000000" id="2"/>
+                    <cornerLocal u="-4.00000000" v="-7.40000000" z="0.00000000" height="0.00000000" id="3"/>
+                    <cornerLocal u="-0.00000000" v="-7.40000000" z="0.00000000" height="0.00000000" id="4"/>
                 </outline>
             </object>
             <object id=":4566145597_c0" type="crosswalk" s="5.66396322" t="0.00000000" hdg="0.00000000" length="4.00000000" width="7.40000000">
-                <outline id="0" fillType="concrete" outer="true" closed="false" laneType="border">
-                    <cornerLocal u="-2.00000000" v="3.70000000" z="0.00000000" height="0.00000000" id="0"/>
-                    <cornerLocal u="-2.00000000" v="-3.70000000" z="0.00000000" height="0.00000000" id="1"/>
-                    <cornerLocal u="2.00000000" v="-3.70000000" z="0.00000000" height="0.00000000" id="2"/>
-                    <cornerLocal u="2.00000000" v="3.70000000" z="0.00000000" height="0.00000000" id="3"/>
+                <outline id="0" fillType="concrete" outer="true" closed="true" laneType="border">
+                    <cornerLocal u="0.50530023" v="0.00000000" z="0.00000000" height="0.00000000" id="0"/>
+                    <cornerLocal u="0.50530023" v="-7.40000000" z="0.00000000" height="0.00000000" id="1"/>
+                    <cornerLocal u="4.50530023" v="-7.40000000" z="0.00000000" height="0.00000000" id="2"/>
+                    <cornerLocal u="4.50530023" v="-0.00000000" z="0.00000000" height="0.00000000" id="3"/>
+                    <cornerLocal u="0.50530023" v="0.00000000" z="0.00000000" height="0.00000000" id="4"/>
                 </outline>
             </object>
         </objects>
@@ -7328,19 +7351,21 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 </outline>
             </object>
             <object id=":29219440_c1" type="crosswalk" s="9.66940593" t="0.00000000" hdg="0.00000000" length="4.00000000" width="7.40000000">
-                <outline id="0" fillType="concrete" outer="true" closed="false" laneType="border">
-                    <cornerLocal u="-2.00000000" v="3.70000000" z="0.00000000" height="0.00000000" id="0"/>
-                    <cornerLocal u="-2.00000000" v="-3.70000000" z="0.00000000" height="0.00000000" id="1"/>
-                    <cornerLocal u="2.00000000" v="-3.70000000" z="0.00000000" height="0.00000000" id="2"/>
-                    <cornerLocal u="2.00000000" v="3.70000000" z="0.00000000" height="0.00000000" id="3"/>
+                <outline id="0" fillType="concrete" outer="true" closed="true" laneType="border">
+                    <cornerLocal u="0.00000000" v="-0.00000000" z="0.00000000" height="0.00000000" id="0"/>
+                    <cornerLocal u="0.00000000" v="-7.40000000" z="0.00000000" height="0.00000000" id="1"/>
+                    <cornerLocal u="4.00000000" v="-7.40000000" z="0.00000000" height="0.00000000" id="2"/>
+                    <cornerLocal u="4.00000000" v="0.00000000" z="0.00000000" height="0.00000000" id="3"/>
+                    <cornerLocal u="0.00000000" v="-0.00000000" z="0.00000000" height="0.00000000" id="4"/>
                 </outline>
             </object>
             <object id=":cluster_4566145593_4566145594_5747234975_768074054_c1" type="crosswalk" s="0.00000000" t="0.00000000" hdg="0.00000000" length="4.00000000" width="7.40000000">
-                <outline id="0" fillType="concrete" outer="true" closed="false" laneType="border">
-                    <cornerLocal u="2.00000000" v="-3.70000000" z="0.00000000" height="0.00000000" id="0"/>
-                    <cornerLocal u="2.00000000" v="3.70000000" z="0.00000000" height="0.00000000" id="1"/>
-                    <cornerLocal u="-2.00000000" v="3.70000000" z="0.00000000" height="0.00000000" id="2"/>
-                    <cornerLocal u="-2.00000000" v="-3.70000000" z="0.00000000" height="0.00000000" id="3"/>
+                <outline id="0" fillType="concrete" outer="true" closed="true" laneType="border">
+                    <cornerLocal u="0.00000000" v="-7.40000000" z="0.00000000" height="0.00000000" id="0"/>
+                    <cornerLocal u="-0.00000000" v="0.00000000" z="0.00000000" height="0.00000000" id="1"/>
+                    <cornerLocal u="-4.00000000" v="-0.00000000" z="0.00000000" height="0.00000000" id="2"/>
+                    <cornerLocal u="-4.00000000" v="-7.40000000" z="0.00000000" height="0.00000000" id="3"/>
+                    <cornerLocal u="0.00000000" v="-7.40000000" z="0.00000000" height="0.00000000" id="4"/>
                 </outline>
             </object>
         </objects>
@@ -7414,19 +7439,21 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <object id="1296844663" type="amenity.bicycle_rental" name="Karl-Liebknecht-Straße/Spandauer Straße" s="36.57472509" t="-33.05187769" hdg="0"/>
             <object id="4784564100" type="historic.memorial" name="Lutherdenkmal" s="62.45676784" t="-27.10788384" hdg="0"/>
             <object id=":1827996501_c0" type="crosswalk" s="70.62667079" t="0.00000000" hdg="0.00000000" length="4.00000000" width="9.60000000">
-                <outline id="0" fillType="concrete" outer="true" closed="false" laneType="border">
-                    <cornerLocal u="-2.00000000" v="4.80000000" z="0.00000000" height="0.00000000" id="0"/>
-                    <cornerLocal u="-2.00000000" v="-4.80000000" z="0.00000000" height="0.00000000" id="1"/>
-                    <cornerLocal u="2.00000000" v="-4.80000000" z="0.00000000" height="0.00000000" id="2"/>
-                    <cornerLocal u="2.00000000" v="4.80000000" z="0.00000000" height="0.00000000" id="3"/>
+                <outline id="0" fillType="concrete" outer="true" closed="true" laneType="border">
+                    <cornerLocal u="0.49822456" v="0.00000000" z="0.00000000" height="0.00000000" id="0"/>
+                    <cornerLocal u="0.49822456" v="-9.60000000" z="0.00000000" height="0.00000000" id="1"/>
+                    <cornerLocal u="4.49822456" v="-9.60000000" z="0.00000000" height="0.00000000" id="2"/>
+                    <cornerLocal u="4.49822456" v="-0.00000000" z="0.00000000" height="0.00000000" id="3"/>
+                    <cornerLocal u="0.49822456" v="0.00000000" z="0.00000000" height="0.00000000" id="4"/>
                 </outline>
             </object>
             <object id=":cluster_1827996421_1827996431_1827996455_2121324874_#10more_c6" type="crosswalk" s="0.00000000" t="0.00000000" hdg="0.00000000" length="4.00000000" width="9.60000000">
-                <outline id="0" fillType="concrete" outer="true" closed="false" laneType="border">
-                    <cornerLocal u="2.00000000" v="-4.80000000" z="0.00000000" height="0.00000000" id="0"/>
-                    <cornerLocal u="2.00000000" v="4.80000000" z="0.00000000" height="0.00000000" id="1"/>
-                    <cornerLocal u="-2.00000000" v="4.80000000" z="0.00000000" height="0.00000000" id="2"/>
-                    <cornerLocal u="-2.00000000" v="-4.80000000" z="0.00000000" height="0.00000000" id="3"/>
+                <outline id="0" fillType="concrete" outer="true" closed="true" laneType="border">
+                    <cornerLocal u="-0.00000000" v="-9.60000000" z="0.00000000" height="0.00000000" id="0"/>
+                    <cornerLocal u="0.00000000" v="-0.00000000" z="0.00000000" height="0.00000000" id="1"/>
+                    <cornerLocal u="-4.00000000" v="0.00000000" z="0.00000000" height="0.00000000" id="2"/>
+                    <cornerLocal u="-4.00000000" v="-9.60000000" z="0.00000000" height="0.00000000" id="3"/>
+                    <cornerLocal u="-0.00000000" v="-9.60000000" z="0.00000000" height="0.00000000" id="4"/>
                 </outline>
             </object>
         </objects>
