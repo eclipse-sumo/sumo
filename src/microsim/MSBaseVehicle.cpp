@@ -266,44 +266,19 @@ MSBaseVehicle::stopsAtEdge(const MSEdge* edge, SUMOVehicleClass personClass) con
 }
 
 
-bool
-MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<MSEdge, SUMOVehicle>& router, const bool onInit, const bool withTaz, const bool silent, const MSEdge* sink) {
-    // check whether to reroute
-    const MSEdge* source = nullptr;
-    if (onInit) {
-        if (withTaz) {
-            source = MSEdge::dictionary(myParameter->fromTaz + "-source");
-            if (source == nullptr) {
-                source = myRoute->getEdges().front();
-            }
-        } else {
-            source = myRoute->getEdges().front();
-        }
-    } else {
-        source = *getRerouteOrigin();
-    }
-    if (sink == nullptr) {
-        sink = withTaz ? MSEdge::dictionary(myParameter->toTaz + "-sink") : myRoute->getLastEdge();
-        if (sink == nullptr) {
-            sink = myRoute->getLastEdge();
-        }
-    }
-    // on insertion, the new route is compared against the complete loaded route
-    ConstMSEdgeVector oldEdgesRemaining(onInit ? myRoute->begin() : (source == *myCurrEdge ? myCurrEdge : myCurrEdge + 1), myRoute->end());
-    ConstMSEdgeVector edges;
+void
+MSBaseVehicle::computeRouteFromOrigin(SUMOTime t, const std::string& info, SUMOAbstractRouter<MSEdge, SUMOVehicle>& router,
+                                      const bool onInit, const bool silent, const MSEdge* source, const MSEdge* sink,
+                                      ConstMSEdgeVector& edges, std::vector<StopEdgeInfo>& stops, bool& hasSkipped) {
+    edges.clear();
+    stops.clear();
+    hasSkipped = false;
     if (source != sink || !sink->prohibits(this)) {
         edges.push_back(source);
     }
-    std::vector<StopEdgeInfo> stops;
     std::set<int> jumps;
 
-
     double sourcePos = getPositionOnLane();
-#ifdef DEBUG_REROUTE
-    if (DEBUG_COND) {
-        std::cout << " curEdge=" << (*myCurrEdge)->getID() << " source=" << source->getID() << " sourcePos=" << sourcePos << " lane=" << Named::getIDSecure(getLane()) << " departPos=" << myParameter->departPos << " oldEdgesRemaining=" << toString(oldEdgesRemaining) << "\n";
-    }
-#endif
     if (onInit && myParameter->departPosProcedure == DepartPosDefinition::GIVEN) {
         sourcePos = myParameter->departPos;
     } else if (getLane() != nullptr && source != &getLane()->getEdge()) {
@@ -388,7 +363,6 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
     int stopIndex = -1;
     auto stopIt = myStops.begin();
     SUMOTime startTime = t;
-    bool hasSkipped = false;
     const double origSourcePos = sourcePos;
     const MSEdge* origSource = source;
     const SUMOTime maxDelay = TIME2STEPS(getFloatParam(toString(SUMO_TAG_CLOSING_REROUTE) + ".maxDelay", false, MSTriggeredRerouter::DEFAULT_MAXDELAY, false));
@@ -488,7 +462,136 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
     if (hasSkipped) {
         MSStopOptimizer opti(this, router, t, maxDelay);
         edges = opti.optimizeSkipped(origSource, origSourcePos, stops, edges);
-        for (auto stop : stops) {
+    }
+    if (!edges.empty() && edges.front()->isTazConnector()) {
+        edges.erase(edges.begin());
+    }
+    if (!edges.empty() && edges.back()->isTazConnector()) {
+        edges.pop_back();
+    }
+}
+
+
+bool
+MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<MSEdge, SUMOVehicle>& router, const bool onInit, const bool withTaz, const bool silent, const MSEdge* sink) {
+    // check whether to reroute
+    const MSEdge* source = nullptr;
+    if (onInit) {
+        if (withTaz) {
+            source = MSEdge::dictionary(myParameter->fromTaz + "-source");
+            if (source == nullptr) {
+                source = myRoute->getEdges().front();
+            }
+        } else {
+            source = myRoute->getEdges().front();
+        }
+    } else {
+        source = *getRerouteOrigin();
+    }
+    if (sink == nullptr) {
+        sink = withTaz ? MSEdge::dictionary(myParameter->toTaz + "-sink") : myRoute->getLastEdge();
+        if (sink == nullptr) {
+            sink = myRoute->getLastEdge();
+        }
+    }
+    // on insertion, the new route is compared against the complete loaded route
+    ConstMSEdgeVector oldEdgesRemaining(onInit ? myRoute->begin() : (source == *myCurrEdge ? myCurrEdge : myCurrEdge + 1), myRoute->end());
+    ConstMSEdgeVector edges;
+    std::vector<StopEdgeInfo> stops;
+    bool hasSkipped = false;
+#ifdef DEBUG_REROUTE
+    if (DEBUG_COND) {
+        std::cout << " curEdge=" << (*myCurrEdge)->getID() << " source=" << source->getID() << " sourcePos=" << getPositionOnLane() << " lane=" << Named::getIDSecure(getLane()) << " departPos=" << myParameter->departPos << " oldEdgesRemaining=" << toString(oldEdgesRemaining) << "\n";
+    }
+#endif
+    const ConstMSEdgeVector safeOrigins = (!onInit && source != *myCurrEdge) ? getSafeRerouteOrigins() : ConstMSEdgeVector();
+    if (safeOrigins.size() > 1) {
+        bool allSuccessorsSafe = (sink != *myCurrEdge) && myParameter->via.empty() && !router.isProhibited(*myCurrEdge, this, STEPS2TIME(t));
+        if (allSuccessorsSafe) {
+            for (const MSStop& stop : myStops) {
+                if (*stop.edge == *myCurrEdge) {
+                    allSuccessorsSafe = false;
+                    break;
+                }
+            }
+        }
+        if (allSuccessorsSafe) {
+            for (const auto& follower : (*myCurrEdge)->getViaSuccessors(getVClass(), true)) {
+                if (std::find(safeOrigins.begin(), safeOrigins.end(), follower.first) == safeOrigins.end()) {
+                    allSuccessorsSafe = false;
+                    break;
+                }
+            }
+        }
+        if (allSuccessorsSafe) {
+            computeRouteFromOrigin(t, info, router, false, silent, *myCurrEdge, sink, edges, stops, hasSkipped);
+            if (edges.size() >= 2 && edges[1] == source) {
+                edges.erase(edges.begin());
+            } else if (!edges.empty()) {
+                oldEdgesRemaining.assign(myCurrEdge, myRoute->end());
+            }
+        } else {
+            double bestCost = std::numeric_limits<double>::max();
+            double bestSkippedPrio = std::numeric_limits<double>::max();
+            int bestSkippedCount = std::numeric_limits<int>::max();
+            const MSEdge* bestSource = nullptr;
+            for (const MSEdge* const candSource : safeOrigins) {
+                if (candSource != source && router.isProhibited(candSource, this, STEPS2TIME(t))) {
+                    continue;
+                }
+                ConstMSEdgeVector candEdges;
+                std::vector<StopEdgeInfo> candStops;
+                bool candHasSkipped = false;
+                try {
+                    computeRouteFromOrigin(t, info, router, false, true, candSource, sink, candEdges, candStops, candHasSkipped);
+                } catch (ProcessError&) {
+                    candEdges.clear();
+                }
+                if (!candEdges.empty()) {
+                    int candSkippedCount = 0;
+                    double candSkippedPrio = 0.;
+                    if (candHasSkipped) {
+                        for (const auto& stop : candStops) {
+                            if (stop.skipped) {
+                                candSkippedCount++;
+                                candSkippedPrio += MAX2(0., stop.priority);
+                            }
+                        }
+                    }
+                    ConstMSEdgeVector fullCandEdges;
+                    fullCandEdges.reserve(candEdges.size() + 1);
+                    fullCandEdges.push_back(*myCurrEdge);
+                    fullCandEdges.insert(fullCandEdges.end(), candEdges.begin(), candEdges.end());
+                    const double candCost = router.recomputeCosts(fullCandEdges, this, t);
+                    const bool better = (bestSource == nullptr)
+                                        || (candSkippedPrio < bestSkippedPrio)
+                                        || (candSkippedPrio == bestSkippedPrio && candSkippedCount < bestSkippedCount)
+                                        || (candSkippedPrio == bestSkippedPrio && candSkippedCount == bestSkippedCount && candCost < bestCost);
+                    if (better) {
+                        bestCost = candCost;
+                        bestSkippedPrio = candSkippedPrio;
+                        bestSkippedCount = candSkippedCount;
+                        bestSource = candSource;
+                        edges = std::move(candEdges);
+                        stops = std::move(candStops);
+                        hasSkipped = candHasSkipped;
+                    }
+                }
+            }
+            if (edges.empty()) {
+                if (!silent) {
+                    computeRouteFromOrigin(t, info, router, false, false, source, sink, edges, stops, hasSkipped);
+                }
+            } else if (bestSource != source) {
+                edges.insert(edges.begin(), *myCurrEdge);
+                oldEdgesRemaining.assign(myCurrEdge, myRoute->end());
+            }
+        }
+    } else {
+        computeRouteFromOrigin(t, info, router, onInit, silent, source, sink, edges, stops, hasSkipped);
+    }
+    if (hasSkipped) {
+        for (const auto& stop : stops) {
             if (stop.skipped || stop.origEdge != nullptr) {
                 const MSEdge* origEdge = stop.origEdge == nullptr ? stop.edge : stop.origEdge;
                 if (stop.delay > 0) {
@@ -505,12 +608,6 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
     // router.setHint(myCurrEdge, myRoute->end(), this, t);
     if (edges.empty() && silent) {
         return false;
-    }
-    if (!edges.empty() && edges.front()->isTazConnector()) {
-        edges.erase(edges.begin());
-    }
-    if (!edges.empty() && edges.back()->isTazConnector()) {
-        edges.pop_back();
     }
     const double routeCost = router.recomputeCosts(edges, this, t);
     // trips have no loaded route to compare against when routed on insertion

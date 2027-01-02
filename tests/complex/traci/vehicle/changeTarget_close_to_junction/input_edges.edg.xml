@@ -1,0 +1,40 @@
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="in" from="W" to="J" numLanes="2" speed="20" priority="2"/>
+    <edge id="straight" from="J" to="E" numLanes="2" speed="20" priority="2"/>
+    <edge id="opp" from="E" to="J" numLanes="1" speed="20" priority="2"/>
+    <edge id="opp_out" from="J" to="W" numLanes="1" speed="20" priority="2"/>
+    <edge id="right" from="J" to="S" numLanes="1" speed="20" priority="1"/>
+    <edge id="left" from="J" to="N" numLanes="1" speed="20" priority="1"/>
+    <edge id="right_dead" from="S" to="S2" numLanes="1" speed="20" priority="1"/>
+    <edge id="left_dead" from="N" to="N2" numLanes="1" speed="20" priority="1"/>
+    <edge id="left2target" from="N" to="T1" numLanes="1" speed="25" length="100" priority="1"/>
+    <edge id="right2target" from="S" to="T1" numLanes="1" speed="15" length="200" priority="1"/>
+    <edge id="straight2target" from="E" to="T1" numLanes="1" speed="10" length="500" priority="1"/>
+    <edge id="target" from="T1" to="T2" numLanes="1" speed="20" priority="1"/>
+
+    <edge id="in2" from="W2" to="J2" numLanes="1" speed="20" priority="2"/>
+    <edge id="s2" from="J2" to="E2" numLanes="1" speed="20" priority="2"/>
+    <edge id="opp2" from="E2" to="J2" numLanes="1" speed="20" priority="2"/>
+    <edge id="opp2_out" from="J2" to="W2" numLanes="1" speed="20" priority="2"/>
+    <edge id="r2" from="J2" to="S2a" numLanes="1" speed="20" priority="1"/>
+    <edge id="r2_loop1" from="S2a" to="S2b" numLanes="1" speed="20" priority="1"/>
+    <edge id="r2_loop2" from="S2b" to="J2" numLanes="1" speed="20" priority="1"/>
+    <edge id="l2" from="J2" to="N2a" numLanes="1" speed="20" priority="1"/>
+
+    <edge id="in3" from="W3" to="J3" numLanes="1" speed="20" priority="1"/>
+    <edge id="s3" from="J3" to="E3" numLanes="1" speed="20" priority="1"/>
+    <edge id="opp3" from="E3" to="J3" numLanes="1" speed="20" priority="1"/>
+    <edge id="opp3_out" from="J3" to="W3" numLanes="1" speed="20" priority="1"/>
+    <edge id="r3" from="J3" to="S3" numLanes="1" speed="20" priority="2"/>
+    <edge id="s3_in" from="S3" to="J3" numLanes="1" speed="20" priority="2"/>
+    <edge id="l3" from="J3" to="N3" numLanes="1" speed="20" priority="2"/>
+    <edge id="n3_in" from="N3" to="J3" numLanes="1" speed="20" priority="2"/>
+
+    <edge id="in4" from="W4" to="J4" numLanes="2" speed="15" priority="2">
+        <lane index="0" changeLeft="authority"/>
+        <lane index="1"/>
+    </edge>
+    <edge id="s4" from="J4" to="E4" numLanes="2" speed="15" priority="2"/>
+    <edge id="r4" from="J4" to="S4" numLanes="1" speed="15" priority="1"/>
+    <edge id="l4" from="J4" to="N4" numLanes="1" speed="15" priority="1"/>
+</edges>

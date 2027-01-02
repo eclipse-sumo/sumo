@@ -1,0 +1,12 @@
+ Retrying in 1 seconds
+v1 -> right_dead: OK route=('in', 'right', 'right_dead')
+v7 -> l2: OK route=('in2', 'r2', 'r2_loop1', 'r2_loop2', 'l2')
+v10 -> l4: FAILED route=('in4', 's4')
+v10 -> r4: OK route=('in4', 'r4')
+v8 -> r3: OK route=('in3', 'r3')
+v2 -> target: OK route=('in', 'right', 'right2target', 'target')
+v9 -> l3: FAILED route=('in3', 's3')
+v3 -> left_dead: FAILED route=('in', 'straight')
+v4 -> right_dead: FAILED route=('in', 'straight')
+v5 -> target: OK route=('in', 'straight', 'straight2target', 'target')
+v6 -> right_dead: FAILED route=('in', 'straight')

@@ -1450,6 +1450,177 @@ MSVehicle::getRerouteOrigin() const {
 }
 
 
+ConstMSEdgeVector
+MSVehicle::getSafeRerouteOrigins() const {
+    ConstMSEdgeVector result;
+    if (myLane == nullptr || (myCurrEdge + 1) == myRoute->end() || isRailway(getVClass())) {
+        return result;
+    }
+    const MSEdge* const origNextEdge = *(myCurrEdge + 1);
+    result.push_back(origNextEdge);
+    if (myLane->isInternal() || &myLane->getEdge() != *myCurrEdge || myState.myPos > myLane->getLength()) {
+        return result;
+    }
+    const SUMOVehicleClass svc = getVClass();
+    const double remDist = myLane->getLength() - myState.myPos;
+    const bool tooClose = myState.myPos > myLane->getLength() - getCarFollowModel().brakeGap(myState.mySpeed, getCarFollowModel().getMaxDecel(), 0.);
+    const bool changeProhib = myLane->getEdge().hasChangeProhibitions(svc, myLane->getIndex());
+    if (!tooClose && !changeProhib) {
+        return result;
+    }
+    if (!tooClose) {
+        // Vehicle can still brake before the junction; only lane-change prohibitions restrict reachable lanes
+        const std::vector<MSLane*>& lanes = (*myCurrEdge)->getLanes();
+        const int idx = myLane->getIndex();
+        int minIdx = idx;
+        while (minIdx > 0 && lanes[minIdx]->allowsChangingRight(svc) && lanes[minIdx - 1]->allowsVehicleClass(svc)) {
+            --minIdx;
+        }
+        int maxIdx = idx;
+        while (maxIdx < (int)lanes.size() - 1 && lanes[maxIdx]->allowsChangingLeft(svc) && lanes[maxIdx + 1]->allowsVehicleClass(svc)) {
+            ++maxIdx;
+        }
+        for (int i = minIdx; i <= maxIdx; ++i) {
+            for (const MSLink* const link : lanes[i]->getLinkCont()) {
+                if (link->getLane() != nullptr
+                        && link->getState() != LINKSTATE_DEADEND
+                        && link->getLane()->allowsVehicleClass(svc)
+                        && (link->getViaLane() == nullptr || link->getViaLane()->allowsVehicleClass(svc))) {
+                    const MSEdge* const candEdge = &link->getLane()->getEdge();
+                    if (std::find(result.begin(), result.end(), candEdge) == result.end()) {
+                        result.push_back(candEdge);
+                    }
+                }
+            }
+        }
+        return result;
+    }
+    // Too close to the junction: only outgoing links from myLane with compatible right-of-way are safe
+    const MSLink* origLink = nullptr;
+    if (!myBestLanes.empty()) {
+        auto linkIt = MSLane::succLinkSec(*this, 1, *myLane, getBestLanesContinuation(myLane));
+        if (!myLane->isLinkEnd(linkIt)) {
+            origLink = *linkIt;
+        }
+    }
+    if (origLink == nullptr) {
+        for (const MSLink* const link : myLane->getLinkCont()) {
+            if (link->getLane() != nullptr
+                    && &link->getLane()->getEdge() == origNextEdge
+                    && link->getLane()->allowsVehicleClass(svc)
+                    && (link->getViaLane() == nullptr || link->getViaLane()->allowsVehicleClass(svc))) {
+                origLink = link;
+                break;
+            }
+        }
+    }
+    std::set<const MSEdge*> unsafeEdges;
+    ConstMSEdgeVector candEdges;
+    for (const MSLink* const link : myLane->getLinkCont()) {
+        if (link->getLane() != nullptr
+                && link->getState() != LINKSTATE_DEADEND
+                && link->getLane()->allowsVehicleClass(svc)
+                && (link->getViaLane() == nullptr || link->getViaLane()->allowsVehicleClass(svc))) {
+            const MSEdge* const candEdge = &link->getLane()->getEdge();
+            if (candEdge == origNextEdge || unsafeEdges.count(candEdge) != 0) {
+                continue;
+            }
+            if (isSafeRerouteLink(origLink, link, remDist)) {
+                if (std::find(candEdges.begin(), candEdges.end(), candEdge) == candEdges.end()) {
+                    candEdges.push_back(candEdge);
+                }
+            } else {
+                unsafeEdges.insert(candEdge);
+            }
+        }
+    }
+    for (const MSEdge* const candEdge : candEdges) {
+        if (unsafeEdges.count(candEdge) == 0) {
+            result.push_back(candEdge);
+        }
+    }
+    return result;
+}
+
+
+bool
+MSVehicle::isSafeRerouteLink(const MSLink* origLink, const MSLink* candLink, double remDist) const {
+    if (myLaneChangeModel->isChangingLanes() || candLink->haveRed()) {
+        return false;
+    }
+    const MSLink* const candExit = candLink->getCorrespondingExitLink();
+    const MSLink* const origExit = origLink != nullptr ? origLink->getCorrespondingExitLink() : nullptr;
+    const LinkState candState = candLink->getState();
+    const bool candUnconditionalPrio = (candState == LINKSTATE_MAJOR
+                                        || candState == LINKSTATE_TL_GREEN_MAJOR
+                                        || candState == LINKSTATE_TL_OFF_NOSIGNAL)
+                                       && !candLink->isCont()
+                                       && candExit->getWalkingAreaFoe() == nullptr
+                                       && candExit->getWalkingAreaFoeExit() == nullptr;
+    const std::vector<const MSLane*> emptyLanes;
+    const std::vector<const MSLane*>& origFoeLanes = origLink != nullptr ? origLink->getFoeLanes() : emptyLanes;
+    if (!candUnconditionalPrio) {
+        if (origLink == nullptr
+                || candState != origLink->getState()
+                || candLink->isCont()
+                || origLink->isCont()
+                || candLink->getFoeVisibilityDistance() > origLink->getFoeVisibilityDistance()) {
+            return false;
+        }
+        if ((candExit->getWalkingAreaFoe() != nullptr && candExit->getWalkingAreaFoe() != origExit->getWalkingAreaFoe())
+                || (candExit->getWalkingAreaFoeExit() != nullptr && candExit->getWalkingAreaFoeExit() != origExit->getWalkingAreaFoeExit())) {
+            return false;
+        }
+        const std::vector<MSLink*>& origFoeLinks = origLink->getFoeLinks();
+        for (MSLink* const foeLink : candLink->getFoeLinks()) {
+            if (std::find(origFoeLinks.begin(), origFoeLinks.end(), foeLink) == origFoeLinks.end()) {
+                return false;
+            }
+        }
+        for (const MSLane* const foeLane : candLink->getFoeLanes()) {
+            if (std::find(origFoeLanes.begin(), origFoeLanes.end(), foeLane) == origFoeLanes.end()) {
+                return false;
+            }
+        }
+    } else {
+        for (const MSLane* const foeLane : candLink->getFoeLanes()) {
+            if (foeLane->getVehicleNumberWithPartials() > 0
+                    && std::find(origFoeLanes.begin(), origFoeLanes.end(), foeLane) == origFoeLanes.end()) {
+                return false;
+            }
+        }
+    }
+    // Ensure switching does not force emergency braking for vehicles already on via/target lanes
+    // (followSpeed is not usable here because it modifies the state of several car-following models)
+    const MSCFModel& cfModel = getCarFollowModel();
+    const double vMinSafe = MAX2(0., myState.mySpeed - ACCEL2SPEED(cfModel.getMaxDecel()));
+    const MSLane* const viaLane = candLink->getViaLane();
+    double distToLane = remDist;
+    if (viaLane != nullptr) {
+        const MSVehicle* const pred = viaLane->getLastAnyVehicle();
+        if (pred != nullptr && pred != this) {
+            const double gap = distToLane + pred->getBackPositionOnLane(viaLane) - getVehicleType().getMinGap();
+            if (gap < 0 || cfModel.maximumSafeFollowSpeed(gap, myState.mySpeed, pred->getSpeed(), pred->getCarFollowModel().getMaxDecel()) < vMinSafe) {
+                return false;
+            }
+        }
+        distToLane += viaLane->getLength();
+    }
+    const MSLane* const nextLane = candLink->getLane();
+    if (nextLane->getBidiLane() != nullptr && nextLane->getBidiLane()->getVehicleNumber() > 0) {
+        return false;
+    }
+    const MSVehicle* const pred = nextLane->getLastAnyVehicle();
+    if (pred != nullptr && pred != this) {
+        const double gap = distToLane + pred->getBackPositionOnLane(nextLane) - getVehicleType().getMinGap();
+        if (gap < 0 || cfModel.maximumSafeFollowSpeed(gap, myState.mySpeed, pred->getSpeed(), pred->getCarFollowModel().getMaxDecel()) < vMinSafe) {
+            return false;
+        }
+    }
+    return true;
+}
+
+
 double
 MSVehicle::getAngleDiff() const {
     return myLastAngle == INVALID_DOUBLE ? 0. : GeomHelper::angleDiff(myLastAngle, myAngle);

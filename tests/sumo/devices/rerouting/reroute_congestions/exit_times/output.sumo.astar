@@ -1,13 +1,13 @@
-Loading net-file from 'net.net.xml' ... done (107ms).
+Loading net-file from 'net.net.xml' ... done (23ms).
 Loading route-files incrementally from 'input_trips.trips.xml'
 Loading done.
-Simulation version v1_27_0+0289-9fe0e0f4142 started with time: 0.00.
+Simulation version v1_29_0+0375-7ac04d8c1429 started with time: 0.00.
 Simulation ended at time: 4194.00.
 Reason: All vehicles have left the simulation.
 Performance:
- Duration: 3.05s
- Real time factor: 1373.28
- UPS: 119189.587426
+ Duration: 1.04s
+ Real time factor: 4044.36
+ UPS: 351017.357763
 Vehicles:
  Inserted: 900
  Running: 0
@@ -19,5 +19,5 @@ Statistics (avg of 900):
  WaitingTime: 85.43
  TimeLoss: 132.82
  DepartDelay: 0.02
-AStarRouter answered 3296 queries and explored 71.94 edges on average.
-AStarRouter spent 0.22s answering queries (0.07ms on average).
+AStarRouter answered 3327 queries and explored 71.68 edges on average.
+AStarRouter spent 0.08s answering queries (0.03ms on average).

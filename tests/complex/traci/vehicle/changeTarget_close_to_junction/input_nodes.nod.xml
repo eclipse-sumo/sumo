@@ -1,0 +1,30 @@
+<nodes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
+    <node id="W" x="-100" y="0" type="dead_end"/>
+    <node id="J" x="0" y="0" type="priority"/>
+    <node id="E" x="100" y="0" type="priority"/>
+    <node id="S" x="0" y="-100" type="priority"/>
+    <node id="N" x="0" y="100" type="priority"/>
+    <node id="S2" x="0" y="-200" type="dead_end"/>
+    <node id="N2" x="0" y="200" type="dead_end"/>
+    <node id="T1" x="200" y="0" type="priority"/>
+    <node id="T2" x="300" y="0" type="dead_end"/>
+
+    <node id="W2" x="-100" y="-300" type="dead_end"/>
+    <node id="J2" x="0" y="-300" type="priority"/>
+    <node id="E2" x="100" y="-300" type="dead_end"/>
+    <node id="S2a" x="0" y="-400" type="priority"/>
+    <node id="S2b" x="-100" y="-400" type="priority"/>
+    <node id="N2a" x="0" y="-200" type="dead_end"/>
+
+    <node id="W3" x="300" y="-300" type="dead_end"/>
+    <node id="J3" x="400" y="-300" type="priority"/>
+    <node id="E3" x="500" y="-300" type="dead_end"/>
+    <node id="S3" x="400" y="-400" type="dead_end"/>
+    <node id="N3" x="400" y="-200" type="dead_end"/>
+
+    <node id="W4" x="300" y="100" type="dead_end"/>
+    <node id="J4" x="500" y="100" type="priority"/>
+    <node id="E4" x="600" y="100" type="dead_end"/>
+    <node id="S4" x="500" y="0" type="dead_end"/>
+    <node id="N4" x="500" y="200" type="dead_end"/>
+</nodes>
