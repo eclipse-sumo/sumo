@@ -1,0 +1,5 @@
+<additional>
+    <inductionLoop id="delayed" lane="EdgeCenter1_1" pos="15" period="120" begin="12.345" file="detector.xml"/>
+    <e1Detector id="zero" lane="EdgeCenter1_1" pos="18" period="120" begin="0" file="detector.xml"/>
+    <inductionLoop id="default" lane="EdgeCenter1_1" pos="21" period="120" file="detector.xml"/>
+</additional>

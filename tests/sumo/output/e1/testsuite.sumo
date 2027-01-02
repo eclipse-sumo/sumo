@@ -40,3 +40,6 @@ vTypeDist
 
 # freq is missing
 freq_missing
+
+# Use a separate start time for detector output
+begin

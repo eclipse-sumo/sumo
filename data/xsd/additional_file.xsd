@@ -144,6 +144,7 @@
         <xsd:attribute name="length" type="nonNegativeFloatType" use="optional"/>
         <xsd:attribute name="period" type="positiveFloatType" use="optional"/>
         <xsd:attribute name="freq" type="positiveFloatType" use="optional"/>
+        <xsd:attribute name="begin" type="timeType" use="optional"/>
         <xsd:attribute name="file" type="xsd:string" use="required"/>
         <xsd:attribute name="vTypes" type="xsd:string" use="optional"/>
         <xsd:attribute name="nextEdges" type="xsd:string" use="optional"/>

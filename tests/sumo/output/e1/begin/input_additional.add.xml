@@ -1,0 +1,7 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <e1Detector id="default" lane="4/1to3/1_0" pos="203" period="10" file="detector.xml"/>
+    <inductionLoop id="straddles" lane="4/1to3/1_0" pos="203" period="10" begin="11" file="detector.xml"/>
+    <e1Detector id="delayed" lane="4/1to3/1_0" pos="203" period="10" begin="18.7" file="detector.xml"/>
+    <e1Detector id="singleInterval" lane="4/1to3/1_0" pos="203" begin="31" file="detector.xml"/>
+    <inductionLoop id="beyondEnd" lane="4/1to3/1_0" pos="203" period="10" begin="60" file="detector.xml"/>
+</additional>

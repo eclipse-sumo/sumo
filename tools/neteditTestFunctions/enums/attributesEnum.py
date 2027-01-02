@@ -1114,12 +1114,13 @@ class attrs:
             vTypes = 11
             nextEdges = 12
             detectPersons = 13
-            parameters = 16
-            parametersButton = 17
-            additionalFileButton = 19
-            additionalFile = 20
-            helpDialog = 21
-            reset = 22
+            begin = 15
+            parameters = 17
+            parametersButton = 18
+            additionalFileButton = 20
+            additionalFile = 21
+            helpDialog = 22
+            reset = 23
 
         class inspect:
             id = 2
@@ -1134,13 +1135,14 @@ class attrs:
             vTypes = 11
             nextEdges = 12
             detectPersons = 13
-            parameters = 16
-            parametersButton = 17
-            frontButton = 19
-            additionalFileButton = 20
-            additionalFile = 21
-            helpDialog = 22
-            reset = 23
+            begin = 15
+            parameters = 17
+            parametersButton = 18
+            frontButton = 20
+            additionalFileButton = 21
+            additionalFile = 22
+            helpDialog = 23
+            reset = 24
 
         class inspectSelection:
             friendlyPos = 2
@@ -1151,13 +1153,14 @@ class attrs:
             vTypes = 7
             nextEdges = 8
             detectPersons = 9
-            parameters = 11
-            parametersButton = 12
-            frontButton = 14
-            additionalFileButton = 15
-            additionalFile = 16
-            helpDialog = 17
-            reset = 18
+            begin = 10
+            parameters = 12
+            parametersButton = 13
+            frontButton = 15
+            additionalFileButton = 16
+            additionalFile = 17
+            helpDialog = 18
+            reset = 19
 
     # E2
 

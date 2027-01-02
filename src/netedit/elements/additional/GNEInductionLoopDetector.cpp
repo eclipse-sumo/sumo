@@ -50,11 +50,12 @@ GNEInductionLoopDetector::GNEInductionLoopDetector(GNENet* net) :
 GNEInductionLoopDetector::GNEInductionLoopDetector(const std::string& id, GNENet* net, FileBucket* fileBucket, GNELane* lane,
         const double pos, const SUMOTime freq, const std::string& outputFilename, const std::vector<std::string>& vehicleTypes,
         const std::vector<std::string>& nextEdges, const std::string& detectPersons, const std::string& name, const bool friendlyPos,
-        const Parameterised::Map& parameters) :
+        SUMOTime begin, const Parameterised::Map& parameters) :
     GNEDetector(id, net, fileBucket, SUMO_TAG_INDUCTION_LOOP, freq, outputFilename, vehicleTypes, nextEdges,
                 detectPersons, name, parameters),
     myPosOverLane(pos),
     myFriendlyPos(friendlyPos),
+    myBegin(begin),
     myMoveElementLaneSingle(new GNEMoveElementLaneSingle(this, SUMO_ATTR_POSITION, myPosOverLane, myFriendlyPos,
                             GNEMoveElementLaneSingle::PositionType::SINGLE)) {
     // set parents
@@ -93,6 +94,9 @@ GNEInductionLoopDetector::writeAdditional(OutputDevice& device) const {
     myMoveElementLaneSingle->writeMoveAttributes(device);
     // write detector attributes
     writeDetectorValues(device);
+    if (myBegin >= 0) {
+        device.writeAttr(SUMO_ATTR_BEGIN, getAttribute(SUMO_ATTR_BEGIN));
+    }
     // write parameters (Always after children to avoid problems with additionals.xsd)
     XMLHelpers::writeParams(device, *this);
     device.closeTag();
@@ -199,12 +203,18 @@ GNEInductionLoopDetector::drawGL(const GUIVisualizationSettings& s) const {
 
 std::string
 GNEInductionLoopDetector::getAttribute(SumoXMLAttr key) const {
+    if (key == SUMO_ATTR_BEGIN) {
+        return myBegin >= 0 ? toString(STEPS2TIME(myBegin), 3) : "";
+    }
     return getDetectorAttribute(key);
 }
 
 
 double
 GNEInductionLoopDetector::getAttributeDouble(SumoXMLAttr key) const {
+    if (key == SUMO_ATTR_BEGIN) {
+        return STEPS2TIME(myBegin);
+    }
     return getDetectorAttributeDouble(key);
 }
 
@@ -217,12 +227,19 @@ GNEInductionLoopDetector::getAttributePosition(SumoXMLAttr key) const {
 
 void
 GNEInductionLoopDetector::setAttribute(SumoXMLAttr key, const std::string& value, GNEUndoList* undoList) {
-    setDetectorAttribute(key, value, undoList);
+    if (key == SUMO_ATTR_BEGIN) {
+        GNEChange_Attribute::changeAttribute(this, key, value, undoList);
+    } else {
+        setDetectorAttribute(key, value, undoList);
+    }
 }
 
 
 bool
 GNEInductionLoopDetector::isValid(SumoXMLAttr key, const std::string& value) {
+    if (key == SUMO_ATTR_BEGIN) {
+        return value.empty() || (canParse<SUMOTime>(value) && parse<SUMOTime>(value) >= 0);
+    }
     return isDetectorValid(key, value);
 }
 
@@ -233,6 +250,9 @@ GNEInductionLoopDetector::isValid(SumoXMLAttr key, const std::string& value) {
 void
 GNEInductionLoopDetector::setAttribute(SumoXMLAttr key, const std::string& value) {
     switch (key) {
+        case SUMO_ATTR_BEGIN:
+            myBegin = value.empty() ? -1 : parse<SUMOTime>(value);
+            break;
         case SUMO_ATTR_LANE:
             replaceAdditionalParentLanes(value);
             break;
