@@ -101,15 +101,14 @@ public:
      */
     static void drawFilledPolyTesselated(const PositionVector& v, bool close);
 
-    /** @brief Draws a rectangle line
-     *
-     * The line is drawn as a GL_QUADS.
+    /** @brief Draws a rectangle around its center.
      *
      * @param[in] center rectangle center
      * @param[in] width The width of the rectangle
      * @param[in] height The height of the rectangle
+     * @param[in] filled Whether to fill the rectangle or draw its outline
      */
-    static void drawRectangle(const Position& center, const double width, const double height);
+    static void drawRectangle(const Position& center, const double width, const double height, bool filled = true);
 
     /** @brief Draws a thick line
      *
