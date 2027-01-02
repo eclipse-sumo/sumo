@@ -1,0 +1,5 @@
+<configuration>
+    <osm-file value="../osm.xml"/>
+    <demand value=""/>
+    <cell-sites value="True"/>
+</configuration>

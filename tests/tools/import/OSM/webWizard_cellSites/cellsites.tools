@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-13 13:08:04.171260 by Eclipse SUMO osmWebWizard.py v1.28.0
+  options: <doubleminus>osm-file osm.xml <doubleminus>test-output test <doubleminus>demand= <doubleminus>cell-sites
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <poi id="cell-site.200" type="cell-site" lat="52.004" lon="13.005" color="60,120,220"><param key="name" value="East &amp; West" /><param key="operator" value="Example &amp; Co" /><param key="technology:mobile_phone" value="LTE;5G" /></poi>
+</additional>
