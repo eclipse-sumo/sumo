@@ -1,0 +1,6 @@
+<routes>
+    <vehicle id="café" depart="0">
+        <route edges="a b"/>
+        <stop lane="b_0" duration="12"/>
+    </vehicle>
+</routes>

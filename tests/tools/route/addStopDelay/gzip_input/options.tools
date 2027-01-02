@@ -1,0 +1,1 @@
+-r input_routes.rou.xml.gz -o out.rou.xml --min 5 --max 5 tools/route/addStopDelay.py

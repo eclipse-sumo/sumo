@@ -1,3 +1,6 @@
+gzip_input
+gzip_output
+
 basic
 
 # min = max
