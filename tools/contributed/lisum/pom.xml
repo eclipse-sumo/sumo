@@ -27,4 +27,18 @@
             <email>maximiliano.bottazzi@dlr.de</email>
         </developer>
     </developers>
+
+    <profiles>
+        <profile>
+            <id>isolated-build</id>
+            <activation>
+                <property>
+                    <name>sumo.lisum.build.root</name>
+                </property>
+            </activation>
+            <build>
+                <directory>${sumo.lisum.build.root}/${project.artifactId}/target</directory>
+            </build>
+        </profile>
+    </profiles>
 </project>
