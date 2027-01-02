@@ -25,7 +25,7 @@
         <personTrip from="Edge0" to="Edge2"/>
     </personFlow>
 
-    <personFlow id="p_5" begin="0.00" end="23.00" personsPerHour="20.30">
+    <personFlow id="p_5" begin="0.00" end="23.00" perHour="20.30">
         <personTrip from="Edge0" to="Edge2"/>
     </personFlow>
 
