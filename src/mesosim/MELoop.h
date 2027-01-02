@@ -20,6 +20,7 @@
 #pragma once
 #include <config.h>
 
+#include <cstddef>
 #include <vector>
 #include <queue>
 #include <map>
@@ -164,21 +165,44 @@ private:
             return time > b.time;
         }
 
-        bool operator==(const LeaderEvent& b) const {
-            return time == b.time && nid == b.nid;
-        }
-
         static long long int myEventCounter;
     };
 
-    /// @brief check whether the current car was invalidated and remove it from myInvalidatedLeaderCars
-    bool wasInvalidated(const LeaderEvent& e);
+    class InvalidatedLeaderEvents {
+    public:
+        struct Key {
+            SUMOTime time;
+            long long int nid;
+
+            bool operator<(const Key& other) const {
+                return time == other.time ? nid < other.nid : time < other.time;
+            }
+        };
+
+        SUMOTime firstTime() const {
+            return myFirstTime;
+        }
+        void add(SUMOTime time, long long int nid) {
+            ++myEvents[{time, nid}];
+            myFirstTime = MIN2(myFirstTime, time);
+        }
+        void clear() {
+            myEvents.clear();
+            myFirstTime = SUMOTime_MAX;
+        }
+        /// @brief Discard older invalidations and consume one matching event.
+        bool consume(SUMOTime time, long long int nid);
+
+    private:
+        std::map<Key, std::size_t> myEvents;
+        SUMOTime myFirstTime = SUMOTime_MAX;
+    };
 
 
     /// @brief leader cars in the segments sorted by exit time
     typedef std::priority_queue<LeaderEvent> LeaderEventQueue;
     LeaderEventQueue myLeaderCars;
-    LeaderEventQueue myInvalidatedLeaderCars;
+    InvalidatedLeaderEvents myInvalidatedLeaderCars;
 
     /// @brief mapping from internal edge ids to their initial segments
     std::vector<MESegment*> myEdges2FirstSegments;
