@@ -728,9 +728,18 @@ MSBaseVehicle::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info, b
             lastPos += (*myCurrEdge)->getLength();
         }
         int stopIndex = 0;
+        const MSStop* prevStop = nullptr;
         for (std::list<MSStop>::iterator iter = myStops.begin(); iter != myStops.end();) {
             int lastToSkip = 0;
             double endPos = iter->getEndPos(*this);
+            if (iter->reached) {
+                endPos = MSGlobals::gUseMesoSim ? iter->pars.endPos : getPositionOnLane();
+            } else if (prevStop != nullptr && prevStop->reached
+                       && ((iter->busstop != nullptr && iter->busstop == prevStop->busstop)
+                           || (iter->containerstop != nullptr && iter->containerstop == prevStop->containerstop)
+                           || (iter->parkingarea != nullptr && iter->parkingarea == prevStop->parkingarea))) {
+                endPos = iter->pars.endPos;
+            }
 #ifdef DEBUG_REPLACE_ROUTE
             if (DEBUG_COND) {
                 std::cout << "     stopEdge=" << iter->lane->getEdge().getID() << " start=" << (searchStart - myCurrEdge) << " endPos=" << endPos << " lastPos=" << lastPos << "\n";
@@ -782,6 +791,7 @@ MSBaseVehicle::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info, b
                 setSkips(*iter, stopIndex);
                 searchStart = iter->edge;
             }
+            prevStop = &(*iter);
             ++iter;
             stopIndex++;
         }

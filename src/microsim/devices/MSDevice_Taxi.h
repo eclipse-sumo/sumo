@@ -32,6 +32,7 @@ class SUMOTrafficObject;
 class MSDispatch;
 class MSIdling;
 class MSDevice_Routing;
+class MSStop;
 struct Reservation;
 
 
@@ -264,6 +265,9 @@ private:
 
     /// @brief determine stopping lane for taxi
     MSLane* getStopLane(const MSEdge* edge, const std::string& action);
+
+    /// @brief whether the given reservation is already being dropped off at the given stop
+    bool isOngoingDropOff(const MSStop& stop, const Reservation* res) const;
 
     /// @brief whether the taxi has another pickup scheduled
     bool hasFuturePickup();

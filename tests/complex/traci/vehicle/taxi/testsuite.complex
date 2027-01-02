@@ -59,3 +59,9 @@ undeparted
 
 # dispatch a taxi to service a single customer
 control_idle
+
+# redispatch during ongoing dropoff stop (#13976)
+redispatch_during_dropoff
+
+# redispatch during ongoing shared busStop dropoff (#13976)
+redispatch_during_dropoff_busstop
