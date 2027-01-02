@@ -160,6 +160,7 @@ Some further messages require additional parameters.
 | stopSpeed (0x1d) | compound, [see below](#stopspeed_0x1d) | double | Return the safe speed for stopping at gap computed by the carFollowModel of vehicle | [getStopSpeed](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getStopSpeed) |
 | junction foes (0x37) | complex | Returns the list of foes within a certain distance of the ego vehicle. | [getJunctionFoes](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getJunctionFoes) |
 | stop parameters (0x55) | string | Returns the attribute by the given name for the stop of the given index (0 is the next stop, -1 is the previous stop etc) for the specified vehicle. If customParam is set to True (1), the user defined custom parameter will returned instead. | [getStopParameter](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getStopParameter) |
+| flow parameters (0x9e) | double | Returns the value of the given parameter for the flow with the given ID, [see below](#flowparameter_0x9e) | [getFlowParameter](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getFlowParameter) |
 
 The request message contents are as following:
 
@@ -281,6 +282,15 @@ from the given speed.
 
 The stopIndex must be in range [-numberOfPassedStops, numberORemainingStops - 1].
 The customParam is interpreted as a boolean and determines whether an attribute values or a user defined parameter is returned.
+
+### flowParameter (0x9e)
+
+|        byte         | string |
+| :-----------------: | :----: |
+| value type *string* | param  |
+
+The ID must belong to a flow that has not ended yet. Supported values for param are `number`, `end`, `period`, `probability` and
+`poissonRate` (see [setFlowParameter](../TraCI/Change_Vehicle_State.md#setflowparameter_0x9e)). The returned value is -1 if the parameter is not defined for the flow. For a flow with a `period` and an `end`, `number` is computed from both.
 
 
 ## Device and LaneChangeModel Parameter Retrieval 0x7e

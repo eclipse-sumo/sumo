@@ -110,6 +110,11 @@ public:
      */
     const SUMOVehicleParameter& getParameter() const;
 
+    /// @brief Returns the parametersSet bits of the attributes which were taken from the vehicle type
+    long long int getTypeDefaults() const {
+        return myTypeDefaults;
+    }
+
     /// @brief retrieve parameters of devices, models and the vehicle itself
     std::string getPrefixedParameter(const std::string& key, std::string& error) const;
 
@@ -1211,6 +1216,9 @@ private:
     const NumericalID myNumericalID;
 
     const long long int myRandomSeed;
+
+    /// @brief The attributes which were taken from the vehicle type
+    long long int myTypeDefaults;
 
     /* @brief The vehicle's knowledge about edge efforts/travel times; @see MSEdgeWeightsStorage
      * @note member is initialized on first access */

@@ -127,7 +127,9 @@ MSBaseVehicle::MSBaseVehicle(SUMOVehicleParameter* pars, ConstMSRoutePtr route,
     , myTraceMoveReminders(myShallTraceMoveReminders.count(pars->id) > 0)
 #endif
 {
+    const long long int givenParameters = pars->parametersSet;
     pars->applyDepartArrivalDefaults(type->getParameter().defaultVehicleParameters);
+    myTypeDefaults = pars->parametersSet & ~givenParameters;
     if ((*myRoute->begin())->isTazConnector() || myRoute->getLastEdge()->isTazConnector()) {
         pars->parametersSet |= VEHPARS_FORCE_REROUTE;
     }

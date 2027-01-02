@@ -124,6 +124,42 @@ SUMOVehicleParameter::applyDepartArrivalDefaults(const SUMOVehicleParameter& def
 
 
 void
+SUMOVehicleParameter::resetDepartArrivalAttributes(const long long int which) {
+    if ((which & VEHPARS_DEPARTLANE_SET) != 0) {
+        departLaneProcedure = DepartLaneDefinition::DEFAULT;
+    }
+    if ((which & VEHPARS_DEPARTPOS_SET) != 0) {
+        departPosProcedure = DepartPosDefinition::DEFAULT;
+    }
+    if ((which & VEHPARS_DEPARTPOSLAT_SET) != 0) {
+        departPosLatProcedure = DepartPosLatDefinition::DEFAULT;
+    }
+    if ((which & VEHPARS_DEPARTSPEED_SET) != 0) {
+        departSpeedProcedure = DepartSpeedDefinition::DEFAULT;
+    }
+    if ((which & VEHPARS_DEPARTEDGE_SET) != 0) {
+        departEdgeProcedure = RouteIndexDefinition::DEFAULT;
+    }
+    if ((which & VEHPARS_ARRIVALLANE_SET) != 0) {
+        arrivalLaneProcedure = ArrivalLaneDefinition::DEFAULT;
+    }
+    if ((which & VEHPARS_ARRIVALPOS_SET) != 0) {
+        arrivalPosProcedure = ArrivalPosDefinition::DEFAULT;
+    }
+    if ((which & VEHPARS_ARRIVALPOSLAT_SET) != 0) {
+        arrivalPosLatProcedure = ArrivalPosLatDefinition::DEFAULT;
+    }
+    if ((which & VEHPARS_ARRIVALSPEED_SET) != 0) {
+        arrivalSpeedProcedure = ArrivalSpeedDefinition::DEFAULT;
+    }
+    if ((which & VEHPARS_ARRIVALEDGE_SET) != 0) {
+        arrivalEdgeProcedure = RouteIndexDefinition::DEFAULT;
+    }
+    parametersSet &= ~which;
+}
+
+
+void
 SUMOVehicleParameter::writeDepartArrivalAttributes(OutputDevice& dev) const {
     if (wasSet(VEHPARS_DEPARTLANE_SET)) {
         dev.writeNonEmptyAttr(SUMO_ATTR_DEPARTLANE, getDepartLane());

@@ -21,6 +21,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
 #include <cstring>
 #include <utils/geom/GeomHelper.h>
 #include <utils/sysframe/GeoConvHelper.h>
@@ -177,7 +178,8 @@ Helper::handleSubscriptions(const SUMOTime t) {
         const libsumo::Subscription& s = *i;
         const bool isArrivedVehicle = (s.commandId == CMD_SUBSCRIBE_VEHICLE_VARIABLE || s.commandId == CMD_SUBSCRIBE_VEHICLE_CONTEXT)
                                       && (MSNet::getInstance()->getVehicleControl().getVehicle(s.id) == nullptr
-                                          || find(getVehicleStateChanges(MSNet::VehicleState::ARRIVED).begin(), getVehicleStateChanges(MSNet::VehicleState::ARRIVED).end(), s.id) != getVehicleStateChanges(MSNet::VehicleState::ARRIVED).end());
+                                          || find(getVehicleStateChanges(MSNet::VehicleState::ARRIVED).begin(), getVehicleStateChanges(MSNet::VehicleState::ARRIVED).end(), s.id) != getVehicleStateChanges(MSNet::VehicleState::ARRIVED).end())
+                                      && !hasActiveVehicleFlowSubscription(s);
         const bool isArrivedPerson = (s.commandId == libsumo::CMD_SUBSCRIBE_PERSON_VARIABLE || s.commandId == libsumo::CMD_SUBSCRIBE_PERSON_CONTEXT)
                                      && MSNet::getInstance()->getPersonControl().get(s.id) == nullptr;
         if (s.endTime < t || isArrivedVehicle || isArrivedPerson) {
@@ -191,6 +193,18 @@ Helper::handleSubscriptions(const SUMOTime t) {
             handleSingleSubscription(s);
         }
     }
+}
+
+
+bool
+Helper::hasActiveVehicleFlowSubscription(const Subscription& s) {
+    const auto isFlowParameter = [](int var) {
+        return var == VAR_FLOW_PARAMETER;
+    };
+    return s.commandId == CMD_SUBSCRIBE_VEHICLE_VARIABLE
+           && !s.variables.empty()
+           && std::all_of(s.variables.begin(), s.variables.end(), isFlowParameter)
+           && MSNet::getInstance()->getInsertionControl().getFlowPars(s.id) != nullptr;
 }
 
 

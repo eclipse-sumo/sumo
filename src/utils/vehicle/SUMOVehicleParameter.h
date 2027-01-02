@@ -850,6 +850,9 @@ public:
     /// @brief Apply explicitly specified departure and arrival defaults
     void applyDepartArrivalDefaults(const SUMOVehicleParameter& defaults);
 
+    /// @brief Unset the departure and arrival attributes given by the parametersSet bits
+    void resetDepartArrivalAttributes(const long long int which);
+
     /// @brief Write explicitly specified departure and arrival attributes
     void writeDepartArrivalAttributes(OutputDevice& dev) const;
 

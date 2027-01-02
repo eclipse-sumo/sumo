@@ -46,6 +46,7 @@ won't be affected by further changes to the original type.
 | replaceStop (0x17) | compound (edgeID, vehID, nextStopIndex, edgeID, pos, laneIndex, duration, flags, startPos, until, teleport) (see below)  | Replaces stop at the given index with a new stop. Automatically modifies the route if the replacement stop is at another location. [See below for additional details](#replacestop_0x17) | [replaceStop](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.replaceStop) |
 | insertStop (0x18) | compound (edgeID, vehID, nextStopIndex, edgeID, pos, laneIndex, duration, flags, startPos, until, teleport) (see below)  | inserts stop at the given index. Automatically modifies the route to accommodate the new stop. [See below for additional details](#insertstop_0x18) | [insertStop](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.insertStop) |
 | setStopParameter (0x55) | compound (nextStopIndex, param, value, customParam) (see below)  | modifies attribute of stop at the given index. Changing location ('edge', 'busStop', etc.) behave like replaceRoute. If customParam is set to 1, modifies a user defined param instead.[See below for additional details](#setstopparameter_0x55) | [setStopParameter](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.setStopParameter) |
+| setFlowParameter (0x9e) | compound (param, value) (see below)  | Modifies a parameter of the flow with the given ID. If the ID belongs to a vehicle, the vehicle is turned into a flow. [See below for additional details](#setflowparameter_0x9e) | [setFlowParameter](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.setFlowParameter) |
 | reroute (compute new route) by travel time (0x90)  | compound (<empty\>), see below  | Computes a new route to the current destination that minimizes travel time. The assumed values for each edge in the network can be customized in various ways. See [Simulation/Routing#Travel-time_values_for_routing](../Simulation/Routing.md#travel-time_values_for_routing). Replaces the current route by the found<sup>(2)</sup>.  | [rerouteTraveltime](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.rerouteTraveltime) |
 | reroute (compute new route) by effort (0x91) | compound (<empty\>), see below  | Computes a new route using the vehicle's internal and the global edge effort information. Replaces the current route by the found<sup(2)</sup>. | [rerouteEffort](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.rerouteEffort) |
 | speed mode (0xb3) | int bitset (see below)  | Sets how the values set by speed (0x40) and slowdown (0x14) shall be treated. Also allows to configure the behavior at junctions. [See below](#speed_mode_0xb3).  | [setSpeedMode](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.setSpeedMode) |
@@ -263,6 +264,32 @@ Updates stop parameter at the given index.
 - param may be [any value permitted as xml-attribute for stops](../Definition_of_Vehicles,_Vehicle_Types,_and_Routes.md#stops_and_waypoints) (except `index`)
 - if param changes the location ('edge', 'busStop', ...), the function behaves like [replaceStop](#replacestop_0x17)
 - if customParam is set to 1, param may be an arbitrary string and the function will set a custom parameter instead of an attribute
+
+### setFlowParameter (0x9e)
+
+|         byte          |        integer         |        byte         | string |        byte         | double |
+| :-------------------: | :--------------------: | :-----------------: | :----: | :-----------------: | :----: |
+| value type *compound* | item number (always 2) | value type *string* | param  | value type *double* | value  |
+
+Updates a parameter of the flow with the given ID. The following values are supported for param:
+
+- `number`: total number of vehicles including those that were already inserted. This removes the end time of the flow.
+- `end`: end time of the flow in s. This replaces a number that was set before.
+- `period`: time between two insertions in s
+- `probability`: probability for inserting a vehicle in each second
+- `poissonRate`: average number of insertions per second with exponentially distributed time gaps
+
+Setting `period`, `probability` or `poissonRate` replaces the previous insertion mode of the flow.
+
+If there is no flow with the given ID but a vehicle, the vehicle is turned into a flow:
+
+- The first call must set `period`, `probability` or `poissonRate`.
+- The flow ends at the time given by the option **--end** unless `end` or `number` is set afterwards.
+- The flow vehicles are named `vehID.0`, `vehID.1` and so on.
+- A vehicle that has already departed stays in the simulation. A vehicle that has not departed yet is removed.
+- The flow uses the original type (or type distribution) of the vehicle. Changes that apply only to this vehicle, such as `setMaxSpeed`, do not carry over to the flow.
+
+A flow that has already ended cannot be modified.
 
 ### resume (0x19)
 
