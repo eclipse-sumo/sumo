@@ -48,7 +48,7 @@ traci.start(cmd)
 
 
 traci.simulationStep()
-traci.vehicle.add("taxi_0", "", "taxi")
+traci.vehicle.add("taxi_0", "", "taxi", departLane="first", departSpeed="0")
 
 pID = "p0"
 traci.person.add(pID, "A0B0", 900)
