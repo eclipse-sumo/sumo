@@ -1,0 +1,13 @@
+<neteditConfiguration>
+    <input><sumo-net-file value="input_net_A.net.xml"/></input>
+    <output><write-license value="true"/></output>
+    <processing><offset.disable-normalization value="true"/></processing>
+    <junctions><no-turnarounds value="true"/></junctions>
+    <netedit><force-saving value="true"/></netedit>
+    <visualisation>
+        <gui-settings-file value="input_guisettings.xml"/>
+        <window-size value="1280,720"/><window-pos value="50,50"/>
+        <gui-testing value="true"/><gui-testing.setting-output value="guisettings.xml"/>
+    </visualisation>
+    <report><error-log value="log.txt"/></report>
+</neteditConfiguration>
