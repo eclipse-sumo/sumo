@@ -163,4 +163,7 @@ protected:
     /// @brief yellow time
     SUMOTime myYellowTime;
 
+    /// @brief earliest time at which the crossing may start opening after a train clears it
+    SUMOTime myStayRedUntil;
+
 };

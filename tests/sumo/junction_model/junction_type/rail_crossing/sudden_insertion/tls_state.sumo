@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-11-01 12:56:01 by Eclipse SUMO sumo Version v1_21_0+0547-178fc31d99c
+<!-- generated on 2026-12-14T19:34:27.412977+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -24,6 +24,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </output>
 
     <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
     </processing>
 
@@ -72,12 +74,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <tlsState time="32.00" id="C" programID="0" phase="2" state="rr"/>
     <tlsState time="33.00" id="C" programID="0" phase="2" state="rr"/>
     <tlsState time="34.00" id="C" programID="0" phase="2" state="rr"/>
-    <tlsState time="35.00" id="C" programID="0" phase="3" state="uu"/>
-    <tlsState time="36.00" id="C" programID="0" phase="3" state="uu"/>
-    <tlsState time="37.00" id="C" programID="0" phase="3" state="uu"/>
-    <tlsState time="38.00" id="C" programID="0" phase="0" state="GG"/>
-    <tlsState time="39.00" id="C" programID="0" phase="0" state="GG"/>
-    <tlsState time="40.00" id="C" programID="0" phase="0" state="GG"/>
+    <tlsState time="35.00" id="C" programID="0" phase="2" state="rr"/>
+    <tlsState time="36.00" id="C" programID="0" phase="2" state="rr"/>
+    <tlsState time="37.00" id="C" programID="0" phase="2" state="rr"/>
+    <tlsState time="38.00" id="C" programID="0" phase="3" state="uu"/>
+    <tlsState time="39.00" id="C" programID="0" phase="3" state="uu"/>
+    <tlsState time="40.00" id="C" programID="0" phase="3" state="uu"/>
     <tlsState time="41.00" id="C" programID="0" phase="0" state="GG"/>
     <tlsState time="42.00" id="C" programID="0" phase="0" state="GG"/>
     <tlsState time="43.00" id="C" programID="0" phase="0" state="GG"/>
@@ -166,10 +168,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <tlsState time="126.00" id="C" programID="0" phase="2" state="rr"/>
     <tlsState time="127.00" id="C" programID="0" phase="2" state="rr"/>
     <tlsState time="128.00" id="C" programID="0" phase="2" state="rr"/>
-    <tlsState time="129.00" id="C" programID="0" phase="3" state="uu"/>
+    <tlsState time="129.00" id="C" programID="0" phase="2" state="rr"/>
     <tlsState time="130.00" id="C" programID="0" phase="3" state="uu"/>
     <tlsState time="131.00" id="C" programID="0" phase="3" state="uu"/>
-    <tlsState time="132.00" id="C" programID="0" phase="0" state="GG"/>
+    <tlsState time="132.00" id="C" programID="0" phase="3" state="uu"/>
     <tlsState time="133.00" id="C" programID="0" phase="0" state="GG"/>
     <tlsState time="134.00" id="C" programID="0" phase="0" state="GG"/>
     <tlsState time="135.00" id="C" programID="0" phase="0" state="GG"/>
