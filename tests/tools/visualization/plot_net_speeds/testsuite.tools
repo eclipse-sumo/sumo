@@ -1,2 +1,5 @@
 # Copy of plain
 plain
+
+# Generate the tool template without Matplotlib
+save_template

@@ -23,14 +23,12 @@ import os
 import sys
 
 if 'SUMO_HOME' in os.environ:
-    sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
+    sys.path.insert(0, os.path.join(os.environ['SUMO_HOME'], 'tools'))
 else:
     sys.exit("please declare environment variable 'SUMO_HOME'")
 import sumolib  # noqa
-from sumolib.visualization import helpers  # noqa
+from sumolib._plot_options import addInteractionOptions, addPlotOptions  # noqa
 from sumolib.options import ArgumentParser  # noqa
-import matplotlib.pyplot as plt  # noqa
-import matplotlib  # noqa
 
 
 def main(args=None):
@@ -50,10 +48,14 @@ def main(args=None):
     ap.add_argument("-v", "--verbose", dest="verbose", action="store_true",
                     default=False, help="If set, the script says what it's doing")
     # standard plot options
-    helpers.addInteractionOptions(ap)
-    helpers.addPlotOptions(ap)
+    addInteractionOptions(ap)
+    addPlotOptions(ap)
     # parse
     options = ap.parse_args(args=args)
+
+    from sumolib.visualization import helpers
+    import matplotlib.pyplot as plt
+    import matplotlib
 
     if options.verbose:
         print("Reading network from '%s'" % options.net)

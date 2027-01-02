@@ -29,11 +29,10 @@ from __future__ import print_function
 import os
 import sys
 
-sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
+sys.path.insert(0, os.path.join(os.environ['SUMO_HOME'], 'tools'))
 import sumolib  # noqa
-from sumolib.visualization import helpers  # noqa
+from sumolib._plot_options import addInteractionOptions, addPlotOptions  # noqa
 from sumolib.options import ArgumentParser  # noqa
-import matplotlib.pyplot as plt  # noqa
 
 
 def main(args=None):
@@ -47,10 +46,13 @@ def main(args=None):
     ap.add_argument("-m", "--measure", dest="measure", category="input",
                     default="running", help="Define which measure to plot")
     # standard plot options
-    helpers.addInteractionOptions(ap)
-    helpers.addPlotOptions(ap)
+    addInteractionOptions(ap)
+    addPlotOptions(ap)
     # parse
     options = ap.parse_args(args=args)
+
+    from sumolib.visualization import helpers
+    import matplotlib.pyplot as plt
 
     files = options.summary.split(",")
     fig, ax = helpers.openFigure(options)

@@ -29,10 +29,9 @@ from __future__ import print_function
 import os
 import sys
 
-sys.path.append(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
-from sumolib.visualization import helpers  # noqa
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
+from sumolib._plot_options import addInteractionOptions, addPlotOptions  # noqa
 from sumolib.options import ArgumentParser  # noqa
-import matplotlib.pyplot as plt  # noqa
 
 
 def main(args=None):
@@ -54,10 +53,13 @@ def main(args=None):
     ap.add_argument("-v", "--verbose", dest="verbose", action="store_true",
                     default=False, help="If set, the script says what it's doing")
     # standard plot options
-    helpers.addInteractionOptions(ap)
-    helpers.addPlotOptions(ap)
+    addInteractionOptions(ap)
+    addPlotOptions(ap)
     # parse
     options = ap.parse_args(args=args)
+
+    import matplotlib.pyplot as plt
+    from sumolib.visualization import helpers
 
     labels = []
     vals = []

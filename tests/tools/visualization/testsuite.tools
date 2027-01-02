@@ -2,6 +2,7 @@ plot_csv_pie
 plot_csv_bars
 plot_csv_timeline
 plot_net_dump
+plot_net_trafficLights
 plot_net_speeds
 plot_summary
 

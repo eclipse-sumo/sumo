@@ -7,6 +7,9 @@ edgeData_speeds
 # Copy of edgeData_speeds
 edgeData_speeds_clamped
 
+# Generate the tool template without Matplotlib
+save_template
+
 # histogram of departures
 edgeData_departed_count
 

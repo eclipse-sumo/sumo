@@ -25,14 +25,12 @@ import sys
 from xml.sax.handler import ContentHandler
 
 if 'SUMO_HOME' in os.environ:
-    sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
+    sys.path.insert(0, os.path.join(os.environ['SUMO_HOME'], 'tools'))
 else:
     sys.exit("please declare environment variable 'SUMO_HOME'")
 
 import sumolib  # noqa
-from sumolib.visualization import helpers  # noqa
-import matplotlib.pyplot as plt  # noqa
-import matplotlib  # noqa
+from sumolib._plot_options import addInteractionOptions, addNetOptions, addPlotOptions  # noqa
 
 
 class WeightsReader(ContentHandler):
@@ -95,9 +93,9 @@ def main(args=None):
                   default=False, help="include internal edges in generated shapes")
 
     # standard plot options
-    helpers.addInteractionOptions(ap)
-    helpers.addPlotOptions(ap)
-    helpers.addNetOptions(ap)
+    addInteractionOptions(ap)
+    addPlotOptions(ap)
+    addNetOptions(ap)
 
     # Override the help string for the output option
     outputOpt = ap.get_option("output")
@@ -107,6 +105,10 @@ def main(args=None):
 
     # parse
     options = ap.parse_args(args=args)
+
+    import matplotlib
+    import matplotlib.pyplot as plt
+    from sumolib.visualization import helpers
 
     if options.net is None:
         print("Error: a network to load must be given.")
