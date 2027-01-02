@@ -1,0 +1,133 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "LINK_ID": "entry",
+        "REF_IN_ID": "E",
+        "NREF_IN_ID": "S",
+        "DIR_TRAVEL": "F",
+        "SPEED": 12,
+        "NOLANES": 2,
+        "LEN_M": 100,
+        "TOTAL_W": 8,
+        "NOTE": "entry-note",
+        "ST_NAME": "entry street"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            900,
+            1000
+          ],
+          [
+            1000,
+            1000
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "LINK_ID": "spoke",
+        "REF_IN_ID": "T",
+        "NREF_IN_ID": "M",
+        "DIR_TRAVEL": "F",
+        "SPEED": 12,
+        "NOLANES": 2,
+        "LEN_M": 100,
+        "TOTAL_W": 8,
+        "NOTE": "spoke-note",
+        "ST_NAME": "spoke street"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            1190,
+            1100
+          ],
+          [
+            1100,
+            1100
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "LINK_ID": "loop",
+        "REF_IN_ID": "S",
+        "NREF_IN_ID": "S",
+        "DIR_TRAVEL": "B",
+        "SPEED": 12,
+        "NOLANES": 2,
+        "LEN_M": 520,
+        "TOTAL_W": 8,
+        "NOTE": "loop-note",
+        "ST_NAME": "loop street"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            1000,
+            1000
+          ],
+          [
+            1000,
+            1100
+          ],
+          [
+            1100,
+            1100
+          ],
+          [
+            1100,
+            1000
+          ],
+          [
+            1000,
+            1000
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "LINK_ID": "flat",
+        "REF_IN_ID": "S",
+        "NREF_IN_ID": "S",
+        "DIR_TRAVEL": "F",
+        "SPEED": 12,
+        "NOLANES": 2,
+        "LEN_M": 100,
+        "TOTAL_W": 8,
+        "NOTE": "flat-note",
+        "ST_NAME": "flat street"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            1000,
+            1000
+          ],
+          [
+            1000,
+            1000
+          ],
+          [
+            1000,
+            1000
+          ]
+        ]
+      }
+    }
+  ]
+}

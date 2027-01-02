@@ -23,6 +23,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
 #include <string>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/ToString.h>
@@ -318,9 +319,22 @@ NIImporter_ArcView::load() {
             }
         }
 
-        if (from == to) {
-            WRITE_WARNINGF(TL("Edge '%' connects identical nodes, skipping."), id);
-            continue;
+        const bool loop = from == to;
+        auto middle = shape.end();
+        if (loop) {
+            // Keep an existing vertex away from the closed endpoint as the junction.
+            const Position& endpoint = from->getPosition();
+            if (shape.size() > 2) {
+                middle = std::max_element(shape.begin() + 1, shape.end() - 1,
+                [&endpoint](const Position& a, const Position& b) {
+                    return endpoint.distanceSquaredTo2D(a) < endpoint.distanceSquaredTo2D(b);
+                });
+            }
+            if (middle == shape.end() || endpoint.distanceTo2D(*middle) <= POSITION_EPS) {
+                WRITE_WARNINGF(TL("Edge '%' connects identical nodes, skipping."), id);
+                OGRFeature::DestroyFeature(poFeature);
+                continue;
+            }
         }
 
         // retrieve the information whether the street is bi-directional
@@ -350,38 +364,88 @@ NIImporter_ArcView::load() {
                 }
             }
         }
-        // add positive direction if wanted
-        if (dir == "B" || dir == "F" || dir == "" || myOptions.getBool("shapefile.all-bidirectional")) {
-            if (myEdgeCont.retrieve(id) == 0) {
-                LaneSpreadFunction spread = dir == "B" || dir == "FALSE" ? LaneSpreadFunction::RIGHT : LaneSpreadFunction::CENTER;
-                if (spread == LaneSpreadFunction::RIGHT && OptionsCont::getOptions().getString("default.spreadtype") == toString(LaneSpreadFunction::ROADCENTER)) {
-                    spread = LaneSpreadFunction::ROADCENTER;
-                }
-                NBEdge* edge = new NBEdge(id, from, to, type, speed, NBEdge::UNSPECIFIED_FRICTION, nolanes, priority, width, NBEdge::UNSPECIFIED_OFFSET, shape, spread, name, origID);
-                edge->setPermissions(myTypeCont.getEdgeTypePermissions(type));
-                edge->setLoadedLength(length);
-                myEdgeCont.insert(edge);
-                checkSpread(edge);
-                addParams(edge, poFeature, params);
-            } else {
-                WRITE_ERRORF(TL("Could not create edge '%'. An edge with the same id already exists."), id);
-            }
+        const bool allBidirectional = myOptions.getBool("shapefile.all-bidirectional");
+        const bool forward = dir == "B" || dir == "F" || dir == "" || allBidirectional;
+        const bool backward = (dir == "B" || dir == "T" || allBidirectional) && !oneway;
+        LaneSpreadFunction spread = dir == "B" || dir == "FALSE" || (loop && forward && backward)
+                                    ? LaneSpreadFunction::RIGHT : LaneSpreadFunction::CENTER;
+        if (spread == LaneSpreadFunction::RIGHT && myOptions.getString("default.spreadtype") == toString(LaneSpreadFunction::ROADCENTER)) {
+            spread = LaneSpreadFunction::ROADCENTER;
         }
-        // add negative direction if wanted
-        if ((dir == "B" || dir == "T" || myOptions.getBool("shapefile.all-bidirectional")) && !oneway) {
-            if (myEdgeCont.retrieve("-" + id) == 0) {
-                LaneSpreadFunction spread = dir == "B" || dir == "FALSE" ? LaneSpreadFunction::RIGHT : LaneSpreadFunction::CENTER;
-                if (spread == LaneSpreadFunction::RIGHT && OptionsCont::getOptions().getString("default.spreadtype") == toString(LaneSpreadFunction::ROADCENTER)) {
-                    spread = LaneSpreadFunction::ROADCENTER;
+        auto addEdge = [&](const std::string& edgeID, NBNode* start, NBNode* end, const PositionVector& geometry, double loadedLength) -> NBEdge* {
+            if (myEdgeCont.retrieve(edgeID) != nullptr) {
+                WRITE_ERRORF(TL("Could not create edge '%'. An edge with the same id already exists."), edgeID);
+                return nullptr;
+            }
+            NBEdge* edge = new NBEdge(edgeID, start, end, type, speed, NBEdge::UNSPECIFIED_FRICTION, nolanes, priority,
+                                      width, NBEdge::UNSPECIFIED_OFFSET, geometry, spread, name, origID);
+            edge->setPermissions(myTypeCont.getEdgeTypePermissions(type));
+            edge->setLoadedLength(loadedLength);
+            const std::string insertedID = edge->getID();
+            if (!myEdgeCont.insert(edge)) {
+                start->removeEdge(edge);
+                end->removeEdge(edge);
+                delete edge;
+                WRITE_ERRORF(TL("Could not create edge '%'. An edge with the same id already exists."), edgeID);
+                return nullptr;
+            }
+            // A filter may discard the edge during insertion.
+            edge = myEdgeCont.retrieve(insertedID);
+            if (edge != nullptr) {
+                if (!loop) {
+                    checkSpread(edge);
                 }
-                NBEdge* edge = new NBEdge("-" + id, to, from, type, speed, NBEdge::UNSPECIFIED_FRICTION, nolanes, priority, width, NBEdge::UNSPECIFIED_OFFSET, shape.reverse(), spread, name, origID);
-                edge->setPermissions(myTypeCont.getEdgeTypePermissions(type));
-                edge->setLoadedLength(length);
-                myEdgeCont.insert(edge);
-                checkSpread(edge);
                 addParams(edge, poFeature, params);
-            } else {
-                WRITE_ERRORF(TL("Could not create edge '-%'. An edge with the same id already exists."), id);
+            }
+            return edge;
+        };
+        if (!loop) {
+            if (forward) {
+                addEdge(id, from, to, shape, length);
+            }
+            if (backward) {
+                addEdge("-" + id, to, from, shape.reverse(), length);
+            }
+        } else if (forward || backward) {
+            const auto nodes = myNodeCont.retrieveByPos(*middle, nodeJoinDist);
+            const auto reused = std::find_if(nodes.begin(), nodes.end(), [from](const NBNode* node) {
+                return node != from;
+            });
+            const bool newNode = reused == nodes.end();
+            NBNode* split = newNode ? new NBNode(myNodeCont.createUnusedID(id + "[split]", "#"), *middle) : *reused;
+            if (newNode && !myNodeCont.insert(split)) {
+                WRITE_ERRORF(TL("Node '%' could not be added"), split->getID());
+                delete split;
+                OGRFeature::DestroyFeature(poFeature);
+                continue;
+            }
+            // Keep both junctions when simplifying the loop geometry.
+            myNodeCont.markAsSplit(from);
+            myNodeCont.markAsSplit(split);
+            const PositionVector firstShape(shape.begin(), middle + 1);
+            const PositionVector secondShape(middle, shape.end());
+            const double firstLength = length > 0 ? length * firstShape.length() / shape.length() : length;
+            const double secondLength = length > 0 ? length - firstLength : length;
+            const std::string secondBase = id + "[1]";
+            std::string secondID = secondBase;
+            int suffix = 0;
+            while (myEdgeCont.retrieve(secondID) != nullptr || myEdgeCont.retrieve("-" + secondID) != nullptr) {
+                secondID = secondBase + "#" + toString(suffix++);
+            }
+            auto connectSplit = [newNode, nolanes](NBEdge* first, NBEdge* second) {
+                if (newNode && first != nullptr && second != nullptr) {
+                    first->addLane2LaneConnections(0, second, 0, nolanes, NBEdge::Lane2LaneInfoType::COMPUTED, false, false);
+                }
+            };
+            if (forward) {
+                NBEdge* first = addEdge(id, from, split, firstShape, firstLength);
+                NBEdge* second = addEdge(secondID, split, to, secondShape, secondLength);
+                connectSplit(first, second);
+            }
+            if (backward) {
+                NBEdge* first = addEdge("-" + secondID, to, split, secondShape.reverse(), secondLength);
+                NBEdge* second = addEdge("-" + id, split, from, firstShape.reverse(), firstLength);
+                connectSplit(first, second);
             }
         }
         //
