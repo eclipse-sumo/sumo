@@ -72,6 +72,10 @@ GNEMoveFrame::CommonMoveOptions::CommonMoveOptions(GNEMoveFrame* moveFrameParent
     // Create checkbox for enable/disable merge geometry points
     myMergeGeometryPoints = new FXCheckButton(getCollapsableFrame(), TL("Merge geometry points"), this, MID_GNE_SET_ATTRIBUTE, GUIDesignCheckButton);
     myMergeGeometryPoints->setCheck(TRUE);
+    // Create checkbox for enable/disable moving relative to the grid
+    myRelativeToGrid = new FXCheckButton(getCollapsableFrame(), TL("Relative to grid"), this, MID_GNE_SET_ATTRIBUTE, GUIDesignCheckButton);
+    myRelativeToGrid->setTipText(TL("Move by multiples of the grid size and keep the position relative to the grid. Elements that move along a lane are not affected."));
+    myRelativeToGrid->setCheck(FALSE);
 }
 
 
@@ -87,6 +91,12 @@ GNEMoveFrame::CommonMoveOptions::getAllowChangeLane() const {
 bool
 GNEMoveFrame::CommonMoveOptions::getMergeGeometryPoints() const {
     return (myMergeGeometryPoints->getCheck() == TRUE);
+}
+
+
+bool
+GNEMoveFrame::CommonMoveOptions::getRelativeToGrid() const {
+    return (myRelativeToGrid->getCheck() == TRUE);
 }
 
 // ---------------------------------------------------------------------------

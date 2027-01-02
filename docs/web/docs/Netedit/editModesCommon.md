@@ -209,6 +209,9 @@ final shape after saving or activating full recomputation (F5) may be slightly d
 
 ![](../images/CreateEdge7.png)By setting the option "show junctions as bubbles", circles are drawn instead of detailed junction shapes which can improve visibility.
 
+## Moving Relative to the Grid
+When the grid is shown, moved junctions, geometry points and shapes snap to the grid. With the option 'Relative to grid' in the Move-mode sidebar, netedit snaps the movement instead of the position: elements move by multiples of the grid size and keep their position relative to the grid. For example, with a 10x10 grid a junction at 23.13,12.15 can be moved to 33.13,22.15. The option is disabled by default. Elements that move along a lane, such as stops, detectors and vehicles, are not affected.
+
 ## Changing Elevation ###
 When activating the 'Move elevation' button in the button bar, junctions and existing geometry points can be modified by dragging the with the mouse (with their x,y coordinates remaining unchanged).  At the same time, the numerical elevation value will be displayed for every junction and geometry point.  It is useful to combine this with [elevation or slope coloring](../Networks/Elevation.md#visualizing_elevation_data).
 

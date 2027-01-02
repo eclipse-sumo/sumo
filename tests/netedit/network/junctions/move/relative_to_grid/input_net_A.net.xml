@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="-26.87,-37.85,23.13,12.15" origBoundary="-26.87,-37.85,23.13,12.15" projParameter="!"/>
+
+    <edge id="AB" from="A" to="B" priority="-1">
+        <lane id="AB_0" index="0" speed="13.89" length="70.71" shape="22.00,13.28 -28.00,-36.72"/>
+    </edge>
+
+    <junction id="A" type="dead_end" x="23.13" y="12.15" incLanes="" intLanes="" shape="23.13,12.15 20.87,14.41"/>
+    <junction id="B" type="dead_end" x="-26.87" y="-37.85" incLanes="AB_0" intLanes="" shape="-29.13,-35.59 -26.87,-37.85"/>
+
+</net>
