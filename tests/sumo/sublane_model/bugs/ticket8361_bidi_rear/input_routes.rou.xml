@@ -1,0 +1,10 @@
+<routes>
+    <vType id="long" length="30" sigma="0" maxSpeed="4"/>
+    <vType id="car" sigma="0"/>
+    <vehicle id="v0" type="long" depart="0" departPos="95">
+        <route edges="in E -E out"/>
+    </vehicle>
+    <vehicle id="v1" type="car" depart="0" departPos="50">
+        <route edges="in out"/>
+    </vehicle>
+</routes>

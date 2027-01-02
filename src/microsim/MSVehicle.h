@@ -1241,6 +1241,12 @@ public:
                               std::vector<double>& furtherLanesPosLat,
                               const std::vector<MSLane*>& passedLanes);
 
+    /// @brief return the bidi lane of the given lane if this vehicle must be visible there and nullptr otherwise
+    MSLane* getSharedBidiLane(const MSLane* lane) const;
+
+    /// @brief return whether this vehicle occupies the given lane by its front, its further lanes or their bidi lanes
+    bool isOccupying(const MSLane* lane) const;
+
     /// @brief get bounding rectangle
     PositionVector getBoundingBox(double offset = 0) const;
 
@@ -1839,6 +1845,12 @@ protected:
      */
     void setEmergencyBlueLight(SUMOTime currentTime);
 
+    /** @brief register this vehicle once on each of its further lanes, their bidi lanes and the bidi lane of the given lane
+     * @param[in] lane The lane of the vehicle front or nullptr if the vehicle is between lanes
+     * @param[in] renewFurther Whether unchanged further lanes are registered again (this triggers their collision check)
+     */
+    void updatePartialOccupation(const MSLane* lane, bool renewFurther = false);
+
     /// updates myFurtherLanes on lane insertion or after collision
     void computeFurtherLanes(MSLane* enteredLane, double pos, bool collision = false);
 
@@ -1933,6 +1945,8 @@ protected:
     std::vector<MSLane*> myFurtherLanes;
     /// @brief lateral positions on further lanes
     std::vector<double> myFurtherLanesPosLat;
+    /// @brief the lanes on which this vehicle is registered as partial occupator (excluding shadow lanes)
+    std::vector<MSLane*> myPartiallyOccupiedLanes;
 
     /// @brief State of things of the vehicle that can be on or off
     int mySignals;

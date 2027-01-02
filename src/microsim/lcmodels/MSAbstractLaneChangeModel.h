@@ -524,6 +524,12 @@ public:
      */
     void cleanupShadowLane();
 
+    /** @brief remove the registration of the vehicle that the shadow lane caused on the given lane (if any)
+     * @note The vehicle calls this before it registers itself there because of its front or its further lanes.
+     *   The shadow lane and the shadow further lanes stay unchanged until the next call to updateShadowLane
+     */
+    void releaseShadowOccupation(MSLane* lane);
+
     /* @brief clean up all references to the vehicle on its target lanes
      */
     void cleanupTargetLane();
@@ -716,6 +722,14 @@ protected:
      * vehicle (analogue to MSVehicle::myFurtherLanes) */
     std::vector<MSLane*> myShadowFurtherLanes;
     std::vector<double> myShadowFurtherLanesPosLat;
+    /// @brief the lanes on which the vehicle is registered as partial occupator because of its shadow lane
+    std::vector<MSLane*> myShadowOccupiedLanes;
+
+    /// @brief register the vehicle on the given lane because of its shadow lane unless it is registered there already
+    void addShadowOccupation(MSLane* lane);
+
+    /// @brief remove all registrations of the vehicle that the shadow lane caused
+    void clearShadowOccupation();
 
 
     /// @brief The target lane for the vehicle's current maneuver
