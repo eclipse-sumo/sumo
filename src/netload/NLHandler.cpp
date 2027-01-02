@@ -1517,11 +1517,11 @@ NLHandler::addConnection(const SUMOSAXAttributes& attrs) {
             length = fromLane->getShape()[-1].distanceTo(toLane->getShape()[0]);
         }
         SVCPermissions permissions = via != nullptr ? via->getPermissions() : (fromLane->getPermissions() & toLane->getPermissions());
-        SVCPermissions custom = SVCAll;
         const std::string allow = attrs.getOpt<std::string>(SUMO_ATTR_ALLOW, nullptr, ok, "", false);
         const std::string disallow = attrs.getOpt<std::string>(SUMO_ATTR_DISALLOW, nullptr, ok, "");
-        custom = parseVehicleClasses(allow, disallow, myNetworkVersion);
-        if (custom != SVCAll) {
+        const SVCPermissions custom = parseVehicleClasses(allow, disallow, myNetworkVersion);
+        const bool hasCustomConnectionPermissions = custom != SVCAll;
+        if (hasCustomConnectionPermissions) {
             myNet.setPermissionsFound();
             permissions = custom;
         }
@@ -1533,7 +1533,7 @@ NLHandler::addConnection(const SUMOSAXAttributes& attrs) {
             myNet.setCustomLinkSpeedsFound();
         }
         myCurrentLink = new MSLink(fromLane, toLane, via, dir, state, length, customSpeed, foeVisibilityDistance,
-                                   keepClear, logic, tlLinkIdx, indirect, permissions);
+                                   keepClear, logic, tlLinkIdx, indirect, permissions, hasCustomConnectionPermissions);
         if (via != nullptr) {
             via->addIncomingLane(fromLane, myCurrentLink);
         } else {

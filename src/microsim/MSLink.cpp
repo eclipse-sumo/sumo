@@ -117,7 +117,7 @@ MSLink::ConflictInfo::getLengthBehindCrossing(const MSLink* exitLink) const {
 MSLink::MSLink(MSLane* predLane, MSLane* succLane, MSLane* via, LinkDirection dir, LinkState state,
                double length, double customSpeed, double foeVisibilityDistance, bool keepClear,
                MSTrafficLightLogic* logic, int tlIndex,
-               bool indirect, SVCPermissions permissions) :
+               bool indirect, SVCPermissions permissions, bool hasCustomConnectionPermissions) :
     myLane(succLane),
     myLaneBefore(predLane),
     myApproachingPersons(nullptr),
@@ -149,6 +149,7 @@ MSLink::MSLink(MSLane* predLane, MSLane* succLane, MSLane* via, LinkDirection di
     myParallelRight(nullptr),
     myParallelLeft(nullptr),
     myAmIndirect(indirect),
+    myHasCustomConnectionPermissions(hasCustomConnectionPermissions),
     myRadius(std::numeric_limits<double>::max()),
     myPermissions(permissions),
     myOriginalPermissions(permissions),
@@ -185,7 +186,7 @@ MSLink::~MSLink() {
 
 void
 MSLink::updatePermissions() {
-    myPermissions = myLaneBefore->getPermissions() & myLane->getPermissions();
+    myPermissions = getConnectionPermissions() & myLaneBefore->getPermissions() & myLane->getPermissions();
     if (myInternalLane != nullptr) {
          myPermissions &= myInternalLane->getPermissions();
     }
