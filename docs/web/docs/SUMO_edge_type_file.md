@@ -59,9 +59,13 @@ So an example of a SUMO edge type file is:
 ```xml
 <types>
     <type id="highway.motorway" priority="13" numLanes="2" speed="44.0" />
-    <type id="highway.residential" priority="4" numLanes="1" speed="13.889" />
+    <type id="highway.residential" priority="4" numLanes="1" speed="13.889">
+        <param key="sampleWeight" value="3"/>
+    </type>
 </types>
 ```
+
+Edges inherit generic parameters from their type. An edge that defines the same parameter key keeps its own value.
 
 ## Templates for OpenStreetMap
 

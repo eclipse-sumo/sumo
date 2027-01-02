@@ -124,6 +124,7 @@ NILoader::load(OptionsCont& oc) {
     }
     // configure default values that depend on other values
     myNetBuilder.getNodeCont().applyConditionalDefaults();
+    myNetBuilder.getEdgeCont().applyTypeParameters();
     // report loaded structures
     WRITE_MESSAGE(TL(" Import done:"));
     if (myNetBuilder.getDistrictCont().size() > 0) {

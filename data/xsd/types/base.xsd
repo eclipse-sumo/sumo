@@ -272,6 +272,7 @@
 
     <xsd:complexType name="typeType">
         <xsd:choice minOccurs="0" maxOccurs="unbounded">
+            <xsd:element name="param" type="paramType"/>
             <xsd:element name="restriction" type="restrictionType"/>
             <xsd:element name="meso" type="mesoType"/>
             <xsd:element name="laneType" type="laneTypeType"/>
