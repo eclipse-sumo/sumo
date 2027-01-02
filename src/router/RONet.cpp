@@ -595,6 +595,31 @@ RONet::addContainer(const SUMOTime depart, const std::string desc) {
 
 void
 RONet::checkFlows(SUMOTime time, MsgHandler* errorHandler) {
+    const auto addFlowVehicle = [this, errorHandler](SUMOVehicleParameter& vehicle, SUMOTime depart,
+                               SUMOTime originalDepart) {
+        vehicle.id += "." + toString(vehicle.repetitionsDone);
+        vehicle.depart = depart;
+        const SUMOTime departOffset = depart - originalDepart;
+        for (auto& stop : vehicle.stops) {
+            if (stop.until >= 0) {
+                stop.until += departOffset;
+            }
+            if (stop.arrival >= 0) {
+                stop.arrival += departOffset;
+            }
+        }
+        const SUMOVTypeParameter* type = getVehicleTypeSecure(vehicle.vtypeid);
+        if (type == nullptr) {
+            type = getVehicleTypeSecure(DEFAULT_VTYPE_ID);
+        } else if (!myKeepVTypeDist) {
+            // fix the type id in case we used a distribution
+            vehicle.vtypeid = type->id;
+        }
+        const SUMOTime stopOffset = vehicle.routeid[0] == '!' ? departOffset : depart;
+        RORouteDef* route = getRouteDef(vehicle.routeid)->copy("!" + vehicle.id, stopOffset);
+        ROVehicle* veh = new ROVehicle(vehicle, route, type, this, errorHandler);
+        addVehicle(vehicle.id, veh);
+    };
     myHaveActiveFlows = false;
     for (const auto& i : myFlows) {
         SUMOVehicleParameter* const pars = i.second;
@@ -629,31 +654,9 @@ RONet::checkFlows(SUMOTime time, MsgHandler* errorHandler) {
                 }
                 // only call rand if all other conditions are met
                 if (RandHelper::rand() < (pars->repetitionProbability * TS)) {
-                    SUMOVehicleParameter* newPars = new SUMOVehicleParameter(*pars);
-                    newPars->id = pars->id + "." + toString(pars->repetitionsDone);
-                    newPars->depart = pars->depart;
-                    for (StopParVector::iterator stop = newPars->stops.begin(); stop != newPars->stops.end(); ++stop) {
-                        if (stop->until >= 0) {
-                            stop->until += pars->depart - origDepart;
-                        }
-                        if (stop->arrival >= 0) {
-                            stop->arrival += pars->depart - origDepart;
-                        }
-                    }
+                    SUMOVehicleParameter vehicle(*pars);
                     pars->repetitionsDone++;
-                    // try to build the vehicle
-                    const SUMOVTypeParameter* type = getVehicleTypeSecure(pars->vtypeid);
-                    if (type == nullptr) {
-                        type = getVehicleTypeSecure(DEFAULT_VTYPE_ID);
-                    } else if (!myKeepVTypeDist) {
-                        // fix the type id in case we used a distribution
-                        newPars->vtypeid = type->id;
-                    }
-                    const SUMOTime stopOffset = pars->routeid[0] == '!' ? pars->depart - origDepart : pars->depart;
-                    RORouteDef* route = getRouteDef(pars->routeid)->copy("!" + newPars->id, stopOffset);
-                    ROVehicle* veh = new ROVehicle(*newPars, route, type, this, errorHandler);
-                    addVehicle(newPars->id, veh);
-                    delete newPars;
+                    addFlowVehicle(vehicle, pars->depart, origDepart);
                 }
                 pars->depart += DELTA_T;
             }
@@ -671,31 +674,9 @@ RONet::checkFlows(SUMOTime time, MsgHandler* errorHandler) {
                 if (myDepartures.find(pars->id) != myDepartures.end()) {
                     myDepartures[pars->id].pop_back();
                 }
-                SUMOVehicleParameter* newPars = new SUMOVehicleParameter(*pars);
-                newPars->id = pars->id + "." + toString(pars->repetitionsDone);
-                newPars->depart = depart;
-                for (StopParVector::iterator stop = newPars->stops.begin(); stop != newPars->stops.end(); ++stop) {
-                    if (stop->until >= 0) {
-                        stop->until += depart - pars->depart;
-                    }
-                    if (stop->arrival >= 0) {
-                        stop->arrival += depart - pars->depart;
-                    }
-                }
+                SUMOVehicleParameter vehicle(*pars);
                 pars->incrementFlow(1);
-                // try to build the vehicle
-                const SUMOVTypeParameter* type = getVehicleTypeSecure(pars->vtypeid);
-                if (type == nullptr) {
-                    type = getVehicleTypeSecure(DEFAULT_VTYPE_ID);
-                } else if (!myKeepVTypeDist) {
-                    // fix the type id in case we used a distribution
-                    newPars->vtypeid = type->id;
-                }
-                const SUMOTime stopOffset = pars->routeid[0] == '!' ? depart - pars->depart : depart;
-                RORouteDef* route = getRouteDef(pars->routeid)->copy("!" + newPars->id, stopOffset);
-                ROVehicle* veh = new ROVehicle(*newPars, route, type, this, errorHandler);
-                addVehicle(newPars->id, veh);
-                delete newPars;
+                addFlowVehicle(vehicle, depart, pars->depart);
             }
         }
     }
