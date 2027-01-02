@@ -4,6 +4,8 @@ plain
 # Test with cross1ltl
 cross1ltl
 
+gzip_output
+
 # Test with cross3ltl
 cross3ltl
 
