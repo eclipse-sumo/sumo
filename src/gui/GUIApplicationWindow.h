@@ -136,6 +136,9 @@ public:
     /// @brief Called on menu File->New Window
     long onCmdNewWindow(FXObject*, FXSelector, void*);
 
+    /// @brief Called on menu Tools->OpenStreetMap Web Wizard
+    long onCmdOpenOSMWebWizard(FXObject*, FXSelector, void*);
+
     /// @brief Called on menu File->Open Configuration
     long onCmdOpenConfiguration(FXObject*, FXSelector, void*);
 
@@ -426,7 +429,8 @@ protected:
                    *myLocatorMenu = nullptr,
                     *myControlMenu = nullptr,
                      *myWindowMenu = nullptr,
-                      *myHelpMenu = nullptr;
+                      *myToolsMenu = nullptr,
+                       *myHelpMenu = nullptr;
 
     /// @brief FXMenu pane for recent networks
     FXMenuPane* myFileMenuRecentNetworks = nullptr;
