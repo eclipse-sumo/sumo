@@ -18,6 +18,9 @@ crossings_twoSided
 # test offset manipulation
 offset
 
+# detector output triggered by a phase change
+generated_detector_output
+
 # Tests the trafficlight API
 #railsignal_state
 
