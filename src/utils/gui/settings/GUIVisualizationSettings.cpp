@@ -1543,83 +1543,83 @@ GUIVisualizationSettings::initSumoGuiDefaults() {
 
     /// add lane scaling schemes
     {
-        GUIScaleScheme laneScheme = GUIScaleScheme(TL("default"), 1, TL("uniform"), true);
+        GUIScaleScheme laneScheme = GUIScaleScheme("default", TL("default"), 1, TL("uniform"), true);
         laneScaler.addScheme(laneScheme);
         laneScheme = GUIScaleScheme(SCHEME_NAME_SELECTION, TL(SCHEME_NAME_SELECTION.c_str()), 0.5, TL("unselected"), true, 0, COL_SCHEME_MISC);
         laneScheme.addColor(5, 1, TL("selected"));
         laneScaler.addScheme(laneScheme);
         // ... traffic states ...
-        laneScheme = GUIScaleScheme(TL("by allowed speed (lanewise)"), 0);
+        laneScheme = GUIScaleScheme("by allowed speed (lanewise)", TL("by allowed speed (lanewise)"), 0);
         laneScheme.addColor(10, 150. / 3.6);
         laneScaler.addScheme(laneScheme);
-        laneScheme = GUIScaleScheme(TL("by current occupancy (lanewise, brutto)"), 0, "", false, 0, COL_SCHEME_DYNAMIC);
+        laneScheme = GUIScaleScheme("by current occupancy (lanewise, brutto)", TL("by current occupancy (lanewise, brutto)"), 0, "", false, 0, COL_SCHEME_DYNAMIC);
         laneScheme.addColor(10, 0.95);
         laneScaler.addScheme(laneScheme);
-        laneScheme = GUIScaleScheme(TL("by current occupancy (lanewise, netto)"), 0, "", false, 0, COL_SCHEME_DYNAMIC);
+        laneScheme = GUIScaleScheme("by current occupancy (lanewise, netto)", TL("by current occupancy (lanewise, netto)"), 0, "", false, 0, COL_SCHEME_DYNAMIC);
         laneScheme.addColor(10, 0.95);
         laneScaler.addScheme(laneScheme);
-        laneScheme = GUIScaleScheme(TL("by first vehicle waiting time (lanewise)"), 0, "", false, 0, COL_SCHEME_DYNAMIC);
+        laneScheme = GUIScaleScheme("by first vehicle waiting time (lanewise)", TL("by first vehicle waiting time (lanewise)"), 0, "", false, 0, COL_SCHEME_DYNAMIC);
         laneScheme.addColor(10, 300.);
         laneScaler.addScheme(laneScheme);
-        laneScheme = GUIScaleScheme(TL("by lane number (streetwise)"), 1);
+        laneScheme = GUIScaleScheme("by lane number (streetwise)", TL("by lane number (streetwise)"), 1);
         laneScheme.addColor(10, 5.);
         laneScaler.addScheme(laneScheme);
         // ... emissions ...
-        laneScheme = GUIScaleScheme(TL("by CO2 emissions"), 0, "", false, 0, COL_SCHEME_EMISSION);
+        laneScheme = GUIScaleScheme("by CO2 emissions", TL("by CO2 emissions"), 0, "", false, 0, COL_SCHEME_EMISSION);
         laneScheme.addColor(10, 10. / 7.5 / 5.);
         laneScaler.addScheme(laneScheme);
-        laneScheme = GUIScaleScheme(TL("by CO emissions"), 0, "", false, 0, COL_SCHEME_EMISSION);
+        laneScheme = GUIScaleScheme("by CO emissions", TL("by CO emissions"), 0, "", false, 0, COL_SCHEME_EMISSION);
         laneScheme.addColor(10, 0.05 / 7.5 / 2.);
         laneScaler.addScheme(laneScheme);
-        laneScheme = GUIScaleScheme(TL("by PMx emissions"), 0, "", false, 0, COL_SCHEME_EMISSION);
+        laneScheme = GUIScaleScheme("by PMx emissions", TL("by PMx emissions"), 0, "", false, 0, COL_SCHEME_EMISSION);
         laneScheme.addColor(10, .005 / 7.5 / 5.);
         laneScaler.addScheme(laneScheme);
-        laneScheme = GUIScaleScheme(TL("by NOx emissions"), 0, "", false, 0, COL_SCHEME_EMISSION);
+        laneScheme = GUIScaleScheme("by NOx emissions", TL("by NOx emissions"), 0, "", false, 0, COL_SCHEME_EMISSION);
         laneScheme.addColor(10, .125 / 7.5 / 5.);
         laneScaler.addScheme(laneScheme);
-        laneScheme = GUIScaleScheme(TL("by HC emissions"), 0, "", false, 0, COL_SCHEME_EMISSION);
+        laneScheme = GUIScaleScheme("by HC emissions", TL("by HC emissions"), 0, "", false, 0, COL_SCHEME_EMISSION);
         laneScheme.addColor(10, .02 / 7.5 / 4.);
         laneScaler.addScheme(laneScheme);
-        laneScheme = GUIScaleScheme(TL("by fuel consumption"), 0, "", false, 0, COL_SCHEME_EMISSION);
+        laneScheme = GUIScaleScheme("by fuel consumption", TL("by fuel consumption"), 0, "", false, 0, COL_SCHEME_EMISSION);
         laneScheme.addColor(10, .005 / 7.5 * 100.);
         laneScaler.addScheme(laneScheme);
-        laneScheme = GUIScaleScheme(TL("by noise emissions (Harmonoise)"), 0, "", false, 0, COL_SCHEME_EMISSION);
+        laneScheme = GUIScaleScheme("by noise emissions (Harmonoise)", TL("by noise emissions (Harmonoise)"), 0, "", false, 0, COL_SCHEME_EMISSION);
         laneScheme.addColor(10, 100.);
         laneScaler.addScheme(laneScheme);
         // ... weights (experimental) ...
-        laneScheme = GUIScaleScheme(TL("by global travel time"), 0);
+        laneScheme = GUIScaleScheme("by global travel time", TL("by global travel time"), 0);
         laneScheme.addColor(10, 100.);
         laneScheme.setAllowsNegativeValues(true);
         laneScaler.addScheme(laneScheme);
-        laneScheme = GUIScaleScheme(TL("by global speed percentage"), 0);
+        laneScheme = GUIScaleScheme("by global speed percentage", TL("by global speed percentage"), 0);
         laneScheme.addColor(10, 100.);
         laneScheme.setAllowsNegativeValues(true);
         laneScaler.addScheme(laneScheme);
-        laneScheme = GUIScaleScheme(TL("by given length/geometrical length"), 0);
+        laneScheme = GUIScaleScheme("by given length/geometrical length", TL("by given length/geometrical length"), 0);
         laneScheme.addColor(10, 10.);
         laneScaler.addScheme(laneScheme);
-        laneScheme = GUIScaleScheme(TL("by loaded weight"), 0);
+        laneScheme = GUIScaleScheme("by loaded weight", TL("by loaded weight"), 0);
         laneScheme.addColor(-1000, -1000.);
         laneScheme.addColor(1000, 1000.);
         laneScheme.setAllowsNegativeValues(true);
         laneScaler.addScheme(laneScheme);
-        laneScheme = GUIScaleScheme(TL("by priority"), 1);
+        laneScheme = GUIScaleScheme("by priority", TL("by priority"), 1);
         laneScheme.addColor(0.5, -20.);
         laneScheme.addColor(5, 20.);
         laneScheme.setAllowsNegativeValues(true);
         laneScaler.addScheme(laneScheme);
-        laneScheme = GUIScaleScheme(TL("by average speed"), 0, "", false, 0, COL_SCHEME_DYNAMIC);
+        laneScheme = GUIScaleScheme("by average speed", TL("by average speed"), 0, "", false, 0, COL_SCHEME_DYNAMIC);
         laneScheme.addColor(10, 150. / 3.6);
         laneScaler.addScheme(laneScheme);
-        laneScheme = GUIScaleScheme(TL("by average relative speed"), 0, "", false, 0, COL_SCHEME_DYNAMIC);
+        laneScheme = GUIScaleScheme("by average relative speed", TL("by average relative speed"), 0, "", false, 0, COL_SCHEME_DYNAMIC);
         laneScheme.addColor(0.5, 0.5);
         laneScheme.addColor(2, 1.);
         laneScheme.addColor(10, 2.);
         laneScaler.addScheme(laneScheme);
-        laneScheme = GUIScaleScheme(TL("by electricity consumption"), 0, "", false, 0, COL_SCHEME_EMISSION);
+        laneScheme = GUIScaleScheme("by electricity consumption", TL("by electricity consumption"), 0, "", false, 0, COL_SCHEME_EMISSION);
         laneScheme.addColor(10, 1. / 7.5 / 5.);
         laneScaler.addScheme(laneScheme);
-        laneScheme = GUIScaleScheme(TL("by insertion-backlog (streetwise)"), 0, "", false, 0, COL_SCHEME_DYNAMIC);
+        laneScheme = GUIScaleScheme("by insertion-backlog (streetwise)", TL("by insertion-backlog (streetwise)"), 0, "", false, 0, COL_SCHEME_DYNAMIC);
         laneScheme.addColor(1, 1.);
         laneScheme.addColor(10, 10.);
         laneScheme.addColor(50, 100.);
@@ -1720,26 +1720,26 @@ GUIVisualizationSettings::initSumoGuiDefaults() {
 
     /// add edge scaling schemes
     {
-        edgeScaler.addScheme(GUIScaleScheme(TL("uniform"), 1, "", true));
+        edgeScaler.addScheme(GUIScaleScheme("uniform", TL("uniform"), 1, "", true));
         GUIScaleScheme edgeScheme = GUIScaleScheme(SCHEME_NAME_SELECTION, TL(SCHEME_NAME_SELECTION.c_str()), 0.5, TL("unselected"), true, 0, COL_SCHEME_MISC);
         edgeScheme.addColor(5, 1., TL("selected"));
         edgeScaler.addScheme(edgeScheme);
-        edgeScheme = GUIScaleScheme(TL("by allowed speed (streetwise)"), 0);
+        edgeScheme = GUIScaleScheme("by allowed speed (streetwise)", TL("by allowed speed (streetwise)"), 0);
         edgeScheme.addColor(10, 150. / 3.6);
         edgeScaler.addScheme(edgeScheme);
-        edgeScheme = GUIScaleScheme(TL("by current occupancy (streetwise, brutto)"), 0, "", false, 0, COL_SCHEME_DYNAMIC);
+        edgeScheme = GUIScaleScheme("by current occupancy (streetwise, brutto)", TL("by current occupancy (streetwise, brutto)"), 0, "", false, 0, COL_SCHEME_DYNAMIC);
         edgeScheme.addColor(10, 0.95);
         edgeScaler.addScheme(edgeScheme);
-        edgeScheme = GUIScaleScheme(TL("by current speed (streetwise)"), 0, "", false, 0, COL_SCHEME_DYNAMIC);
+        edgeScheme = GUIScaleScheme("by current speed (streetwise)", TL("by current speed (streetwise)"), 0, "", false, 0, COL_SCHEME_DYNAMIC);
         edgeScheme.addColor(10, 150. / 3.6);
         edgeScaler.addScheme(edgeScheme);
-        edgeScheme = GUIScaleScheme(TL("by current flow (streetwise)"), 0, "", false, 0, COL_SCHEME_DYNAMIC);
+        edgeScheme = GUIScaleScheme("by current flow (streetwise)", TL("by current flow (streetwise)"), 0, "", false, 0, COL_SCHEME_DYNAMIC);
         edgeScheme.addColor(20, 5000.);
         edgeScaler.addScheme(edgeScheme);
-        edgeScheme = GUIScaleScheme(TL("by relative speed (streetwise)"), 0, "", false, 0, COL_SCHEME_DYNAMIC);
+        edgeScheme = GUIScaleScheme("by relative speed (streetwise)", TL("by relative speed (streetwise)"), 0, "", false, 0, COL_SCHEME_DYNAMIC);
         edgeScheme.addColor(20, 1.);
         edgeScaler.addScheme(edgeScheme);
-        edgeScheme = GUIScaleScheme(TL("by insertion-backlog (streetwise)"), 0, "", false, 0, COL_SCHEME_DYNAMIC);
+        edgeScheme = GUIScaleScheme("by insertion-backlog (streetwise)", TL("by insertion-backlog (streetwise)"), 0, "", false, 0, COL_SCHEME_DYNAMIC);
         edgeScheme.addColor(1, 1.);
         edgeScheme.addColor(10, 10.);
         edgeScheme.addColor(50, 100.);
@@ -1755,37 +1755,37 @@ GUIVisualizationSettings::initSumoGuiDefaults() {
 
     /// add vehicle scaling schemes
     {
-        vehicleScaler.addScheme(GUIScaleScheme(TL("uniform"), 1, "", true));
+        vehicleScaler.addScheme(GUIScaleScheme("uniform", TL("uniform"), 1, "", true));
         GUIScaleScheme vehScheme = GUIScaleScheme(SCHEME_NAME_SELECTION, TL(SCHEME_NAME_SELECTION.c_str()), 1, TL("unselected"), true, 0, COL_SCHEME_MISC);
         vehScheme.addColor(5, 1., TL("selected"));
         vehicleScaler.addScheme(vehScheme);
-        vehScheme = GUIScaleScheme(TL("by speed"), 1, "", false, 1, COL_SCHEME_DYNAMIC);
+        vehScheme = GUIScaleScheme("by speed", TL("by speed"), 1, "", false, 1, COL_SCHEME_DYNAMIC);
         vehScheme.addColor(5, 150. / 3.6);
         vehScheme.setAllowsNegativeValues(true); // negative speed indicates stopped
         vehScheme.addColor(1, -1.); // stopped on road
         vehScheme.addColor(0.5, -2.); // stopped off-road (parking)
         vehicleScaler.addScheme(vehScheme);
-        vehScheme = GUIScaleScheme(TL("by waiting time"), 1, "", false, 1, COL_SCHEME_DYNAMIC);
+        vehScheme = GUIScaleScheme("by waiting time", TL("by waiting time"), 1, "", false, 1, COL_SCHEME_DYNAMIC);
         vehScheme.addColor(1, 30.);
         vehScheme.addColor(2, 100.);
         vehScheme.addColor(4, 200.);
         vehScheme.addColor(10, 300.);
         vehicleScaler.addScheme(vehScheme);
-        vehScheme = GUIScaleScheme(TL("by accumulated waiting time"), 1, "", false, 1, COL_SCHEME_DYNAMIC);
+        vehScheme = GUIScaleScheme("by accumulated waiting time", TL("by accumulated waiting time"), 1, "", false, 1, COL_SCHEME_DYNAMIC);
         vehScheme.addColor(5, 100.);
         vehicleScaler.addScheme(vehScheme);
-        vehScheme = GUIScaleScheme(TL("by max speed"), 1);
+        vehScheme = GUIScaleScheme("by max speed", TL("by max speed"), 1);
         vehScheme.addColor(1, 30. / 3.6);
         vehScheme.addColor(1, 55. / 3.6);
         vehScheme.addColor(1, 80. / 3.6);
         vehScheme.addColor(1, 120. / 3.6);
         vehScheme.addColor(1, 150. / 3.6);
         vehicleScaler.addScheme(vehScheme);
-        vehScheme = GUIScaleScheme(TL("by reroute number"), 1, "", false, 0, COL_SCHEME_DYNAMIC);
+        vehScheme = GUIScaleScheme("by reroute number", TL("by reroute number"), 1, "", false, 0, COL_SCHEME_DYNAMIC);
         vehScheme.addColor(1, 1.);
         vehScheme.addColor(5, 10.);
         vehicleScaler.addScheme(vehScheme);
-        vehScheme = GUIScaleScheme(TL("by offset from best lane"), 0.8, "0", false, 0, COL_SCHEME_DYNAMIC);
+        vehScheme = GUIScaleScheme("by offset from best lane", TL("by offset from best lane"), 0.8, "0", false, 0, COL_SCHEME_DYNAMIC);
         vehScheme.addColor(5, -100, TL("opposite lane"));
         vehScheme.addColor(3, -3, "-3");
         vehScheme.addColor(1.5, -1, "-1");
@@ -1793,7 +1793,7 @@ GUIVisualizationSettings::initSumoGuiDefaults() {
         vehScheme.addColor(3,  3,  "3");
         vehScheme.setAllowsNegativeValues(true);
         vehicleScaler.addScheme(vehScheme);
-        vehScheme = GUIScaleScheme(TL("by acceleration"), 0.8, "0", false, 0, COL_SCHEME_DYNAMIC);
+        vehScheme = GUIScaleScheme("by acceleration", TL("by acceleration"), 0.8, "0", false, 0, COL_SCHEME_DYNAMIC);
         vehScheme.addColor(4, -9.0);
         vehScheme.addColor(2, -4.5 /* -SUMOVTypeParameter::getDefaultDecel() */);
         vehScheme.addColor(1, -0.1);
@@ -1802,25 +1802,25 @@ GUIVisualizationSettings::initSumoGuiDefaults() {
         vehScheme.addColor(3,  5.2);
         vehScheme.setAllowsNegativeValues(true);
         vehicleScaler.addScheme(vehScheme);
-        vehScheme = GUIScaleScheme(TL("by time gap on lane"), 5, "0", false, 0, COL_SCHEME_DYNAMIC);
+        vehScheme = GUIScaleScheme("by time gap on lane", TL("by time gap on lane"), 5, "0", false, 0, COL_SCHEME_DYNAMIC);
         vehScheme.addColor(1, -1);
         vehScheme.addColor(1, 1);
         vehScheme.addColor(0.5, 2);
         vehScheme.setAllowsNegativeValues(true);
         vehicleScaler.addScheme(vehScheme);
-        vehScheme = GUIScaleScheme(TL("by depart delay"), 0.8);
+        vehScheme = GUIScaleScheme("by depart delay", TL("by depart delay"), 0.8);
         vehScheme.addColor(1, 10.);
         vehScheme.addColor(2, 100.);
         vehScheme.addColor(3, 200.);
         vehScheme.addColor(5, 300.);
         vehicleScaler.addScheme(vehScheme);
-        vehScheme = GUIScaleScheme(TL("by time loss"), 1, "", false, 0, COL_SCHEME_DYNAMIC);
+        vehScheme = GUIScaleScheme("by time loss", TL("by time loss"), 1, "", false, 0, COL_SCHEME_DYNAMIC);
         vehScheme.addColor(1, 10.);
         vehScheme.addColor(2, 60.);
         vehScheme.addColor(3, 180.);
         vehScheme.addColor(10, 900.);
         vehicleScaler.addScheme(vehScheme);
-        vehScheme = GUIScaleScheme(TL("by stop delay"), 0.1, "", false, -1, COL_SCHEME_DYNAMIC);
+        vehScheme = GUIScaleScheme("by stop delay", TL("by stop delay"), 0.1, "", false, -1, COL_SCHEME_DYNAMIC);
         vehScheme.addColor(1, 0.);
         vehScheme.addColor(2, 10.);
         vehScheme.addColor(3, 60.);
@@ -1829,7 +1829,7 @@ GUIVisualizationSettings::initSumoGuiDefaults() {
         vehScheme.addColor(10, 900.);
         vehScheme.setAllowsNegativeValues(true);
         vehicleScaler.addScheme(vehScheme);
-        vehScheme = GUIScaleScheme(TL("by stop arrival delay"), 0.1, "", false, INVALID_DOUBLE, COL_SCHEME_DYNAMIC);
+        vehScheme = GUIScaleScheme("by stop arrival delay", TL("by stop arrival delay"), 0.1, "", false, INVALID_DOUBLE, COL_SCHEME_DYNAMIC);
         vehScheme.addColor(0.5, -10.);
         vehScheme.addColor(1, 0.);
         vehScheme.addColor(2, 10.);
@@ -1844,7 +1844,7 @@ GUIVisualizationSettings::initSumoGuiDefaults() {
         vehicleScaler.addScheme(vehScheme);
     }
     // dummy schemes
-    dataScaler.addScheme(GUIScaleScheme(TL("uniform"), 1, "", true));
+    dataScaler.addScheme(GUIScaleScheme("uniform", TL("uniform"), 1, "", true));
 }
 
 
@@ -2008,7 +2008,7 @@ GUIVisualizationSettings::initNeteditDefaults() {
 
     /// add edge scaling schemes
     {
-        GUIScaleScheme edgeScheme = GUIScaleScheme(TL("default"), 1, TL("uniform"), true);
+        GUIScaleScheme edgeScheme = GUIScaleScheme("default", TL("default"), 1, TL("uniform"), true);
         laneScaler.addScheme(edgeScheme);
     }
 
@@ -2024,7 +2024,7 @@ GUIVisualizationSettings::initNeteditDefaults() {
     dataColorer.addScheme(scheme);
 
     /// add data scaling schemes
-    dataScaler.addScheme(GUIScaleScheme(TL("uniform"), 1, "", true));
+    dataScaler.addScheme(GUIScaleScheme("uniform", TL("uniform"), 1, "", true));
     GUIScaleScheme dataScheme = GUIScaleScheme(SCHEME_NAME_SELECTION, TL(SCHEME_NAME_SELECTION.c_str()), 1, TL("unselected"), true, 0, COL_SCHEME_MISC);
     dataScheme.addColor(5, 1., TL("selected"));
     dataScaler.addScheme(dataScheme);
@@ -2041,7 +2041,7 @@ GUIVisualizationSettings::initNeteditDefaults() {
     vehicleColorer.addScheme(GUIColorScheme("uniform", TL("uniform"), RGBColor::YELLOW, "", true));
     personColorer.addScheme(GUIColorScheme("uniform", TL("uniform"), RGBColor::YELLOW, "", true));
     containerColorer.addScheme(GUIColorScheme("uniform", TL("uniform"), RGBColor::YELLOW, "", true));
-    vehicleScaler.addScheme(GUIScaleScheme(TL("uniform"), 1, "", true));
+    vehicleScaler.addScheme(GUIScaleScheme("uniform", TL("uniform"), 1, "", true));
 }
 
 
@@ -2102,8 +2102,8 @@ GUIVisualizationSettings::save(OutputDevice& dev) const {
     dev.closeTag();
     // edges
     dev.openTag(SUMO_TAG_VIEWSETTINGS_EDGES);
-    dev.writeAttr("laneEdgeMode", getLaneEdgeMode());
-    dev.writeAttr("scaleMode", getLaneEdgeScaleMode());
+    dev.writeAttr("laneEdgeMode", (UseMesoSim ? edgeColorer : laneColorer).getScheme().getName());
+    dev.writeAttr("scaleMode", (UseMesoSim ? edgeScaler : laneScaler).getScheme().getName());
     dev.writeAttr("laneShowBorders", laneShowBorders);
     dev.writeAttr("showBikeMarkings", showBikeMarkings);
     dev.writeAttr("showLinkDecals", showLinkDecals);
@@ -2147,8 +2147,11 @@ GUIVisualizationSettings::save(OutputDevice& dev) const {
     dev.closeTag();
     // vehicles
     dev.openTag(SUMO_TAG_VIEWSETTINGS_VEHICLES);
-    dev.writeAttr("vehicleMode", vehicleColorer.getActive());
-    dev.writeAttr("vehicleScaleMode", vehicleScaler.getActive());
+    // netedit has only placeholder schemes for demand elements which must not be selected in sumo-gui
+    if (!netedit) {
+        dev.writeAttr("vehicleMode", vehicleColorer.getScheme().getName());
+    }
+    dev.writeAttr("vehicleScaleMode", vehicleScaler.getScheme().getName());
     dev.writeAttr("vehicleQuality", vehicleQuality);
     vehicleSize.print(dev, "vehicle");
     vehicleValueRainBow.print(dev, "vehicleValueRainbow");
@@ -2181,7 +2184,9 @@ GUIVisualizationSettings::save(OutputDevice& dev) const {
     dev.closeTag();
     // persons
     dev.openTag(SUMO_TAG_VIEWSETTINGS_PERSONS);
-    dev.writeAttr("personMode", personColorer.getActive());
+    if (!netedit) {
+        dev.writeAttr("personMode", personColorer.getScheme().getName());
+    }
     dev.writeAttr("personQuality", personQuality);
     dev.writeAttr("showPedestrianNetwork", showPedestrianNetwork);
     dev.writeAttr("pedestrianNetworkColor", pedestrianNetworkColor);
@@ -2196,7 +2201,9 @@ GUIVisualizationSettings::save(OutputDevice& dev) const {
     dev.closeTag();
     // containers
     dev.openTag(SUMO_TAG_VIEWSETTINGS_CONTAINERS);
-    dev.writeAttr("containerMode", containerColorer.getActive());
+    if (!netedit) {
+        dev.writeAttr("containerMode", containerColorer.getScheme().getName());
+    }
     dev.writeAttr("containerQuality", containerQuality);
     containerSize.print(dev, "container");
     dev.lf();
@@ -2206,7 +2213,7 @@ GUIVisualizationSettings::save(OutputDevice& dev) const {
     dev.closeTag();
     // junctions
     dev.openTag(SUMO_TAG_VIEWSETTINGS_JUNCTIONS);
-    dev.writeAttr("junctionMode", junctionColorer.getActive());
+    dev.writeAttr("junctionMode", junctionColorer.getScheme().getName());
     dev.lf();
     dev << "                  ";
     drawLinkTLIndex.print(dev, "drawLinkTLIndex");
@@ -2297,6 +2304,7 @@ GUIVisualizationSettings::save(OutputDevice& dev) const {
     poiText.print(dev, "poiText");
     dev.writeAttr("poiUseCustomLayer", poiUseCustomLayer);
     dev.writeAttr("poiCustomLayer", poiCustomLayer);
+    dev.writeAttr("poiMode", poiColorer.getScheme().getName());
     poiColorer.save(dev);
     dev.closeTag();
     // polys
@@ -2307,15 +2315,16 @@ GUIVisualizationSettings::save(OutputDevice& dev) const {
     polyType.print(dev, "polyType");
     dev.writeAttr("polyUseCustomLayer", polyUseCustomLayer);
     dev.writeAttr("polyCustomLayer", polyCustomLayer);
+    dev.writeAttr("polyMode", polyColorer.getScheme().getName());
     polyColorer.save(dev);
     dev.closeTag();
     // data
     if (netedit) {
         dev.openTag(SUMO_TAG_VIEWSETTINGS_DATA);
-        dev.writeAttr("dataMode", dataColorer.getActive());
+        dev.writeAttr("dataMode", dataColorer.getScheme().getName());
         dev.lf();
         dev << "                  ";
-        dev.writeAttr("dataScaleMode", dataScaler.getActive());
+        dev.writeAttr("dataScaleMode", dataScaler.getScheme().getName());
         dev.lf();
         dev << "                  ";
         dataValueRainBow.print(dev, "dataValueRainbow");

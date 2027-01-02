@@ -40,6 +40,134 @@
 
 
 // ===========================================================================
+// static members
+// ===========================================================================
+namespace {
+// Older versions stored the index of a color or scale scheme. These are the names in the order of those indices.
+// The lists must not change when schemes are added, removed or reordered. netedit has its own list of lane
+// color schemes and only netedit has data color and data scale schemes. For the other attributes the sumo-gui
+// order is valid for netedit as well.
+const std::vector<std::string> LEGACY_LANE_COLORS = {
+    "uniform", "by selection", "by permission code", "by allowed speed (lanewise)",
+    "by current occupancy (lanewise, brutto)", "by current occupancy (lanewise, netto)",
+    "by first vehicle waiting time (lanewise)", "by lane number (streetwise)", "by CO2 emissions",
+    "by CO emissions", "by PMx emissions", "by NOx emissions", "by HC emissions", "by fuel consumption",
+    "by noise emissions (Harmonoise)", "by global travel time", "by global speed percentage",
+    "by given length/geometrical length", "by angle", "by loaded weight", "by priority", "by height at start",
+    "by height at geometry-segment start", "by inclination", "by geometry-segment inclination", "by average speed",
+    "by average relative speed ", "by routing device assumed speed ", "by electricity consumption",
+    "by insertion-backlog (streetwise)", "by TAZ (streetwise)", "by param (numerical, streetwise)",
+    "by param (numerical, lanewise)", "by edgeData (numerical, streetwise)", "by distance (kilometrage)",
+    "by abs distance (kilometrage)", "by reachability (traveltime)", "by thread index", "free parking spaces",
+    "by live edgeData"
+};
+const std::vector<std::string> LEGACY_NETEDIT_LANE_COLORS = {
+    "uniform", "by selection", "by permission code", "by allowed speed (lanewise)", "by lane number (streetwise)",
+    "by given length/geometrical length", "by angle", "by priority", "by height at start",
+    "by height at segment start", "by inclination", "by segment inclination", "by param (numerical, streetwise)",
+    "by param (numerical, lanewise)", "by distance (kilometrage)", "by abs distance (kilometrage)",
+    "by edgeData (numerical, streetwise)"
+};
+const std::vector<std::string> LEGACY_EDGE_COLORS = {
+    "uniform", "by selection", "by purpose (streetwise)", "by allowed speed (streetwise)",
+    "by current occupancy (streetwise, brutto)", "by current speed (streetwise)", "by current flow (streetwise)",
+    "by relative speed (streetwise)", "by routing device assumed speed", "by angle", "by segments (alternating)",
+    "by jammed state (segmentwise)", "by current occupancy (segmentwise, brutto)", "by current speed (segmentwise)",
+    "by current flow (segmentwise)", "by relative speed (segmentwise)", "by insertion-backlog (streetwise)",
+    "by TAZ (streetwise)", "by param (numerical, streetwise)", "by edgeData (numerical, streetwise)"
+};
+const std::vector<std::string> LEGACY_LANE_SCALES = {
+    "default", "by selection", "by allowed speed (lanewise)", "by current occupancy (lanewise, brutto)",
+    "by current occupancy (lanewise, netto)", "by first vehicle waiting time (lanewise)",
+    "by lane number (streetwise)", "by CO2 emissions", "by CO emissions", "by PMx emissions", "by NOx emissions",
+    "by HC emissions", "by fuel consumption", "by noise emissions (Harmonoise)", "by global travel time",
+    "by global speed percentage", "by given length/geometrical length", "by loaded weight", "by priority",
+    "by average speed", "by average relative speed", "by electricity consumption",
+    "by insertion-backlog (streetwise)", "by edgeData (numerical, streetwise)"
+};
+const std::vector<std::string> LEGACY_EDGE_SCALES = {
+    "uniform", "by selection", "by allowed speed (streetwise)", "by current occupancy (streetwise, brutto)",
+    "by current speed (streetwise)", "by current flow (streetwise)", "by relative speed (streetwise)",
+    "by insertion-backlog (streetwise)", "by edgeData (numerical, streetwise)"
+};
+const std::vector<std::string> LEGACY_VEHICLE_COLORS = {
+    "given vehicle/type/route color", "uniform", "given/assigned vehicle color", "given/assigned type color",
+    "given/assigned route color", "depart position as HSV", "arrival position as HSV", "direction/distance as HSV",
+    "by speed", "by action step", "by waiting time", "by accumulated waiting time", "by time since lane change",
+    "by max speed", "by CO2 emissions", "by CO emissions", "by PMx emissions", "by NOx emissions",
+    "by HC emissions", "by fuel consumption", "by noise emissions (Harmonoise)", "by reroute number",
+    "by selection", "by offset from best lane", "by acceleration", "by time gap on lane", "by depart delay",
+    "by electricity consumption", "by relative battery charge", "by charged energy", "by time loss",
+    "by stop delay", "by stop arrival delay", "by lateral speed", "by param (numerical)", "random", "by angle",
+    "by time since departure", "by distance travelled"
+};
+const std::vector<std::string> LEGACY_VEHICLE_SCALES = {
+    "uniform", "by selection", "by speed", "by waiting time", "by accumulated waiting time", "by max speed",
+    "by reroute number", "by offset from best lane", "by acceleration", "by time gap on lane", "by depart delay",
+    "by time loss", "by stop delay", "by stop arrival delay", "by param (numerical)"
+};
+const std::vector<std::string> LEGACY_PERSON_COLORS = {
+    "given person/type color", "uniform", "given/assigned person color", "given/assigned type color", "by speed",
+    "by mode", "by waiting time", "by jammed state", "by selection", "by angle", "random"
+};
+const std::vector<std::string> LEGACY_CONTAINER_COLORS = {
+    "given container/type color", "uniform", "given/assigned container color", "given/assigned type color",
+    "by speed", "by mode", "by waiting time", "by selection", "by angle", "random"
+};
+const std::vector<std::string> LEGACY_JUNCTION_COLORS = {
+    "uniform", "by selection", "by type", "by height"
+};
+const std::vector<std::string> LEGACY_POI_COLORS = {
+    "given POI color", "by selection", "uniform"
+};
+const std::vector<std::string> LEGACY_POLY_COLORS = {
+    "given polygon color", "by selection", "uniform", "random"
+};
+const std::vector<std::string> LEGACY_DATA_COLORS = {
+    "uniform", "by selection", "by origin taz", "by destination taz", "by attribute (numerical)"
+};
+const std::vector<std::string> LEGACY_DATA_SCALES = {
+    "uniform", "by selection", "by attribute (numerical)"
+};
+
+
+/// @brief select the scheme given by its name or legacy index, returns false (and selects the first) for unknown names
+template<class T> bool
+selectScheme(GUIPropertySchemeStorage<T>& storage, const std::string& value, const std::vector<std::string>& legacyNames) {
+    if (StringUtils::isInt(value)) {
+        const int index = StringUtils::toInt(value);
+        if (index >= 0 && index < (int)legacyNames.size()) {
+            storage.setSchemeByName(legacyNames[index]);
+        }
+        return true;
+    }
+    if (storage.setSchemeByName(value)) {
+        return true;
+    }
+    storage.setActive(0);
+    return false;
+}
+
+
+void
+warnUnknownScheme(const std::string& attr, const std::string& value) {
+    WRITE_WARNINGF(TL("Unknown scheme '%' for attribute '%' in gui settings."), value, attr);
+}
+
+
+/// @brief read the active scheme from the given attribute value
+template<class T> void
+readScheme(GUIPropertySchemeStorage<T>& storage, const std::string& attr, const std::string& value,
+           const std::vector<std::string>& legacyNames) {
+    // there is nothing to report if the application offers no choice (i.e. vehicles in netedit)
+    if (!selectScheme(storage, value, legacyNames) && storage.size() > 1) {
+        warnUnknownScheme(attr, value);
+    }
+}
+}
+
+
+// ===========================================================================
 // method definitions
 // ===========================================================================
 GUISettingsHandler::GUISettingsHandler(FXApp* app, const std::string& content, bool isFile, bool netedit) :
@@ -146,8 +274,8 @@ GUISettingsHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) 
             mySettings.gridYSize = StringUtils::toDouble(attrs.getStringSecure("gridYSize", toString(mySettings.gridYSize)));
             break;
         case SUMO_TAG_VIEWSETTINGS_EDGES: {
-            int laneEdgeMode = StringUtils::toInt(attrs.getStringSecure("laneEdgeMode", "0"));
-            int laneEdgeScaleMode = StringUtils::toInt(attrs.getStringSecure("scaleMode", "0"));
+            const std::string laneEdgeMode = attrs.getStringSecure("laneEdgeMode", "0");
+            const std::string laneEdgeScaleMode = attrs.getStringSecure("scaleMode", "0");
             mySettings.laneShowBorders = StringUtils::toBool(attrs.getStringSecure("laneShowBorders", toString(mySettings.laneShowBorders)));
             mySettings.showBikeMarkings = StringUtils::toBool(attrs.getStringSecure("showBikeMarkings", toString(mySettings.showBikeMarkings)));
             mySettings.showLinkDecals = StringUtils::toBool(attrs.getStringSecure("showLinkDecals", toString(mySettings.showLinkDecals)));
@@ -181,10 +309,19 @@ GUISettingsHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) 
             mySettings.edgeDataScaling = attrs.getStringSecure("edgeDataScaling", mySettings.edgeDataScaling);
             mySettings.edgeValueRainBow = parseRainbowSettings("edgeValue", attrs, mySettings.edgeValueRainBow);
             myCurrentColorer = element;
-            mySettings.edgeColorer.setActive(laneEdgeMode);
-            mySettings.edgeScaler.setActive(laneEdgeScaleMode);
-            mySettings.laneColorer.setActive(laneEdgeMode);
-            mySettings.laneScaler.setActive(laneEdgeScaleMode);
+            // the name of a microscopic scheme need not exist for mesoscopic edges and vice versa
+            const bool laneColorFound = selectScheme(mySettings.laneColorer, laneEdgeMode,
+                                        mySettings.netedit ? LEGACY_NETEDIT_LANE_COLORS : LEGACY_LANE_COLORS);
+            const bool edgeColorFound = selectScheme(mySettings.edgeColorer, laneEdgeMode, LEGACY_EDGE_COLORS);
+            if (!laneColorFound && !edgeColorFound) {
+                warnUnknownScheme("laneEdgeMode", laneEdgeMode);
+            }
+            const bool laneScaleFound = selectScheme(mySettings.laneScaler, laneEdgeScaleMode, LEGACY_LANE_SCALES);
+            const bool edgeScaleFound = selectScheme(mySettings.edgeScaler, laneEdgeScaleMode, LEGACY_EDGE_SCALES);
+            // netedit offers no choice here
+            if (!laneScaleFound && !edgeScaleFound && (mySettings.laneScaler.size() > 1 || mySettings.edgeScaler.size() > 1)) {
+                warnUnknownScheme("scaleMode", laneEdgeScaleMode);
+            }
         }
         break;
         case SUMO_TAG_COLORSCHEME: {
@@ -277,8 +414,8 @@ GUISettingsHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) 
             }
             break;
         case SUMO_TAG_VIEWSETTINGS_VEHICLES:
-            mySettings.vehicleColorer.setActive(StringUtils::toInt(attrs.getStringSecure("vehicleMode", "0")));
-            mySettings.vehicleScaler.setActive(StringUtils::toInt(attrs.getStringSecure("vehicleScaleMode", "0")));
+            readScheme(mySettings.vehicleColorer, "vehicleMode", attrs.getStringSecure("vehicleMode", "0"), LEGACY_VEHICLE_COLORS);
+            readScheme(mySettings.vehicleScaler, "vehicleScaleMode", attrs.getStringSecure("vehicleScaleMode", "0"), LEGACY_VEHICLE_SCALES);
             mySettings.vehicleQuality = StringUtils::toInt(attrs.getStringSecure("vehicleQuality", toString(mySettings.vehicleQuality)));
             mySettings.showBlinker = StringUtils::toBool(attrs.getStringSecure("showBlinker", toString(mySettings.showBlinker)));
             mySettings.drawMinGap = StringUtils::toBool(attrs.getStringSecure("drawMinGap", toString(mySettings.drawMinGap)));
@@ -301,7 +438,7 @@ GUISettingsHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) 
             myCurrentColorer = element;
             break;
         case SUMO_TAG_VIEWSETTINGS_PERSONS:
-            mySettings.personColorer.setActive(StringUtils::toInt(attrs.getStringSecure("personMode", "0")));
+            readScheme(mySettings.personColorer, "personMode", attrs.getStringSecure("personMode", "0"), LEGACY_PERSON_COLORS);
             mySettings.personQuality = StringUtils::toInt(attrs.getStringSecure("personQuality", toString(mySettings.personQuality)));
             mySettings.personSize = parseSizeSettings("person", attrs, mySettings.personSize);
             mySettings.personName = parseTextSettings("personName", attrs, mySettings.personName);
@@ -311,14 +448,14 @@ GUISettingsHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) 
             myCurrentColorer = element;
             break;
         case SUMO_TAG_VIEWSETTINGS_CONTAINERS:
-            mySettings.containerColorer.setActive(StringUtils::toInt(attrs.getStringSecure("containerMode", "0")));
+            readScheme(mySettings.containerColorer, "containerMode", attrs.getStringSecure("containerMode", "0"), LEGACY_CONTAINER_COLORS);
             mySettings.containerQuality = StringUtils::toInt(attrs.getStringSecure("containerQuality", toString(mySettings.containerQuality)));
             mySettings.containerSize = parseSizeSettings("container", attrs, mySettings.containerSize);
             mySettings.containerName = parseTextSettings("containerName", attrs, mySettings.containerName);
             myCurrentColorer = element;
             break;
         case SUMO_TAG_VIEWSETTINGS_JUNCTIONS:
-            mySettings.junctionColorer.setActive(StringUtils::toInt(attrs.getStringSecure("junctionMode", "0")));
+            readScheme(mySettings.junctionColorer, "junctionMode", attrs.getStringSecure("junctionMode", "0"), LEGACY_JUNCTION_COLORS);
             mySettings.drawLinkTLIndex = parseTextSettings("drawLinkTLIndex", attrs, mySettings.drawLinkTLIndex);
             mySettings.drawLinkJunctionIndex = parseTextSettings("drawLinkJunctionIndex", attrs, mySettings.drawLinkJunctionIndex);
             mySettings.junctionID = parseTextSettings("junctionID", attrs, mySettings.junctionID);
@@ -392,7 +529,8 @@ GUISettingsHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) 
             mySettings.poiFullName = parseTextSettings("poiFullName", attrs, mySettings.poiFullName);
             mySettings.poiType = parseTextSettings("poiType", attrs, mySettings.poiType);
             mySettings.poiText = parseTextSettings("poiText", attrs, mySettings.poiText);
-            mySettings.poiColorer.setActive(StringUtils::toInt(attrs.getStringSecure("personMode", "0")));
+            // older versions read personMode here
+            readScheme(mySettings.poiColorer, "poiMode", attrs.getStringSecure("poiMode", attrs.getStringSecure("personMode", "0")), LEGACY_POI_COLORS);
             mySettings.poiUseCustomLayer = StringUtils::toBool(attrs.getStringSecure("poiUseCustomLayer", toString(mySettings.poiUseCustomLayer)));
             mySettings.poiCustomLayer = StringUtils::toDouble(attrs.getStringSecure("poiCustomLayer", toString(mySettings.poiCustomLayer)));
             myCurrentColorer = element;
@@ -402,14 +540,15 @@ GUISettingsHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) 
             mySettings.polyName = parseTextSettings("polyName", attrs, mySettings.polyName);
             mySettings.polyFullName = parseTextSettings("polyFullName", attrs, mySettings.polyFullName);
             mySettings.polyType = parseTextSettings("polyType", attrs, mySettings.polyType);
-            mySettings.polyColorer.setActive(StringUtils::toInt(attrs.getStringSecure("personMode", "0")));
+            // older versions read personMode here
+            readScheme(mySettings.polyColorer, "polyMode", attrs.getStringSecure("polyMode", attrs.getStringSecure("personMode", "0")), LEGACY_POLY_COLORS);
             mySettings.polyUseCustomLayer = StringUtils::toBool(attrs.getStringSecure("polyUseCustomLayer", toString(mySettings.polyUseCustomLayer)));
             mySettings.polyCustomLayer = StringUtils::toDouble(attrs.getStringSecure("polyCustomLayer", toString(mySettings.polyCustomLayer)));
             myCurrentColorer = element;
             break;
         case SUMO_TAG_VIEWSETTINGS_DATA:
-            mySettings.dataColorer.setActive(StringUtils::toInt(attrs.getStringSecure("dataMode", "0")));
-            mySettings.dataScaler.setActive(StringUtils::toInt(attrs.getStringSecure("dataScaleMode", "0")));
+            readScheme(mySettings.dataColorer, "dataMode", attrs.getStringSecure("dataMode", "0"), LEGACY_DATA_COLORS);
+            readScheme(mySettings.dataScaler, "dataScaleMode", attrs.getStringSecure("dataScaleMode", "0"), LEGACY_DATA_SCALES);
             mySettings.dataValueRainBow = parseRainbowSettings("dataValueRainbow", attrs, mySettings.dataValueRainBow);
             mySettings.dataValue = parseTextSettings("dataValue", attrs, mySettings.dataValue);
             mySettings.tazRelWidthExaggeration = StringUtils::toDouble(attrs.getStringSecure("tazRelExaggeration", toString(mySettings.tazRelWidthExaggeration)));

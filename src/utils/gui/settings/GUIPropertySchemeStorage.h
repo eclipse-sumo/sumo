@@ -24,6 +24,7 @@
 #include <config.h>
 
 #include <vector>
+#include <utils/common/StringUtils.h>
 #include <utils/foxtools/fxheader.h>
 #include <utils/gui/images/GUIIconSubSys.h>
 #include <utils/gui/foxwidgets/MFXComboBoxIcon.h>
@@ -92,16 +93,26 @@ public:
                 return &(*i);
             }
         }
+        // older versions stored the translated names of scaling schemes
+        for (typename std::vector<T>::iterator i = mySchemes.begin(); i != mySchemes.end(); ++i) {
+            if ((*i).getTranslatedName() == name) {
+                return &(*i);
+            }
+        }
         return 0;
     }
 
-    void setSchemeByName(std::string name) {
+    /// @brief select the scheme with the given name (ignoring surrounding whitespace), returns false for unknown names
+    bool setSchemeByName(const std::string& name) {
+        const std::string pruned = StringUtils::prune(name);
         for (int i = 0; i < (int)mySchemes.size(); i++) {
-            if (mySchemes[i].getName() == name) {
+            // some scheme names end with a space
+            if (StringUtils::prune(mySchemes[i].getName()) == pruned) {
                 myActiveScheme = i;
-                break;
+                return true;
             }
         }
+        return false;
     }
 
     void save(OutputDevice& dev, const std::string& prefix = "") const {

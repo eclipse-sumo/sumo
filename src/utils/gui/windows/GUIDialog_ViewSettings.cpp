@@ -1056,7 +1056,7 @@ GUIDialog_ViewSettings::saveDecals(OutputDevice& dev) const {
 void
 GUIDialog_ViewSettings::loadDecals(const std::string& file) {
     myParent->clearDecals();
-    GUISettingsHandler handler(getApp(), file);
+    GUISettingsHandler handler(getApp(), file, true, mySettings->netedit);
     if (handler.hasDecals()) {
         myParent->getDecalsLockMutex().lock();
         myParent->getDecals() = handler.getDecals();

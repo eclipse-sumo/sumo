@@ -1,0 +1,15 @@
+<viewsettings>
+    <scheme name="by names">
+        <edges laneEdgeMode="by average relative speed" scaleMode="by selection"/>
+        <vehicles vehicleMode="by speed" vehicleScaleMode="by selection"/>
+        <persons personMode="by speed"/>
+        <containers containerMode="by destination"/>
+        <junctions junctionMode="by type"/>
+        <pois poiMode="uniform"/>
+        <polys polyMode="random"/>
+    </scheme>
+    <scheme name="by legacy indices">
+        <edges laneEdgeMode="3" scaleMode="1"/>
+        <vehicles vehicleMode="8" vehicleScaleMode="1000"/>
+    </scheme>
+</viewsettings>
