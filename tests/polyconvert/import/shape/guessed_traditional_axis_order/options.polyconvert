@@ -1,0 +1,1 @@
+--shapefile-prefixes data/axis --proj.plain-geo -o pois.poi.xml --shapefile.guess-projection --shapefile.traditional-axis-mapping --proj.utm
