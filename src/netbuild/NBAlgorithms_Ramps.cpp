@@ -65,12 +65,14 @@ NBRampsComputer::computeRamps(NBNetBuilder& nb, OptionsCont& oc, bool mayAddOrRe
     NBEdgeCont& ec = nb.getEdgeCont();
     NBDistrictCont& dc = nb.getDistrictCont();
     std::set<NBEdge*> incremented;
-    // collect join exclusions
-    std::set<std::string> noramps;
+    // edges which the user excludes from ramps
+    std::set<std::string> unset;
     if (oc.isSet("ramps.unset")) {
         std::vector<std::string> edges = oc.getStringVector("ramps.unset");
-        noramps.insert(edges.begin(), edges.end());
+        unset.insert(edges.begin(), edges.end());
     }
+    // collect join exclusions
+    std::set<std::string> noramps = unset;
     // exclude roundabouts
     for (const EdgeSet& round : ec.getRoundabouts()) {
         for (NBEdge* const edge : round) {
@@ -105,10 +107,10 @@ NBRampsComputer::computeRamps(NBNetBuilder& nb, OptionsCont& oc, bool mayAddOrRe
             }
         }
         for (std::set<NBNode*, ComparatorIdLess>::const_iterator i = potOnRamps.begin(); i != potOnRamps.end(); ++i) {
-            buildOnRamp(*i, nc, ec, dc, rampLength, dontSplit || !guessAndAdd, guessAndAdd);
+            buildOnRamp(*i, nc, ec, dc, rampLength, dontSplit || !guessAndAdd, guessAndAdd, unset);
         }
         for (std::set<NBNode*, ComparatorIdLess>::const_iterator i = potOffRamps.begin(); i != potOffRamps.end(); ++i) {
-            buildOffRamp(*i, nc, ec, dc, rampLength, dontSplit || !guessAndAdd, guessAndAdd, potOnRamps);
+            buildOffRamp(*i, nc, ec, dc, rampLength, dontSplit || !guessAndAdd, guessAndAdd, potOnRamps, unset);
         }
     }
     // check whether on-off ramps are specified
@@ -127,7 +129,7 @@ NBRampsComputer::computeRamps(NBNetBuilder& nb, OptionsCont& oc, bool mayAddOrRe
             }
             NBNode* from = e->getFromNode();
             if (from->getIncomingEdges().size() == 2 && from->getOutgoingEdges().size() == 1) {
-                buildOnRamp(from, nc, ec, dc, rampLength, dontSplit, true);
+                buildOnRamp(from, nc, ec, dc, rampLength, dontSplit, true, unset);
                 potOnRamps.insert(from);
             }
             // load edge again to check offramps
@@ -138,7 +140,7 @@ NBRampsComputer::computeRamps(NBNetBuilder& nb, OptionsCont& oc, bool mayAddOrRe
             }
             NBNode* to = e->getToNode();
             if (to->getIncomingEdges().size() == 1 && to->getOutgoingEdges().size() == 2) {
-                buildOffRamp(to, nc, ec, dc, rampLength, dontSplit, true, potOnRamps);
+                buildOffRamp(to, nc, ec, dc, rampLength, dontSplit, true, potOnRamps, unset);
             }
         }
     }
@@ -195,7 +197,8 @@ NBRampsComputer::mayNeedOffRamp(NBNode* cur, double minHighwaySpeed, double maxR
 
 
 void
-NBRampsComputer::buildOnRamp(NBNode* cur, NBNodeCont& nc, NBEdgeCont& ec, NBDistrictCont& dc, double rampLength, bool dontSplit, bool addLanes) {
+NBRampsComputer::buildOnRamp(NBNode* cur, NBNodeCont& nc, NBEdgeCont& ec, NBDistrictCont& dc, double rampLength, bool dontSplit, bool addLanes,
+                             const std::set<std::string>& unset) {
     NBEdge* potHighway, *potRamp, *cont;
     getOnRampEdges(cur, &potHighway, &potRamp, &cont);
 #ifdef DEBUG_RAMPS
@@ -240,6 +243,9 @@ NBRampsComputer::buildOnRamp(NBNode* cur, NBNodeCont& nc, NBEdgeCont& ec, NBDist
                     curr = nullptr;
                 } else if (curr == potHighway || curr == potRamp) {
                     // circular connectivity. do not split!
+                    curr = nullptr;
+                } else if (unset.count(curr->getID()) != 0) {
+                    // the user forbids extending the ramp onto this edge
                     curr = nullptr;
                 }
             } else {
@@ -305,7 +311,7 @@ NBRampsComputer::buildOnRamp(NBNode* cur, NBNodeCont& nc, NBEdgeCont& ec, NBDist
 
 void
 NBRampsComputer::buildOffRamp(NBNode* cur, NBNodeCont& nc, NBEdgeCont& ec, NBDistrictCont& dc, double rampLength, bool dontSplit, bool addLanes,
-                              const std::set<NBNode*, ComparatorIdLess>& potOnRamps) {
+                              const std::set<NBNode*, ComparatorIdLess>& potOnRamps, const std::set<std::string>& unset) {
     NBEdge* potHighway, *potRamp, *prev;
     getOffRampEdges(cur, &potHighway, &potRamp, &prev);
 #ifdef DEBUG_RAMPS
@@ -350,6 +356,9 @@ NBRampsComputer::buildOffRamp(NBNode* cur, NBNodeCont& nc, NBEdgeCont& ec, NBDis
                     curr = nullptr;
                 } else if (curr == potHighway || curr == potRamp) {
                     // circular connectivity. do not split!
+                    curr = nullptr;
+                } else if (unset.count(curr->getID()) != 0) {
+                    // the user forbids extending the ramp onto this edge
                     curr = nullptr;
                 }
             } else {

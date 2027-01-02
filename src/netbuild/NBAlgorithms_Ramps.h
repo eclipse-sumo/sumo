@@ -91,9 +91,11 @@ private:
      * @param[in] dc The container of districts
      * @param[in] rampLength The wished ramp length
      * @param[in] dontSplit Whether no edges shall be split
-     * @param[in, filled] incremented The list of edges which lane number was already incremented
+     * @param[in] addLanes Whether lanes shall be added
+     * @param[in] unset Edges which the ramp must not be extended onto
      */
-    void buildOnRamp(NBNode* cur, NBNodeCont& nc, NBEdgeCont& ec, NBDistrictCont& dc, double rampLength, bool dontSplit, bool addLanes);
+    void buildOnRamp(NBNode* cur, NBNodeCont& nc, NBEdgeCont& ec, NBDistrictCont& dc, double rampLength, bool dontSplit, bool addLanes,
+                     const std::set<std::string>& unset);
 
 
     /** @brief Builds an off-ramp ending at the given node
@@ -103,10 +105,12 @@ private:
      * @param[in] dc The container of districts
      * @param[in] rampLength The wished ramp length
      * @param[in] dontSplit Whether no edges shall be split
-     * @param[in, filled] incremented The list of edges which lane number was already incremented
+     * @param[in] addLanes Whether lanes shall be added
+     * @param[in] potOnRamps Nodes which may be an on-ramp begin
+     * @param[in] unset Edges which the ramp must not be extended onto
      */
     void buildOffRamp(NBNode* cur, NBNodeCont& nc, NBEdgeCont& ec, NBDistrictCont& dc, double rampLength, bool dontSplit, bool addLanes,
-                      const std::set<NBNode*, ComparatorIdLess>& potOnRamps);
+                      const std::set<NBNode*, ComparatorIdLess>& potOnRamps, const std::set<std::string>& unset);
 
 
     static void getOnRampEdges(NBNode* n, NBEdge** potHighway, NBEdge** potRamp, NBEdge** other);

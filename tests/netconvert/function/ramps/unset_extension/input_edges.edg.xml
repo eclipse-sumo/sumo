@@ -1,0 +1,12 @@
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="in" from="begin" to="A" numLanes="2" speed="30"/>
+    <edge id="onRamp" from="on" to="A" numLanes="1" speed="20"/>
+    <edge id="h1" from="A" to="B" numLanes="2" speed="30"/>
+    <edge id="h2" from="B" to="C" numLanes="2" speed="30"/>
+    <edge id="h3" from="C" to="D" numLanes="2" speed="30"/>
+    <edge id="h4" from="D" to="E" numLanes="2" speed="30"/>
+    <edge id="h5" from="E" to="F" numLanes="2" speed="30"/>
+    <edge id="h6" from="F" to="G" numLanes="2" speed="30"/>
+    <edge id="out" from="G" to="end" numLanes="2" speed="30"/>
+    <edge id="offRamp" from="G" to="off" numLanes="1" speed="20"/>
+</edges>
