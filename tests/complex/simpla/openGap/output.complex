@@ -2051,7 +2051,7 @@ Remaining activity period: 98.0
 # Follower:
 examining follower
 speed 19.50000000000507
-speed w/o traci 19.50000000000507
+speed w/o traci 19.600000000004073
 acceleration -0.10000000000000142
 lane 7/1to8/1_0
 lanePos 966.2989999999863
@@ -2079,7 +2079,7 @@ Remaining activity period: 97.0
 # Follower:
 examining follower
 speed 19.40000000000507
-speed w/o traci 19.40000000000507
+speed w/o traci 19.620000000003053
 acceleration -0.10000000000000142
 lane 8/1to9/1_0
 lanePos 2.7289999999913745
@@ -2107,7 +2107,7 @@ Remaining activity period: 96.0
 # Follower:
 examining follower
 speed 19.300000000005067
-speed w/o traci 19.300000000005067
+speed w/o traci 19.660000000002036
 acceleration -0.10000000000000142
 lane 8/1to9/1_0
 lanePos 22.02899999999644
@@ -2135,7 +2135,7 @@ Remaining activity period: 95.0
 # Follower:
 examining follower
 speed 19.200000000005065
-speed w/o traci 19.200000000005065
+speed w/o traci 19.720000000001022
 acceleration -0.10000000000000142
 lane 8/1to9/1_0
 lanePos 41.229000000001506
@@ -2163,7 +2163,7 @@ Remaining activity period: 94.0
 # Follower:
 examining follower
 speed 19.100000000005064
-speed w/o traci 19.100000000005064
+speed w/o traci 19.80000000000001
 acceleration -0.10000000000000142
 lane 8/1to9/1_0
 lanePos 60.32900000000657
@@ -2191,7 +2191,7 @@ Remaining activity period: 93.0
 # Follower:
 examining follower
 speed 19.000000000005063
-speed w/o traci 19.000000000005063
+speed w/o traci 19.899999999998997
 acceleration -0.10000000000000142
 lane 8/1to9/1_0
 lanePos 79.32900000001163
@@ -2219,7 +2219,7 @@ Remaining activity period: 92.0
 # Follower:
 examining follower
 speed 18.90000000000506
-speed w/o traci 18.90000000000506
+speed w/o traci 20.01999999999798
 acceleration -0.10000000000000142
 lane 8/1to9/1_0
 lanePos 98.2290000000167
@@ -2247,7 +2247,7 @@ Remaining activity period: 91.0
 # Follower:
 examining follower
 speed 18.80000000000506
-speed w/o traci 18.80000000000506
+speed w/o traci 20.15999999999697
 acceleration -0.10000000000000142
 lane 8/1to9/1_0
 lanePos 117.02900000002175
@@ -2275,7 +2275,7 @@ Remaining activity period: 90.0
 # Follower:
 examining follower
 speed 18.70000000000506
-speed w/o traci 18.70000000000506
+speed w/o traci 20.319999999995957
 acceleration -0.10000000000000142
 lane 8/1to9/1_0
 lanePos 135.72900000002682
@@ -2303,7 +2303,7 @@ Remaining activity period: 89.0
 # Follower:
 examining follower
 speed 18.600000000005057
-speed w/o traci 18.600000000005057
+speed w/o traci 20.49999999999494
 acceleration -0.10000000000000142
 lane 8/1to9/1_0
 lanePos 154.32900000003187
@@ -2331,7 +2331,7 @@ Remaining activity period: 88.0
 # Follower:
 examining follower
 speed 18.6
-speed w/o traci 18.6
+speed w/o traci 20.69999999999393
 acceleration -5.055511564933113e-12
 lane 8/1to9/1_0
 lanePos 172.92900000003186
@@ -2359,7 +2359,7 @@ Remaining activity period: 87.0
 # Follower:
 examining follower
 speed 18.6
-speed w/o traci 18.6
+speed w/o traci 20.89999999999393
 acceleration 0.0
 lane 8/1to9/1_0
 lanePos 191.52900000003186
@@ -2387,7 +2387,7 @@ Remaining activity period: 86.0
 # Follower:
 examining follower
 speed 18.6
-speed w/o traci 18.6
+speed w/o traci 21.09999999999393
 acceleration 0.0
 lane 8/1to9/1_0
 lanePos 210.12900000003185
@@ -2415,7 +2415,7 @@ Remaining activity period: 85.0
 # Follower:
 examining follower
 speed 18.6
-speed w/o traci 18.6
+speed w/o traci 21.200000000000003
 acceleration 0.0
 lane 8/1to9/1_0
 lanePos 228.72900000003185
@@ -2443,7 +2443,7 @@ Remaining activity period: 84.0
 # Follower:
 examining follower
 speed 18.6
-speed w/o traci 18.6
+speed w/o traci 21.200000000000003
 acceleration 0.0
 lane 8/1to9/1_0
 lanePos 247.32900000003184
@@ -2471,7 +2471,7 @@ Remaining activity period: 83.0
 # Follower:
 examining follower
 speed 18.60403999999879
-speed w/o traci 18.60403999999879
+speed w/o traci 21.200000000000003
 acceleration 0.004039999998788346
 lane 8/1to9/1_0
 lanePos 265.93304000003064
@@ -2499,7 +2499,7 @@ Remaining activity period: 82.0
 # Follower:
 examining follower
 speed 18.644686399998594
-speed w/o traci 18.644686399998594
+speed w/o traci 21.20403999999879
 acceleration 0.04064639999980457
 lane 8/1to9/1_0
 lanePos 284.57772640002923
@@ -2527,7 +2527,7 @@ Remaining activity period: 81.0
 # Follower:
 examining follower
 speed 18.691028223998615
-speed w/o traci 18.691028223998615
+speed w/o traci 21.244686399998596
 acceleration 0.04634182400002018
 lane 8/1to9/1_0
 lanePos 303.26875462402785
@@ -2555,7 +2555,7 @@ Remaining activity period: 80.0
 # Follower:
 examining follower
 speed 18.736655459838673
-speed w/o traci 18.736655459838673
+speed w/o traci 21.291028223998616
 acceleration 0.04562723584005823
 lane 8/1to9/1_0
 lanePos 322.00541008386654
@@ -2583,7 +2583,7 @@ Remaining activity period: 79.0
 # Follower:
 examining follower
 speed 18.78031468861314
-speed w/o traci 18.78031468861314
+speed w/o traci 21.336655459838674
 acceleration 0.04365922877446593
 lane 8/1to9/1_0
 lanePos 340.7857247724797
@@ -2611,7 +2611,7 @@ Remaining activity period: 78.0
 # Follower:
 examining follower
 speed 18.821833946823507
-speed w/o traci 18.821833946823507
+speed w/o traci 21.38031468861314
 acceleration 0.04151925821036784
 lane 8/1to9/1_0
 lanePos 359.6075587193032
@@ -2639,7 +2639,7 @@ Remaining activity period: 77.0
 # Follower:
 examining follower
 speed 18.86126444059264
-speed w/o traci 18.86126444059264
+speed w/o traci 21.421833946823508
 acceleration 0.03943049376913521
 lane 8/1to9/1_0
 lanePos 378.46882315989586
@@ -2667,7 +2667,7 @@ Remaining activity period: 76.0
 # Follower:
 examining follower
 speed 18.898699961722762
-speed w/o traci 18.898699961722762
+speed w/o traci 21.461264440592643
 acceleration 0.03743552113012072
 lane 8/1to9/1_0
 lanePos 397.3675231216186
@@ -2695,7 +2695,7 @@ Remaining activity period: 75.0
 # Follower:
 examining follower
 speed 18.93423906747988
-speed w/o traci 18.93423906747988
+speed w/o traci 21.498699961722764
 acceleration 0.03553910575711683
 lane 8/1to9/1_0
 lanePos 416.3017621890985
@@ -2723,7 +2723,7 @@ Remaining activity period: 74.0
 # Follower:
 examining follower
 speed 18.967977325932107
-speed w/o traci 18.967977325932107
+speed w/o traci 21.53423906747988
 acceleration 0.03373825845222811
 lane 8/1to9/1_0
 lanePos 435.2697395150306
@@ -2751,7 +2751,7 @@ Remaining activity period: 73.0
 # Follower:
 examining follower
 speed 19.00000588458527
-speed w/o traci 19.00000588458527
+speed w/o traci 21.56797732593211
 acceleration 0.03202855865316323
 lane 8/1to9/1_0
 lanePos 454.2697453996159
@@ -2779,7 +2779,7 @@ Remaining activity period: 72.0
 # Follower:
 examining follower
 speed 19.03041136093249
-speed w/o traci 19.03041136093249
+speed w/o traci 21.600005884585272
 acceleration 0.030405476347219462
 lane 8/1to9/1_0
 lanePos 473.30015676054836
@@ -2807,7 +2807,7 @@ Remaining activity period: 71.0
 # Follower:
 examining follower
 speed 19.059276001764637
-speed w/o traci 19.059276001764637
+speed w/o traci 21.63041136093249
 acceleration 0.028864640832146904
 lane 8/1to9/1_0
 lanePos 492.359432762313
@@ -2835,7 +2835,7 @@ Remaining activity period: 70.0
 # Follower:
 examining follower
 speed 19.086677889860482
-speed w/o traci 19.086677889860482
+speed w/o traci 21.65927600176464
 acceleration 0.027401888095845095
 lane 8/1to9/1_0
 lanePos 511.4461106521735
@@ -2863,7 +2863,7 @@ Remaining activity period: 69.0
 # Follower:
 examining follower
 speed 19.112691151885233
-speed w/o traci 19.112691151885233
+speed w/o traci 21.686677889860484
 acceleration 0.02601326202475107
 lane 8/1to9/1_0
 lanePos 530.5588018040587
@@ -2891,7 +2891,7 @@ Remaining activity period: 68.0
 # Follower:
 examining follower
 speed 19.137386158214774
-speed w/o traci 19.137386158214774
+speed w/o traci 21.712691151885235
 acceleration 0.024695006329540803
 lane 8/1to9/1_0
 lanePos 549.6961879622735
@@ -2919,7 +2919,7 @@ Remaining activity period: 67.0
 # Follower:
 examining follower
 speed 19.160829713152093
-speed w/o traci 19.160829713152093
+speed w/o traci 21.737386158214775
 acceleration 0.023443554937319533
 lane 8/1to9/1_0
 lanePos 568.8570176754256
@@ -2947,7 +2947,7 @@ Remaining activity period: 66.0
 # Follower:
 examining follower
 speed 19.183085235613472
-speed w/o traci 19.183085235613472
+speed w/o traci 21.760829713152095
 acceleration 0.02225552246137852
 lane 8/1to9/1_0
 lanePos 588.0401029110391
@@ -2975,7 +2975,7 @@ Remaining activity period: 65.0
 # Follower:
 examining follower
 speed 19.204212930681212
-speed w/o traci 19.204212930681212
+speed w/o traci 21.783085235613473
 acceleration 0.02112769506774015
 lane 8/1to9/1_0
 lanePos 607.2443158417203
@@ -3003,7 +3003,7 @@ Remaining activity period: 64.0
 # Follower:
 examining follower
 speed 19.22426995246751
-speed w/o traci 19.22426995246751
+speed w/o traci 21.804212930681214
 acceleration 0.020057021786296758
 lane 8/1to9/1_0
 lanePos 626.4685857941878
@@ -3031,7 +3031,7 @@ Remaining activity period: 63.0
 # Follower:
 examining follower
 speed 19.243310558726073
-speed w/o traci 19.243310558726073
+speed w/o traci 21.82426995246751
 acceleration 0.01904060625856374
 lane 8/1to9/1_0
 lanePos 645.7118963529139
@@ -3059,7 +3059,7 @@ Remaining activity period: 62.0
 # Follower:
 examining follower
 speed 19.261386257628743
-speed w/o traci 19.261386257628743
+speed w/o traci 21.843310558726074
 acceleration 0.018075698902670467
 lane 8/1to9/1_0
 lanePos 664.9732826105426
@@ -3087,7 +3087,7 @@ Remaining activity period: 61.0
 # Follower:
 examining follower
 speed 19.278545947104128
-speed w/o traci 19.278545947104128
+speed w/o traci 21.861386257628745
 acceleration 0.01715968947538471
 lane 8/1to9/1_0
 lanePos 684.2518285576467
@@ -3115,7 +3115,7 @@ Remaining activity period: 60.0
 # Follower:
 examining follower
 speed 19.29483604711504
-speed w/o traci 19.29483604711504
+speed w/o traci 21.87854594710413
 acceleration 0.016290100010913022
 lane 8/1to9/1_0
 lanePos 703.5466646047618
@@ -3143,7 +3143,7 @@ Remaining activity period: 59.0
 # Follower:
 examining follower
 speed 19.31030062523262
-speed w/o traci 19.31030062523262
+speed w/o traci 21.894836047115042
 acceleration 0.015464578117580174
 lane 8/1to9/1_0
 lanePos 722.8569652299943
@@ -3171,7 +3171,7 @@ Remaining activity period: 58.0
 # Follower:
 examining follower
 speed 19.324981515846837
-speed w/o traci 19.324981515846837
+speed w/o traci 21.910300625232622
 acceleration 0.014680890614215514
 lane 8/1to9/1_0
 lanePos 742.1819467458412
@@ -3199,7 +3199,7 @@ Remaining activity period: 57.0
 # Follower:
 examining follower
 speed 19.338918433335806
-speed w/o traci 19.338918433335806
+speed w/o traci 21.924981515846838
 acceleration 0.013936917488969414
 lane 8/1to9/1_0
 lanePos 761.520865179177
@@ -3227,7 +3227,7 @@ Remaining activity period: 56.0
 # Follower:
 examining follower
 speed 19.35214907950017
-speed w/o traci 19.35214907950017
+speed w/o traci 21.938918433335807
 acceleration 0.01323064616436298
 lane 8/1to9/1_0
 lanePos 780.8730142586771
@@ -3255,7 +3255,7 @@ Remaining activity period: 55.0
 # Follower:
 examining follower
 speed 19.364709245553037
-speed w/o traci 19.364709245553037
+speed w/o traci 21.95214907950017
 acceleration 0.012560166052868027
 lane 8/1to9/1_0
 lanePos 800.2377235042302
@@ -3283,7 +3283,7 @@ Remaining activity period: 54.0
 # Follower:
 examining follower
 speed 19.376632908941488
-speed w/o traci 19.376632908941488
+speed w/o traci 21.96470924555304
 acceleration 0.011923663388451189
 lane 8/1to9/1_0
 lanePos 819.6143564131717
@@ -3311,7 +3311,7 @@ Remaining activity period: 53.0
 # Follower:
 examining follower
 speed 19.387952325261523
-speed w/o traci 19.387952325261523
+speed w/o traci 21.97663290894149
 acceleration 0.011319416320034748
 lane 8/1to9/1_0
 lanePos 839.0023087384332
@@ -3339,7 +3339,7 @@ Remaining activity period: 52.0
 # Follower:
 examining follower
 speed 19.39869811551507
-speed w/o traci 19.39869811551507
+speed w/o traci 21.987952325261524
 acceleration 0.010745790253547938
 lane 8/1to9/1_0
 lanePos 858.4010068539483
@@ -3367,7 +3367,7 @@ Remaining activity period: 51.0
 # Follower:
 examining follower
 speed 19.408899348945177
-speed w/o traci 19.408899348945177
+speed w/o traci 21.998698115515072
 acceleration 0.010201233430105816
 lane 8/1to9/1_0
 lanePos 877.8099062028934
@@ -3395,7 +3395,7 @@ Remaining activity period: 50.0
 # Follower:
 examining follower
 speed 19.418583621673392
-speed w/o traci 19.418583621673392
+speed w/o traci 22.008899348945178
 acceleration 0.009684272728215149
 lane 8/1to9/1_0
 lanePos 897.2284898245669
@@ -3423,7 +3423,7 @@ Remaining activity period: 49.0
 # Follower:
 examining follower
 speed 19.427777131352098
-speed w/o traci 19.427777131352098
+speed w/o traci 22.018583621673393
 acceleration 0.009193509678706135
 lane 8/1to9/1_0
 lanePos 916.6562669559189
@@ -3451,7 +3451,7 @@ Remaining activity period: 48.0
 # Follower:
 examining follower
 speed 19.43650474803376
-speed w/o traci 19.43650474803376
+speed w/o traci 22.0277771313521
 acceleration 0.008727616681660777
 lane 8/1to9/1_0
 lanePos 936.0927717039526
@@ -3479,7 +3479,7 @@ Remaining activity period: 47.0
 # Follower:
 examining follower
 speed 19.444790081448744
-speed w/o traci 19.444790081448744
+speed w/o traci 22.03650474803376
 acceleration 0.008285333414985274
 lane 8/1to9/1_0
 lanePos 955.5375617854014
@@ -3507,7 +3507,7 @@ Remaining activity period: 46.0
 # Follower:
 examining follower
 speed 19.45265554487379
-speed w/o traci 19.45265554487379
+speed w/o traci 22.044790081448745
 acceleration 0.007865463425044794
 lane 8/1to9/1_0
 lanePos 974.9902173302752
@@ -3535,7 +3535,7 @@ Remaining activity period: 45.0
 # Follower:
 examining follower
 speed 19.460122415763845
-speed w/o traci 19.460122415763845
+speed w/o traci 22.05265554487379
 acceleration 0.007466870890056043
 lane 9/1to10/1_0
 lanePos 11.480339746038995
@@ -3563,7 +3563,7 @@ Remaining activity period: 44.0
 # Follower:
 examining follower
 speed 19.467210893311304
-speed w/o traci 19.467210893311304
+speed w/o traci 22.060122415763846
 acceleration 0.0070884775474588935
 lane 9/1to10/1_0
 lanePos 30.947550639350297
@@ -3591,7 +3591,7 @@ Remaining activity period: 43.0
 # Follower:
 examining follower
 speed 19.473940153088343
-speed w/o traci 19.473940153088343
+speed w/o traci 22.067210893311305
 acceleration 0.006729259777038976
 lane 9/1to10/1_0
 lanePos 50.42149079243864
@@ -3619,7 +3619,7 @@ Remaining activity period: 42.0
 # Follower:
 examining follower
 speed 19.480328398920218
-speed w/o traci 19.480328398920218
+speed w/o traci 22.073940153088344
 acceleration 0.006388245831875139
 lane 9/1to10/1_0
 lanePos 69.90181919135885
@@ -3647,7 +3647,7 @@ Remaining activity period: 41.0
 # Follower:
 examining follower
 speed 19.486392912129784
-speed w/o traci 19.486392912129784
+speed w/o traci 22.08032839892022
 acceleration 0.006064513209565803
 lane 9/1to10/1_0
 lanePos 89.38821210348864
@@ -3675,7 +3675,7 @@ Remaining activity period: 40.0
 # Follower:
 examining follower
 speed 19.492150098286505
-speed w/o traci 19.492150098286505
+speed w/o traci 22.086392912129785
 acceleration 0.005757186156721161
 lane 9/1to10/1_0
 lanePos 108.88036220177514
@@ -3703,7 +3703,7 @@ Remaining activity period: 39.0
 # Follower:
 examining follower
 speed 19.497615531586387
-speed w/o traci 19.497615531586387
+speed w/o traci 22.092150098286506
 acceleration 0.00546543329988225
 lane 9/1to10/1_0
 lanePos 128.37797773336152
@@ -3731,7 +3731,7 @@ Remaining activity period: 38.0
 # Follower:
 examining follower
 speed 19.50280399698291
-speed w/o traci 19.50280399698291
+speed w/o traci 22.09761553158639
 acceleration 0.005188465396521735
 lane 9/1to10/1_0
 lanePos 147.88078173034444
@@ -3759,7 +3759,7 @@ Remaining activity period: 37.0
 # Follower:
 examining follower
 speed 19.507729530182896
-speed w/o traci 19.507729530182896
+speed w/o traci 22.10280399698291
 acceleration 0.004925533199987342
 lane 9/1to10/1_0
 lanePos 167.38851126052734
@@ -3787,7 +3787,7 @@ Remaining activity period: 36.0
 # Follower:
 examining follower
 speed 19.51240545561558
-speed w/o traci 19.51240545561558
+speed w/o traci 22.107729530182898
 acceleration 0.004675925432682249
 lane 9/1to10/1_0
 lanePos 186.90091671614292
@@ -3815,7 +3815,7 @@ Remaining activity period: 35.0
 # Follower:
 examining follower
 speed 19.51684442247749
-speed w/o traci 19.51684442247749
+speed w/o traci 22.11240545561558
 acceleration 0.004438966861911808
 lane 9/1to10/1_0
 lanePos 206.4177611386204
@@ -3843,7 +3843,7 @@ Remaining activity period: 34.0
 # Follower:
 examining follower
 speed 19.521058438950774
-speed w/o traci 19.521058438950774
+speed w/o traci 22.11684442247749
 acceleration 0.004214016473284232
 lane 9/1to10/1_0
 lanePos 225.93881957757117
@@ -3871,7 +3871,7 @@ Remaining activity period: 33.0
 # Follower:
 examining follower
 speed 19.525058904687402
-speed w/o traci 19.525058904687402
+speed w/o traci 22.121058438950776
 acceleration 0.00400046573662749
 lane 9/1to10/1_0
 lanePos 245.46387848225856
@@ -3899,7 +3899,7 @@ Remaining activity period: 32.0
 # Follower:
 examining follower
 speed 19.52885664164723
-speed w/o traci 19.52885664164723
+speed w/o traci 22.125058904687403
 acceleration 0.003797736959828768
 lane 9/1to10/1_0
 lanePos 264.9927351239058
@@ -3927,7 +3927,7 @@ Remaining activity period: 31.0
 # Follower:
 examining follower
 speed 19.53246192337331
-speed w/o traci 19.53246192337331
+speed w/o traci 22.128856641647232
 acceleration 0.003605281726080989
 lane 9/1to10/1_0
 lanePos 284.5251970472791
@@ -3955,7 +3955,7 @@ Remaining activity period: 30.0
 # Follower:
 examining follower
 speed 19.535884502783595
-speed w/o traci 19.535884502783595
+speed w/o traci 22.132461923373313
 acceleration 0.003422579410283788
 lane 9/1to10/1_0
 lanePos 304.0610815500627
@@ -3983,7 +3983,7 @@ Remaining activity period: 29.0
 # Follower:
 examining follower
 speed 19.539133638554308
-speed w/o traci 19.539133638554308
+speed w/o traci 22.135884502783597
 acceleration 0.003249135770712286
 lane 9/1to10/1_0
 lanePos 323.60021518861697
@@ -4011,7 +4011,7 @@ Remaining activity period: 28.0
 # Follower:
 examining follower
 speed 19.542218120166282
-speed w/o traci 19.542218120166282
+speed w/o traci 22.13913363855431
 acceleration 0.00308448161197461
 lane 9/1to10/1_0
 lanePos 343.14243330878327
@@ -4039,7 +4039,7 @@ Remaining activity period: 27.0
 # Follower:
 examining follower
 speed 19.545146291682023
-speed w/o traci 19.545146291682023
+speed w/o traci 22.142218120166284
 acceleration 0.002928171515740985
 lane 9/1to10/1_0
 lanePos 362.6875796004653
@@ -4067,7 +4067,7 @@ Remaining activity period: 26.0
 # Follower:
 examining follower
 speed 19.547926074317893
-speed w/o traci 19.547926074317893
+speed w/o traci 22.145146291682025
 acceleration 0.00277978263586931
 lane 9/1to10/1_0
 lanePos 382.2355056747832
@@ -4095,7 +4095,7 @@ Remaining activity period: 25.0
 # Follower:
 examining follower
 speed 19.550564987872352
-speed w/o traci 19.550564987872352
+speed w/o traci 22.147926074317894
 acceleration 0.0026389135544597764
 lane 9/1to10/1_0
 lanePos 401.78607066265556
@@ -4123,7 +4123,7 @@ Remaining activity period: 24.0
 # Follower:
 examining follower
 speed 19.55307017106835
-speed w/o traci 19.55307017106835
+speed w/o traci 22.150564987872354
 acceleration 0.002505183195996352
 lane 9/1to10/1_0
 lanePos 421.3391408337239
@@ -4151,7 +4151,7 @@ Remaining activity period: 23.0
 # Follower:
 examining follower
 speed 19.555448400864815
-speed w/o traci 19.555448400864815
+speed w/o traci 22.15307017106835
 acceleration 0.0023782297964665133
 lane 9/1to10/1_0
 lanePos 440.8945892345887
@@ -4179,7 +4179,7 @@ Remaining activity period: 22.0
 # Follower:
 examining follower
 speed 19.557706110789518
-speed w/o traci 19.557706110789518
+speed w/o traci 22.155448400864817
 acceleration 0.0022577099247023114
 lane 9/1to10/1_0
 lanePos 460.4522953453782
@@ -4207,7 +4207,7 @@ Remaining activity period: 21.0
 # Follower:
 examining follower
 speed 19.559849408342878
-speed w/o traci 19.559849408342878
+speed w/o traci 22.15770611078952
 acceleration 0.0021432975533599574
 lane 9/1to10/1_0
 lanePos 480.0121447537211
@@ -4235,7 +4235,7 @@ Remaining activity period: 20.0
 # Follower:
 examining follower
 speed 19.561884091519836
-speed w/o traci 19.561884091519836
+speed w/o traci 22.15984940834288
 acceleration 0.0020346831769586515
 lane 9/1to10/1_0
 lanePos 499.57402884524095
@@ -4263,7 +4263,7 @@ Remaining activity period: 19.0
 # Follower:
 examining follower
 speed 19.563815664494435
-speed w/o traci 19.563815664494435
+speed w/o traci 22.161884091519838
 acceleration 0.001931572974598339
 lane 9/1to10/1_0
 lanePos 519.1378445097354
@@ -4291,7 +4291,7 @@ Remaining activity period: 18.0
 # Follower:
 examining follower
 speed 19.565649352509578
-speed w/o traci 19.565649352509578
+speed w/o traci 22.163815664494436
 acceleration 0.0018336880151430535
 lane 9/1to10/1_0
 lanePos 538.703493862245
@@ -4319,7 +4319,7 @@ Remaining activity period: 17.0
 # Follower:
 examining follower
 speed 19.567390116012227
-speed w/o traci 19.567390116012227
+speed w/o traci 22.16564935250958
 acceleration 0.0017407635026494006
 lane 9/1to10/1_0
 lanePos 558.2708839782572
@@ -4347,7 +4347,7 @@ Remaining activity period: 16.0
 # Follower:
 examining follower
 speed 19.569042664072267
-speed w/o traci 19.569042664072267
+speed w/o traci 22.16739011601223
 acceleration 0.0016525480600400044
 lane 9/1to10/1_0
 lanePos 577.8399266423295
@@ -4375,7 +4375,7 @@ Remaining activity period: 15.0
 # Follower:
 examining follower
 speed 19.570611467121385
-speed w/o traci 19.570611467121385
+speed w/o traci 22.16904266407227
 acceleration 0.0015688030491176619
 lane 9/1to10/1_0
 lanePos 597.4105381094508
@@ -4403,7 +4403,7 @@ Remaining activity period: 14.0
 # Follower:
 examining follower
 speed 19.572100769046354
-speed w/o traci 19.572100769046354
+speed w/o traci 22.170611467121386
 acceleration 0.0014893019249697659
 lane 9/1to10/1_0
 lanePos 616.9826388784971
@@ -4431,7 +4431,7 @@ Remaining activity period: 13.0
 # Follower:
 examining follower
 speed 19.573514598669497
-speed w/o traci 19.573514598669497
+speed w/o traci 22.172100769046356
 acceleration 0.0014138296231429592
 lane 9/1to10/1_0
 lanePos 636.5561534771666
@@ -4459,7 +4459,7 @@ Remaining activity period: 12.0
 # Follower:
 examining follower
 speed 19.574856780647348
-speed w/o traci 19.574856780647348
+speed w/o traci 22.1735145986695
 acceleration 0.0013421819778507427
 lane 9/1to10/1_0
 lanePos 656.131010257814
@@ -4487,7 +4487,7 @@ Remaining activity period: 11.0
 # Follower:
 examining follower
 speed 19.576130945817024
-speed w/o traci 19.576130945817024
+speed w/o traci 22.17485678064735
 acceleration 0.0012741651696757117
 lane 9/1to10/1_0
 lanePos 675.707141203631
@@ -4515,7 +4515,7 @@ Remaining activity period: 10.0
 # Follower:
 examining follower
 speed 19.57734054101828
-speed w/o traci 19.57734054101828
+speed w/o traci 22.176130945817025
 acceleration 0.0012095952012565192
 lane 9/1to10/1_0
 lanePos 695.2844817446493
@@ -4543,7 +4543,7 @@ Remaining activity period: 9.0
 # Follower:
 examining follower
 speed 19.5784888384178
-speed w/o traci 19.5784888384178
+speed w/o traci 22.177340541018282
 acceleration 0.0011482973995207146
 lane 9/1to10/1_0
 lanePos 714.8629705830671
@@ -4571,7 +4571,7 @@ Remaining activity period: 8.0
 # Follower:
 examining follower
 speed 19.579578944360993
-speed w/o traci 19.579578944360993
+speed w/o traci 22.178488838417802
 acceleration 0.0010901059431915883
 lane 9/1to10/1_0
 lanePos 734.442549527428
@@ -4599,7 +4599,7 @@ Remaining activity period: 7.0
 # Follower:
 examining follower
 speed 19.580613807775194
-speed w/o traci 19.580613807775194
+speed w/o traci 22.179578944360994
 acceleration 0.0010348634142012259
 lane 9/1to10/1_0
 lanePos 754.0231633352032
@@ -4627,7 +4627,7 @@ Remaining activity period: 6.0
 # Follower:
 examining follower
 speed 19.581596228147028
-speed w/o traci 19.581596228147028
+speed w/o traci 22.180613807775195
 acceleration 0.0009824203718338254
 lane 9/1to10/1_0
 lanePos 773.6047595633503
@@ -4655,7 +4655,7 @@ Remaining activity period: 5.0
 # Follower:
 examining follower
 speed 19.58252886309551
-speed w/o traci 19.58252886309551
+speed w/o traci 22.18159622814703
 acceleration 0.0009326349484837237
 lane 9/1to10/1_0
 lanePos 793.1872884264458
@@ -4683,7 +4683,7 @@ Remaining activity period: 4.0
 # Follower:
 examining follower
 speed 19.583414235561392
-speed w/o traci 19.583414235561392
+speed w/o traci 22.182528863095513
 acceleration 0.0008853724658806073
 lane 9/1to10/1_0
 lanePos 812.7707026620071
@@ -4711,7 +4711,7 @@ Remaining activity period: 3.0
 # Follower:
 examining follower
 speed 19.584254740632115
-speed w/o traci 19.584254740632115
+speed w/o traci 22.183414235561393
 acceleration 0.0008405050707231965
 lane 9/1to10/1_0
 lanePos 832.3549574026392
@@ -4739,7 +4739,7 @@ Remaining activity period: 2.0
 # Follower:
 examining follower
 speed 19.585052652020977
-speed w/o traci 19.585052652020977
+speed w/o traci 22.184254740632117
 acceleration 0.0007979113888616496
 lane 9/1to10/1_0
 lanePos 851.9400100546602
@@ -4767,7 +4767,7 @@ Remaining activity period: 1.0
 # Follower:
 examining follower
 speed 19.58581012821791
-speed w/o traci 19.58581012821791
+speed w/o traci 22.18505265202098
 acceleration 0.0007574761969344479
 lane 9/1to10/1_0
 lanePos 871.5258201828781
@@ -4796,7 +4796,7 @@ Cleaned up stepListener 0.
 # Follower:
 examining follower
 speed 19.586529218328582
-speed w/o traci 19.586529218328582
+speed w/o traci 22.185810128217913
 acceleration 0.0007190901106710612
 lane 9/1to10/1_0
 lanePos 891.1123494012066
@@ -6863,7 +6863,7 @@ Remaining activity period: 48.0
 # Follower:
 examining follower
 speed 18.384040000527694
-speed w/o traci 18.384040000527694
+speed w/o traci 19.60000000117266
 acceleration -1.215960000938118
 lane 1/1to2/1_0
 lanePos 953.303039994669
@@ -6891,7 +6891,7 @@ Remaining activity period: 47.0
 # Follower:
 examining follower
 speed 18.189486400318966
-speed w/o traci 18.189486400318966
+speed w/o traci 19.843192001067134
 acceleration -0.19455360020872803
 lane 1/1to2/1_0
 lanePos 971.492526394988
@@ -6919,7 +6919,7 @@ Remaining activity period: 46.0
 # Follower:
 examining follower
 speed 18.20699622426446
-speed w/o traci 18.20699622426446
+speed w/o traci 20.125294721003343
 acceleration 0.017509823945495384
 lane 2/1to3/1_0
 lanePos 6.72952261925238
@@ -6947,7 +6947,7 @@ Remaining activity period: 45.0
 # Follower:
 examining follower
 speed 18.266218340082983
-speed w/o traci 18.266218340082983
+speed w/o traci 20.40389547615045
 acceleration 0.059222115818521104
 lane 2/1to3/1_0
 lanePos 24.995740959335365
@@ -6975,7 +6975,7 @@ Remaining activity period: 44.0
 # Follower:
 examining follower
 speed 18.33141402964337
-speed w/o traci 18.33141402964337
+speed w/o traci 20.67065180813385
 acceleration 0.06519568956038668
 lane 2/1to3/1_0
 lanePos 43.327154988978734
@@ -7003,7 +7003,7 @@ Remaining activity period: 43.0
 # Follower:
 examining follower
 speed 18.39519660636971
-speed w/o traci 18.39519660636971
+speed w/o traci 20.92436900220518
 acceleration 0.06378257672633936
 lane 2/1to3/1_0
 lanePos 61.72235159534844
@@ -7031,7 +7031,7 @@ Remaining activity period: 42.0
 # Follower:
 examining follower
 speed 18.45614525746019
-speed w/o traci 18.45614525746019
+speed w/o traci 20.99519660636971
 acceleration 0.060948651090480865
 lane 2/1to3/1_0
 lanePos 80.17849685280864
@@ -7059,7 +7059,7 @@ Remaining activity period: 41.0
 # Follower:
 examining follower
 speed 18.514089177379876
-speed w/o traci 18.514089177379876
+speed w/o traci 21.05614525746019
 acceleration 0.05794391991968695
 lane 2/1to3/1_0
 lanePos 98.69258603018851
@@ -7087,7 +7087,7 @@ Remaining activity period: 40.0
 # Follower:
 examining follower
 speed 18.56911439426862
-speed w/o traci 18.56911439426862
+speed w/o traci 21.114089177379878
 acceleration 0.055025216888743955
 lane 2/1to3/1_0
 lanePos 117.26170042445713
@@ -7115,7 +7115,7 @@ Remaining activity period: 39.0
 # Follower:
 examining follower
 speed 18.621354861875623
-speed w/o traci 18.621354861875623
+speed w/o traci 21.16911439426862
 acceleration 0.05224046760700318
 lane 2/1to3/1_0
 lanePos 135.88305528633276
@@ -7143,7 +7143,7 @@ Remaining activity period: 38.0
 # Follower:
 examining follower
 speed 18.670948760922
-speed w/o traci 18.670948760922
+speed w/o traci 21.221354861875625
 acceleration 0.0495938990463749
 lane 2/1to3/1_0
 lanePos 154.55400404725475
@@ -7171,7 +7171,7 @@ Remaining activity period: 37.0
 # Follower:
 examining follower
 speed 18.718029590294393
-speed w/o traci 18.718029590294393
+speed w/o traci 21.270948760922
 acceleration 0.047080829372394106
 lane 2/1to3/1_0
 lanePos 173.27203363754916
@@ -7199,7 +7199,7 @@ Remaining activity period: 36.0
 # Follower:
 examining follower
 speed 18.762724572557097
-speed w/o traci 18.762724572557097
+speed w/o traci 21.318029590294394
 acceleration 0.04469498226270474
 lane 2/1to3/1_0
 lanePos 192.03475821010625
@@ -7227,7 +7227,7 @@ Remaining activity period: 35.0
 # Follower:
 examining follower
 speed 18.805154586107353
-speed w/o traci 18.805154586107353
+speed w/o traci 21.3627245725571
 acceleration 0.04243001355025555
 lane 2/1to3/1_0
 lanePos 210.8399127962136
@@ -7255,7 +7255,7 @@ Remaining activity period: 34.0
 # Follower:
 examining follower
 speed 18.84543440537311
-speed w/o traci 18.84543440537311
+speed w/o traci 21.405154586107354
 acceleration 0.040279819265755634
 lane 2/1to3/1_0
 lanePos 229.68534720158672
@@ -7283,7 +7283,7 @@ Remaining activity period: 33.0
 # Follower:
 examining follower
 speed 18.883672993011338
-speed w/o traci 18.883672993011338
+speed w/o traci 21.44543440537311
 acceleration 0.038238587638229404
 lane 2/1to3/1_0
 lanePos 248.56902019459807
@@ -7311,7 +7311,7 @@ Remaining activity period: 32.0
 # Follower:
 examining follower
 speed 18.919973790818528
-speed w/o traci 18.919973790818528
+speed w/o traci 21.48367299301134
 acceleration 0.036300797807189866
 lane 2/1to3/1_0
 lanePos 267.4889939854166
@@ -7339,7 +7339,7 @@ Remaining activity period: 31.0
 # Follower:
 examining follower
 speed 18.954434998747228
-speed w/o traci 18.954434998747228
+speed w/o traci 21.51997379081853
 acceleration 0.03446120792870033
 lane 2/1to3/1_0
 lanePos 286.4434289841638
@@ -7367,7 +7367,7 @@ Remaining activity period: 30.0
 # Follower:
 examining follower
 speed 18.98714984038308
-speed w/o traci 18.98714984038308
+speed w/o traci 21.55443499874723
 acceleration 0.032714841635851144
 lane 2/1to3/1_0
 lanePos 305.4305788245469
@@ -7395,7 +7395,7 @@ Remaining activity period: 29.0
 # Follower:
 examining follower
 speed 19.018206815094928
-speed w/o traci 19.018206815094928
+speed w/o traci 21.58714984038308
 acceleration 0.03105697471184854
 lane 2/1to3/1_0
 lanePos 324.4487856396418
@@ -7423,7 +7423,7 @@ Remaining activity period: 28.0
 # Follower:
 examining follower
 speed 19.0476899374335
-speed w/o traci 19.0476899374335
+speed w/o traci 21.61820681509493
 acceleration 0.029483122338572088
 lane 2/1to3/1_0
 lanePos 343.49647557707533
@@ -7451,7 +7451,7 @@ Remaining activity period: 27.0
 # Follower:
 examining follower
 speed 19.075678964403874
-speed w/o traci 19.075678964403874
+speed w/o traci 21.6476899374335
 acceleration 0.027989026970374198
 lane 2/1to3/1_0
 lanePos 362.5721545414792
@@ -7479,7 +7479,7 @@ Remaining activity period: 26.0
 # Follower:
 examining follower
 speed 19.102249611221797
-speed w/o traci 19.102249611221797
+speed w/o traci 21.675678964403875
 acceleration 0.026570646817923205
 lane 2/1to3/1_0
 lanePos 381.674404152701
@@ -7507,7 +7507,7 @@ Remaining activity period: 25.0
 # Follower:
 examining follower
 speed 19.12747375613651
-speed w/o traci 19.12747375613651
+speed w/o traci 21.7022496112218
 acceleration 0.02522414491471281
 lane 2/1to3/1_0
 lanePos 400.8018779088375
@@ -7535,7 +7535,7 @@ Remaining activity period: 24.0
 # Follower:
 examining follower
 speed 19.151419634873992
-speed w/o traci 19.151419634873992
+speed w/o traci 21.72747375613651
 acceleration 0.023945878737482218
 lane 2/1to3/1_0
 lanePos 419.9532975437115
@@ -7563,7 +7563,7 @@ Remaining activity period: 23.0
 # Follower:
 examining follower
 speed 19.17415202522653
-speed w/o traci 19.17415202522653
+speed w/o traci 21.751419634873994
 acceleration 0.02273239035253738
 lane 2/1to3/1_0
 lanePos 439.12744956893806
@@ -7591,7 +7591,7 @@ Remaining activity period: 22.0
 # Follower:
 examining follower
 speed 19.19573242228798
-speed w/o traci 19.19573242228798
+speed w/o traci 21.77415202522653
 acceleration 0.021580397061448764
 lane 2/1to3/1_0
 lanePos 458.323181991226
@@ -7619,7 +7619,7 @@ Remaining activity period: 21.0
 # Follower:
 examining follower
 speed 19.21621920480875
-speed w/o traci 19.21621920480875
+speed w/o traci 21.79573242228798
 acceleration 0.020486782520769964
 lane 2/1to3/1_0
 lanePos 477.53940119603476
@@ -7647,7 +7647,7 @@ Remaining activity period: 20.0
 # Follower:
 examining follower
 speed 19.23566779312055
-speed w/o traci 19.23566779312055
+speed w/o traci 21.81621920480875
 acceleration 0.019448588311803405
 lane 2/1to3/1_0
 lanePos 496.77506898915533
@@ -7675,7 +7675,7 @@ Remaining activity period: 19.0
 # Follower:
 examining follower
 speed 19.254130799058093
-speed w/o traci 19.254130799058093
+speed w/o traci 21.835667793120553
 acceleration 0.0184630059375408
 lane 2/1to3/1_0
 lanePos 516.0291997882134
@@ -7703,7 +7703,7 @@ Remaining activity period: 18.0
 # Follower:
 examining follower
 speed 19.271658168283277
-speed w/o traci 19.271658168283277
+speed w/o traci 21.854130799058094
 acceleration 0.01752736922518494
 lane 2/1to3/1_0
 lanePos 535.3008579564967
@@ -7731,7 +7731,7 @@ Remaining activity period: 17.0
 # Follower:
 examining follower
 speed 19.288297315396985
-speed w/o traci 19.288297315396985
+speed w/o traci 21.87165816828328
 acceleration 0.01663914711370751
 lane 2/1to3/1_0
 lanePos 554.5891552718937
@@ -7759,7 +7759,7 @@ Remaining activity period: 16.0
 # Follower:
 examining follower
 speed 19.304093252203845
-speed w/o traci 19.304093252203845
+speed w/o traci 21.888297315396986
 acceleration 0.01579593680686031
 lane 2/1to3/1_0
 lanePos 573.8932485240975
@@ -7787,7 +7787,7 @@ Remaining activity period: 15.0
 # Follower:
 examining follower
 speed 19.319088709477064
-speed w/o traci 19.319088709477064
+speed w/o traci 21.904093252203847
 acceleration 0.01499545727321916
 lane 2/1to3/1_0
 lanePos 593.2123372335747
@@ -7815,7 +7815,7 @@ Remaining activity period: 14.0
 # Follower:
 examining follower
 speed 19.333324252552625
-speed w/o traci 19.333324252552625
+speed w/o traci 21.919088709477066
 acceleration 0.014235543075560741
 lane 2/1to3/1_0
 lanePos 612.5456614861273
@@ -7843,7 +7843,7 @@ Remaining activity period: 13.0
 # Follower:
 examining follower
 speed 19.34683839106563
-speed w/o traci 19.34683839106563
+speed w/o traci 21.933324252552627
 acceleration 0.013514138513006202
 lane 2/1to3/1_0
 lanePos 631.8924998771929
@@ -7871,7 +7871,7 @@ Remaining activity period: 12.0
 # Follower:
 examining follower
 speed 19.35966768312561
-speed w/o traci 19.35966768312561
+speed w/o traci 21.946838391065633
 acceleration 0.012829292059979736
 lane 2/1to3/1_0
 lanePos 651.2521675603185
@@ -7899,7 +7899,7 @@ Remaining activity period: 11.0
 # Follower:
 examining follower
 speed 19.371846834212583
-speed w/o traci 19.371846834212583
+speed w/o traci 21.959667683125613
 acceleration 0.012179151086971984
 lane 2/1to3/1_0
 lanePos 670.6240143945311
@@ -7927,7 +7927,7 @@ Remaining activity period: 10.0
 # Follower:
 examining follower
 speed 19.383408791061477
-speed w/o traci 19.383408791061477
+speed w/o traci 21.971846834212585
 acceleration 0.011561956848893828
 lane 2/1to3/1_0
 lanePos 690.0074231855925
@@ -7955,7 +7955,7 @@ Remaining activity period: 9.0
 # Follower:
 examining follower
 speed 19.3943848307888
-speed w/o traci 19.3943848307888
+speed w/o traci 21.98340879106148
 acceleration 0.010976039727321307
 lane 2/1to3/1_0
 lanePos 709.4018080163813
@@ -7983,7 +7983,7 @@ Remaining activity period: 8.0
 # Follower:
 examining follower
 speed 19.40480464550271
-speed w/o traci 19.40480464550271
+speed w/o traci 21.9943848307888
 acceleration 0.010419814713912956
 lane 2/1to3/1_0
 lanePos 728.8066126618841
@@ -8011,7 +8011,7 @@ Remaining activity period: 7.0
 # Follower:
 examining follower
 speed 19.414696422625386
-speed w/o traci 19.414696422625386
+speed w/o traci 22.004804645502713
 acceleration 0.009891777122675194
 lane 2/1to3/1_0
 lanePos 748.2213090845095
@@ -8039,7 +8039,7 @@ Remaining activity period: 6.0
 # Follower:
 examining follower
 speed 19.424086921144905
-speed w/o traci 19.424086921144905
+speed w/o traci 22.014696422625388
 acceleration 0.009390498519518786
 lane 2/1to3/1_0
 lanePos 767.6453960056543
@@ -8067,7 +8067,7 @@ Remaining activity period: 5.0
 # Follower:
 examining follower
 speed 19.433001544003016
-speed w/o traci 19.433001544003016
+speed w/o traci 22.024086921144907
 acceleration 0.008914622858110732
 lane 2/1to3/1_0
 lanePos 787.0783975496573
@@ -8095,7 +8095,7 @@ Remaining activity period: 4.0
 # Follower:
 examining follower
 speed 19.441464406814518
-speed w/o traci 19.441464406814518
+speed w/o traci 22.033001544003017
 acceleration 0.008462862811501992
 lane 2/1to3/1_0
 lanePos 806.5198619564718
@@ -8123,7 +8123,7 @@ Remaining activity period: 3.0
 # Follower:
 examining follower
 speed 19.44949840310424
-speed w/o traci 19.44949840310424
+speed w/o traci 22.04146440681452
 acceleration 0.008033996289722012
 lane 2/1to3/1_0
 lanePos 825.9693603595761
@@ -8151,7 +8151,7 @@ Remaining activity period: 2.0
 # Follower:
 examining follower
 speed 19.457125266238016
-speed w/o traci 19.457125266238016
+speed w/o traci 22.04949840310424
 acceleration 0.0076268631337761406
 lane 2/1to3/1_0
 lanePos 845.426485625814
@@ -8179,7 +8179,7 @@ Remaining activity period: 1.0
 # Follower:
 examining follower
 speed 19.46436562821525
-speed w/o traci 19.46436562821525
+speed w/o traci 22.057125266238018
 acceleration 0.00724036197723521
 lane 2/1to3/1_0
 lanePos 864.8908512540293
@@ -8208,7 +8208,7 @@ Cleaned up stepListener 1.
 # Follower:
 examining follower
 speed 19.471239075482092
-speed w/o traci 19.471239075482092
+speed w/o traci 22.064365628215253
 acceleration 0.006873447266841026
 lane 2/1to3/1_0
 lanePos 884.3620903295114
@@ -9329,7 +9329,7 @@ Remaining activity period: 23.5
 # Follower:
 examining follower
 speed 17.600094389672904
-speed w/o traci 17.600094389672904
+speed w/o traci 19.60007551173833
 acceleration -2.0
 lane 3/1to4/1_0
 lanePos 946.5787168309873
@@ -9357,7 +9357,7 @@ Remaining activity period: 22.5
 # Follower:
 examining follower
 speed 15.600094389672904
-speed w/o traci 15.600094389672904
+speed w/o traci 20.00005663380375
 acceleration -2.0
 lane 3/1to4/1_0
 lanePos 962.1788112206602
@@ -9385,7 +9385,7 @@ Remaining activity period: 21.5
 # Follower:
 examining follower
 speed 15.600000000000001
-speed w/o traci 15.600000000000001
+speed w/o traci 18.200094389672905
 acceleration -9.438967290265055e-05
 lane 3/1to4/1_0
 lanePos 977.7788112206603
@@ -9413,7 +9413,7 @@ Remaining activity period: 20.5
 # Follower:
 examining follower
 speed 15.600000000000001
-speed w/o traci 15.600000000000001
+speed w/o traci 18.200000000000003
 acceleration 0.0
 lane 4/1to5/1_0
 lanePos 10.408811220660228
@@ -9441,7 +9441,7 @@ Remaining activity period: 19.5
 # Follower:
 examining follower
 speed 15.600000000000001
-speed w/o traci 15.600000000000001
+speed w/o traci 18.200000000000003
 acceleration 0.0
 lane 4/1to5/1_0
 lanePos 26.008811220660228
@@ -9469,7 +9469,7 @@ Remaining activity period: 18.5
 # Follower:
 examining follower
 speed 15.600000000000001
-speed w/o traci 15.600000000000001
+speed w/o traci 18.200000000000003
 acceleration 0.0
 lane 4/1to5/1_0
 lanePos 41.60881122066023
@@ -9497,7 +9497,7 @@ Remaining activity period: 17.5
 # Follower:
 examining follower
 speed 15.600000000000001
-speed w/o traci 15.600000000000001
+speed w/o traci 18.200000000000003
 acceleration 0.0
 lane 4/1to5/1_0
 lanePos 57.20881122066023
@@ -9525,7 +9525,7 @@ Remaining activity period: 16.5
 # Follower:
 examining follower
 speed 15.600000000000001
-speed w/o traci 15.600000000000001
+speed w/o traci 18.200000000000003
 acceleration 0.0
 lane 4/1to5/1_0
 lanePos 72.80881122066023
@@ -9553,7 +9553,7 @@ Remaining activity period: 15.5
 # Follower:
 examining follower
 speed 15.600000000000001
-speed w/o traci 15.600000000000001
+speed w/o traci 18.200000000000003
 acceleration 0.0
 lane 4/1to5/1_0
 lanePos 88.40881122066023
@@ -9581,7 +9581,7 @@ Remaining activity period: 14.5
 # Follower:
 examining follower
 speed 15.600000000000001
-speed w/o traci 15.600000000000001
+speed w/o traci 18.200000000000003
 acceleration 0.0
 lane 4/1to5/1_0
 lanePos 104.00881122066022
@@ -9609,7 +9609,7 @@ Remaining activity period: 13.5
 # Follower:
 examining follower
 speed 15.600000000000001
-speed w/o traci 15.600000000000001
+speed w/o traci 18.200000000000003
 acceleration 0.0
 lane 4/1to5/1_0
 lanePos 119.60881122066021
@@ -9637,7 +9637,7 @@ Remaining activity period: 12.5
 # Follower:
 examining follower
 speed 15.600000000000001
-speed w/o traci 15.600000000000001
+speed w/o traci 18.200000000000003
 acceleration 0.0
 lane 4/1to5/1_0
 lanePos 135.2088112206602
@@ -9665,7 +9665,7 @@ Remaining activity period: 11.5
 # Follower:
 examining follower
 speed 15.600000000000001
-speed w/o traci 15.600000000000001
+speed w/o traci 18.200000000000003
 acceleration 0.0
 lane 4/1to5/1_0
 lanePos 150.8088112206602
@@ -9693,7 +9693,7 @@ Remaining activity period: 10.5
 # Follower:
 examining follower
 speed 15.600000000000001
-speed w/o traci 15.600000000000001
+speed w/o traci 18.200000000000003
 acceleration 0.0
 lane 4/1to5/1_0
 lanePos 166.4088112206602
@@ -9721,7 +9721,7 @@ Remaining activity period: 9.5
 # Follower:
 examining follower
 speed 15.600000000000001
-speed w/o traci 15.600000000000001
+speed w/o traci 18.200000000000003
 acceleration 0.0
 lane 4/1to5/1_0
 lanePos 182.0088112206602
@@ -9749,7 +9749,7 @@ Remaining activity period: 8.5
 # Follower:
 examining follower
 speed 15.600000000000001
-speed w/o traci 15.600000000000001
+speed w/o traci 18.200000000000003
 acceleration 0.0
 lane 4/1to5/1_0
 lanePos 197.6088112206602
@@ -9777,7 +9777,7 @@ Remaining activity period: 7.5
 # Follower:
 examining follower
 speed 15.600000000000001
-speed w/o traci 15.600000000000001
+speed w/o traci 18.200000000000003
 acceleration 0.0
 lane 4/1to5/1_0
 lanePos 213.20881122066018
@@ -9805,7 +9805,7 @@ Remaining activity period: 6.5
 # Follower:
 examining follower
 speed 15.600000000000001
-speed w/o traci 15.600000000000001
+speed w/o traci 18.200000000000003
 acceleration 0.0
 lane 4/1to5/1_0
 lanePos 228.80881122066017
@@ -9833,7 +9833,7 @@ Remaining activity period: 5.5
 # Follower:
 examining follower
 speed 15.600000000000001
-speed w/o traci 15.600000000000001
+speed w/o traci 18.200000000000003
 acceleration 0.0
 lane 4/1to5/1_0
 lanePos 244.40881122066017
@@ -9861,7 +9861,7 @@ Remaining activity period: 4.5
 # Follower:
 examining follower
 speed 15.600000000000001
-speed w/o traci 15.600000000000001
+speed w/o traci 18.200000000000003
 acceleration 0.0
 lane 4/1to5/1_0
 lanePos 260.00881122066016
@@ -9889,7 +9889,7 @@ Remaining activity period: 3.5
 # Follower:
 examining follower
 speed 15.600000000000001
-speed w/o traci 15.600000000000001
+speed w/o traci 18.200000000000003
 acceleration 0.0
 lane 4/1to5/1_0
 lanePos 275.6088112206602
@@ -9917,7 +9917,7 @@ Remaining activity period: 2.5
 # Follower:
 examining follower
 speed 15.600000000000001
-speed w/o traci 15.600000000000001
+speed w/o traci 18.200000000000003
 acceleration 0.0
 lane 4/1to5/1_0
 lanePos 291.2088112206602
@@ -9945,7 +9945,7 @@ Remaining activity period: 1.5
 # Follower:
 examining follower
 speed 15.600000000000001
-speed w/o traci 15.600000000000001
+speed w/o traci 18.200000000000003
 acceleration 0.0
 lane 4/1to5/1_0
 lanePos 306.80881122066023
@@ -9973,7 +9973,7 @@ Remaining activity period: 0.5
 # Follower:
 examining follower
 speed 15.600000000000001
-speed w/o traci 15.600000000000001
+speed w/o traci 18.200000000000003
 acceleration 0.0
 lane 4/1to5/1_0
 lanePos 322.40881122066025
@@ -10002,7 +10002,7 @@ Cleaned up stepListener 5.
 # Follower:
 examining follower
 speed 15.600000000000001
-speed w/o traci 15.600000000000001
+speed w/o traci 18.200000000000003
 acceleration 0.0
 lane 4/1to5/1_0
 lanePos 338.0088112206603
