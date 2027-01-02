@@ -14,3 +14,6 @@ collisionAvoidanceOverride
 
 # parameters chosen to reproduce platoon instability (as published)
 platoon_unstable
+
+# platoon braking at default 1s step length (#4839)
+default_step_length

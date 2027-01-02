@@ -1,0 +1,8 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="car" length="5" minGap="2" carFollowModel="CACC"/>
+    <route id="r0" edges="a"/>
+    <vehicle id="leader" type="car" depart="0" departPos="200" departSpeed="max" route="r0">
+        <stop edge="a" endPos="450" duration="15"/>
+    </vehicle>
+    <flow id="f" type="car" begin="0" period="1" number="12" departPos="last" departSpeed="max" route="r0"/>
+</routes>
