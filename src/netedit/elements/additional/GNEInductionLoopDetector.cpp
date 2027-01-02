@@ -26,6 +26,7 @@
 #include <netedit/frames/network/GNETLSEditorFrame.h>
 #include <netedit/GNENet.h>
 #include <netedit/GNETagProperties.h>
+#include <netedit/GNEUndoList.h>
 #include <netedit/GNEViewParent.h>
 #include <utils/gui/div/GLHelper.h>
 #include <utils/gui/globjects/GUIGLObjectPopupMenu.h>
@@ -217,7 +218,15 @@ GNEInductionLoopDetector::getAttributePosition(SumoXMLAttr key) const {
 
 void
 GNEInductionLoopDetector::setAttribute(SumoXMLAttr key, const std::string& value, GNEUndoList* undoList) {
-    setDetectorAttribute(key, value, undoList);
+    if (key == SUMO_ATTR_ID) {
+        // rename the detector in TLS programs within the same undo step
+        undoList->begin(this, TLF("change '%' attribute in % '%' to '%'", toString(key), getTagStr(), getID(), value));
+        myNet->replaceE1InTLS(getID(), value, undoList);
+        setDetectorAttribute(key, value, undoList);
+        undoList->end();
+    } else {
+        setDetectorAttribute(key, value, undoList);
+    }
 }
 
 

@@ -206,8 +206,16 @@ public:
     /**@brief remove additional
      * @param[in] additional The additional to be removed
      * @param[in] undoList The undolist in which to mark changes
+     * @param[in] removeFromTLS Whether TLS parameters referencing an E1 detector are removed
      */
-    void deleteAdditional(GNEAdditional* additional, GNEUndoList* undoList);
+    void deleteAdditional(GNEAdditional* additional, GNEUndoList* undoList, const bool removeFromTLS = true);
+
+    /**@brief rename or remove an E1 detector in the parameters of TLS programs
+     * @param[in] oldID The current detector ID
+     * @param[in] newID The new detector ID (empty to remove the parameters)
+     * @param[in] undoList The undolist in which to mark changes
+     */
+    void replaceE1InTLS(const std::string& oldID, const std::string& newID, GNEUndoList* undoList);
 
     /**@brief remove TAZSourceSink
      * @param[in] TAZSourceSink The TAZSourceSink to be removed

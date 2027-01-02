@@ -426,6 +426,8 @@ To include further detectors in the output and in the [phase tracker dialog](#tr
    <param key="extra-detectors" value="customDetector1 customDetector2 ..."/>
 ```
 
+When an inductionLoop is renamed or deleted in [netedit](../Netedit/index.md), the custom detector parameters and the `extra-detectors` lists that name it are updated.
+
 ### Lane-specific detector settings
 
 To define a max-gap value that differs from the default you can use a param with `key="max-gap:<LANE_ID>"` where LANE_ID is a lane incoming to the traffic light (the detector might lie further upstream).

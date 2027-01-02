@@ -2051,8 +2051,8 @@ bool
 GNEAdditionalHandler::checkElement(const SumoXMLTag tag, GNEAdditional* additionalElement) {
     if (additionalElement) {
         if (myOverwriteElements) {
-            // delete element
-            myNet->deleteAdditional(additionalElement, myNet->getUndoList());
+            // delete element (keeping TLS parameters, it gets replaced)
+            myNet->deleteAdditional(additionalElement, myNet->getUndoList(), false);
         } else if (myRemainElements) {
             // duplicated demand
             return writeWarningDuplicated(tag, additionalElement->getID(), additionalElement->getTagProperty()->getTag());
@@ -2061,8 +2061,8 @@ GNEAdditionalHandler::checkElement(const SumoXMLTag tag, GNEAdditional* addition
             GNEOverwriteElement overwriteElementDialog(this, additionalElement);
             // continue depending of result
             if (overwriteElementDialog.getResult() == GNEOverwriteElement::Result::ACCEPT) {
-                // delete element
-                myNet->deleteAdditional(additionalElement, myNet->getUndoList());
+                // delete element (keeping TLS parameters, it gets replaced)
+                myNet->deleteAdditional(additionalElement, myNet->getUndoList(), false);
             } else if (overwriteElementDialog.getResult() == GNEOverwriteElement::Result::CANCEL) {
                 // duplicated demand
                 return writeWarningDuplicated(tag, additionalElement->getID(), additionalElement->getTagProperty()->getTag());

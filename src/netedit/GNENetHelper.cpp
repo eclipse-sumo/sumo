@@ -18,6 +18,7 @@
 // Helper for GNENet
 /****************************************************************************/
 
+#include <netbuild/NBLoadedSUMOTLDef.h>
 #include <netbuild/NBNetBuilder.h>
 #include <netedit/dialogs/basic/GNEQuestionBasicDialog.h>
 #include <netedit/dialogs/GNESaveDialog.h>
@@ -98,6 +99,8 @@
 #include <netedit/GNETagPropertiesDatabase.h>
 #include <netedit/GNEViewNet.h>
 #include <netedit/GNEViewParent.h>
+#include <utils/common/StringTokenizer.h>
+#include <utils/common/ToString.h>
 #include <utils/gui/div/GUIGlobalSelection.h>
 #include <utils/gui/globjects/GUIGlObjectStorage.h>
 #include <utils/options/OptionsCont.h>
@@ -3684,6 +3687,101 @@ GNENetHelper::SavingStatus::askSaveMeanDataElements(GNEDialog::Result& commonRes
             return saveDialog.getResult();
         }
     }
+}
+
+// ---------------------------------------------------------------------------
+// GNENetHelper::GNEChange_ReplaceE1InTLS - methods
+// ---------------------------------------------------------------------------
+
+GNENetHelper::GNEChange_ReplaceE1InTLS::GNEChange_ReplaceE1InTLS(GNENet* net, const std::string& oldID, const std::string& newID) :
+    GNEChange(Supermode::NETWORK, true, false),
+    myNet(net),
+    myOldID(oldID),
+    myNewID(newID) {
+    for (NBTrafficLightDefinition* const def : net->getTLLogicCont().getDefinitions()) {
+        // delay_based and NEMA use these parameters for lane area detectors
+        if (def->getType() == TrafficLightType::DELAYBASED || def->getType() == TrafficLightType::NEMA) {
+            continue;
+        }
+        for (const auto& parameter : def->getParametersMap()) {
+            if (parameter.first == "extra-detectors") {
+                // list of detector IDs
+                std::vector<std::string> detectorIDs = StringTokenizer(parameter.second).getVector();
+                if (std::find(detectorIDs.begin(), detectorIDs.end(), oldID) != detectorIDs.end()) {
+                    if (newID.empty()) {
+                        detectorIDs.erase(std::remove(detectorIDs.begin(), detectorIDs.end(), oldID), detectorIDs.end());
+                    } else {
+                        std::replace(detectorIDs.begin(), detectorIDs.end(), oldID, newID);
+                    }
+                    myReferences.push_back({def, parameter.first, parameter.second, joinToString(detectorIDs, " ")});
+                }
+            } else if (parameter.second == oldID && net->getAttributeCarriers()->retrieveLane(parameter.first, false) != nullptr) {
+                // lane ID mapped to the detector ID
+                myReferences.push_back({def, parameter.first, parameter.second, newID});
+            }
+        }
+    }
+}
+
+
+GNENetHelper::GNEChange_ReplaceE1InTLS::~GNEChange_ReplaceE1InTLS() {}
+
+
+void
+GNENetHelper::GNEChange_ReplaceE1InTLS::undo() {
+    setParameters(false);
+}
+
+
+void
+GNENetHelper::GNEChange_ReplaceE1InTLS::redo() {
+    setParameters(true);
+}
+
+
+std::string
+GNENetHelper::GNEChange_ReplaceE1InTLS::undoName() const {
+    return TL("Undo replace E1 in TLS");
+}
+
+
+std::string
+GNENetHelper::GNEChange_ReplaceE1InTLS::redoName() const {
+    return TL("Redo replace E1 in TLS");
+}
+
+
+bool
+GNENetHelper::GNEChange_ReplaceE1InTLS::trueChange() {
+    return (myOldID != myNewID) && !myReferences.empty();
+}
+
+
+void
+GNENetHelper::GNEChange_ReplaceE1InTLS::setParameters(const bool useNewValue) {
+    for (const auto& reference : myReferences) {
+        NBTrafficLightDefinition* const def = reference.definition;
+        const std::string& value = useNewValue ? reference.newValue : reference.oldValue;
+        // the definition and the logics built from it hold copies of the parameters
+        std::vector<Parameterised*> targets({def});
+        NBLoadedSUMOTLDef* const loadedDef = dynamic_cast<NBLoadedSUMOTLDef*>(def);
+        if (loadedDef != nullptr) {
+            targets.push_back(loadedDef->getLogic());
+        }
+        NBTrafficLightLogic* const computed = myNet->getTLLogicCont().getLogic(def->getID(), def->getProgramID());
+        if (computed != nullptr) {
+            targets.push_back(computed);
+        }
+        for (Parameterised* const target : targets) {
+            if (value.empty()) {
+                target->unsetParameter(reference.key);
+            } else {
+                target->setParameter(reference.key, value);
+            }
+        }
+    }
+    myNet->getSavingStatus()->requireSaveTLS();
+    myNet->getSavingStatus()->requireSaveNetwork();
 }
 
 // ---------------------------------------------------------------------------

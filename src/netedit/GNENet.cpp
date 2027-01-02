@@ -76,6 +76,7 @@
 // FOX callback mapping
 // ===========================================================================
 
+FXIMPLEMENT_ABSTRACT(GNENetHelper::GNEChange_ReplaceE1InTLS, GNEChange, nullptr, 0)
 FXIMPLEMENT_ABSTRACT(GNENetHelper::GNEChange_ReplaceEdgeInTLS, GNEChange, nullptr, 0)
 
 // ===========================================================================
@@ -736,8 +737,12 @@ GNENet::deleteCrossing(GNECrossing* crossing, GNEUndoList* undoList) {
 
 
 void
-GNENet::deleteAdditional(GNEAdditional* additional, GNEUndoList* undoList) {
+GNENet::deleteAdditional(GNEAdditional* additional, GNEUndoList* undoList, const bool removeFromTLS) {
     undoList->begin(GUIIcon::MODEDELETE, TL("delete ") + additional->getTagStr());
+    // remove the parameters of TLS programs that reference this E1 detector
+    if (removeFromTLS && additional->getTagProperty()->getTag() == SUMO_TAG_INDUCTION_LOOP) {
+        replaceE1InTLS(additional->getID(), "", undoList);
+    }
     // remove all demand element children
     while (additional->getChildDemandElements().size() > 0) {
         deleteDemandElement(additional->getChildDemandElements().front(), undoList);
@@ -2161,12 +2166,24 @@ GNENet::resetJunctionConnections(GNEJunction* junction, GNEUndoList* undoList) {
 
 
 void
+GNENet::replaceE1InTLS(const std::string& oldID, const std::string& newID, GNEUndoList* undoList) {
+    auto change = new GNENetHelper::GNEChange_ReplaceE1InTLS(this, oldID, newID);
+    if (change->trueChange()) {
+        undoList->add(change, true);
+    } else {
+        delete change;
+    }
+}
+
+
+void
 GNENet::clearAdditionalElements(GNEUndoList* undoList) {
     undoList->begin(GUIIcon::MODEDELETE, TL("clear additional elements"));
     // clear additionals
     for (const auto& additionalMap : myAttributeCarriers->getAdditionals()) {
         while (additionalMap.second.size() > 0) {
-            deleteAdditional(additionalMap.second.begin()->second, undoList);
+            // keep the TLS parameters, the detectors are usually reloaded
+            deleteAdditional(additionalMap.second.begin()->second, undoList, false);
         }
     }
     undoList->end();
