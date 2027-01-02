@@ -269,6 +269,7 @@ NIXMLPTHandler::addPTLine(const SUMOSAXAttributes& attrs) {
     RGBColor color = attrs.getOpt<RGBColor>(SUMO_ATTR_COLOR, id.c_str(), ok, RGBColor(false));
     const int intervalS = attrs.getOpt<int>(SUMO_ATTR_PERIOD, id.c_str(), ok, -1);
     const std::string nightService = attrs.getStringSecure("nightService", "");
+    const std::string service = attrs.getStringSecure("service", "");
     myCurrentCompletion = StringUtils::toDouble(attrs.getStringSecure("completeness", "1"));
     myMissingBefore = StringUtils::toInt(attrs.getStringSecure("missingBefore", "0"));
     myMissingAfter = StringUtils::toInt(attrs.getStringSecure("missingAfter", "0"));
@@ -276,7 +277,7 @@ NIXMLPTHandler::addPTLine(const SUMOSAXAttributes& attrs) {
         // patching existing line?
         myCurrentLine = myLineCont.retrieve(id);
         if (myCurrentLine == nullptr) {
-            myCurrentLine = new NBPTLine(id, name, type, line, intervalS / 60, nightService, vClass, color);
+            myCurrentLine = new NBPTLine(id, name, type, line, intervalS / 60, nightService, vClass, color, service);
             myLineCont.insert(myCurrentLine);
         } else {
             WRITE_MESSAGEF(TL("Duplicate ptLine id occurred ('%'); assuming overwriting is wished."), id);
@@ -288,6 +289,9 @@ NIXMLPTHandler::addPTLine(const SUMOSAXAttributes& attrs) {
             }
             if (intervalS != -1) {
                 myCurrentLine->setPeriod(intervalS);
+            }
+            if (service != "") {
+                myCurrentLine->setService(service);
             }
         }
     }

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-14T18:01:14.161141+00:00 by Eclipse SUMO netconvert v1_29_0+0375-7ac04d8c1429
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <osm-files value="osm.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <ptstop-output value="additional.xml"/>
+        <ptline-output value="ptlines.xml"/>
+    </output>
+
+    <projection>
+        <simple-projection value="true"/>
+    </projection>
+
+    <junctions>
+        <no-internal-links value="true"/>
+    </junctions>
+
+    <railway>
+        <railway.topology.all-bidi value="true"/>
+        <railway.topology.ptline-priority value="rail"/>
+    </railway>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <trainStop id="-10" name="WestStation" lane="-100_0" startPos="68.37" endPos="268.37" friendlyPos="true"/>
+    <trainStop id="-11" name="EastStation" lane="-107_0" startPos="70.55" endPos="270.55" friendlyPos="true"/>
+    <trainStop id="10" name="WestStation" lane="100_0" startPos="70.46" endPos="270.46" friendlyPos="true" lines="RE1 IC1 ICE1 S1 T1 EC1"/>
+    <trainStop id="11" name="EastStation" lane="107_0" startPos="68.28" endPos="268.28" friendlyPos="true" lines="RE1 IC1 ICE1 S1 T1 EC1"/>
+    <busStop id="20" name="BusWest" lane="200_0" startPos="0.00" endPos="15.00" friendlyPos="true" lines="B1"/>
+    <busStop id="21" name="BusEast" lane="200_0" startPos="1340.19" endPos="1355.19" friendlyPos="true" lines="B1"/>
+</additional>

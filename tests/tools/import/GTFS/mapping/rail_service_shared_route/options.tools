@@ -1,0 +1,3 @@
+-n net.net.xml --merged-csv data.csv --vtype-output vehtypes.xml
+--rail-priority-factor 5
+tools/import/gtfs/gtfs2pt.py

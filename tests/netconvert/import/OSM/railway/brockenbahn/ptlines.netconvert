@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-10-31T18:48:04.738343+01:00 by Eclipse SUMO netconvert v1_28_0+0347-9fda5d46d92
+<!-- generated on 2026-12-24T13:44:45.114578+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -43,11 +43,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <ptLines xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/ptlines_file.xsd">
-    <ptLine id="4557453" name="Harzquerbahn" line="HSB" type="train" vClass="rail" completeness="0.05" missingBefore="13" missingAfter="7">
+    <ptLine id="4557453" name="Harzquerbahn" line="HSB" type="train" vClass="rail" service="regional" completeness="0.05" missingBefore="13" missingAfter="7">
         <route edges="276452034#0 276452034#1 175776569 10513470#1 175776547 59998688#1 59998688#0"/>
         <busStop id="255683795" name="Drei Annen Hohne"/>
     </ptLine>
-    <ptLine id="54455" name="Brockenbahn" line="HSB" type="train" vClass="rail" completeness="0.30" missingBefore="4" missingAfter="3">
+    <ptLine id="54455" name="Brockenbahn" line="HSB" type="train" vClass="rail" service="tourism" completeness="0.30" missingBefore="4" missingAfter="3">
         <route edges="276452034#0 276452034#1 175776569 10513470#1 175776547 174355386 28698466#0 1391250182 1391250181#0 1391250181#1 1391250183 -1238028805#4 -1238028805#3 -1238028805#2 -1238028805#1 -1238028805#0"/>
         <busStop id="255683795" name="Drei Annen Hohne"/>
         <busStop id="255683717" name="Schierke"/>

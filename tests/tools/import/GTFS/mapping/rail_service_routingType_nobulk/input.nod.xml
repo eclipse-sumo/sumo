@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nodes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
+    <location netOffset="-382675.36,-5812081.03" convBoundary="0.00,-100.00,2000.00,100.00" origBoundary="13.271721,52.448799,13.554580,52.565681" projParameter="+proj=utm +zone=33 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+    <node id="n0" x="0.0" y="0.0" type="priority"/>
+    <node id="n1" x="400.0" y="0.0" type="priority"/>
+    <node id="n2" x="1600.0" y="0.0" type="priority"/>
+    <node id="n3" x="2000.0" y="0.0" type="priority"/>
+</nodes>

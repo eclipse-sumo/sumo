@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="start" from="n0" to="n1" numLanes="1" speed="27.78" allow="rail" spreadType="center" priority="4" routingType="4:commuter+high_speed+long_distance+regional"/>
+    <edge id="-start" from="n1" to="n0" numLanes="1" speed="27.78" allow="rail" spreadType="center" priority="0" routingType="0"/>
+    <edge id="track_reg" from="n1" to="n2" numLanes="1" speed="27.78" allow="rail" shape="400.0,0.0 1000.0,80.0 1600.0,0.0" spreadType="center" priority="4" routingType="4:regional"/>
+    <edge id="-track_reg" from="n2" to="n1" numLanes="1" speed="27.78" allow="rail" shape="1600.0,0.0 1000.0,80.0 400.0,0.0" spreadType="center" priority="0" routingType="0"/>
+    <edge id="track_ld" from="n1" to="n2" numLanes="1" speed="55.56" allow="rail" shape="400.0,0.0 1000.0,0.0 1600.0,0.0" spreadType="center" priority="4" routingType="4:long_distance"/>
+    <edge id="-track_ld" from="n2" to="n1" numLanes="1" speed="55.56" allow="rail" shape="1600.0,0.0 1000.0,0.0 400.0,0.0" spreadType="center" priority="0" routingType="0"/>
+    <edge id="track_comm" from="n1" to="n2" numLanes="1" speed="22.22" allow="rail" shape="400.0,0.0 1000.0,-80.0 1600.0,0.0" spreadType="center" priority="4" routingType="4:commuter"/>
+    <edge id="-track_comm" from="n2" to="n1" numLanes="1" speed="22.22" allow="rail" shape="1600.0,0.0 1000.0,-80.0 400.0,0.0" spreadType="center" priority="0" routingType="0"/>
+    <edge id="end" from="n2" to="n3" numLanes="1" speed="27.78" allow="rail" spreadType="center" priority="4" routingType="4:commuter+high_speed+long_distance+regional"/>
+    <edge id="-end" from="n3" to="n2" numLanes="1" speed="27.78" allow="rail" spreadType="center" priority="0" routingType="0"/>
+</edges>

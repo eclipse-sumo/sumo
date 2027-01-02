@@ -35,7 +35,7 @@
 // method definitions
 // ===========================================================================
 NBPTLine::NBPTLine(const std::string& id, const std::string& name, const std::string& type, const std::string& ref, int interval, const std::string& nightService,
-                   SUMOVehicleClass vClass, RGBColor color) :
+                   SUMOVehicleClass vClass, RGBColor color, const std::string& service) :
     myName(name),
     myType(type),
     myPTLineId(id),
@@ -43,6 +43,7 @@ NBPTLine::NBPTLine(const std::string& id, const std::string& name, const std::st
     myColor(color),
     myInterval(interval),
     myNightService(nightService),
+    myService(service),
     myVClass(vClass),
     myNumOfStops(0),
     myMissingStopsBefore(0),
@@ -87,6 +88,9 @@ NBPTLine::write(OutputDevice& device) {
     }
     if (myNightService != "") {
         device.writeAttr("nightService", myNightService);
+    }
+    if (myService != "") {
+        device.writeAttr("service", StringUtils::escapeXML(myService));
     }
 
     if (myColor.isValid()) {

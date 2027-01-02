@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-14 18:01:28.731993 by Eclipse SUMO gtfs2pt.py v1_29_0+0375-7ac04d8c1429
+<configuration>
+    <merged-csv value="data.csv"/>
+    <vtype-output value="vehtypes.xml"/>
+    <human-readable-time value="True"/>
+    <network value="net.net.xml"/>
+    <stops value="input_stops.xml"/>
+    <rail-priority-factor value="5.0"/>
+    <radius value="200.0"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <trainStop id="t_cat_comm.0" lane="start_0" startPos="145.00" endPos="255.00" friendlyPos="true" name="StationA"/>
+    <trainStop id="t_cat_comm.1" lane="end_0" startPos="145.00" endPos="255.00" friendlyPos="true" name="StationB"/>
+</additional>

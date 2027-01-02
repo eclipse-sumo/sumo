@@ -352,6 +352,7 @@ These values have the following meanings:
 | **vClass**        | string          | \-     | [sumo vehicle class](../Definition_of_Vehicles,_Vehicle_Types,_and_Routes.md#abstract_vehicle_class) |
 | period            | time (s, H:M:S) | **--period** (600)   | The service period   |
 | nightService     | string (enum)   | yes   | Whether the line runs at night [yes, no, only] |
+| service           | string          |         | Service category of a train line such as high_speed, long_distance, regional or commuter (multiple values are separated by `;`). It is used by [netconvert](../Simulation/Railways.md#priority_from_public_transport_lines) |
 | name              | string          |         | Long name for the line |
 | color             | [color](../Basics/Notation.md#referenced_data_types)  |         | Official line color |
 

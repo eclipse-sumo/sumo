@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-24T13:26:02.021520+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input.nod.xml"/>
+        <edge-files value="input.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <processing>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <junctions>
+        <no-internal-links value="true"/>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-382675.36,-5812081.03" convBoundary="0.00,0.00,800.00,0.00" origBoundary="13.271721,52.448799,13.554580,52.565681" projParameter="+proj=utm +zone=33 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+
+    <edge id="end" from="n1" to="n2" priority="-1" routingType="4" spreadType="center">
+        <lane id="end_0" index="0" allow="rail" speed="27.78" length="400.00" shape="400.00,0.00 800.00,0.00"/>
+    </edge>
+    <edge id="start" from="n0" to="n1" priority="-1" routingType="4" spreadType="center">
+        <lane id="start_0" index="0" allow="rail" speed="27.78" length="400.00" shape="0.00,0.00 400.00,0.00"/>
+    </edge>
+
+    <junction id="n0" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,1.60 0.00,-1.60"/>
+    <junction id="n1" type="priority" x="400.00" y="0.00" incLanes="start_0" intLanes="" shape="400.00,1.60 400.00,-1.60 400.00,1.60">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="n2" type="dead_end" x="800.00" y="0.00" incLanes="end_0" intLanes="" shape="800.00,-1.60 800.00,1.60"/>
+
+    <connection from="start" to="end" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>

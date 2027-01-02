@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ptLines xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/ptlines_file.xsd">
+    <ptLine id="line_reg" name="RE1" line="RE1" type="train" vClass="rail" service="regional" completeness="1.00">
+        <route edges="start reg end"/>
+        <busStop id="stopA" name="StationA"/>
+        <busStop id="stopB" name="StationB"/>
+    </ptLine>
+    <ptLine id="line_ld" name="IC1" line="IC1" type="train" vClass="rail" service="long_distance" completeness="1.00">
+        <route edges="start ld end"/>
+        <busStop id="stopA" name="StationA"/>
+        <busStop id="stopB" name="StationB"/>
+    </ptLine>
+</ptLines>

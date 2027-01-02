@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-14 18:01:26.751529 by Eclipse SUMO gtfs2pt.py v1_29_0+0375-7ac04d8c1429
+<configuration>
+    <merged-csv value="data.csv"/>
+    <vtype-output value="vehtypes.xml"/>
+    <human-readable-time value="True"/>
+    <network value="net.net.xml"/>
+    <stops value="input_stops.xml"/>
+    <rail-priority-factor value="5.0"/>
+    <radius value="200.0"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <vType id="SBAHN_423" vClass="rail" personCapacity="400">
+        <param key="gtfs.vehicle_category_name" value="S-Bahn ET 423"/>
+    </vType>
+    <vType id="train" vClass="rail"/>
+</additional>

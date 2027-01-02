@@ -1,0 +1,5 @@
+trip_id;route_id;route_short_name;route_type;stop_id;stop_name;stop_lat;stop_lon;stop_sequence;fare_zone;fare_token;start_char;trip_headsign;arrival_time;departure_time;vehicle_category_id;vehicle_category_name;person_capacity
+t1;r1;RB 14;2;sA;StationA;52.446350;13.276642;1.0;;;;East;28800;28800;;;
+t1;r1;RB 14;2;sB;StationB;52.446435;13.282525;2.0;;;;East;29100;29100;;;
+t2;r1;RB 14;2;sA;StationA;52.446350;13.276642;1.0;;;;East;32400;32400;ICE_T;;
+t2;r1;RB 14;2;sB;StationB;52.446435;13.282525;2.0;;;;East;32700;32700;ICE_T;;
