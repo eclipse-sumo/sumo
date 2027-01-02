@@ -1,0 +1,1 @@
+$TEXTTEST_HOME/tools/route/cut_routes/exitTimes/input_net.net.xml input_routes.rou.xml --routes-output out.rou.xml --begin 200 tools/route/cutRoutes.py
