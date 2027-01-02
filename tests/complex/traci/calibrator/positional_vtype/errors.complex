@@ -1,0 +1,5 @@
+Warning: Calibrator 'blockedOnLane' keeps the type of vehicle 'v' at time 21.00 because type 'truck' is not permitted on its current movement.
+Warning: Calibrator 'blockedOnNextLane' keeps the type of vehicle 'v' at time 54.00 because type 'bus' is not permitted on its current movement.
+Warning: Calibrator 'changeTarget' keeps the type of vehicle 'v' at time 19.00 because its lane history is too short for type 'runtimeType'.
+Warning: Calibrator 'changeTarget' keeps the type of vehicle 'v' at time 19.00 because its lane history is too short for type 'temporary'.
+Warning: Calibrator 'changeTarget' keeps the type of vehicle 'v' at time 19.00 because its lane history is too short for type 'temporary'.

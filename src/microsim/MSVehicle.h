@@ -351,7 +351,7 @@ public:
      * The vehicle also sets the lanes it is in-lapping into and informs them about it.
      * @return Whether the vehicle has moved to the next edge
      */
-    bool executeMove();
+    bool executeMove(bool& pointTypeChanged);
 
     /// @brief move vehicle forward by the given distance during insertion
     void executeFractionalMove(double dist);
@@ -1794,7 +1794,11 @@ protected:
      *  @param[out] passedLanes Lanes, which the vehicle touched at some moment of the executed simstep
      *  @param[out] emergencyReason Reason for a possible emergency stop
      */
-    void processLaneAdvances(std::vector<MSLane*>& passedLanes, std::string& emergencyReason);
+    bool processLaneAdvances(std::vector<MSLane*>& passedLanes, std::string& emergencyReason);
+
+    friend class MSCalibrator;
+    bool canAdvanceWithType(const MSVehicleType& type, const MSLane* nextLane) const;
+    bool extendPassedLaneHistory(std::vector<MSLane*>& passedLanes, double position, double length) const;
 
 
     /** @brief Check for speed advices from the traci client and adjust the speed vNext in
