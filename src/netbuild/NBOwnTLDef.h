@@ -97,6 +97,24 @@ public:
     /// @}
 
 
+    /** @brief Keeps the link indices of a previous program when computing this one
+     *
+     * Links and crossings which exist in the computed program as well keep their index.
+     * All other links get the indices which are not in use and keep them in later computations.
+     */
+    void keepLinkIndices(const NBConnectionVector& links, const std::vector<NBNode::Crossing>& crossings) {
+        myKeptLinks = links;
+        myKeptCrossings = crossings;
+    }
+
+    /// @brief Keeps the link indices of the given program when computing this one
+    void keepLinkIndices(const NBTrafficLightDefinition& previous);
+
+    /// @brief Whether link indices of a previous program are kept
+    bool keepsLinkIndices() const {
+        return !myKeptLinks.empty() || !myKeptCrossings.empty();
+    }
+
     /// @brief Forces the definition not to compute an additional phase for left-movers
     void setSinglePhase() {
         myHaveSinglePhase = true;
@@ -334,6 +352,14 @@ protected:
 
 
 private:
+    /// @brief moves the states of the computed program and the link indices to the kept indices
+    void restoreLinkIndices(NBTrafficLightLogic* logic, const std::vector<NBNode::Crossing*>& crossings);
+
+private:
+    /// @brief links and crossings of a previous program whose indices are kept
+    NBConnectionVector myKeptLinks;
+    std::vector<NBNode::Crossing> myKeptCrossings;
+
     /// @brief Whether left-mover should not have an additional phase
     bool myHaveSinglePhase;
 

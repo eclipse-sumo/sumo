@@ -886,7 +886,7 @@ GNEJunction::invalidateShape() {
 
 
 void
-GNEJunction::setLogicValid(bool valid, GNEUndoList* undoList, const std::string& status) {
+GNEJunction::setLogicValid(bool valid, GNEUndoList* undoList, const std::string& status, bool keepLinkIndices) {
     myHasValidLogic = valid;
     if (!valid) {
         assert(undoList != 0);
@@ -899,7 +899,7 @@ GNEJunction::setLogicValid(bool valid, GNEUndoList* undoList, const std::string&
             GNEChange_Attribute::changeAttribute(srcEdge, GNE_ATTR_MODIFICATION_STATUS, status, undoList, true);
         }
         GNEChange_Attribute::changeAttribute(this, GNE_ATTR_MODIFICATION_STATUS, status, undoList, true);
-        invalidateTLS(undoList);
+        invalidateTLS(undoList, NBConnection::InvalidConnection, NBConnection::InvalidConnection, keepLinkIndices);
     } else {
         // logic valed, then rebuild GNECrossings to adapt it to the new logic
         // (but don't rebuild the crossings in NBNode because they are already finished)
@@ -1042,15 +1042,57 @@ GNEJunction::markAsModified(GNEUndoList* undoList) {
 
 
 void
-GNEJunction::invalidateTLS(GNEUndoList* undoList, const NBConnection& deletedConnection, const NBConnection& addedConnection) {
+GNEJunction::invalidateTLS(GNEUndoList* undoList, const NBConnection& deletedConnection, const NBConnection& addedConnection,
+                           bool keepLinkIndices) {
     assert(undoList->hasCommandGroup());
     // NBLoadedSUMOTLDef becomes invalid, replace with NBOwnTLDef which will be dynamically recomputed
     const std::set<NBTrafficLightDefinition*> coypOfTls = myNBNode->getControllingTLS(); // make a copy!
+    // link indices which shall be kept when guessing. All programs must use the same ones, so the first loaded program defines them
+    NBConnectionVector keptLinks;
+    std::vector<NBNode::Crossing> keptCrossings;
+    if (keepLinkIndices && deletedConnection == NBConnection::InvalidConnection && addedConnection == NBConnection::InvalidConnection) {
+        const NBTrafficLightDefinition* loaded = nullptr;
+        int numNEMA = 0;
+        for (const auto& TLS : coypOfTls) {
+            if (loaded == nullptr && dynamic_cast<NBLoadedSUMOTLDef*>(TLS) != nullptr) {
+                loaded = TLS;
+            }
+            numNEMA += TLS->getType() == TrafficLightType::NEMA ? 1 : 0;
+        }
+        if (loaded != nullptr) {
+            keptLinks = loaded->getControlledLinks();
+            for (const NBNode* const node : loaded->getNodes()) {
+                for (const NBNode::Crossing* const crossing : node->getCrossings()) {
+                    keptCrossings.push_back(*crossing);
+                }
+            }
+        }
+        if (numNEMA > 0 && numNEMA < (int)coypOfTls.size()) {
+            // links with the same states in one program may need separate indices in the other
+            std::set<int> used;
+            for (NBConnection& link : keptLinks) {
+                if (!used.insert(link.getTLIndex()).second) {
+                    link.setTLIndex(NBConnection::InvalidTlIndex);
+                }
+                link.setTLIndex2(NBConnection::InvalidTlIndex);
+            }
+            for (NBNode::Crossing& crossing : keptCrossings) {
+                if (!used.insert(crossing.tlLinkIndex).second) {
+                    crossing.tlLinkIndex = NBConnection::InvalidTlIndex;
+                }
+                if (!used.insert(crossing.tlLinkIndex2).second) {
+                    crossing.tlLinkIndex2 = NBConnection::InvalidTlIndex;
+                }
+            }
+        }
+    }
     for (const auto& TLS : coypOfTls) {
         NBLoadedSUMOTLDef* tlDef = dynamic_cast<NBLoadedSUMOTLDef*>(TLS);
-        if (tlDef != nullptr) {
+        // a definition which keeps link indices must be replaced if they shall be discarded
+        NBOwnTLDef* const ownDef = dynamic_cast<NBOwnTLDef*>(TLS);
+        if (tlDef != nullptr || (!keepLinkIndices && ownDef != nullptr && ownDef->keepsLinkIndices())) {
             // the removed traffic light may have controlled more than one junction. These too have become invalid now
-            const std::vector<NBNode*> copyOfNodes = tlDef->getNodes(); // make a copy!
+            const std::vector<NBNode*> copyOfNodes = TLS->getNodes(); // make a copy!
             if (myGNECrossings.size() == 0 && getNBNode()->getCrossings().size() != 0) {
                 // crossings were not computed yet. We need them as netedit elements to manage tlIndex resetting
                 myNet->getNetBuilder()->setHaveNetworkCrossings(true);
@@ -1063,7 +1105,7 @@ GNEJunction::invalidateTLS(GNEUndoList* undoList, const NBConnection& deletedCon
                 }
             }
             NBTrafficLightDefinition* replacementDef = nullptr;
-            std::string newID = tlDef->getID(); // + "_reguessed"; // changes due to reguessing will be visible in diff
+            std::string newID = TLS->getID(); // + "_reguessed"; // changes due to reguessing will be visible in diff
             if (deletedConnection != NBConnection::InvalidConnection) {
                 // create replacement before deleting the original because deletion will mess up saving original nodes
                 NBLoadedSUMOTLDef* repl = new NBLoadedSUMOTLDef(*tlDef, *tlDef->getLogic());
@@ -1087,15 +1129,17 @@ GNEJunction::invalidateTLS(GNEUndoList* undoList, const NBConnection& deletedCon
                                     addedConnection.getFromLane(), addedConnection.getToLane(), addedConnection.getTLIndex(), addedConnection.getTLIndex2());
                 replacementDef = repl;
             } else {
+                NBOwnTLDef* newDef = new NBOwnTLDef(newID, TLS->getOffset(), TLS->getType());
+                newDef->setProgramID(TLS->getProgramID());
+                newDef->keepLinkIndices(keptLinks, keptCrossings);
+                replacementDef = newDef;
                 // recompute crossing indices along with everything else
                 for (const auto& crossing : myGNECrossings) {
                     GNEChange_Attribute::changeAttribute(crossing, SUMO_ATTR_TLLINKINDEX, toString(NBConnection::InvalidTlIndex), undoList, true);
                     GNEChange_Attribute::changeAttribute(crossing, SUMO_ATTR_TLLINKINDEX2, toString(NBConnection::InvalidTlIndex), undoList, true);
                 }
-                replacementDef = new NBOwnTLDef(newID, tlDef->getOffset(), tlDef->getType());
-                replacementDef->setProgramID(tlDef->getProgramID());
             }
-            undoList->add(new GNEChange_TLS(this, tlDef, false), true);
+            undoList->add(new GNEChange_TLS(this, TLS, false), true);
             undoList->add(new GNEChange_TLS(this, replacementDef, true, false, newID), true);
             // reset nodes of joint tls
             for (const auto& node : copyOfNodes) {
@@ -1109,10 +1153,12 @@ GNEJunction::invalidateTLS(GNEUndoList* undoList, const NBConnection& deletedCon
                             GNEChange_Attribute::changeAttribute(crossing, SUMO_ATTR_TLLINKINDEX2, toString(NBConnection::InvalidTlIndex), undoList, true);
                         }
                     }
-                    undoList->add(new GNEChange_TLS(sharing, tlDef, false), true);
+                    undoList->add(new GNEChange_TLS(sharing, TLS, false), true);
                     undoList->add(new GNEChange_TLS(sharing, replacementDef, true, false, newID), true);
                 }
             }
+        } else if (ownDef != nullptr && !keptLinks.empty()) {
+            ownDef->keepLinkIndices(keptLinks, keptCrossings);
         }
     }
 }
@@ -1137,6 +1183,15 @@ GNEJunction::removeEdgeFromCrossings(GNEEdge* edge, GNEUndoList* undoList) {
                 crossing->setAttribute(SUMO_ATTR_EDGES, joinToString(edges, " "), undoList);
             }
         }
+    }
+}
+
+
+void
+GNEJunction::resetCrossingIndices(GNEUndoList* undoList) {
+    for (const auto& crossing : myGNECrossings) {
+        GNEChange_Attribute::changeAttribute(crossing, SUMO_ATTR_TLLINKINDEX, toString(NBConnection::InvalidTlIndex), undoList, true);
+        GNEChange_Attribute::changeAttribute(crossing, SUMO_ATTR_TLLINKINDEX2, toString(NBConnection::InvalidTlIndex), undoList, true);
     }
 }
 
@@ -1502,14 +1557,21 @@ GNEJunction::setAttribute(SumoXMLAttr key, const std::string& value, GNEUndoList
             undoList->begin(this, "change " + getTagStr() + " tl-type");
             // make a copy because we will modify the original
             const std::set<NBTrafficLightDefinition*> copyOfTls = myNBNode->getControllingTLS();
+            std::set<std::string> guessedNodes;
             for (const auto& TLS : copyOfTls) {
                 NBLoadedSUMOTLDef* oldLoaded = dynamic_cast<NBLoadedSUMOTLDef*>(TLS);
                 if (oldLoaded != nullptr) {
                     NBTrafficLightDefinition* newDef = nullptr;
                     if (value == toString(TrafficLightType::NEMA) || oldLoaded->getType() == TrafficLightType::NEMA) {
                         // rebuild the program because the old and new ones are incompatible
-                        newDef = new NBOwnTLDef(oldLoaded->getID(), oldLoaded->getOffset(), TrafficLightType::NEMA);
-                        newDef->setProgramID(oldLoaded->getProgramID());
+                        NBOwnTLDef* newOwnDef = new NBOwnTLDef(oldLoaded->getID(), oldLoaded->getOffset(), TrafficLightType::NEMA);
+                        newOwnDef->setProgramID(oldLoaded->getProgramID());
+                        // crossings and other programs still use the old link indices
+                        newOwnDef->keepLinkIndices(*oldLoaded);
+                        for (const NBNode* const node : oldLoaded->getNodes()) {
+                            guessedNodes.insert(node->getID());
+                        }
+                        newDef = newOwnDef;
                     } else {
                         NBLoadedSUMOTLDef* newLDef = new NBLoadedSUMOTLDef(*oldLoaded, *oldLoaded->getLogic());
                         newLDef->guessMinMaxDuration(); // minDur and maxDur are never written for a static tls
@@ -1523,6 +1585,10 @@ GNEJunction::setAttribute(SumoXMLAttr key, const std::string& value, GNEUndoList
                     }
                 }
             }
+            for (const std::string& nodeID : guessedNodes) {
+                // the kept link indices are assigned when guessing. Undo restores the old ones
+                myNet->getAttributeCarriers()->retrieveJunction(nodeID)->resetCrossingIndices(undoList);
+            }
             GNEChange_Attribute::changeAttribute(this, key, value, undoList, true);
             undoList->end();
             break;
@@ -1530,11 +1596,14 @@ GNEJunction::setAttribute(SumoXMLAttr key, const std::string& value, GNEUndoList
         case SUMO_ATTR_TLLAYOUT: {
             undoList->begin(this, "change " + getTagStr() + " tlLayout");
             const std::set<NBTrafficLightDefinition*> copyOfTls = myNBNode->getControllingTLS();
+            std::set<std::string> guessedNodes;
             for (const auto& oldTLS : copyOfTls) {
                 std::vector<NBNode*> copyOfNodes = oldTLS->getNodes();
                 NBOwnTLDef* newTLS = new NBOwnTLDef(oldTLS->getID(), oldTLS->getOffset(), oldTLS->getType());
                 newTLS->setLayout(SUMOXMLDefinitions::TrafficLightLayouts.get(value));
                 newTLS->setProgramID(oldTLS->getProgramID());
+                // crossings still use the old link indices
+                newTLS->keepLinkIndices(*oldTLS);
                 for (const auto& node : copyOfNodes) {
                     GNEJunction* oldJunction = myNet->getAttributeCarriers()->retrieveJunction(node->getID());
                     undoList->add(new GNEChange_TLS(oldJunction, oldTLS, false), true);
@@ -1542,7 +1611,12 @@ GNEJunction::setAttribute(SumoXMLAttr key, const std::string& value, GNEUndoList
                 for (const auto& node : copyOfNodes) {
                     GNEJunction* oldJunction = myNet->getAttributeCarriers()->retrieveJunction(node->getID());
                     undoList->add(new GNEChange_TLS(oldJunction, newTLS, true), true);
+                    guessedNodes.insert(node->getID());
                 }
+            }
+            for (const std::string& nodeID : guessedNodes) {
+                // the kept link indices are assigned when guessing. Undo restores the old ones
+                myNet->getAttributeCarriers()->retrieveJunction(nodeID)->resetCrossingIndices(undoList);
             }
             undoList->end();
             break;
@@ -1571,6 +1645,8 @@ GNEJunction::setAttribute(SumoXMLAttr key, const std::string& value, GNEUndoList
                     NBTrafficLightDefinition* oldTLS = TLSProgram.second;
                     if (dynamic_cast<NBOwnTLDef*>(oldTLS) != nullptr) {
                         undoList->add(new GNEChange_TLS(this, oldTLS, true), true);
+                        // the link indices of the previous program do not apply to the guessed one
+                        resetCrossingIndices(undoList);
                     } else {
                         // delete and re-create the definition because the loaded phases are now invalid
                         if (dynamic_cast<NBLoadedSUMOTLDef*>(oldTLS) != nullptr &&
@@ -1581,6 +1657,10 @@ GNEJunction::setAttribute(SumoXMLAttr key, const std::string& value, GNEUndoList
                             undoList->add(new GNEChange_TLS(this, newTLSJoined, true, true), true);
                         } else {
                             undoList->add(new GNEChange_TLS(this, nullptr, true, false, value), true);
+                            resetCrossingIndices(undoList);
+                            for (const auto& node : oldTLS->getNodes()) {
+                                myNet->getAttributeCarriers()->retrieveJunction(node->getID())->resetCrossingIndices(undoList);
+                            }
                         }
                         NBTrafficLightDefinition* newTLS = *myNBNode->getControllingTLS().begin();
                         // switch from old to new definition
@@ -1603,6 +1683,7 @@ GNEJunction::setAttribute(SumoXMLAttr key, const std::string& value, GNEUndoList
                 } else {
                     // create new traffic light
                     undoList->add(new GNEChange_TLS(this, nullptr, true, false, value), true);
+                    resetCrossingIndices(undoList);
                 }
             }
             delete currentTLSCopy;

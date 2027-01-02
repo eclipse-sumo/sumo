@@ -35,6 +35,7 @@ class MFXComboBoxIcon;
 class MFXTextFieldIcon;
 class MFXToggleButtonTooltip;
 class NBLoadedSUMOTLDef;
+class NBOwnTLDef;
 class NBTrafficLightDefinition;
 
 // ===========================================================================
@@ -229,6 +230,9 @@ public:
 
         /// @brief create (or duplicate) TLS in the given junction
         void createTLS(GNEJunction* junction);
+
+        /// @brief compute a guessed program and let the edited programs of the same traffic light use its link indices
+        void synchronizeLinkIndices(NBOwnTLDef* newDef);
 
         /// @brief switch program
         bool switchProgram();

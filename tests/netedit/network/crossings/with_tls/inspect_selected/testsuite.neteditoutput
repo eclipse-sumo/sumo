@@ -1,5 +1,8 @@
 linkindex
 
+# change the linkIndex after the program was computed again
+linkindex_recomputed
+
 linkindex2
 
 parameters
@@ -7,3 +10,6 @@ parameters
 priority
 
 width
+
+# change the traffic light id after the program was computed again
+tl_recomputed

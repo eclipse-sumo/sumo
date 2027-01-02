@@ -263,9 +263,11 @@ public:
      * so that the previous state can be restored
      * also calls invalidateTLS
      * @param[in] valid The new validity of the junction
+     * @param[in] keepLinkIndices Whether the recomputed traffic lights keep the link indices of existing links
      * @note: this should always be called with an active command group
      */
-    void setLogicValid(bool valid, GNEUndoList* undoList, const std::string& status = FEATURE_GUESSED);
+    void setLogicValid(bool valid, GNEUndoList* undoList, const std::string& status = FEATURE_GUESSED,
+                       bool keepLinkIndices = true);
 
     /// @brief remove all connections from the given edge
     void removeConnectionsFrom(GNEEdge* edge, GNEUndoList* undoList, bool updateTLS, int lane = -1);
@@ -279,17 +281,22 @@ public:
     /* @brief invalidates loaded or edited TLS
      * @param[in] deletedConnection If a valid connection is given a replacement def with this connection removed
      *   but all other information intact will be computed instead of guessing a new tlDef
+     * @param[in] keepLinkIndices Whether a newly guessed tlDef keeps the link indices of existing links
      * @note: this should always be called with an active command group
      */
     void invalidateTLS(GNEUndoList* undoList,
                        const NBConnection& deletedConnection = NBConnection::InvalidConnection,
-                       const NBConnection& addedConnection = NBConnection::InvalidConnection);
+                       const NBConnection& addedConnection = NBConnection::InvalidConnection,
+                       bool keepLinkIndices = true);
 
     /// @brief replace one edge by another in all tls connections
     void replaceIncomingConnections(GNEEdge* which, GNEEdge* by, GNEUndoList* undoList);
 
     /// @brief removes the given edge from all pedestrian crossings
     void removeEdgeFromCrossings(GNEEdge* edge, GNEUndoList* undoList);
+
+    /// @brief discard the link indices of all pedestrian crossings so that they are assigned when guessing the program
+    void resetCrossingIndices(GNEUndoList* undoList);
 
     /// @brief whether this junction has a valid logic
     bool isLogicValid();
