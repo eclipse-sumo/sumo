@@ -56,7 +56,4 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <vehicle id="0.7" depart="106.08">
         <route edges="beg middle end rend"/>
     </vehicle>
-    <vehicle id="0.8" depart="112.15">
-        <route edges="beg middle end rend"/>
-    </vehicle>
 </routes>

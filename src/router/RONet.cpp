@@ -660,11 +660,14 @@ RONet::checkFlows(SUMOTime time, MsgHandler* errorHandler) {
         } else {
             SUMOTime depart = static_cast<SUMOTime>(pars->depart + pars->repetitionTotalOffset);
             while (pars->repetitionsDone < pars->repetitionNumber && pars->repetitionEnd >= depart) {
-                myHaveActiveFlows = true;
                 depart = static_cast<SUMOTime>(pars->depart + pars->repetitionTotalOffset);
                 if (myDepartures.find(pars->id) != myDepartures.end()) {
                     depart = myDepartures[pars->id].back();
                 }
+                if (pars->repetitionOffset < 0 && depart >= pars->repetitionEnd) {
+                    break;
+                }
+                myHaveActiveFlows = true;
                 if (depart >= time + DELTA_T) {
                     break;
                 }

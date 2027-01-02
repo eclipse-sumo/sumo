@@ -245,9 +245,10 @@ MSInsertionControl::determineCandidates(SUMOTime time) {
         const long long int scaledRepetitions = pars->repetitionNumber == std::numeric_limits<long long int>::max() ? std::numeric_limits<long long int>::max() :
                                                 (long long int)((double)pars->repetitionNumber * scale + 0.5);
         bool tryEmitByProb = pars->repetitionProbability > 0;
+        const SUMOTime latestDeparture = pars->repetitionOffset < 0 ? MIN2(time, pars->repetitionEnd - 1) : time;
         while (scale > 0 && ((pars->repetitionProbability < 0
                               && pars->repetitionsDone < scaledRepetitions
-                              && pars->depart + pars->repetitionTotalOffset <= time)
+                              && pars->depart + pars->repetitionTotalOffset <= latestDeparture)
                              || (tryEmitByProb
                                  && pars->depart <= time
                                  && pars->repetitionEnd > time

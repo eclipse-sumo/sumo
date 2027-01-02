@@ -776,11 +776,13 @@ RORouteHandler::closePersonFlow() {
                 }
             } else {
                 const bool triggered = myVehicleParameter->departProcedure == DepartDefinition::TRIGGERED;
-                if (myVehicleParameter->repetitionOffset < 0) {
+                const bool poisson = myVehicleParameter->repetitionOffset < 0;
+                if (poisson) {
                     // poisson: randomize first depart
                     myVehicleParameter->incrementFlow(1);
                 }
-                for (; i < myVehicleParameter->repetitionNumber && (triggered || depart + myVehicleParameter->repetitionTotalOffset <= myVehicleParameter->repetitionEnd); i++) {
+                const SUMOTime latestDeparture = myVehicleParameter->repetitionEnd - (poisson ? 1 : 0);
+                for (; i < myVehicleParameter->repetitionNumber && (triggered || depart + myVehicleParameter->repetitionTotalOffset <= latestDeparture); i++) {
                     addFlowPerson(typeID, depart + myVehicleParameter->repetitionTotalOffset, baseID, i);
                     if (myVehicleParameter->departProcedure != DepartDefinition::TRIGGERED) {
                         myVehicleParameter->incrementFlow(1);
