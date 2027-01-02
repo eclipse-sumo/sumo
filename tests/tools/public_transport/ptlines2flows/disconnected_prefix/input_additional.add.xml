@@ -1,0 +1,4 @@
+<additional>
+    <busStop id="firstCall" lane="first_0" startPos="30" endPos="50"/>
+    <busStop id="lastCall" lane="last_0" startPos="30" endPos="50"/>
+</additional>
