@@ -489,6 +489,34 @@ NBPTLineCont::getServedPTStops() {
 }
 
 
+static bool
+fitStopsToRoute(const std::vector<NBEdge*>& route, const std::vector<NBPTLine::PTStopInfo>& stopInfos,
+                std::vector<std::shared_ptr<NBPTStop> >& stops, bool allowBidi) {
+    auto edge = route.begin();
+    double previousPosition = -std::numeric_limits<double>::max();
+    for (size_t i = 0; i < stops.size(); ++i) {
+        auto& stop = stops[i];
+        const auto bidiStop = allowBidi && !stopInfos[i].revised ? stop->getBidiStop() : nullptr;
+        for (; edge != route.end(); ++edge) {
+            const std::string& edgeID = (*edge)->getID();
+            if (edgeID == stop->getEdgeId() && stop->getEndPos() >= previousPosition) {
+                break;
+            }
+            if (bidiStop != nullptr && edgeID == bidiStop->getEdgeId() && bidiStop->getEndPos() >= previousPosition) {
+                stop = bidiStop;
+                break;
+            }
+            previousPosition = -std::numeric_limits<double>::max();
+        }
+        if (edge == route.end()) {
+            return false;
+        }
+        previousPosition = stop->getEndPos();
+    }
+    return true;
+}
+
+
 void
 NBPTLineCont::fixBidiStops(const NBEdgeCont& ec) {
     std::map<std::string, SUMOVehicleClass> types;
@@ -521,6 +549,18 @@ NBPTLineCont::fixBidiStops(const NBEdgeCont& ec) {
         std::shared_ptr<NBPTStop> from = nullptr;
         std::vector<NBPTLine::PTStopInfo> stopInfos = line->getStopEdges(ec);
         assert(stopInfos.size() == stops.size());
+        const std::vector<NBEdge*>& route = line->getRoute();
+        if (!route.empty()) {
+            std::vector<std::shared_ptr<NBPTStop> > routeStops = stops;
+            // Preserve a consistent stop sequence before looking for bidi alternatives.
+            if (fitStopsToRoute(route, stopInfos, routeStops, false)) {
+                continue;
+            }
+            if (fitStopsToRoute(route, stopInfos, routeStops, true)) {
+                line->replaceStops(std::move(routeStops));
+                continue;
+            }
+        }
         for (auto it = stops.begin(); it != stops.end(); ++it) {
             std::shared_ptr<NBPTStop> to = *it;
             std::shared_ptr<NBPTStop> used = *it;
