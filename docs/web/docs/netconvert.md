@@ -466,6 +466,8 @@ Files](Basics/Using_the_Command_Line_Applications.md#configuration_files).
 | **--sidewalks.guess.exclude** {{DT_STR_LIST}} | Do not guess sidewalks for the given list of edges |
 | **--crossings.guess** {{DT_BOOL}} | Guess pedestrian crossings based on the presence of sidewalks; *default:* **false** |
 | **--crossings.guess.speed-threshold** {{DT_FLOAT}} | At uncontrolled nodes, do not build crossings across edges with a speed above the threshold; *default:* **13.89** |
+| **--crossings.guess.priority-threshold** {{DT_INT}} | Minimum priority of all crossed edges for a guessed crossing to have priority (negative disables); *default:* **-1** |
+| **--crossings.guess.priority-max-lanes** {{DT_INT}} | Maximum number of traffic lanes for priority based on the crossed edges (0 disables the limit); *default:* **2** |
 | **--crossings.guess.roundabout-priority** {{DT_BOOL}} | Give priority to guessed crossings at roundabouts; *default:* **true** |
 | **--walkingareas** {{DT_BOOL}} | Always build walking areas even if there are no crossings; *default:* **false** |
 | **--walkingareas.join-dist** {{DT_FLOAT}} | Do not create a walkingarea between sidewalks that are connected by a pedestrian junction within FLOAT; *default:* **15** |
