@@ -2302,6 +2302,65 @@ NBNode::brakeForCrossingOnExit(const NBEdge* to, LinkDirection dir, bool indirec
 
 
 bool
+NBNode::indirectLeftHasPriority(const NBEdge* from, const NBEdge::Connection& con) const {
+    if (!con.indirectLeft || con.tlID != "" || con.toEdge == nullptr || con.contPos == 0 || myRequest == nullptr
+            || myType == SumoXMLNodeType::RIGHT_BEFORE_LEFT
+            || myType == SumoXMLNodeType::LEFT_BEFORE_RIGHT
+            || myType == SumoXMLNodeType::ALLWAY_STOP
+            || myType == SumoXMLNodeType::ZIPPER) {
+        return false;
+    }
+    bool foundStraight = false;
+    for (const NBEdge* in : myIncomingEdges) {
+        if (in != from && getDirection(in, con.toEdge) == LinkDirection::STRAIGHT) {
+            for (const NBEdge::Connection& c2 : in->getConnections()) {
+                if (c2.toEdge == con.toEdge) {
+                    foundStraight = true;
+                    if (in->getJunctionPriority(this) > from->getJunctionPriority(this)
+                            && getLinkState(in, c2.toEdge, c2.fromLane, c2.toLane, c2.mayDefinitelyPass, c2.tlID) == LINKSTATE_MAJOR) {
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    return !foundStraight && from->getJunctionPriority(this) == NBEdge::JunctionPriority::MINOR_ROAD
+           && con.toEdge->getJunctionPriority(this) > NBEdge::JunctionPriority::MINOR_ROAD;
+}
+
+
+bool
+NBNode::yieldsToIndirectLeft(const NBEdge* from, const NBEdge::Connection& con,
+                             const NBEdge* otherFrom, const NBEdge::Connection& otherCon, bool signalised) const {
+    if (signalised || !indirectLeftHasPriority(otherFrom, otherCon) || indirectLeftHasPriority(from, con)) {
+        return false;
+    }
+    bool foundStraight = false;
+    for (const NBEdge* in : myIncomingEdges) {
+        if (in != otherFrom && getDirection(in, otherCon.toEdge) == LinkDirection::STRAIGHT) {
+            for (const NBEdge::Connection& c2 : in->getConnections()) {
+                if (c2.toEdge == otherCon.toEdge) {
+                    foundStraight = true;
+                    if (in == from) {
+                        if (con.indirectLeft || NBNode::rightTurnConflict(from, con.toEdge, con.fromLane, in, c2.toEdge, c2.fromLane)) {
+                            return true;
+                        }
+                    } else if (forbids(in, c2.toEdge, from, con.toEdge, signalised)) {
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    if (!foundStraight && otherCon.toEdge == from->getTurnDestination(true)) {
+        const LinkDirection dir = getDirection(from, con.toEdge);
+        return dir == LinkDirection::LEFT || dir == LinkDirection::PARTLEFT || dir == LinkDirection::TURN;
+    }
+    return false;
+}
+
+
+bool
 NBNode::rightTurnConflict(const NBEdge* from, const NBEdge* to, int fromLane,
                           const NBEdge* prohibitorFrom, const NBEdge* prohibitorTo, int prohibitorFromLane) {
     if (from != prohibitorFrom) {

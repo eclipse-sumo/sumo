@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="bike" vClass="bicycle" sigma="0"/>
+    <vType id="car" vClass="passenger" sigma="0"/>
+    <vehicle id="b1" type="bike" depart="0" departLane="0" departPos="0" departSpeed="max"><route edges="SC CW"/></vehicle>
+    <vehicle id="c1" type="car" depart="13" departLane="2" departPos="0" departSpeed="max"><route edges="WC CN"/></vehicle>
+    <vehicle id="b2" type="bike" depart="30" departLane="0" departSpeed="max"><route edges="SC CW"/></vehicle>
+    <vehicle id="c2" type="car" depart="41" departLane="2" departSpeed="max"><route edges="EC CS"/></vehicle>
+    <vehicle id="b3" type="bike" depart="60" departLane="0" departPos="0" departSpeed="max"><route edges="SC CW"/></vehicle>
+    <vehicle id="c3" type="car" depart="70" departLane="1" departPos="0" departSpeed="max"><route edges="WC CE"/></vehicle>
+    <vehicle id="b4" type="bike" depart="90" departLane="0" departPos="0" departSpeed="max"><route edges="SC CW"/></vehicle>
+    <vehicle id="c4" type="car" depart="102" departLane="1" departPos="0" departSpeed="max"><route edges="NC CS"/></vehicle>
+    <vehicle id="b5" type="bike" depart="120" departLane="0" departPos="0" departSpeed="max"><route edges="EC CS"/></vehicle>
+    <vehicle id="c5" type="car" depart="132" departLane="1" departPos="0" departSpeed="max"><route edges="WC CE"/></vehicle>
+</routes>

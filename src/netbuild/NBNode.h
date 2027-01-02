@@ -495,6 +495,13 @@ public:
     /// @brief whether a connection to the given edge must brake for a crossing when leaving the intersection
     bool brakeForCrossingOnExit(const NBEdge* to, LinkDirection dir, bool indirect) const;
 
+    /// @brief return whether the second part of an unsignalized indirect left turn has priority
+    bool indirectLeftHasPriority(const NBEdge* from, const NBEdge::Connection& con) const;
+
+    /// @brief return whether the given connection must yield to the prioritized second part of another indirect left turn
+    bool yieldsToIndirectLeft(const NBEdge* from, const NBEdge::Connection& con,
+                              const NBEdge* otherFrom, const NBEdge::Connection& otherCon, bool signalised) const;
+
     /// @brief return whether the given laneToLane connection is a right turn which must yield to a bicycle crossings
     static bool rightTurnConflict(const NBEdge* from, const NBEdge* to, int fromLane,
                                   const NBEdge* prohibitorFrom, const NBEdge* prohibitorTo, int prohibitorFromLane);

@@ -224,7 +224,11 @@ MSLink::setRequestInformation(int index, bool hasFoes, bool isCont,
 //#endif
     myIndex = index;
     myHasFoes = hasFoes;
-    myAmCont = isCont && MSGlobals::gUsingInternalLanes;
+    myAmCont = isCont && MSGlobals::gUsingInternalLanes
+               && !(myAmIndirect && myState == LINKSTATE_MINOR && myInternalLane != nullptr
+                    && !myInternalLane->getLinkCont().empty()
+                    && myInternalLane->getLinkCont().front()->getViaLane() != nullptr
+                    && myInternalLane->getLinkCont().front()->havePriority());
     myFoeLinks = foeLinks;
     for (MSLane* foeLane : foeLanes) {
         // cannot assign vector due to const-ness

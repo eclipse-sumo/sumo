@@ -7768,8 +7768,9 @@ MSVehicle::isLeader(const MSLink* link, const MSVehicle* veh, const double gap) 
                 bool response; // ego response to foe
                 bool response2; // foe response to ego
                 // attempt 1: tlLinkState
-                const MSLink* entry = link->getCorrespondingEntryLink();
-                const MSLink* foeEntry = foeLink->getCorrespondingEntryLink();
+                const MSLink* internalEntry = link->isExitLinkAfterInternalJunction() ? link->getInternalLaneBefore()->getIncomingLanes()[0].viaLink : nullptr;
+                const MSLink* entry = (internalEntry != nullptr && internalEntry->havePriority()) ? internalEntry : link->getCorrespondingEntryLink();
+                const MSLink* foeEntry = (foeLink->isInternalJunctionLink() && foeLink->havePriority()) ? foeLink : foeLink->getCorrespondingEntryLink();
                 if (entry->haveRed() || foeEntry->haveRed()) {
                     // ensure that vehicles which are stuck on the intersection may exit
                     if (!foeEntry->haveRed() && veh->getSpeed() > SUMO_const_haltingSpeed && gap < 0) {
