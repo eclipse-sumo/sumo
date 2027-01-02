@@ -24,6 +24,7 @@ from __future__ import print_function
 import os
 import sys
 from collections import defaultdict
+from xml.etree.ElementTree import ParseError
 
 if 'SUMO_HOME' in os.environ:
     sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
@@ -32,15 +33,15 @@ import sumolib  # noqa
 
 def get_options(args=None):
     parser = sumolib.options.ArgumentParser(description="Analyze person plans")
-    parser.add_argument("-r", "--route-files", category='input', dest="routeFiles", help="Input route files")
+    parser.add_argument("-r", "--route-files", category='input', dest="routeFiles",
+                        type=parser.route_file_list, required=True, help="Input route files")
     parser.add_argument("-w", "--merge-walks", dest="mergeWalks", action="store_true", help="merge subsequent walks")
     parser.add_argument("-p", "--public-prefixes", dest="public", help="Distinguish public transport modes by prefix")
     parser.add_argument("-i", "--ids", dest="ids", default=0, type=int,
                         help="List the given number of person ids for each type of plan")
     options = parser.parse_args(args=args)
-    if options.routeFiles is None:
-        parser.print_help()
-        sys.exit()
+    if not all(options.routeFiles.split(',')):
+        parser.error("--route-files requires a comma-separated list of nonempty filenames")
     if options.public:
         options.public = options.public.split(',')
     else:
@@ -68,20 +69,27 @@ def stageName(options, person, stage):
 
 
 def main(options):
-    counts = defaultdict(lambda: list())
+    counts = defaultdict(list)
     for routeFile in options.routeFiles.split(','):
-        for person in sumolib.xml.parse(routeFile, 'person'):
-            stages = tuple([stageName(options, person, s) for s in person.getChildList()])
-            if options.mergeWalks:
-                filtered = []
-                for s in stages:
-                    if len(filtered) == 0 or s != filtered[-1]:
-                        filtered.append(s)
-                stages = tuple(filtered)
-            counts[stages].append(person.id)
+        try:
+            for person in sumolib.xml.parse(routeFile, 'person'):
+                stages = tuple([stageName(options, person, s) for s in person.getChildList()])
+                if options.mergeWalks:
+                    filtered = []
+                    for s in stages:
+                        if len(filtered) == 0 or s != filtered[-1]:
+                            filtered.append(s)
+                    stages = tuple(filtered)
+                counts[stages].append(person.id)
+        except (OSError, IOError, EOFError, ParseError) as error:
+            reason = getattr(error, "strerror", None) or str(error)
+            print("Could not read route file '{}' ({})".format(routeFile, reason), file=sys.stderr)
+            return 1
 
     numPersons = sum(map(len, counts.values()))
-    print("Loaded %s persons" % numPersons)
+    print("Loaded {} persons".format(numPersons))
+    if not counts:
+        return
     maxPadding = max(map(len, [' '.join(k) for k, v in counts.items()]))
     countSize = len(str(max([len(p) for k, p in counts.items()])))
     formatStr = "%" + str(countSize) + "s: %s%s"
@@ -96,4 +104,4 @@ def main(options):
 
 
 if __name__ == "__main__":
-    main(get_options())
+    sys.exit(main(get_options()))
