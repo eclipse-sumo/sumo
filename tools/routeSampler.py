@@ -358,7 +358,7 @@ class Routes:
                     addEntry(edges, attrs, depart, prob, stops)
 
         self.unique = sorted(list(self.edgeProbs.keys()))
-        self.uniqueSets = [set(edges) for edges in self.unique]
+        self.routeIndicesByEdge = None
         self.number = len(self.unique)
         self.edges2index = dict([(e, i) for i, e in enumerate(self.unique)])
         if len(self.unique) == 0:
@@ -366,6 +366,15 @@ class Routes:
             sys.exit()
         self.probabilities = np.array([self.edgeProbs[e] for e in self.unique], dtype=np.float64)
         self.unique2all = None
+
+    def getRoutesByEdge(self):
+        """Index each edge by the routes that use it."""
+        if self.routeIndicesByEdge is None:
+            self.routeIndicesByEdge = defaultdict(list)
+            for index, route in enumerate(self.unique):
+                for edge in set(route):
+                    self.routeIndicesByEdge[edge].append(index)
+        return self.routeIndicesByEdge
 
     def write(self, outf, prefix, intervalPrefix, routeIndex, count, writeDist=False):
         edges = self.unique[routeIndex]
@@ -498,11 +507,22 @@ class CountData:
         self.assignedCount = 0
         self.options = options  # multiprocessing had issue with sumolib.options.getOptions().turnMaxGap
         self.routeSet = set()
-        for routeIndex, edges in enumerate(allRoutes.unique):
-            if self.routePasses(edges, allRoutes.uniqueSets[routeIndex]) is not None:
+        if isTaz or not allRoutes.unique:
+            routeIndices = range(len(allRoutes.unique))
+        else:
+            countedEdges = edgeTuple
+            if isOrigin or isDest:
+                countedEdges = ((edgeTuple[0],) if isOrigin else ()) + ((edgeTuple[-1],) if isDest else ())
+            routesByEdge = allRoutes.getRoutesByEdge()
+            routeIndices = min((routesByEdge.get(edge, ()) for edge in countedEdges), key=len)
+            if len(edgeTuple) == 1 and not (isOrigin or isDest):
+                self.routeSet.update(routeIndices)
+                return
+        for routeIndex in routeIndices:
+            if self.routePasses(allRoutes.unique[routeIndex]) is not None:
                 self.routeSet.add(routeIndex)
 
-    def routePasses(self, edges, edgeSet):
+    def routePasses(self, edges, edgeSet=None):
         if self.isTaz:
             if (inTaz(self.options, edges[0], self.edgeTuple[0], True) and
                     inTaz(self.options, edges[-1], self.edgeTuple[-1], False)):
@@ -517,26 +537,21 @@ class CountData:
             else:
                 return 0 if self.isOrigin else len(edges) - 1
         firstEdge = self.edgeTuple[0]
-        if firstEdge in edgeSet:
-            i = edges.index(firstEdge)
-            maxDelta = self.options.turnMaxGap + 1
-            for edge in self.edgeTuple[1:]:
-                if edge in edgeSet:
-                    try:
-                        i2 = edges.index(edge, i)
-                        if i2 - i > maxDelta:
-                            return None
-                        i = i2
-                    except ValueError:
-                        # other edge came earlier in route
-                        return None
-                else:
-                    # other edge not in route
-                    return None
-        else:
-            # first edge not in route
+        if edgeSet is not None and firstEdge not in edgeSet:
             return None
-        return i
+        maxDelta = self.options.turnMaxGap + 1
+        try:
+            i = edges.index(firstEdge)
+            for edge in self.edgeTuple[1:]:
+                if edgeSet is not None and edge not in edgeSet:
+                    return None
+                i2 = edges.index(edge, i)
+                if i2 - i > maxDelta:
+                    return None
+                i = i2
+            return i
+        except ValueError:
+            return None
 
     def use(self, n=1):
         self.count -= n
