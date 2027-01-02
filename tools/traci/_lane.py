@@ -125,15 +125,15 @@ class LaneDomain(Domain):
         (string approachedLane, bool hasPrio, bool isOpen, bool hasFoe,
         string approachedInternal, string state, string direction, float length)
 
-        isOpen: whether a vehicle driving at the speed limit (minimum auf
-                incoming and outgoing lane) could safely pass the junction with
-                regard to approaching foes if it were to enter it in this step
-                (false for red traffic light).
-                Foe vehicles that are already on the junction are ignored!
+        isOpen: whether a vehicle entering now could pass given the signal and
+                approaching foes. The estimate uses passenger-car defaults and
+                the speed limits of the incoming, internal and outgoing lanes.
+                On a minor link, the vehicle accelerates from the point where
+                conflicting traffic becomes visible.
         hasPrio: whether the link is the main road at a priority junction or
                  currently has green light ('G')
-        hasFoe: whether any foe vehicles are approaching the junction or on the
-                junction that would interfere with passing it in the current time step
+        hasFoe: whether a conflicting vehicle would interfere before the vehicle
+                clears the link, including traffic already on a conflicting lane.
         """
         complete_data = self._getUniversal(tc.LANE_LINKS, laneID)
         if extended:
