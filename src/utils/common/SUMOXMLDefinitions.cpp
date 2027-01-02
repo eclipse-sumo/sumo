@@ -1194,6 +1194,7 @@ SequentialStringBijection::Entry SUMOXMLDefinitions::attrs[] = {
     { "entering",               SUMO_ATTR_ENTERING },
     { "excludeEmpty",           SUMO_ATTR_EXCLUDE_EMPTY },
     { "withInternal",           SUMO_ATTR_WITH_INTERNAL },
+    { "withSegments",           SUMO_ATTR_WITH_SEGMENTS },
     { "trackVehicles",          SUMO_ATTR_TRACK_VEHICLES },
     { "detectPersons",          SUMO_ATTR_DETECT_PERSONS },
     { "maxTraveltime",          SUMO_ATTR_MAX_TRAVELTIME },

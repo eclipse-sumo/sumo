@@ -201,7 +201,7 @@ MSMeanData_Net::MSLaneMeanDataValues::notifyLeave(SUMOTrafficObject& veh, double
             ++nVehArrived;
         } else if (reason == MSMoveReminder::NOTIFICATION_LANE_CHANGE) {
             ++nVehLaneChangeFrom;
-        } else if (myParent == nullptr || reason != MSMoveReminder::NOTIFICATION_SEGMENT) {
+        } else if (myParent == nullptr || isSegmentData() || reason != MSMoveReminder::NOTIFICATION_SEGMENT) {
             if (reason != MSMoveReminder::NOTIFICATION_TELEPORT_CONTINUATION && reason != MSMoveReminder::NOTIFICATION_TELEPORT_CONTINUATION_ARRIVED) {
                 // if the entered this edge via teleport, we do not want to count it
                 ++nVehLeft;
@@ -238,7 +238,7 @@ MSMeanData_Net::MSLaneMeanDataValues::notifyEnter(SUMOTrafficObject& veh, MSMove
             } else if (reason == MSMoveReminder::NOTIFICATION_LANE_CHANGE) {
                 ++nVehLaneChangeTo;
             } else if (reason != MSMoveReminder::NOTIFICATION_TELEPORT
-                    && (myParent == nullptr || reason != MSMoveReminder::NOTIFICATION_SEGMENT)) {
+                    && (myParent == nullptr || isSegmentData() || reason != MSMoveReminder::NOTIFICATION_SEGMENT)) {
                 ++nVehEntered;
             }
         }
@@ -439,9 +439,10 @@ MSMeanData_Net::MSMeanData_Net(const std::string& id,
                                const std::string& vTypes,
                                const std::string& writeAttributes,
                                const std::vector<MSEdge*>& edges,
-                               AggregateType aggregate) :
+                               AggregateType aggregate,
+                               const bool withSegments) :
     MSMeanData(id, dumpBegin, dumpEnd, useLanes, excludeEmpty,
-               withInternal, trackVehicles, detectPersons, maxTravelTime, minSamples, vTypes, writeAttributes, edges, aggregate),
+               withInternal, trackVehicles, detectPersons, maxTravelTime, minSamples, vTypes, writeAttributes, edges, aggregate, withSegments),
     myHaltSpeed(haltSpeed),
     myHaltSpeedRel(haltSpeedRel)
 { }

@@ -24,6 +24,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
 #include <string>
 #include <iostream>
 #include <microsim/MSNet.h>
@@ -513,7 +514,8 @@ NLDetectorBuilder::createEdgeLaneMeanData(const std::string& id, SUMOTime freque
         const std::string& writeAttributes,
         std::vector<MSEdge*> edges,
         AggregateType aggregate,
-        const std::string& device) {
+        const std::string& device,
+        bool withSegments) {
     if (begin < 0) {
         throw InvalidArgument("Negative begin time for meandata dump '" + id + "'.");
     }
@@ -554,6 +556,11 @@ NLDetectorBuilder::createEdgeLaneMeanData(const std::string& id, SUMOTime freque
             }
         }
     }
+    if (withSegments && std::find(types.begin(), types.end(), MeanDataType::AMITRAN) != types.end()) {
+        // all types of one definition share the same output structure
+        WRITE_WARNINGF(TL("Attribute 'withSegments' is ignored for amitran meandata '%'."), id);
+        withSegments = false;
+    }
     if (frequency < 0) {
         frequency = end - begin;
     } else {
@@ -565,13 +572,13 @@ NLDetectorBuilder::createEdgeLaneMeanData(const std::string& id, SUMOTime freque
         MSMeanData* det = nullptr;
         if (t == MeanDataType::TRAFFIC) {
             det = new MSMeanData_Net(id, begin, end, useLanes, excludeEmpty,
-                                     withInternal, trackVehicles, detectPersons, maxTravelTime, minSamples, haltSpeed, haltSpeedRel, vTypes, writeAttributes, edges, aggregate);
+                                     withInternal, trackVehicles, detectPersons, maxTravelTime, minSamples, haltSpeed, haltSpeedRel, vTypes, writeAttributes, edges, aggregate, withSegments);
         } else if (t == MeanDataType::EMISSIONS) {
             det = new MSMeanData_Emissions(id, begin, end, useLanes, excludeEmpty,
-                                           withInternal, trackVehicles, maxTravelTime, minSamples, vTypes, writeAttributes, edges, aggregate);
+                                           withInternal, trackVehicles, maxTravelTime, minSamples, vTypes, writeAttributes, edges, aggregate, withSegments);
         } else if (t == MeanDataType::HARMONOISE) {
             det = new MSMeanData_Harmonoise(id, begin, end, useLanes, excludeEmpty,
-                                            withInternal, trackVehicles, maxTravelTime, minSamples, vTypes, writeAttributes, edges, aggregate);
+                                            withInternal, trackVehicles, maxTravelTime, minSamples, vTypes, writeAttributes, edges, aggregate, withSegments);
         } else if (t == MeanDataType::AMITRAN) {
             det = new MSMeanData_Amitran(id, begin, end, useLanes, excludeEmpty,
                                          withInternal, trackVehicles, detectPersons, maxTravelTime, minSamples, haltSpeed, vTypes, writeAttributes, edges, aggregate);

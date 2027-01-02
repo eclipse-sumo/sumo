@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-14T19:07:06.761817+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+    </output>
+
+    <time>
+        <end value="100"/>
+    </time>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <mesoscopic>
+        <mesosim value="true"/>
+        <meso-edgelength value="250"/>
+    </mesoscopic>
+
+</sumoConfiguration>
+-->
+
+<meandata xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/meandata_file.xsd">
+    <interval begin="0.00" end="50.00" id="seg_emi">
+        <edge id="beg" sampledSeconds="93.00" CO_abs="762.32" CO2_abs="191470.96" HC_abs="5.31" PMx_abs="37.07" NOx_abs="70.56" fuel_abs="62073.37" electricity_abs="0.00"
+            CO_normed="54.89" CO2_normed="13785.91" HC_normed="0.38" PMx_normed="2.67" NOx_normed="5.08" fuel_normed="4469.28" electricity_normed="0.00"
+            traveltime="72.00" CO_perVeh="590.15" CO2_perVeh="148227.34" HC_perVeh="4.11" PMx_perVeh="28.70" NOx_perVeh="54.62" fuel_perVeh="48054.13" electricity_perVeh="0.00">
+            <segment id="beg:0" sampledSeconds="36.00" CO_abs="295.08" CO2_abs="74113.67" HC_abs="2.06" PMx_abs="14.35" NOx_abs="27.31" fuel_abs="24027.07" electricity_abs="0.00"
+            CO_normed="84.98" CO2_normed="21344.74" HC_normed="0.59" PMx_normed="4.13" NOx_normed="7.87" fuel_normed="6919.79" electricity_normed="0.00"
+            traveltime="18.00" CO_perVeh="147.54" CO2_perVeh="37056.84" HC_perVeh="1.03" PMx_perVeh="7.17" NOx_perVeh="13.66" fuel_perVeh="12013.53" electricity_perVeh="0.00"/>
+            <segment id="beg:1" sampledSeconds="36.00" CO_abs="295.08" CO2_abs="74113.67" HC_abs="2.06" PMx_abs="14.35" NOx_abs="27.31" fuel_abs="24027.07" electricity_abs="0.00"
+            CO_normed="84.98" CO2_normed="21344.74" HC_normed="0.59" PMx_normed="4.13" NOx_normed="7.87" fuel_normed="6919.79" electricity_normed="0.00"
+            traveltime="18.00" CO_perVeh="147.54" CO2_perVeh="37056.84" HC_perVeh="1.03" PMx_perVeh="7.17" NOx_perVeh="13.66" fuel_perVeh="12013.53" electricity_perVeh="0.00"/>
+            <segment id="beg:2" sampledSeconds="21.00" CO_abs="172.17" CO2_abs="43243.61" HC_abs="1.20" PMx_abs="8.37" NOx_abs="15.94" fuel_abs="14019.24" electricity_abs="0.00"
+            CO_normed="49.58" CO2_normed="12454.16" HC_normed="0.35" PMx_normed="2.41" NOx_normed="4.59" fuel_normed="4037.54" electricity_normed="0.00"
+            traveltime="18.00" CO_perVeh="147.54" CO2_perVeh="37056.84" HC_perVeh="1.03" PMx_perVeh="7.17" NOx_perVeh="13.66" fuel_perVeh="12013.53" electricity_perVeh="0.00"/>
+        </edge>
+    </interval>
+    <interval begin="50.00" end="100.00" id="seg_emi">
+        <edge id="beg" sampledSeconds="50.99" CO_abs="417.98" CO2_abs="104983.73" HC_abs="2.91" PMx_abs="20.33" NOx_abs="38.69" fuel_abs="34034.89" electricity_abs="0.00"
+            CO_normed="30.09" CO2_normed="7558.83" HC_normed="0.21" PMx_normed="1.46" NOx_normed="2.79" fuel_normed="2450.51" electricity_normed="0.00"
+            traveltime="72.00" CO_perVeh="590.15" CO2_perVeh="148227.34" HC_perVeh="4.11" PMx_perVeh="28.70" NOx_perVeh="54.62" fuel_perVeh="48054.13" electricity_perVeh="0.00">
+            <segment id="beg:2" sampledSeconds="14.99" CO_abs="122.91" CO2_abs="30870.06" HC_abs="0.86" PMx_abs="5.98" NOx_abs="11.38" fuel_abs="10007.83" electricity_abs="0.00"
+            CO_normed="35.40" CO2_normed="8890.58" HC_normed="0.25" PMx_normed="1.72" NOx_normed="3.28" fuel_normed="2882.25" electricity_normed="0.00"
+            traveltime="18.00" CO_perVeh="147.54" CO2_perVeh="37056.84" HC_perVeh="1.03" PMx_perVeh="7.17" NOx_perVeh="13.66" fuel_perVeh="12013.53" electricity_perVeh="0.00"/>
+            <segment id="beg:3" sampledSeconds="36.00" CO_abs="295.08" CO2_abs="74113.67" HC_abs="2.06" PMx_abs="14.35" NOx_abs="27.31" fuel_abs="24027.07" electricity_abs="0.00"
+            CO_normed="84.98" CO2_normed="21344.74" HC_normed="0.59" PMx_normed="4.13" NOx_normed="7.87" fuel_normed="6919.79" electricity_normed="0.00"
+            traveltime="18.00" CO_perVeh="147.54" CO2_perVeh="37056.84" HC_perVeh="1.03" PMx_perVeh="7.17" NOx_perVeh="13.66" fuel_perVeh="12013.53" electricity_perVeh="0.00"/>
+        </edge>
+        <edge id="end" sampledSeconds="49.01" CO_abs="401.72" CO2_abs="100899.02" HC_abs="2.80" PMx_abs="19.53" NOx_abs="37.18" fuel_abs="32710.66" electricity_abs="0.00"
+            CO_normed="57.85" CO2_normed="14529.46" HC_normed="0.40" PMx_normed="2.81" NOx_normed="5.35" fuel_normed="4710.34" electricity_normed="0.00"
+            traveltime="36.00" CO_perVeh="295.08" CO2_perVeh="74113.67" HC_perVeh="2.06" PMx_perVeh="14.35" NOx_perVeh="27.31" fuel_perVeh="24027.07" electricity_perVeh="0.00">
+            <segment id="end:0" sampledSeconds="36.00" CO_abs="295.08" CO2_abs="74113.67" HC_abs="2.06" PMx_abs="14.35" NOx_abs="27.31" fuel_abs="24027.07" electricity_abs="0.00"
+            CO_normed="84.98" CO2_normed="21344.74" HC_normed="0.59" PMx_normed="4.13" NOx_normed="7.87" fuel_normed="6919.79" electricity_normed="0.00"
+            traveltime="18.00" CO_perVeh="147.54" CO2_perVeh="37056.84" HC_perVeh="1.03" PMx_perVeh="7.17" NOx_perVeh="13.66" fuel_perVeh="12013.53" electricity_perVeh="0.00"/>
+            <segment id="end:1" sampledSeconds="13.01" CO_abs="106.64" CO2_abs="26785.35" HC_abs="0.74" PMx_abs="5.19" NOx_abs="9.87" fuel_abs="8683.60" electricity_abs="0.00"
+            CO_normed="30.71" CO2_normed="7714.18" HC_normed="0.21" PMx_normed="1.49" NOx_normed="2.84" fuel_normed="2500.88" electricity_normed="0.00"
+            traveltime="18.00" CO_perVeh="147.54" CO2_perVeh="37056.84" HC_perVeh="1.03" PMx_perVeh="7.17" NOx_perVeh="13.66" fuel_perVeh="12013.53" electricity_perVeh="0.00"/>
+        </edge>
+    </interval>
+</meandata>

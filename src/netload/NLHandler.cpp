@@ -1363,6 +1363,7 @@ NLHandler::addEdgeLaneMeanData(const SUMOSAXAttributes& attrs, int objecttype) {
     const double haltingSpeedThresholdRel = attrs.getOpt<double>(SUMO_ATTR_HALTING_SPEED_THRESHOLD_RELATIVE, id.c_str(), ok, 0);
     const std::string excludeEmpty = attrs.getOpt<std::string>(SUMO_ATTR_EXCLUDE_EMPTY, id.c_str(), ok, "false");
     const bool withInternal = attrs.getOpt<bool>(SUMO_ATTR_WITH_INTERNAL, id.c_str(), ok, false);
+    bool withSegments = attrs.getOpt<bool>(SUMO_ATTR_WITH_SEGMENTS, id.c_str(), ok, false);
     const bool trackVehicles = attrs.getOpt<bool>(SUMO_ATTR_TRACK_VEHICLES, id.c_str(), ok, false);
     const std::string detectPersonsString = attrs.getOpt<std::string>(SUMO_ATTR_DETECT_PERSONS, id.c_str(), ok, "");
     const std::string file = attrs.get<std::string>(SUMO_ATTR_FILE, id.c_str(), ok);
@@ -1423,11 +1424,20 @@ NLHandler::addEdgeLaneMeanData(const SUMOSAXAttributes& attrs, int objecttype) {
         WRITE_WARNINGF(TL("LaneData '%' requested for mesoscopic simulation but --meso-lane-queue is not active. Falling back to edgeData."), id);
         useLanes = false;
     }
+    if (withSegments) {
+        if (useLanes) {
+            WRITE_WARNINGF(TL("Attribute 'withSegments' is ignored for laneData '%'."), id);
+            withSegments = false;
+        } else if (aggregate != AggregateType::NO) {
+            WRITE_WARNINGF(TL("Attribute 'withSegments' is ignored for aggregated edgeData '%'."), id);
+            withSegments = false;
+        }
+    }
     try {
         myDetectorBuilder.createEdgeLaneMeanData(id, period, begin, end,
                 type, useLanes, excludeEmpty, withInternal, trackVehicles, detectPersons,
                 maxTravelTime, minSamples, haltingSpeedThreshold, haltingSpeedThresholdRel, vtypes, writeAttributes, edges, aggregate,
-                FileHelpers::checkForRelativity(file, getFileName()));
+                FileHelpers::checkForRelativity(file, getFileName()), withSegments);
     } catch (InvalidArgument& e) {
         WRITE_ERROR(e.what());
     } catch (IOError& e) {

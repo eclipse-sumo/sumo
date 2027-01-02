@@ -140,7 +140,8 @@ public:
                          const std::string& vTypes,
                          const std::string& writeAttributes,
                          const std::vector<MSEdge*>& edges,
-                         AggregateType aggregate);
+                         AggregateType aggregate,
+                         const bool withSegments = false);
 
 
     /// @brief Destructor

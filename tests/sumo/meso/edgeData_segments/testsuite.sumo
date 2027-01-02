@@ -1,0 +1,14 @@
+# segment-level traffic measures with congestion on downstream segment
+jam
+
+# segment-level edgeData with excludeEmpty="defaults" and emissions output
+defaults_emissions
+
+# segment-level edgeData with trackVehicles="true"
+track_vehicles
+
+# warnings when withSegments is combined with unsupported modes
+warnings
+
+# a tracked vehicle that returns to an edge is counted again, with and without segments
+track_vehicles_loop

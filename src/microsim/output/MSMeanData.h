@@ -182,6 +182,17 @@ public:
             mySubData = subData;
         }
 
+        bool isSegmentData() const {
+            return myIsSegmentData;
+        }
+
+        void setSegmentData(const bool isSegment) {
+            myIsSegmentData = isSegment;
+            if (mySubData != nullptr) {
+                mySubData->setSegmentData(isSegment);
+            }
+        }
+
     protected:
         /// @brief The meandata parent
         const MSMeanData* const myParent;
@@ -203,6 +214,9 @@ public:
 
         /// @brief additional data to collect and write
         MeanDataValues* mySubData = nullptr;
+
+        /// @brief whether this collector gathers data for a single mesoscopic segment
+        bool myIsSegmentData = false;
     };
 
 
@@ -214,7 +228,8 @@ public:
     public:
         /** @brief Constructor */
         MeanDataValueTracker(MSLane* const lane, const double length,
-                             const MSMeanData* const parent);
+                             const MSMeanData* const parent,
+                             const bool isSegment = false);
 
         /** @brief Destructor */
         virtual ~MeanDataValueTracker();
@@ -338,7 +353,8 @@ public:
                const std::string& vTypes,
                const std::string& writeAttributes,
                const std::vector<MSEdge*>& edges,
-               AggregateType aggregate);
+               AggregateType aggregate,
+               const bool withSegments = false);
 
 
     /// @brief Destructor
@@ -448,7 +464,8 @@ protected:
      * @exception IOError If an error on writing occurs (!!! not yet implemented)
      */
     void writeEdge(OutputDevice& dev, const std::vector<MeanDataValues*>& edgeValues,
-                   const MSEdge* const edge, SUMOTime startTime, SUMOTime stopTime);
+                   const MSEdge* const edge, SUMOTime startTime, SUMOTime stopTime,
+                   const std::vector<MeanDataValues*>* segmentValues = nullptr);
 
 
     /** @brief Writes aggregated data of all edge values into the given stream
@@ -517,6 +534,9 @@ protected:
     /// @brief Value collectors; sorted by edge, then by lane
     std::vector<std::vector<MeanDataValues*> > myMeasures;
 
+    /// @brief Value collectors for mesoscopic segments; sorted by edge, then by segment
+    std::vector<std::vector<MeanDataValues*> > mySegmentMeasures;
+
     /// @brief Whether empty lanes/edges shall be written
     bool myDumpEmpty = true;
 
@@ -549,6 +569,9 @@ private:
 
     /// @brief Whether internal lanes/edges shall be written
     const bool myDumpInternal;
+
+    /// @brief Whether mesoscopic segment child elements shall be written
+    const bool myDumpSegments;
 
     /// @brief Whether vehicles are tracked
     const bool myTrackVehicles;

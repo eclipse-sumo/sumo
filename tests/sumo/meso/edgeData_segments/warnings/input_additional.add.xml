@@ -1,0 +1,6 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <laneData id="ld_seg" file="aggregated.xml" excludeEmpty="true" withSegments="true"/>
+    <edgeData id="agg_seg" file="aggregated_15.xml" excludeEmpty="true" aggregate="true" withSegments="true"/>
+    <edgeData id="ami_seg" type="amitran" file="aggregated_60.xml" excludeEmpty="true" withSegments="true"/>
+    <edgeData id="traffic_ami_seg" type="traffic amitran" file="aggregated_1.xml" excludeEmpty="true" withSegments="true"/>
+</additional>

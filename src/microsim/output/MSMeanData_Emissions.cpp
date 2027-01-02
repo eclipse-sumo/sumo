@@ -174,9 +174,10 @@ MSMeanData_Emissions::MSMeanData_Emissions(const std::string& id,
         const std::string& vTypes,
         const std::string& writeAttributes,
         const std::vector<MSEdge*>& edges,
-        AggregateType aggregate) :
+        AggregateType aggregate,
+        const bool withSegments) :
     MSMeanData(id, dumpBegin, dumpEnd, useLanes, excludeEmpty,
-               withInternal, trackVehicles, 0, maxTravelTime, minSamples, vTypes, writeAttributes, edges, aggregate)
+               withInternal, trackVehicles, 0, maxTravelTime, minSamples, vTypes, writeAttributes, edges, aggregate, withSegments)
 { }
 
 
