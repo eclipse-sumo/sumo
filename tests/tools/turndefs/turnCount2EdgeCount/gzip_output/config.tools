@@ -1,0 +1,5 @@
+[collate_file]
+edgedata:edgedata.xml.gz
+
+[collate_script]
+edgedata:$SUMO_HOME/tests/unzip.py

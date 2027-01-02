@@ -30,6 +30,10 @@ LOGGER = logging.getLogger(__name__)
 
 if __name__ == "__main__":
 
+    from os.path import curdir, join
+
+    from sumolib import openz
+
     # pylint: disable-msg=C0103
 
     logging.basicConfig(level="INFO")
@@ -65,15 +69,9 @@ if __name__ == "__main__":
                      option_parser.format_help())
         exit()
 
-    connections_file = open(options.connections_file, "r")
-    turn_definitions_file = open(options.turn_definitions_file, "w")
-
-    connections = connections.from_stream(connections_file)
-    turn_definitions = turndefinitions.from_connections(connections)
-    turn_definitions_xml = turndefinitions.to_xml(turn_definitions,
-                                                  options.begin,
-                                                  options.end)
-    turn_definitions_file.write(turn_definitions_xml)
-
-    connections_file.close()
-    turn_definitions_file.close()
+    with open(options.connections_file, "r") as connections_file, \
+            openz(join(curdir, options.turn_definitions_file), "w") as turn_definitions_file:
+        connections = connections.from_stream(connections_file)
+        turn_definitions = turndefinitions.from_connections(connections)
+        turn_definitions_xml = turndefinitions.to_xml(turn_definitions, options.begin, options.end)
+        turn_definitions_file.write(turn_definitions_xml)

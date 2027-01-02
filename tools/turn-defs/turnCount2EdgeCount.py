@@ -60,7 +60,7 @@ def parseEdgeCounts(turnfile, attr):
 
 
 def main(options):
-    with open(options.out, 'w') as outf:
+    with sumolib.openz(os.path.join(os.curdir, options.out), 'w') as outf:
         sumolib.writeXMLHeader(outf, "$Id$", "meandata")  # noqa
         for interval_id, interval_begin, interval_end, counts in parseEdgeCounts(options.turnFile, options.turnAttr):
             outf.write('    <interval id="%s" begin="%s" end="%s">\n' % (
