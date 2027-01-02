@@ -1034,20 +1034,40 @@ Person::moveToXY(const std::string& personID, const std::string& edgeID, const d
     if (found || mayLeaveNetwork) {
         // compute lateral offset
         if (found) {
-            const double perpDist = lane->getShape().distance2D(pos, false);
-            if (perpDist != GeomHelper::INVALID_OFFSET) {
+            const PositionVector& shape = lane->getShape();
+            const double perpDist = shape.distance2D(pos, false);
+            const double maxPosLat = 0.5 * (lane->getWidth() + p->getVehicleType().getWidth());
+            // the pedestrian model keeps the exact position if the person is too far away from the lane
+            const bool offLane = mayLeaveNetwork && perpDist >= maxPosLat + MSPModel::SIDEWALK_OFFSET;
+            // use the same segments as move2side
+            PositionVector segments = shape;
+            segments.removeDoublePoints(POSITION_EPS, true);
+            const double nearestOffset = segments.nearest_offset_to_point2D(pos, false);
+            const bool atBegin = nearestOffset < NUMERICAL_EPS;
+            const bool atEnd = nearestOffset > segments.length2D() - NUMERICAL_EPS;
+            const Position& p1 = atBegin ? segments[0] : segments[-2];
+            const Position& p2 = atBegin ? segments[1] : segments[-1];
+            const double segmentLength = p1.distanceTo2D(p2);
+            // a walking area uses paths that do not follow its lane shape
+            if (!lane->isWalkingArea() && !offLane && (atBegin || atEnd) && segmentLength > 0) {
+                // pos may lie beyond the lane, only measure perpendicular to the first or last segment
+                lanePosLat = segments.isLeft(p1, p2, pos) / segmentLength;
+                if (!mayLeaveNetwork) {
+                    lanePosLat = MAX2(-maxPosLat, MIN2(lanePosLat, maxPosLat));
+                }
+            } else {
                 lanePosLat = perpDist;
                 if (!mayLeaveNetwork) {
-                    lanePosLat = MIN2(lanePosLat, 0.5 * (lane->getWidth() + p->getVehicleType().getWidth()));
+                    lanePosLat = MIN2(lanePosLat, maxPosLat);
                 }
                 // figure out whether the offset is to the left or to the right
-                PositionVector tmp = lane->getShape();
+                PositionVector tmp = shape;
                 try {
                     tmp.move2side(-lanePosLat); // moved to left
                 } catch (ProcessError&) {
                     WRITE_WARNINGF(TL("Could not determine position on lane '%' at lateral position %."), lane->getID(), toString(-lanePosLat));
                 }
-                //std::cout << " lane=" << lane->getID() << " posLat=" << lanePosLat << " shape=" << lane->getShape() << " tmp=" << tmp << " tmpDist=" << tmp.distance2D(pos) << "\n";
+                //std::cout << " lane=" << lane->getID() << " posLat=" << lanePosLat << " shape=" << shape << " tmp=" << tmp << " tmpDist=" << tmp.distance2D(pos) << "\n";
                 if (tmp.distance2D(pos) > perpDist) {
                     lanePosLat = -lanePosLat;
                 }
