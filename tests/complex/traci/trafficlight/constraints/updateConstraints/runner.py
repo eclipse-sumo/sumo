@@ -47,6 +47,10 @@ for tlsID in traci.trafficlight.getIDList():
         print(" tls=%s %s" % (tlsID, c))
 
 traci.trafficlight.updateConstraints(vehID)
+# A persistent vehicle ID must remain valid with a distinct trip ID.
+traci.vehicle.setParameter(vehID, "tripId", "service1")
+traci.trafficlight.updateConstraints(vehID, vehID)
+traci.vehicle.setParameter(vehID, "tripId", vehID)
 
 print("constraints after update")
 for tlsID in traci.trafficlight.getIDList():

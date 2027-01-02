@@ -1,0 +1,6 @@
+<additional>
+    <railSignalConstraints id="A">
+        <predecessor tripId="service0" tl="D" foes="t1" limit="2"/>
+        <predecessor tripId="t0" tl="D" foes="t2"/>
+    </railSignalConstraints>
+</additional>
