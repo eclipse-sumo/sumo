@@ -19,7 +19,6 @@
 from __future__ import absolute_import
 
 import os
-import logging
 import sys
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -60,11 +59,8 @@ if __name__ == "__main__":
             provided_options. Exits, if the provided
             detector file is invalid (None or empty). """
 
-        if (provided_options.detector_file is None or
-                provided_options.detector_file == ""):
-            logging.fatal("Invalid input file. \n" +
-                          option_parser.format_help())
-            exit()
+        if not provided_options.detector_file:
+            sys.exit("Option --detector-file must name a detector file")
         return sumolib.xml.parse(provided_options.detector_file, get_detector_type(provided_options) + "Detector")
 
     def get_detector_type(provided_options):
@@ -72,15 +68,12 @@ if __name__ == "__main__":
             Checks if the detector type is one of e1, e2 or e3. """
 
         if provided_options.detector_type not in ('e1', 'e2', 'e3'):
-            logging.fatal("Invalid detector type.\n" +
-                          option_parser.format_help())
-            exit()
+            sys.exit("Option --detector-type must be e1, e2 or e3")
         return provided_options.detector_type
 
     def get_detector_frequency(provided_options):
         """ Returns validated detector frequency located in provided_options.
-            Validated frequency is either an empty string or is a positive
-            integer. """
+            Validated frequency is either an empty string or a non-negative integer. """
 
         if provided_options.frequency != "":
             try:
@@ -89,9 +82,7 @@ if __name__ == "__main__":
                     raise ValueError
                 return frequency
             except ValueError:
-                logging.fatal("Invalid time range length specified.\n" +
-                              option_parser.format_help())
-                exit()
+                sys.exit("Option --frequency must be a non-negative integer")
         return ""
 
     def get_detector_suffix(provided_options):
@@ -108,8 +99,6 @@ if __name__ == "__main__":
             return "edgeData"
         else:
             return "laneData"
-
-    logging.basicConfig()
 
     option_parser = sumolib.options.ArgumentParser()
     option_parser.add_option("-d", "--detector-file", required=True,
@@ -151,18 +140,18 @@ if __name__ == "__main__":
                                   "to. Defaults to stdout.")
 
     options = option_parser.parse_args()
+    definitions = generate_mean_data_xml(
+        get_detector_file(options),
+        get_detector_type(options),
+        get_detector_frequency(options),
+        get_detector_suffix(options),
+        get_detector_output_type(options)).toXML()
 
     output = sys.stdout
     if options.output is not None:
         output = open(options.output, "w")
         sumolib.xml.writeHeader(output)
 
-    output.write(
-        generate_mean_data_xml(
-            get_detector_file(options),
-            get_detector_type(options),
-            get_detector_frequency(options),
-            get_detector_suffix(options),
-            get_detector_output_type(options)).toXML())
+    output.write(definitions)
 
     output.close()
