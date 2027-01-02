@@ -782,6 +782,7 @@ GNEAttributesEditorRow::showValueCheckButton(const std::string& value,
             myValueCheckButton->setText("false");
         }
         // show check button
+        myValueCheckButton->setTextColor(computed ? GUIDesignTextColorBlue : GUIDesignTextColorBlack);
         myValueCheckButton->show();
         // hide other value elements
         myValueTextField->hide();
@@ -812,7 +813,7 @@ GNEAttributesEditorRow::showValueComboBox(const GNEAttributeProperties* attrProp
     if (allValuesEqual) {
         // clear and enable comboBox
         myValueComboBox->clearItems();
-        myValueComboBox->setTextColor(GUIDesignTextColorBlack);
+        myValueComboBox->setTextColor(computed ? GUIDesignTextColorBlue : GUIDesignTextColorBlack);
         myValueComboBox->setBackColor(GUIDesignBackgroundColorWhite);
         if (enabled) {
             myValueComboBox->enable();
