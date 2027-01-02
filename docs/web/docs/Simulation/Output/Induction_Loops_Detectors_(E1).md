@@ -52,6 +52,8 @@ The attributes:
 
 ## Generated Output
 
+Active vehicle passages through microscopic induction loops keep their original entry times when loading a saved simulation state.
+
 A single data line within the output of a simulated induction loop looks
 as following:
 
