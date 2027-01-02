@@ -350,17 +350,34 @@ operator<<(std::ostream& os, const OptionsCont& oc) {
 
 void
 OptionsCont::relocateFiles(const std::string& configuration) const {
+    const std::string configDir = FileHelpers::getFilePath(configuration);
+    std::string decodedConfigDir = configDir;
+    try {
+        decodedConfigDir = StringUtils::urlDecode(configDir);
+    } catch (NumberFormatException&) {
+        decodedConfigDir = configDir;
+    }
     for (const auto& addresse : myAddresses) {
         if (addresse.second->isFileName() && addresse.second->isSet()) {
             StringVector fileList = StringVector(addresse.second->getStringVector());
+            std::map<std::string, std::pair<std::string, std::string> > relocatedFiles;
             for (auto& file : fileList) {
+                const std::string orig = file;
                 if (addresse.first != "configuration-file") {
                     file = FileHelpers::checkForRelativity(file, configuration);
                 }
+                const bool wasRelocated = addresse.first != "configuration-file" && !configDir.empty() && file == configDir + orig;
                 try {
                     file = StringUtils::urlDecode(file);
                 } catch (NumberFormatException& e) {
                     WRITE_WARNING(toString(e.what()) + " when trying to decode filename '" + file + "'.");
+                }
+                if (wasRelocated) {
+                    if (StringUtils::startsWith(file, decodedConfigDir)) {
+                        relocatedFiles[file] = std::make_pair(file.substr(decodedConfigDir.size()), decodedConfigDir);
+                    } else if (StringUtils::startsWith(file, configDir)) {
+                        relocatedFiles[file] = std::make_pair(file.substr(configDir.size()), configDir);
+                    }
                 }
             }
             StringVector rawList = StringTokenizer(addresse.second->getValueString(), ",").getVector();
@@ -374,6 +391,9 @@ OptionsCont::relocateFiles(const std::string& configuration) const {
                 if (hadDefault) {
                     addresse.second->resetDefault();
                 }
+            }
+            if (!relocatedFiles.empty()) {
+                static_cast<Option_FileName*>(addresse.second)->setRelocatedFiles(relocatedFiles);
             }
         }
     }

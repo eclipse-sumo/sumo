@@ -534,6 +534,27 @@ Option_FileName::getString() const {
     return joinToString(getStringVector(), ",");
 }
 
+
+bool
+Option_FileName::set(const std::string& v, const std::string& orig, const bool append) {
+    if (!append) {
+        myRelocatedFiles.clear();
+    }
+    return Option_StringVector::set(v, orig, append);
+}
+
+
+const std::map<std::string, std::pair<std::string, std::string> >&
+Option_FileName::getRelocatedFiles() const {
+    return myRelocatedFiles;
+}
+
+
+void
+Option_FileName::setRelocatedFiles(const std::map<std::string, std::pair<std::string, std::string> >& relocated) {
+    myRelocatedFiles = relocated;
+}
+
 // -------------------------------------------------------------------------
 // Option_Network - methods
 // -------------------------------------------------------------------------

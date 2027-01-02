@@ -1,0 +1,1 @@
+-c data/sumo.sumocfg --output-prefix ${TEXTTEST_SANDBOX}/pre_

@@ -22,6 +22,7 @@
 #include <cassert>
 #include <vector>
 #include <utils/common/FileHelpers.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/StringUtils.h>
 #include <microsim/MSGlobals.h>
 #include <microsim/MSNet.h>
@@ -55,7 +56,7 @@ MSDelayBasedTrafficLightLogic::MSDelayBasedTrafficLightLogic(MSTLLogicControl& t
     myShowDetectors = StringUtils::toBool(getParameter("show-detectors", "false"));
     myDetectionRange = StringUtils::toDouble(getParameter("detectorRange", toString(OptionsCont::getOptions().getFloat("tls.delay_based.detector-range"))));
     myTimeLossThreshold = StringUtils::toDouble(getParameter("minTimeloss", "1.0"));
-    myFile = FileHelpers::checkForRelativity(getParameter("file", "NUL"), basePath);
+    myFile = OutputDevice::relocateOutput(getParameter("file", "NUL"), basePath);
     myFreq = TIME2STEPS(StringUtils::toDouble(getParameter("freq", "300")));
     myVehicleTypes = getParameter("vTypes", "");
     myExtendMaxDur = StringUtils::toBool(getParameter("extendMaxDur", "false"));

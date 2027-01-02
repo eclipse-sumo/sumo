@@ -44,3 +44,9 @@ cross3ltl_prefixed_suffix
 
 # test output option --output-prefix
 cross3ltl_prefixed_nul
+
+# test output option --output-prefix with configuration in subdirectory
+cross3ltl_prefixed_config_dir
+
+# test output option --output-prefix file prefix with configuration in subdirectory
+cross3ltl_prefixed_config_dir_file

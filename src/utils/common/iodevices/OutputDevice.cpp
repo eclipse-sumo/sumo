@@ -35,6 +35,7 @@
 #include "OutputDevice_CERR.h"
 #include "OutputDevice_Network.h"
 #include "PlainXMLFormatter.h"
+#include <utils/common/StringTokenizer.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/FileHelpers.h>
@@ -51,9 +52,75 @@ std::map<std::string, OutputDevice*> OutputDevice::myOutputDevices;
 int OutputDevice::myPrevConsoleCP = -1;
 
 
+namespace {
+std::string
+expandTimeAndEnv(std::string value, const std::chrono::time_point<std::chrono::system_clock>& loadTime) {
+    const std::string::size_type metaTimeIndex = value.find("TIME");
+    if (metaTimeIndex != std::string::npos) {
+        const time_t rawtime = std::chrono::system_clock::to_time_t(loadTime);
+        char buffer[80];
+        struct tm* timeinfo = localtime(&rawtime);
+        strftime(buffer, 80, "%Y-%m-%d-%H-%M-%S", timeinfo);
+        value.replace(metaTimeIndex, 4, buffer);
+    }
+    return StringUtils::substituteEnvironment(value, &loadTime);
+}
+
+
+bool
+hasParentTraversal(const std::string& path) {
+    for (const std::string& part : StringTokenizer(path, "\\/", true).getVector()) {
+        if (part == "..") {
+            return true;
+        }
+    }
+    return false;
+}
+}
+
+
 // ===========================================================================
 // static method definitions
 // ===========================================================================
+std::string
+OutputDevice::relocateOutput(const std::string& filename, const std::string& basePath) {
+    const std::string relocated = FileHelpers::checkForRelativity(filename, basePath);
+    const std::string baseDir = FileHelpers::getFilePath(basePath);
+    if (!baseDir.empty() && relocated == baseDir + filename) {
+        mySettings.relocatedOutputs[relocated] = std::make_pair(filename, baseDir);
+    }
+    return relocated;
+}
+
+
+void
+OutputDevice::registerRelocation(const std::string& relocated, const std::string& baseDir) {
+    if (baseDir.empty()) {
+        return;
+    }
+    std::string decodedBaseDir = baseDir;
+    try {
+        decodedBaseDir = StringUtils::urlDecode(baseDir);
+    } catch (NumberFormatException&) {
+        decodedBaseDir = baseDir;
+    }
+    if (StringUtils::startsWith(relocated, decodedBaseDir)) {
+        mySettings.relocatedOutputs[relocated] = std::make_pair(relocated.substr(decodedBaseDir.size()), decodedBaseDir);
+    } else if (StringUtils::startsWith(relocated, baseDir)) {
+        mySettings.relocatedOutputs[relocated] = std::make_pair(relocated.substr(baseDir.size()), baseDir);
+    }
+}
+
+
+void
+OutputDevice::inheritRelocation(const std::string& sourcePath, const std::string& derivedPath) {
+    const auto it = mySettings.relocatedOutputs.find(sourcePath);
+    if (it != mySettings.relocatedOutputs.end() && StringUtils::startsWith(derivedPath, it->second.second)) {
+        mySettings.relocatedOutputs[derivedPath] = std::make_pair(derivedPath.substr(it->second.second.size()), it->second.second);
+    }
+}
+
+
 OutputDevice&
 OutputDevice::getDevice(const std::string& name, bool usePrefix) {
 #ifdef WIN32
@@ -98,31 +165,41 @@ OutputDevice::getDevice(const std::string& name, bool usePrefix) {
         }
     } else {
         std::string name2 = (name == "nul" || name == "NUL") ? "/dev/null" : name;
+        std::string baseDir;
         if (usePrefix && !mySettings.prefix.empty() && name2 != "/dev/null") {
-            std::string prefix = mySettings.prefix;
-            const std::string::size_type metaTimeIndex = prefix.find("TIME");
-            if (metaTimeIndex != std::string::npos) {
-                const time_t rawtime = std::chrono::system_clock::to_time_t(mySettings.loadTime);
-                char buffer [80];
-                struct tm* timeinfo = localtime(&rawtime);
-                strftime(buffer, 80, "%Y-%m-%d-%H-%M-%S", timeinfo);
-                prefix.replace(metaTimeIndex, 4, buffer);
+            const auto it = mySettings.relocatedOutputs.find(name2);
+            if (it != mySettings.relocatedOutputs.end()) {
+                name2 = it->second.first;
+                baseDir = it->second.second;
+            } else {
+                for (const auto& entry : mySettings.relocatedPrefixes) {
+                    if (StringUtils::startsWith(name2, entry.first) && StringUtils::startsWith(name2, entry.second.second)) {
+                        baseDir = entry.second.second;
+                        name2 = name2.substr(baseDir.size());
+                        break;
+                    }
+                }
             }
-            name2 = FileHelpers::prependToLastPathComponent(prefix, name);
+            const std::string prefix = expandTimeAndEnv(mySettings.prefix, mySettings.loadTime);
+            if (FileHelpers::isAbsolute(prefix)) {
+                const bool prefixIsDir = !prefix.empty() && (prefix.back() == '/' || prefix.back() == '\\');
+                if (prefixIsDir && !FileHelpers::isAbsolute(name2) && !hasParentTraversal(name2)) {
+                    name2 = prefix + name2;
+                } else {
+                    name2 = FileHelpers::prependToLastPathComponent(prefix, name2);
+                }
+            } else {
+                name2 = FileHelpers::prependToLastPathComponent(prefix, name2);
+            }
         }
         if (usePrefix && !mySettings.suffix.empty() && name2 != "/dev/null") {
-            std::string suffix = mySettings.suffix;
-            const std::string::size_type metaTimeIndex = suffix.find("TIME");
-            if (metaTimeIndex != std::string::npos) {
-                const time_t rawtime = std::chrono::system_clock::to_time_t(mySettings.loadTime);
-                char buffer [80];
-                struct tm* timeinfo = localtime(&rawtime);
-                strftime(buffer, 80, "%Y-%m-%d-%H-%M-%S", timeinfo);
-                suffix.replace(metaTimeIndex, 4, buffer);
-            }
+            const std::string suffix = expandTimeAndEnv(mySettings.suffix, mySettings.loadTime);
             name2 = FileHelpers::appendBeforeExtension(name2, suffix);
         }
         name2 = StringUtils::substituteEnvironment(name2, &mySettings.loadTime);
+        if (!baseDir.empty()) {
+            name2 = FileHelpers::checkForRelativity(name2, baseDir);
+        }
         dev = new OutputDevice_File(name2, isParquet);
     }
     if (isCSV) {
@@ -181,6 +258,8 @@ OutputDevice::closeAll(bool keepErrorRetrievers) {
             SetConsoleOutputCP(myPrevConsoleCP);
         }
 #endif
+        mySettings.relocatedOutputs.clear();
+        mySettings.relocatedPrefixes.clear();
     }
 }
 

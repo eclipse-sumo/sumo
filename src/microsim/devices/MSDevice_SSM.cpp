@@ -3908,11 +3908,17 @@ MSDevice_SSM::getOutputFilename(const SUMOVehicle& v, std::string deviceID) {
         }
     }
     if (basePath != "") {
+        const std::string orig = file;
+        const std::string baseDir = FileHelpers::getFilePath(basePath);
         file = FileHelpers::checkForRelativity(file, basePath);
+        const bool wasRelocated = !baseDir.empty() && file == baseDir + orig;
         try {
             file = StringUtils::urlDecode(file);
         } catch (NumberFormatException& e) {
             WRITE_WARNING(toString(e.what()) + " when trying to decode filename '" + file + "'.");
+        }
+        if (wasRelocated) {
+            OutputDevice::registerRelocation(file, baseDir);
         }
     }
     return file;
