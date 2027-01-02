@@ -46,6 +46,7 @@ public:
      * @param[in] name E3 detector name
      * @param[in] timeThreshold The time-based threshold that describes how much time has to pass until a vehicle is recognized as halting
      * @param[in] speedThreshold The speed-based threshold that describes how slow a vehicle has to be to be recognized as halting
+     * @param[in] detectInsertedLength Distance downstream of each entry that detects departures
      * @param[in] openEntry enable or disable open Entry
      * @param[in] expectedArrival Whether no warning should be issued when a vehicle arrives within the detector area
      * @param[in] parameters generic parameters
@@ -53,7 +54,7 @@ public:
     GNEMultiEntryExitDetector(const std::string& id, GNENet* net, FileBucket* fileBucket, const Position pos, const SUMOTime freq, const std::string& outputFilename,
                               const std::vector<std::string>& vehicleTypes, const std::vector<std::string>& nextEdges, const std::string& detectPersons,
                               const std::string& name, const SUMOTime timeThreshold, const double speedThreshold, const bool openEntry,
-                              const bool expectedArrival, const Parameterised::Map& parameters);
+                              const bool expectedArrival, const double detectInsertedLength, const Parameterised::Map& parameters);
 
     /// @brief GNEMultiEntryExitDetector Destructor
     ~GNEMultiEntryExitDetector();
@@ -207,6 +208,9 @@ protected:
 
     /// @brief flag for enable/disable expected arrival
     bool myExpectedArrival = false;
+
+    /// @brief Optional distance downstream of each entry that detects departures
+    double myDetectInsertedLength = INVALID_DOUBLE;
 
 private:
     /// @brief check restriction with the number of children

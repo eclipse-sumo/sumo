@@ -69,7 +69,7 @@ public:
          * @param[in] crossSection The position at which the entry lies
          * @param[in] collector The detector the entry belongs to
          */
-        MSE3EntryReminder(const MSCrossSection& crossSection, MSE3Collector& collector);
+        MSE3EntryReminder(const MSCrossSection& crossSection, MSE3Collector& collector, double detectInsertedLength);
 
 
         /// @name Methods inherited from MSMoveReminder.
@@ -128,6 +128,9 @@ public:
 
         /// @brief The position on the lane
         double myPosition;
+
+        /// @brief Furthest downstream insertion position covered by this entry
+        double myInsertedEndPos;
 
     private:
         /// @brief Invalidated copy constructor.
@@ -235,7 +238,7 @@ public:
                   SUMOTime haltingTimeThreshold,
                   const std::string name, const std::string& vTypes,
                   const std::string& nextEdges,
-                  int detectPersons, bool openEntry, bool expectArrival);
+                  int detectPersons, bool openEntry, bool expectArrival, double detectInsertedLength);
 
 
     /// @brief Destructor

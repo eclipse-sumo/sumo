@@ -44,7 +44,7 @@ GNEMultiEntryExitDetector::GNEMultiEntryExitDetector(GNENet* net) :
 
 GNEMultiEntryExitDetector::GNEMultiEntryExitDetector(const std::string& id, GNENet* net, FileBucket* fileBucket, const Position pos, const SUMOTime freq,
         const std::string& outputFilename, const std::vector<std::string>& vehicleTypes, const std::vector<std::string>& nextEdges, const std::string& detectPersons,
-        const std::string& name, const SUMOTime timeThreshold, const double speedThreshold, const bool openEntry, const bool expectedArrival, const Parameterised::Map& parameters) :
+        const std::string& name, const SUMOTime timeThreshold, const double speedThreshold, const bool openEntry, const bool expectedArrival, const double detectInsertedLength, const Parameterised::Map& parameters) :
     GNEAdditional(id, net, SUMO_TAG_ENTRY_EXIT_DETECTOR, fileBucket, name),
     GNEAdditionalSquared(this, pos),
     Parameterised(parameters),
@@ -56,7 +56,8 @@ GNEMultiEntryExitDetector::GNEMultiEntryExitDetector(const std::string& id, GNEN
     myTimeThreshold(timeThreshold),
     mySpeedThreshold(speedThreshold),
     myOpenEntry(openEntry),
-    myExpectedArrival(expectedArrival) {
+    myExpectedArrival(expectedArrival),
+    myDetectInsertedLength(detectInsertedLength) {
     // update centering boundary without updating grid
     updateCenteringBoundary(false);
     // set default output filename
@@ -131,6 +132,9 @@ GNEMultiEntryExitDetector::writeAdditional(OutputDevice& device) const {
         }
         if (myOpenEntry != myTagProperty->getDefaultBoolValue(SUMO_ATTR_OPEN_ENTRY)) {
             device.writeAttr(SUMO_ATTR_OPEN_ENTRY, myOpenEntry);
+        }
+        if (myDetectInsertedLength != INVALID_DOUBLE) {
+            device.writeAttr(SUMO_ATTR_DETECT_INSERTED_LENGTH, myDetectInsertedLength);
         }
         // write all entry/exits
         for (const auto& access : getChildAdditionals()) {
@@ -247,6 +251,8 @@ GNEMultiEntryExitDetector::getAttribute(SumoXMLAttr key) const {
             return time2string(myTimeThreshold);
         case SUMO_ATTR_HALTING_SPEED_THRESHOLD:
             return toString(mySpeedThreshold);
+        case SUMO_ATTR_DETECT_INSERTED_LENGTH:
+            return myDetectInsertedLength == INVALID_DOUBLE ? "" : toString(myDetectInsertedLength);
         case SUMO_ATTR_OPEN_ENTRY:
             return toString(myOpenEntry);
         case SUMO_ATTR_EXPECT_ARRIVAL:
@@ -259,6 +265,9 @@ GNEMultiEntryExitDetector::getAttribute(SumoXMLAttr key) const {
 
 double
 GNEMultiEntryExitDetector::getAttributeDouble(SumoXMLAttr key) const {
+    if (key == SUMO_ATTR_DETECT_INSERTED_LENGTH) {
+        return myDetectInsertedLength;
+    }
     return myMoveElementView->getMovingAttributeDouble(key);
 }
 
@@ -292,6 +301,7 @@ GNEMultiEntryExitDetector::setAttribute(SumoXMLAttr key, const std::string& valu
         case SUMO_ATTR_HALTING_SPEED_THRESHOLD:
         case SUMO_ATTR_OPEN_ENTRY:
         case SUMO_ATTR_EXPECT_ARRIVAL:
+        case SUMO_ATTR_DETECT_INSERTED_LENGTH:
             GNEChange_Attribute::changeAttribute(this, key, value, undoList);
             break;
         default:
@@ -340,6 +350,8 @@ GNEMultiEntryExitDetector::isValid(SumoXMLAttr key, const std::string& value) {
         case SUMO_ATTR_OPEN_ENTRY:
         case SUMO_ATTR_EXPECT_ARRIVAL:
             return canParse<bool>(value);
+        case SUMO_ATTR_DETECT_INSERTED_LENGTH:
+            return value.empty() || (canParse<double>(value) && (parse<double>(value) == -1 || parse<double>(value) >= 0));
         default:
             return myMoveElementView->isMovingAttributeValid(key, value);
     }
@@ -422,6 +434,9 @@ GNEMultiEntryExitDetector::setAttribute(SumoXMLAttr key, const std::string& valu
             break;
         case SUMO_ATTR_OPEN_ENTRY:
             myOpenEntry = parse<bool>(value);
+            break;
+        case SUMO_ATTR_DETECT_INSERTED_LENGTH:
+            myDetectInsertedLength = value.empty() ? INVALID_DOUBLE : parse<double>(value);
             break;
         case SUMO_ATTR_EXPECT_ARRIVAL:
             myExpectedArrival = parse<bool>(value);
