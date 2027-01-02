@@ -1,0 +1,11 @@
+<configuration>
+    <file value="None" type="file" help="The DXF file to read from" category="input" required="true" positional="true"/>
+    <output value="None" type="string" help="Name of the polygon output file" category="output"/>
+    <test value="False" type="bool" help="Write DXF test file and exit" category="processing"/>
+    <walkable-layer value="walkable_areas" type="string" help="Name of the DXF layer containing walkable areas" category="processing"/>
+    <obstacle-layer value="obstacles" type="string" help="Name of the DXF layer containing obstacles" category="processing"/>
+    <walkable-color value="179,217,255" type="string" help="Color of the polygons defining walkable areas" category="processing"/>
+    <obstacle-color value="255,204,204" type="string" help="Color of the polygons defining obstacles" category="processing"/>
+    <sumo-layer value="0" type="string" help="SUMO layer used to render polygons defining walkable areas" category="processing"/>
+    <projection value="EPSG:32633" type="string" help="EPSG code or projection string used to convert back to geocoordinates" category="processing"/>
+</configuration>

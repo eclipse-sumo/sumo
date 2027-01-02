@@ -1,0 +1,2 @@
+[run_dependent_text]
+errors:File ".*[\\/]data[\\/]sitecustomize[.]py"{REPLACE File "data/sitecustomize.py"}

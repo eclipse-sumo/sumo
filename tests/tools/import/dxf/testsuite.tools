@@ -1,2 +1,5 @@
 # imprting walkable areas
 jupedsim
+
+# generate tool options without the conversion dependencies
+save_template
