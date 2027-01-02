@@ -894,10 +894,45 @@ MSLink::opened(SUMOTime arrivalTime, double arrivalSpeed, double leaveSpeed, dou
     if (haveRed() && !ignoreRed) {
         return false;
     }
-    if (isCont() && MSGlobals::gUsingInternalLanes) {
-        return true;
-    }
     const SUMOTime leaveTime = getLeaveTime(arrivalTime, arrivalSpeed, leaveSpeed, vehicleLength);
+    if (haveRed() && ego != nullptr && ego->isVehicle() && !MSGlobals::gUseMesoSim && myIndex >= 0 && myJunction->getLogic() != nullptr) {
+        // A vehicle that overrides a red light still yields to conflicting approaches that can proceed.
+        // The junction response includes only foes with priority under the underlying road rules.
+        // These foes are checked below unless the link has an internal waiting position
+        const bool checkResponseBelow = !isCont() || !MSGlobals::gUsingInternalLanes;
+        const MSJunctionLogic* const logic = myJunction->getLogic();
+        const auto& conflicts = logic->getFoesFor(myIndex);
+        const auto& response = logic->getResponseFor(myIndex);
+        for (const MSEdge* edge : myJunction->getIncoming()) {
+            if (edge->isInternal() || edge->isCrossing()) {
+                // exit links share the index of their entry link but not its signal state
+                continue;
+            }
+            for (const MSLane* lane : edge->getLanes()) {
+                for (const MSLink* foe : lane->getLinkCont()) {
+                    if (foe->myJunction != myJunction || foe->myIndex < 0 || foe->haveRed() || !conflicts.test(foe->myIndex)) {
+                        continue;
+                    }
+                    // foes with an internal waiting position enter the junction without yielding
+                    const bool foeMinor = !foe->havePriority() && !foe->haveYellow() && !(foe->isCont() && MSGlobals::gUsingInternalLanes);
+                    if (checkResponseBelow && response.test(foe->myIndex)) {
+                        continue;
+                    }
+                    if (foeMinor && logic->getResponseFor(foe->myIndex).test(myIndex)) {
+                        // the foe already yields to this link. Waiting for it would block both sides
+                        continue;
+                    }
+                    if (foe->blockedAtTime(arrivalTime, leaveTime, arrivalSpeed, leaveSpeed, myLane == foe->getLane(),
+                                           impatience, decel, waitingTime, collectFoes, ego, false, dist)) {
+                        return false;
+                    }
+                }
+            }
+        }
+    }
+    if (isCont() && MSGlobals::gUsingInternalLanes) {
+        return collectFoes == nullptr || collectFoes->size() == 0;
+    }
     if (MSGlobals::gLateralResolution > 0) {
         // check for foes on the same lane with the same target edge
         for (const MSLink* foeLink : mySublaneFoeLinks) {

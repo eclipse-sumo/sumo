@@ -1,0 +1,3 @@
+Warning: Missing green phase in tlLogic 'C', program 'minor' for tl-index 5.
+Warning: Teleporting vehicle 'ego'; waited too long, from edge 'EC':0, time=313.00.
+Warning: Vehicle 'ego' teleports beyond arrival edge 'CS', time=319.62.

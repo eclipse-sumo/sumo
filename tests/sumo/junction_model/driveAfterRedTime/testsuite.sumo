@@ -39,3 +39,15 @@ red_15s_brake_foes
 
 # vehicle ignores red light (this time coming from the other direction
 red_15s_EW
+
+# vehicle ignores red lights and foes with minor green yield to it
+red_15s_minor_green_foes
+
+# vehicle ignores red lights and turns left but must brake for crossing foe vehicles
+red_15s_left_turn_foes
+
+# as before, the crossing foe vehicles turn left at a minor green light and enter the junction without waiting
+red_15s_left_turn_minor_foes
+
+# the crossing foe vehicles have a minor green light but do not have to yield to the vehicle
+red_15s_left_turn_priority_foes

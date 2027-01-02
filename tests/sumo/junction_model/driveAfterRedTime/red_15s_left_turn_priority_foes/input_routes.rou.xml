@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+   <vType id="egoType" sigma="0" jmDriveAfterRedTime="1000"/>
+   <vType id="foeType" sigma="0"/>
+
+   <flow id="foe" type="foeType" begin="0" end="30" period="3" departPos="10" departLane="1" departSpeed="max" arrivalPos="50">
+       <route edges="SC CN"/>
+   </flow>
+   <vehicle id="ego" type="egoType" depart="6" departPos="10" departLane="1" departSpeed="0" arrivalPos="50">
+       <route edges="EC CS"/>
+   </vehicle>
+</routes>
