@@ -5638,21 +5638,27 @@ MSVehicle::enterLaneAtMove(MSLane* enteredLane, bool onTeleporting) {
     }
     if (!onTeleporting) {
         activateReminders(MSMoveReminder::NOTIFICATION_JUNCTION, enteredLane);
+        bool explicitShift = false;
         if (MSGlobals::gLateralResolution > 0) {
             myFurtherLanesPosLat.push_back(myState.myPosLat);
             // transform lateral position when the lane width changes
             assert(oldLane != nullptr);
             const MSLink* const link = oldLane->getLinkTo(myLane);
             if (link != nullptr) {
-                myState.myPosLat += link->getLateralShift();
+                if (oldLane->isInternal() || myLane->isInternal() || link->getLateralShift() != 0) {
+                    myState.myPosLat += link->getLateralShift();
+                    explicitShift = true;
+                }
             } else {
                 myState.myPosLat += (oldLane->getCenterOnEdge() - myLane->getCanonicalPredecessorLane()->getRightSideOnEdge()) / 2;
+                explicitShift = true;
             }
-        } else if (fabs(myState.myPosLat) > NUMERICAL_EPS) {
+        }
+        if (!explicitShift && fabs(myState.myPosLat) > NUMERICAL_EPS && oldLane->getWidth() != myLane->getWidth()) {
             const double overlap = MAX2(0.0, getLateralOverlap(myState.myPosLat, oldLane));
             const double range = (oldLane->getWidth() - getVehicleType().getWidth()) * 0.5 + overlap;
-            const double range2 = (myLane->getWidth() - getVehicleType().getWidth()) * 0.5 + overlap;
-            myState.myPosLat *= range2 / range;
+            const double range2 = MAX2(0.0, (myLane->getWidth() - getVehicleType().getWidth()) * 0.5 + overlap);
+            myState.myPosLat = range2 > 0 ? myState.myPosLat * range2 / range : 0.0;
         }
         if (myLane->getBidiLane() != nullptr && (!isRailway(getVClass()) || (myLane->getPermissions() & ~SVC_RAIL_CLASSES) != 0)) {
             // railways don't need to "see" each other when moving in opposite directions on the same track (efficiency)

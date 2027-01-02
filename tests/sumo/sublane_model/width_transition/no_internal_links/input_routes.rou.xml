@@ -1,0 +1,6 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="car" sigma="0" maxSpeed="10" latAlignment="right"/>
+    <vehicle id="v_0" type="car" depart="0" departPos="12" departPosLat="right" departSpeed="10">
+        <route edges="E1 E2 E3 E4"/>
+    </vehicle>
+</routes>
