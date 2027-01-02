@@ -24,6 +24,7 @@
 
 #include <iostream>
 #include <cassert>
+#include <cmath>
 #include <algorithm>
 #include <functional>
 #include <utils/common/StdDefs.h>
@@ -1122,6 +1123,66 @@ MSBaseVehicle::isRail() const {
     return isRailway(getVClass()) || isRailway(getCurrentEdge()->getPermissions());
 }
 
+MSRouteIterator
+MSBaseVehicle::getArrivalEdgeIterator() const {
+    const int arrivalEdge = myParameter->arrivalEdge;
+    if (arrivalEdge >= 0 && arrivalEdge < myRoute->size()) {
+        return myRoute->begin() + arrivalEdge;
+    }
+    return myRoute->end() - 1;
+}
+
+
+bool
+MSBaseVehicle::setArrivalPosition(double position) {
+    const auto& lanes = (*getArrivalEdgeIterator())->getLanes();
+    if (lanes.empty()) {
+        return false;
+    }
+    const double length = lanes.front()->getLength();
+    if (!std::isfinite(position) || std::fabs(position) > length) {
+        return false;
+    }
+    SUMOVehicleParameter* params = const_cast<SUMOVehicleParameter*>(myParameter);
+    params->arrivalPos = position;
+    params->arrivalPosProcedure = ArrivalPosDefinition::GIVEN;
+    params->parametersSet |= VEHPARS_ARRIVALPOS_SET;
+    myArrivalPos = position < 0. ? length + position : position;
+    if (isOnRoad()) {
+        updateBestLanes(true);
+    }
+    return true;
+}
+
+
+bool
+MSBaseVehicle::setArrivalLane(int laneIndex) {
+    const auto& lanes = (*getArrivalEdgeIterator())->getLanes();
+    if (laneIndex < -1 || laneIndex >= (int)lanes.size()
+            || (laneIndex >= 0 && !lanes[laneIndex]->allowsVehicleClass(myType->getVehicleClass()))) {
+        return false;
+    }
+    SUMOVehicleParameter* params = const_cast<SUMOVehicleParameter*>(myParameter);
+    params->arrivalLane = laneIndex;
+    params->arrivalLaneProcedure = laneIndex == -1 ? ArrivalLaneDefinition::CURRENT : ArrivalLaneDefinition::GIVEN;
+    params->parametersSet |= VEHPARS_ARRIVALLANE_SET;
+    myArrivalLane = laneIndex;
+    if (isOnRoad()) {
+        updateBestLanes(true);
+    }
+    return true;
+}
+
+
+void
+MSBaseVehicle::setArrivalSpeed(double speed) {
+    SUMOVehicleParameter* params = const_cast<SUMOVehicleParameter*>(myParameter);
+    params->arrivalSpeed = speed;
+    params->arrivalSpeedProcedure = speed == -1. ? ArrivalSpeedDefinition::CURRENT : ArrivalSpeedDefinition::GIVEN;
+    params->parametersSet |= VEHPARS_ARRIVALSPEED_SET;
+}
+
+
 void
 MSBaseVehicle::calculateArrivalParams(bool onInit) {
     if (myRoute->getLastEdge()->isTazConnector()) {
@@ -1134,7 +1195,7 @@ MSBaseVehicle::calculateArrivalParams(bool onInit) {
                            getID(), myParameter->arrivalEdge, time2string(SIMSTEP), myRoute->getEdges().size() - 1);
         }
     }
-    const MSEdge* arrivalEdge = myParameter->arrivalEdge >= 0 ? myRoute->getEdges()[arrivalEdgeIndex] : myRoute->getLastEdge();
+    const MSEdge* arrivalEdge = *getArrivalEdgeIterator();
     if (!onInit) {
         arrivalEdge = myRoute->getLastEdge();
         // ignore arrivalEdge parameter after rerouting

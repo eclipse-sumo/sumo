@@ -419,6 +419,15 @@ public:
         myArrivalPos = arrivalPos;
     }
 
+    /// @brief Sets the planned arrival position and returns whether it was valid.
+    bool setArrivalPosition(double position);
+
+    /// @brief Sets the planned arrival lane and returns whether it was valid.
+    bool setArrivalLane(int laneIndex);
+
+    /// @brief Sets the target speed at arrival. A speed of -1 uses the current speed.
+    void setArrivalSpeed(double speed);
+
     /** @brief Called when the vehicle is removed from the network.
      *
      * Moves along work reminders and
@@ -1026,6 +1035,9 @@ public:
     /** @brief (Re-)Calculates the arrival position and lane from the vehicle parameters
      */
     void calculateArrivalParams(bool onInit);
+
+    /// @brief Returns the planned arrival edge on the current route.
+    MSRouteIterator getArrivalEdgeIterator() const;
 
     /// @brief apply departEdge and arrivalEdge attributes
     void setDepartAndArrivalEdge();

@@ -1,0 +1,7 @@
+Error: Answered with error to command 0xc4: Arrival speed must be finite and nonnegative, or -1 for current speed.
+Error: Answered with error to command 0xc4: Arrival speed must be finite and nonnegative, or -1 for current speed.
+Error: Answered with error to command 0xc4: Arrival lane must allow the vehicle on the arrival edge, or be -1 for the current lane.
+Error: Answered with error to command 0xc4: Arrival lane must allow the vehicle on the arrival edge, or be -1 for the current lane.
+Error: Answered with error to command 0xc4: Arrival position must be a finite offset within the arrival edge.
+Error: Answered with error to command 0xc4: Arrival position must be a finite offset within the arrival edge.
+Error: Answered with error to command 0xc4: Arrival position must be a finite offset within the arrival edge.
