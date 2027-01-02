@@ -1,0 +1,8 @@
+<meandata>
+    <interval id="measured" begin="0" end="3600">
+        <edge id="A" departed="0" entered="72" speed="12.5"/>
+    </interval>
+    <interval id="missing_speed" begin="3600" end="7200">
+        <edge id="A" departed="0" entered="48"/>
+    </interval>
+</meandata>

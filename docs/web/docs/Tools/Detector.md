@@ -107,9 +107,16 @@ input counts with the outputs of flowrouter.py and
 # flowFromEdgeData
 
 This script is similar to [flowFromRoutes.py](#flowfromroutespy). It generates traffic counts for detectors but uses [edgeData files](../Simulation/Output/Lane-_or_Edge-based_Traffic_Measures.md) as input instead of routes.
-It requires the use of an input flow file and then performs a comparison between input flows and edgdata flows
+Use **-f** to compare edgeData counts with a detector flow file.
+
 ```
 <SUMO_HOME>/tools/detector/flowFromEdgeData.py -d detectors.xml -e edgedata.xml -f flows.txt
+```
+
+Use **--flow-output** to export detector counts. When an input interval spans several aggregation windows, the script prorates the counts by overlap duration. Each exported row records the beginning of its overlap in minutes. The `vPKW` column reports speed in km/h.
+
+```
+<SUMO_HOME>/tools/detector/flowFromEdgeData.py -d detectors.xml -e edgedata.xml --flow-output flows.csv -i 60
 ```
 
 
