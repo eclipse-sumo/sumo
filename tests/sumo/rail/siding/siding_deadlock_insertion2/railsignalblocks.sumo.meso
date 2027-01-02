@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-11T19:40:30.471370+01:00 by Eclipse SUMO sumo v1_29_0+0238-deb71f93e85
+<!-- generated on 2027-01-02T17:03:21.008150+01:00 by Eclipse SUMO sumo v1_29_0+0884-c686323c9c2
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -75,7 +75,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </railSignal>
     <railSignal id="C">
         <link linkIndex="0" from="c_0" to=":C_1_0">
-            <driveWay id="C.0" vehicle="t4" edges="d e f g">
+            <driveWay id="C.0" vehicle="t3" edges="d e f g">
                 <forward lanes=":C_1_0 d_0"/>
                 <bidi lanes=":C_0_0 -d_0 :D_0_0 -e_0 :E_1_0"
                     deadlockCheck="-f_0 :F_0_0 -g_0"/>
@@ -87,7 +87,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </railSignal>
     <railSignal id="D">
         <link linkIndex="0" from="d_0" to=":D_1_0">
-            <driveWay id="D.0" vehicle="t4" edges="e f g">
+            <driveWay id="D.0" vehicle="t3" edges="e f g">
                 <forward lanes=":D_1_0 e_0 :E_2_0 f_0 :F_1_0 g_0"/>
                 <bidi lanes=":D_0_0 -e_0 :E_1_0 -f_0 :F_0_0 -g_0"/>
                 <flank lanes=""/>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-10-16 14:27:09 by Eclipse SUMO sumo Version v1_20_0+0696-f5985653822
+<!-- generated on 2027-01-02T17:03:19.091362+01:00 by Eclipse SUMO sumo v1_29_0+0884-c686323c9c2
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
         <net-file value="net.net.xml"/>
@@ -28,6 +28,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <processing>
         <collision.action value="warn"/>
         <time-to-teleport.railsignal-deadlock value="200"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
     </processing>
 
@@ -37,7 +39,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <no-step-log value="true"/>
     </report>
 
-</configuration>
+</sumoConfiguration>
 -->
 
 <railsignal-block-output>
@@ -58,7 +60,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </railSignal>
     <railSignal id="A2">
         <link linkIndex="0" from="-a2_0" to=":A2_0_0">
-            <driveWay id="A2.0" vehicle="t5" edges="-b2 c3 b3 -b -a">
+            <driveWay id="A2.0" vehicle="t4" edges="-b2 c3 b3 -b -a">
                 <forward lanes=":A2_0_0 -b2_0 :B2_0_0 c3_0"/>
                 <bidi lanes=":A2_1_0 b2_0 :B2_3_0 -c3_0 :B3_1_0 -b3_0 :B_3_0"
                     deadlockCheck="b_0 :A_1_0 a_0"/>
@@ -73,7 +75,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </railSignal>
     <railSignal id="B3">
         <link linkIndex="0" from="c3_0" to=":B3_0_0">
-            <driveWay id="B3.0" vehicle="t5" edges="b3 -b -a">
+            <driveWay id="B3.0" vehicle="t4" edges="b3 -b -a">
                 <forward lanes=":B3_0_0 b3_0 :B_0_0 -b_0 :A_0_0 -a_0"/>
                 <bidi lanes=":B3_1_0 -b3_0 :B_3_0 b_0 :A_1_0 a_0"/>
                 <flank lanes=""/>
@@ -147,7 +149,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </driveWay>
     </departJunction>
     <departJunction id="J1">
-        <driveWay id="J1.d0" vehicle="t5" edges="-a2 -b2 c3 b3 -b -a">
+        <driveWay id="J1.d0" vehicle="t4" edges="-a2 -b2 c3 b3 -b -a">
             <forward lanes="-a2_0"/>
             <bidi lanes="a2_0 :A2_1_0 b2_0 :B2_3_0 -c3_0 :B3_1_0 -b3_0 :B_3_0"
                     deadlockCheck="b_0 :A_1_0 a_0"/>
