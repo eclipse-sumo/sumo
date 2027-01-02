@@ -272,6 +272,8 @@ When using option **--osm.layer-elevation**, z-data is imported from [tags with 
 data does not encode full elevation information, a heuristic is used to
 interpret the given information. Manual correction may be necessary.
 
+Synthetic layer elevations do not propagate across ways tagged `highway=steps`.
+
 ## Other data sources
 
 Further options for importing elevation data are listed at the

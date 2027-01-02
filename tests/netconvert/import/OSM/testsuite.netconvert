@@ -51,6 +51,9 @@ max_segment_length
 # see #3412
 difficult_geometry
 
+# keep synthetic layer elevations from crossing stairs
+layer_elevation_steps
+
 # see #3715
 complex_intermodal_intersection
 
