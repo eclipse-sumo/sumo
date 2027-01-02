@@ -609,9 +609,11 @@ public:
      * @param[in] dist The distance of the vehicle who is asking about the leader to this link
      * @param[out] blocking Return blocking pedestrians if a vector is given
      * @param[in] isShadowLink whether this link is a shadowLink for ego
+     * @param[in] pedestriansBelow whether to report pedestrians on a crossing that ego already overlaps
      * @return The all vehicles on foeLanes and their (virtual) distances to the asking vehicle
      */
-    const LinkLeaders getLeaderInfo(const MSVehicle* ego, double dist, std::vector<const MSPerson*>* collectBlockers = 0, bool isShadowLink = false) const;
+    const LinkLeaders getLeaderInfo(const MSVehicle* ego, double dist, std::vector<const MSPerson*>* collectBlockers = 0, bool isShadowLink = false,
+                                    bool pedestriansBelow = false) const;
 
     /// @brief return the speed at which ego vehicle must approach the zipper link
     double getZipperSpeed(const MSVehicle* ego, const double dist, double vSafe,

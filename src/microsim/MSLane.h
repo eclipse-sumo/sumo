@@ -1095,6 +1095,11 @@ public:
      */
     std::pair<MSVehicle* const, double> getCriticalLeader(double dist, double seen, double speed, const MSVehicle& veh) const;
 
+    /* @brief Returns whether veh would have to stop for a pedestrian within brakeGap after
+     * changing to this lane. Checks the links ahead (up to dist or the next red light)
+     * and the junction that the back of veh has not yet left */
+    bool hasCriticalPedestrian(double dist, double seen, double brakeGap, const MSVehicle& veh) const;
+
     /* @brief return the partial vehicle closest behind ego or 0
      * if no such vehicle exists */
     MSVehicle* getPartialBehind(const MSVehicle* ego) const;

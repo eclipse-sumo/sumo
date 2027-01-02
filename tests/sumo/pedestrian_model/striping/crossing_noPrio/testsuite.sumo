@@ -8,3 +8,7 @@ walking_forward_between
 # 
 # see #14796
 shared_space_side
+
+# vehicles must not change to a lane where a pedestrian occupies the crossing ahead
+# see #4468
+lanechange_to_occupied_crossing
