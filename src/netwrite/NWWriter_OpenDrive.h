@@ -63,9 +63,17 @@ protected:
     /// @brief retrieve divider type
     static std::string getDividerType(const NBEdge* e);
 
+    /** @brief Returns the edge which can be linked to the given edge without a connecting road
+     * @param[in] e The incoming edge
+     * @param[in] straightThresh The angular threshold for writing curves
+     * @return The successor edge or nullptr if a junction is needed
+     */
+    static const NBEdge* getDirectSuccessor(const NBEdge* e, const double straightThresh);
+
     /// @brief write normal edge to device
     static void writeNormalEdge(OutputDevice& device, const NBEdge* e,
                                 int edgeID, int fromNodeID, int toNodeID,
+                                int predRoadID, int succRoadID,
                                 const bool origNames,
                                 const double straightThresh,
                                 const ShapeContainer& shc,
