@@ -205,5 +205,8 @@ carNoRoute
 
 # person must transfer between trains of the same line
 pt_looped_need_transfer
+
+# person does not enter a looped vehicle that revisits the current stop before destination
+pt_looped_revisit_origin
 car_between_stops
 errors

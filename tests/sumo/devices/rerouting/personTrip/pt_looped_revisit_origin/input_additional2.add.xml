@@ -1,0 +1,25 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="pt" personCapacity="20"/>
+    <vehicle id="v_loop" type="pt" depart="0" line="ring">
+        <route edges="a b c d a b c d"/>
+        <stop busStop="bs_0" until="100"/>
+        <stop busStop="bs_1" until="200"/>
+        <stop busStop="bs_2" until="300"/>
+        <stop busStop="bs_0" until="500"/>
+        <stop busStop="bs_1" until="600"/>
+        <stop busStop="bs_2" until="700"/>
+        <stop busStop="bs_3" until="800"/>
+    </vehicle>
+    <vehicle id="v_direct" type="pt" depart="100" line="direct">
+        <route edges="a b c d"/>
+        <stop busStop="bs_0" until="150"/>
+        <stop busStop="bs_3" until="250"/>
+    </vehicle>
+    <vehicle id="v_no_reboard" type="pt" depart="900" line="noreboard">
+        <route edges="a b c d a b c d"/>
+        <stop busStop="bs_0" until="1000"/>
+        <stop busStop="bs_1" until="1100"/>
+        <stop busStop="bs_0" until="1200" boardingClasses=""/>
+        <stop busStop="bs_3" until="1300"/>
+    </vehicle>
+</routes>
