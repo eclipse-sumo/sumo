@@ -1,0 +1,10 @@
+$VISION
+$TURN:ViaNodeNo;ToNodeNo;VolVehPrT(AH);FromNodeNo;TSysSet
+1/0;0/0;12.5;2/0;CAR
+1/0;1/1;37.5;2/0;CAR
+1/0;2/0;15;9/9;CAR
+1/0;2/0;0;8/8;CAR
+1/0;4/1;5;2/0;CAR
+1/0;0/1;0;2/0;CAR
+
+1/0;2/0;999;2/0;CAR
