@@ -9,3 +9,6 @@ mass
 
 # a speed factor distribution which cannot be sampled is rejected
 setSpeedFactor_invalid
+
+# Update a junction-model parameter while a vehicle waits at a red light
+junctionModel.parameters

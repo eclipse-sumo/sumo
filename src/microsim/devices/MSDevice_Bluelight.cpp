@@ -245,7 +245,7 @@ MSDevice_Bluelight::notifyMove(SUMOTrafficObject& veh, double /* oldPos */,
                     }
                     t.setPreferredLateralAlignment(align);
                     t.setMinGap(t.getMinGap() * myMinGapFactor);
-                    const_cast<SUMOVTypeParameter&>(t.getParameter()).jmParameter[SUMO_ATTR_JM_STOPLINE_GAP] = toString(myMinGapFactor);
+                    const_cast<SUMOVTypeParameter&>(t.getParameter()).setJMParam(SUMO_ATTR_JM_STOPLINE_GAP, toString(myMinGapFactor));
                     // disable strategic lane-changing
 #ifdef DEBUG_BLUELIGHT_RESCUELANE
                     std::cout << SIMTIME << " device=" << getID() << " formingRescueLane=" << veh2->getID()
