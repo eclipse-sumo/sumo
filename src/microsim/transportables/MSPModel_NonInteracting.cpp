@@ -136,6 +136,10 @@ MSPModel_NonInteracting::PState::computeDuration(const MSEdge* prev, const MSSta
     if (next == nullptr) {
         myCurrentEndPos = stage.getArrivalPos();
     } else {
+        if (dir == UNDEFINED_DIRECTION && edge->isCrossing()) {
+            // both ends of a crossing belong to the same junction
+            dir = MSPModel::getCrossingDirection(edge, next);
+        }
         if (dir == UNDEFINED_DIRECTION) {
             // default to FORWARD if not connected
             dir = (edge->getFromJunction() == next->getFromJunction() || edge->getFromJunction() == next->getToJunction()) ? BACKWARD : FORWARD;
