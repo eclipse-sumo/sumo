@@ -1,0 +1,5 @@
+<routes>
+    <vType id="car" speedFactor="normc(1,0.2,0.4,1.6)" sigma="0"/>
+    <route id="road" edges="E0"/>
+    <flow id="trip" type="car" route="road" begin="0" end="40" number="8"/>
+</routes>
