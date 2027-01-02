@@ -193,17 +193,20 @@ MSInsertionControl::tryInsert(SUMOTime time, SUMOVehicle* veh,
 
 void
 MSInsertionControl::checkCandidates(SUMOTime time, const bool preCheck) {
-    if (myMaxDepartDelay >= 0) {
-        for (auto it = myPendingEmits.begin(); it != myPendingEmits.end();) {
-            SUMOVehicle* veh = *it;
-            if (time - veh->getParameter().depart > myMaxDepartDelay) {
-                // remove vehicles waiting too long for departure
-                myVehicleControl.deleteVehicle(veh, true);
-                it = myPendingEmits.erase(it);
-            } else {
-                it++;
+    if (myMaxDepartDelay >= 0 && !myPendingEmits.empty()) {
+        MSNet* const net = MSNet::getInstance();
+        net->lockPendingEmits();
+        // Keep pending vehicles in departure order and compact the queue once.
+        const auto end = std::remove_if(myPendingEmits.begin(), myPendingEmits.end(),
+        [&](SUMOVehicle* veh) {
+            if (time - veh->getParameter().depart <= myMaxDepartDelay) {
+                return false;
             }
-        }
+            myVehicleControl.deleteVehicle(veh, true);
+            return true;
+        });
+        myPendingEmits.erase(end, myPendingEmits.end());
+        net->unlockPendingEmits();
     }
     while (myAllVeh.anyWaitingBefore(time)) {
         const MSVehicleContainer::VehicleVector& top = myAllVeh.top();
