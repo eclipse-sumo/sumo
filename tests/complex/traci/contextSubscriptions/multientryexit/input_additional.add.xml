@@ -1,0 +1,10 @@
+<additional>
+    <e3Detector id="near" period="60" file="e3-results.xml">
+        <detEntry lane="WC_0" pos="40"/>
+        <detExit lane="WC_0" pos="80"/>
+    </e3Detector>
+    <e3Detector id="far" period="60" file="e3-results.xml">
+        <detEntry lane="CE_0" pos="40"/>
+        <detExit lane="CE_0" pos="80"/>
+    </e3Detector>
+</additional>

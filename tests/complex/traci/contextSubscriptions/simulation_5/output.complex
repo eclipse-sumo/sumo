@@ -50,41 +50,46 @@ trying to subscribe to lanearea around simulation '' at time 15.0
 Ok: Unsubscribe successful
 trying to subscribe to meandata around simulation '' at time 17.0
 trying to subscribe to multientryexit around simulation '' at time 17.0
-trying to subscribe to overheadwire around simulation '' at time 17.0
-trying to subscribe to parkingarea around simulation '' at time 17.0
+   found 1 objects
+0 e3_0, e3_1, e3_2
+1 e3_0, e3_1, e3_2
+2 e3_0, e3_1, e3_2
+Ok: Unsubscribe successful
+trying to subscribe to overheadwire around simulation '' at time 19.0
+trying to subscribe to parkingarea around simulation '' at time 19.0
    found 1 objects
 0 pa_0, pa_1, pa_3
 1 pa_0, pa_1, pa_3
 2 pa_0, pa_1, pa_3
 Ok: Unsubscribe successful
-trying to subscribe to person around simulation '' at time 19.0
+trying to subscribe to person around simulation '' at time 21.0
    found 1 objects
 0 p0, p1
 1 p0, p1
 2 p0, p1
 Ok: Unsubscribe successful
-trying to subscribe to poi around simulation '' at time 21.0
+trying to subscribe to poi around simulation '' at time 23.0
    found 1 objects
 0 poi_0, poi_1, poi_2
 1 poi_0, poi_1, poi_2
 2 poi_0, poi_1, poi_2
 Ok: Unsubscribe successful
-trying to subscribe to polygon around simulation '' at time 23.0
+trying to subscribe to polygon around simulation '' at time 25.0
    found 1 objects
 0 po_0, po_1, po_2
 1 po_0, po_1, po_2
 2 po_0, po_1, po_2
 Ok: Unsubscribe successful
-trying to subscribe to rerouter around simulation '' at time 25.0
-trying to subscribe to route around simulation '' at time 25.0
-trying to subscribe to routeprobe around simulation '' at time 25.0
-trying to subscribe to simulation around simulation '' at time 25.0
-trying to subscribe to trafficlight around simulation '' at time 25.0
-trying to subscribe to variablespeedsign around simulation '' at time 25.0
-trying to subscribe to vehicle around simulation '' at time 25.0
+trying to subscribe to rerouter around simulation '' at time 27.0
+trying to subscribe to route around simulation '' at time 27.0
+trying to subscribe to routeprobe around simulation '' at time 27.0
+trying to subscribe to simulation around simulation '' at time 27.0
+trying to subscribe to trafficlight around simulation '' at time 27.0
+trying to subscribe to variablespeedsign around simulation '' at time 27.0
+trying to subscribe to vehicle around simulation '' at time 27.0
    found 1 objects
 0 ego, flow.0, flow.1, flow.2
 1 ego, flow.0, flow.1, flow.2
 2 ego, flow.0, flow.1, flow.2
 Ok: Unsubscribe successful
-trying to subscribe to vehicletype around simulation '' at time 27.0
+trying to subscribe to vehicletype around simulation '' at time 29.0

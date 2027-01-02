@@ -27,6 +27,8 @@
 // ===========================================================================
 #ifndef LIBTRACI
 class MSE3Collector;
+class NamedRTree;
+class PositionVector;
 #endif
 
 
@@ -60,6 +62,12 @@ public:
 
 #ifndef LIBTRACI
 #ifndef SWIG
+    static NamedRTree* getTree();
+    static void cleanup();
+
+    /// @brief Store the lane positions of the detector's entry and exit crossings.
+    static void storeShape(const std::string& id, PositionVector& shape);
+
     static std::shared_ptr<VariableWrapper> makeWrapper();
 
     static bool handleVariable(const std::string& objID, const int variable, VariableWrapper* wrapper, tcpip::Storage* paramData);
@@ -67,6 +75,7 @@ public:
     static MSE3Collector* getDetector(const std::string& detID);
 
 private:
+    static NamedRTree* myTree;
     static SubscriptionResults mySubscriptionResults;
     static ContextSubscriptionResults myContextSubscriptionResults;
 #endif

@@ -1,6 +1,9 @@
 # test subscribing for every domain around every other domain
 #matrix_test
 
+# subscribe to multi-entry/exit detectors within range
+multientryexit
+
 # Validation of the range
 range_100m
 range_200m
