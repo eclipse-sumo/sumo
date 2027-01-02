@@ -43,7 +43,7 @@ These attributes have the following meanings:
 | **id**         | id (string)      | The id (a unique name) of the polygon                                               |
 | **shape**      | 2D position list | The shape of the polygon                                                            |
 | name           | string           | An optional name, shown in the parameter dialog and optionally in the view         |
-| color          | color            | The RGBA color with which the polygon shall be displayed; see {{DT_Color}} for details          |
+| color          | color            | Optional RGBA color. The default is red. See {{DT_Color}}.                          |
 | geo            | bool             | Whether the shape shall be interpreted as geo-coordinates and converted             |
 | fill           | bool             | An information whether the polygon shall be filled; optional bool, *default: false* |
 | lineWidth      | double           | Drawing width of unfilled polygons in m, *default 1*                                |
@@ -51,6 +51,12 @@ These attributes have the following meanings:
 | type           | string           | A typename for the polygon.                                                         |
 | imgFile        | string           | A bitmap to use for rendering this polygon                                          |
 | angle          | float            | angle of rendered image in degree                                                   |
+
+For example, this filled polygon uses the default red color.
+
+```xml
+<poly id="loadingArea" fill="true" shape="0,0 30,0 10,10 30,30 0,30"/>
+```
 
 ## POI (Point of interest) Definitions
 
