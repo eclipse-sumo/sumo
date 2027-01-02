@@ -1,0 +1,3 @@
+-n net.net.xml --gtfs gtfs.zip --date 20201111 --modes bus --radius 20 --bulk-threads 1
+--vtype-output vehtypes.xml --skip-fcd
+tools/import/gtfs/gtfs2pt.py
