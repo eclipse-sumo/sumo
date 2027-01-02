@@ -156,6 +156,8 @@ Output Options:
                                         period
   --person-summary-output FILE         Save aggregated person counts into FILE
   --tripinfo-output FILE               Save single vehicle trip info into FILE
+  --tripinfo-output.split-by-type      Write trip information to a separate
+                                        file for each type
   --tripinfo-output.write-unfinished   Write tripinfo output for vehicles which
                                         have not arrived at simulation end
   --tripinfo-output.write-undeparted   Write tripinfo output for vehicles which
