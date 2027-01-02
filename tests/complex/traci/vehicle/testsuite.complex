@@ -180,6 +180,8 @@ tripinfoParameters
 # see #19194
 remove_stopped
 
+# Explicit route changes after passing a rail signal
+protected_rail_route
 # distances to positions far outside the network
 getDrivingDistance2D_far
 
