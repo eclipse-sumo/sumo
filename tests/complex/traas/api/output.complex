@@ -29,26 +29,27 @@ Step 20.0, tlsPhase 0 (North-South)
 Step 21.0, tlsPhase 0 (North-South)
 Step 22.0, tlsPhase 0 (North-South)
 Step 23.0, tlsPhase 0 (North-South)
-  veh=v2 len=4.5 entry=22.795861902523978 leave=-1.0 type=car
+  veh=v2 len=4.5 entry=22.45147297912935 leave=22.72136141804424 type=car
 Step 24.0, tlsPhase 0 (North-South)
-  veh=v2 len=4.5 entry=22.795861902523978 leave=23.065750341438868 type=car
 Step 25.0, tlsPhase 0 (North-South)
-  veh=v1 len=4.5 entry=24.725599909251915 leave=-1.0 type=car
 Step 26.0, tlsPhase 0 (North-South)
-  veh=v1 len=4.5 entry=24.725599909251915 leave=25.046239341232752 type=car
+  veh=v3 len=4.5 entry=25.200491171128977 leave=25.501107374222077 type=car
 Step 27.0, tlsPhase 0 (North-South)
 Step 28.0, tlsPhase 0 (North-South)
+  veh=v5 len=4.5 entry=27.678518243253333 leave=27.96703376740814 type=car
 Step 29.0, tlsPhase 0 (North-South)
 Step 30.0, tlsPhase 0 (North-South)
+  veh=v6 len=4.5 entry=29.182347577692134 leave=29.478052289332727 type=car
 Step 31.0, tlsPhase 0 (North-South)
 Step 32.0, tlsPhase 0 (North-South)
-  veh=v5 len=4.5 entry=31.94519899046922 leave=-1.0 type=car
 Step 33.0, tlsPhase 0 (North-South)
-  veh=v5 len=4.5 entry=31.94519899046922 leave=32.233714514624026 type=car
 Step 34.0, tlsPhase 0 (North-South)
+  veh=v1 len=4.5 entry=33.961749568348075 leave=-1.0 type=car
 Step 35.0, tlsPhase 0 (North-South)
+  veh=v1 len=4.5 entry=33.961749568348075 leave=34.28238900032891 type=car
 Step 36.0, tlsPhase 0 (North-South)
-VehicleIDs: v0 v1 v10 v11 v12 v13 v14 v15 v16 v17 v18 v19 v2 v20 v21 v22 v23 v3 v4 v5 v6 v7 v8 v9 
+  veh=v4 len=4.5 entry=35.360675897005535 leave=35.65770907026439 type=car
+VehicleIDs: v0 v1 v10 v11 v12 v13 v14 v15 v16 v17 v18 v19 v2 v20 v21 v22 v23 v24 v3 v4 v5 v6 v7 v8 v9 
 vehicle.getParameter: vehValue
 Vehicletype.getAdaptedTraveltime: 200.0
 Vehicle.getRoute: [gneE0, gneE1]

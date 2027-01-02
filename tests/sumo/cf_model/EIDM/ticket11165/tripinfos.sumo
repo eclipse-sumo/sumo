@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-11-27T23:39:13.710601+01:00 by Eclipse SUMO sumo v1_28_0+0901-3c4d8d1fd8a
+<!-- generated on 2026-12-25T16:23:32.128954+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -46,5 +46,5 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
-    <tripinfo id="0" depart="0.00" departLane="SC_0" departPos="5.10" departSpeed="13.89" departDelay="0.00" arrival="1382.90" arrivalLane="CS_0" arrivalPos="89.60" arrivalSpeed="7.27" duration="1382.90" routeLength="4347.55" waitingTime="487.50" waitingCount="13" stopTime="0.00" timeLoss="1069.89" rerouteNo="0" devices="tripinfo_0" vType="default" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="0" depart="0.00" departLane="SC_0" departPos="5.10" departSpeed="13.89" departDelay="0.00" arrival="1380.50" arrivalLane="CS_0" arrivalPos="89.60" arrivalSpeed="7.18" duration="1380.50" routeLength="4347.55" waitingTime="479.40" waitingCount="14" stopTime="0.00" timeLoss="1067.48" rerouteNo="0" devices="tripinfo_0" vType="default" speedFactor="1.00" vaporized=""/>
 </tripinfos>

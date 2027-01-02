@@ -2302,332 +2302,332 @@ ToC device infos for vehicle 'ToC_veh2'
 time 229.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 0.55
-  currentSpeed = 16.8519446016128
+  currentSpeed = 17.455195205642546
   state = RECOVERING
 time 229.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 0.35
-  currentSpeed = 15.665345287811437
+  currentSpeed = 16.96558939100236
   state = RECOVERING
 time 230.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 0.65
-  currentSpeed = 17.46049697986588
+  currentSpeed = 17.216011485115327
   state = RECOVERING
 time 230.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 0.45
-  currentSpeed = 16.495165418694697
+  currentSpeed = 16.89183487880968
   state = RECOVERING
 time 231.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 0.75
-  currentSpeed = 17.23298864793748
+  currentSpeed = 16.567075915665068
   state = RECOVERING
 time 231.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 0.55
-  currentSpeed = 16.96558939100236
+  currentSpeed = 16.917778494725862
   state = RECOVERING
 time 232.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 0.85
-  currentSpeed = 16.436490828155243
+  currentSpeed = 17.10341577174392
   state = RECOVERING
 time 232.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 0.65
-  currentSpeed = 16.89183487880968
+  currentSpeed = 16.202129493704923
   state = RECOVERING
 time 233.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 0.95
-  currentSpeed = 16.364461731172803
+  currentSpeed = 16.849317830365788
   state = RECOVERING
 time 233.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 0.75
-  currentSpeed = 16.917778494725862
+  currentSpeed = 16.253074057334963
   state = RECOVERING
 time 234.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.362775420404674
+  currentSpeed = 16.260568210815716
   state = MANUAL
 time 234.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 0.85
-  currentSpeed = 16.202129493704923
+  currentSpeed = 17.211675250301997
   state = RECOVERING
 time 235.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.258906820563304
+  currentSpeed = 17.23298864793748
   state = MANUAL
 time 235.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 0.95
-  currentSpeed = 16.253074057334963
+  currentSpeed = 17.337374222911823
   state = RECOVERING
 time 236.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.755747379579287
+  currentSpeed = 16.572766896810087
   state = MANUAL
 time 236.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.214868272263484
-  state = MANUAL
-time 237.0
-ToC device infos for vehicle 'ToC_veh'
-  currentAwareness = 1.00
-  currentSpeed = 17.247693644983396
-  state = MANUAL
-time 237.0
-ToC device infos for vehicle 'ToC_veh2'
-  currentAwareness = 1.00
-  currentSpeed = 16.563393750186005
-  state = MANUAL
-time 238.0
-ToC device infos for vehicle 'ToC_veh'
-  currentAwareness = 1.00
-  currentSpeed = 17.28218223988794
-  state = MANUAL
-time 238.0
-ToC device infos for vehicle 'ToC_veh2'
-  currentAwareness = 1.00
-  currentSpeed = 17.211675250301997
-  state = MANUAL
-time 239.0
-ToC device infos for vehicle 'ToC_veh'
-  currentAwareness = 1.00
-  currentSpeed = 16.58147398657881
-  state = MANUAL
-time 239.0
-ToC device infos for vehicle 'ToC_veh2'
-  currentAwareness = 1.00
-  currentSpeed = 16.104456188674014
-  state = MANUAL
-time 240.0
-ToC device infos for vehicle 'ToC_veh'
-  currentAwareness = 1.00
-  currentSpeed = 16.393366113125982
-  state = MANUAL
-time 240.0
-ToC device infos for vehicle 'ToC_veh2'
-  currentAwareness = 1.00
-  currentSpeed = 16.478346205460767
-  state = MANUAL
-time 241.0
-ToC device infos for vehicle 'ToC_veh'
-  currentAwareness = 1.00
-  currentSpeed = 16.391884535581507
-  state = MANUAL
-time 241.0
-ToC device infos for vehicle 'ToC_veh2'
-  currentAwareness = 1.00
-  currentSpeed = 16.33042862443712
-  state = MANUAL
-time 242.0
-ToC device infos for vehicle 'ToC_veh'
-  currentAwareness = 1.00
-  currentSpeed = 17.075486498007255
-  state = MANUAL
-time 242.0
-ToC device infos for vehicle 'ToC_veh2'
-  currentAwareness = 1.00
-  currentSpeed = 16.534324579341266
-  state = MANUAL
-time 243.0
-ToC device infos for vehicle 'ToC_veh'
-  currentAwareness = 1.00
-  currentSpeed = 16.310168821790892
-  state = MANUAL
-time 243.0
-ToC device infos for vehicle 'ToC_veh2'
-  currentAwareness = 1.00
-  currentSpeed = 17.337374222911823
-  state = MANUAL
-time 244.0
-ToC device infos for vehicle 'ToC_veh'
-  currentAwareness = 1.00
-  currentSpeed = 17.189838145191484
-  state = MANUAL
-time 244.0
-ToC device infos for vehicle 'ToC_veh2'
-  currentAwareness = 1.00
   currentSpeed = 17.08980823529877
   state = MANUAL
-time 245.0
+time 237.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.440624616604932
+  currentSpeed = 17.406952681865246
   state = MANUAL
-time 245.0
+time 237.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
   currentSpeed = 17.127267024111863
   state = MANUAL
-time 246.0
+time 238.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.8762818829228
+  currentSpeed = 16.436490828155243
   state = MANUAL
-time 246.0
+time 238.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
   currentSpeed = 16.4931653134105
   state = MANUAL
-time 247.0
+time 239.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.36829426296305
+  currentSpeed = 16.72694288560439
   state = MANUAL
-time 247.0
+time 239.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
   currentSpeed = 17.192961833001974
   state = MANUAL
-time 248.0
+time 240.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.542337674980686
+  currentSpeed = 16.72278795105655
   state = MANUAL
-time 248.0
+time 240.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
   currentSpeed = 17.144010495096374
   state = MANUAL
-time 249.0
+time 241.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.691021565681027
+  currentSpeed = 16.364461731172803
   state = MANUAL
-time 249.0
+time 241.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
   currentSpeed = 16.412113451869153
   state = MANUAL
-time 250.0
+time 242.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.44173228978895
+  currentSpeed = 17.362775420404674
   state = MANUAL
-time 250.0
+time 242.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
   currentSpeed = 16.25660448195871
   state = MANUAL
-time 251.0
+time 243.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.695073533088603
+  currentSpeed = 16.258906820563304
   state = MANUAL
-time 251.0
+time 243.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
   currentSpeed = 16.799335308377557
   state = MANUAL
-time 252.0
+time 244.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.145203571424524
+  currentSpeed = 16.755747379579287
   state = MANUAL
-time 252.0
+time 244.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
   currentSpeed = 16.849488436272296
   state = MANUAL
-time 253.0
+time 245.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.383675435565117
+  currentSpeed = 17.247693644983396
   state = MANUAL
-time 253.0
+time 245.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
   currentSpeed = 16.15006887868971
   state = MANUAL
-time 254.0
+time 246.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.452914492490404
+  currentSpeed = 17.28218223988794
   state = MANUAL
-time 254.0
+time 246.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
   currentSpeed = 16.516216186648162
   state = MANUAL
-time 255.0
+time 247.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.6904867122487
+  currentSpeed = 16.58147398657881
   state = MANUAL
-time 255.0
+time 247.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
   currentSpeed = 16.172508765738385
   state = MANUAL
-time 256.0
+time 248.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.3910012686231
+  currentSpeed = 16.393366113125982
   state = MANUAL
-time 256.0
+time 248.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
   currentSpeed = 16.566785547747205
   state = MANUAL
-time 257.0
+time 249.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.436298075884284
+  currentSpeed = 16.391884535581507
   state = MANUAL
-time 257.0
+time 249.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
   currentSpeed = 17.215053136697897
   state = MANUAL
-time 258.0
+time 250.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.3792628454116
+  currentSpeed = 17.075486498007255
   state = MANUAL
-time 258.0
+time 250.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
   currentSpeed = 16.94141450862393
   state = MANUAL
-time 259.0
+time 251.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.486371076253878
+  currentSpeed = 16.310168821790892
   state = MANUAL
-time 259.0
+time 251.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
   currentSpeed = 17.084400371489973
   state = MANUAL
-time 260.0
+time 252.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.438858806349042
+  currentSpeed = 17.189838145191484
   state = MANUAL
-time 260.0
+time 252.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
   currentSpeed = 16.74338218979996
   state = MANUAL
+time 253.0
+ToC device infos for vehicle 'ToC_veh'
+  currentAwareness = 1.00
+  currentSpeed = 17.440624616604932
+  state = MANUAL
+time 253.0
+ToC device infos for vehicle 'ToC_veh2'
+  currentAwareness = 1.00
+  currentSpeed = 16.98181594294023
+  state = MANUAL
+time 254.0
+ToC device infos for vehicle 'ToC_veh'
+  currentAwareness = 1.00
+  currentSpeed = 16.8762818829228
+  state = MANUAL
+time 254.0
+ToC device infos for vehicle 'ToC_veh2'
+  currentAwareness = 1.00
+  currentSpeed = 16.487850842676053
+  state = MANUAL
+time 255.0
+ToC device infos for vehicle 'ToC_veh'
+  currentAwareness = 1.00
+  currentSpeed = 16.36829426296305
+  state = MANUAL
+time 255.0
+ToC device infos for vehicle 'ToC_veh2'
+  currentAwareness = 1.00
+  currentSpeed = 16.516585521730523
+  state = MANUAL
+time 256.0
+ToC device infos for vehicle 'ToC_veh'
+  currentAwareness = 1.00
+  currentSpeed = 16.542337674980686
+  state = MANUAL
+time 256.0
+ToC device infos for vehicle 'ToC_veh2'
+  currentAwareness = 1.00
+  currentSpeed = 17.09816809045609
+  state = MANUAL
+time 257.0
+ToC device infos for vehicle 'ToC_veh'
+  currentAwareness = 1.00
+  currentSpeed = 16.691021565681027
+  state = MANUAL
+time 257.0
+ToC device infos for vehicle 'ToC_veh2'
+  currentAwareness = 1.00
+  currentSpeed = 16.58432405938387
+  state = MANUAL
+time 258.0
+ToC device infos for vehicle 'ToC_veh'
+  currentAwareness = 1.00
+  currentSpeed = 16.44173228978895
+  state = MANUAL
+time 258.0
+ToC device infos for vehicle 'ToC_veh2'
+  currentAwareness = 1.00
+  currentSpeed = 16.28484584251877
+  state = MANUAL
+time 259.0
+ToC device infos for vehicle 'ToC_veh'
+  currentAwareness = 1.00
+  currentSpeed = 16.695073533088603
+  state = MANUAL
+time 259.0
+ToC device infos for vehicle 'ToC_veh2'
+  currentAwareness = 1.00
+  currentSpeed = 16.582308083032185
+  state = MANUAL
+time 260.0
+ToC device infos for vehicle 'ToC_veh'
+  currentAwareness = 1.00
+  currentSpeed = 17.145203571424524
+  state = MANUAL
+time 260.0
+ToC device infos for vehicle 'ToC_veh2'
+  currentAwareness = 1.00
+  currentSpeed = 16.666013282635177
+  state = MANUAL
 time 261.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.587029967673757
+  currentSpeed = 16.383675435565117
   state = MANUAL
 time 261.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.63987810458515
+  currentSpeed = 16.301867704796532
   state = MANUAL
 time 262.0
 ToC device infos for vehicle 'ToC_veh'
@@ -2637,7 +2637,7 @@ ToC device infos for vehicle 'ToC_veh'
 time 262.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.187540996940733
+  currentSpeed = 16.36967840465244
   state = MANUAL
 time 263.0
 ToC device infos for vehicle 'ToC_veh'
@@ -2647,7 +2647,7 @@ ToC device infos for vehicle 'ToC_veh'
 time 263.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.890674834726305
+  currentSpeed = 16.571027752458978
   state = MANUAL
 time 264.0
 ToC device infos for vehicle 'ToC_veh'
@@ -2657,587 +2657,587 @@ ToC device infos for vehicle 'ToC_veh'
 time 264.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.170002660195234
+  currentSpeed = 17.03882173658807
   state = MANUAL
 time 265.0
+ToC device infos for vehicle 'ToC_veh'
+  currentAwareness = 1.00
+  currentSpeed = 16.49111974575341
+  state = MANUAL
+time 265.0
+ToC device infos for vehicle 'ToC_veh2'
+  currentAwareness = 1.00
+  currentSpeed = 16.653709392673264
+  state = MANUAL
+time 266.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
   currentSpeed = 16.651227626141797
   state = MANUAL
-time 265.0
+time 266.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.531728908447477
+  currentSpeed = 16.741940630464743
   state = MANUAL
-time 266.0
+time 267.0
+ToC device infos for vehicle 'ToC_veh'
+  currentAwareness = 1.00
+  currentSpeed = 16.666968908447476
+  state = MANUAL
+time 267.0
+ToC device infos for vehicle 'ToC_veh2'
+  currentAwareness = 1.00
+  currentSpeed = 17.38065704063505
+  state = MANUAL
+time 268.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
   currentSpeed = 17.226952172590124
   state = MANUAL
-time 266.0
+time 268.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.045148706789988
+  currentSpeed = 16.341054224017935
   state = MANUAL
-time 267.0
+time 269.0
+ToC device infos for vehicle 'ToC_veh'
+  currentAwareness = 1.00
+  currentSpeed = 17.180388706789987
+  state = MANUAL
+time 269.0
+ToC device infos for vehicle 'ToC_veh2'
+  currentAwareness = 1.00
+  currentSpeed = 16.18972508165047
+  state = MANUAL
+time 270.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
   currentSpeed = 17.060204598640727
   state = MANUAL
-time 267.0
+time 270.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.717883688495423
+  currentSpeed = 16.193248745920066
   state = MANUAL
-time 268.0
+time 271.0
+ToC device infos for vehicle 'ToC_veh'
+  currentAwareness = 1.00
+  currentSpeed = 16.853123688495423
+  state = MANUAL
+time 271.0
+ToC device infos for vehicle 'ToC_veh2'
+  currentAwareness = 1.00
+  currentSpeed = 16.915012374524885
+  state = MANUAL
+time 272.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
   currentSpeed = 17.23521655284118
   state = MANUAL
-time 268.0
+time 272.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.237368911090236
+  currentSpeed = 16.947028681430893
   state = MANUAL
-time 269.0
+time 273.0
+ToC device infos for vehicle 'ToC_veh'
+  currentAwareness = 1.00
+  currentSpeed = 17.372608911090236
+  state = MANUAL
+time 273.0
+ToC device infos for vehicle 'ToC_veh2'
+  currentAwareness = 1.00
+  currentSpeed = 16.426836672057327
+  state = MANUAL
+time 274.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
   currentSpeed = 17.392750689976552
   state = MANUAL
-time 269.0
-ToC device infos for vehicle 'ToC_veh2'
-  currentAwareness = 1.00
-  currentSpeed = 17.0331744245765
-  state = MANUAL
-time 270.0
-ToC device infos for vehicle 'ToC_veh'
-  currentAwareness = 1.00
-  currentSpeed = 16.721445858369286
-  state = MANUAL
-time 270.0
-ToC device infos for vehicle 'ToC_veh2'
-  currentAwareness = 1.00
-  currentSpeed = 17.001027124193424
-  state = MANUAL
-time 271.0
-ToC device infos for vehicle 'ToC_veh'
-  currentAwareness = 1.00
-  currentSpeed = 16.444677359757648
-  state = MANUAL
-time 271.0
-ToC device infos for vehicle 'ToC_veh2'
-  currentAwareness = 1.00
-  currentSpeed = 16.303999162586333
-  state = MANUAL
-time 272.0
-ToC device infos for vehicle 'ToC_veh'
-  currentAwareness = 1.00
-  currentSpeed = 16.88170655121345
-  state = MANUAL
-time 272.0
-ToC device infos for vehicle 'ToC_veh2'
-  currentAwareness = 1.00
-  currentSpeed = 16.113123495113033
-  state = MANUAL
-time 273.0
-ToC device infos for vehicle 'ToC_veh'
-  currentAwareness = 1.00
-  currentSpeed = 16.632968946553472
-  state = MANUAL
-time 273.0
-ToC device infos for vehicle 'ToC_veh2'
-  currentAwareness = 1.00
-  currentSpeed = 17.381278472002524
-  state = MANUAL
-time 274.0
-ToC device infos for vehicle 'ToC_veh'
-  currentAwareness = 1.00
-  currentSpeed = 16.649683448656166
-  state = MANUAL
 time 274.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.32848309956484
+  currentSpeed = 16.10358158348121
   state = MANUAL
 time 275.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.923579285883047
+  currentSpeed = 17.1684144245765
   state = MANUAL
 time 275.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.891112164412554
+  currentSpeed = 16.586205858369286
   state = MANUAL
 time 276.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.819390938717575
+  currentSpeed = 17.136267124193424
   state = MANUAL
 time 276.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.204376018564144
+  currentSpeed = 16.30943735975765
   state = MANUAL
 time 277.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.243554558728526
+  currentSpeed = 16.439239162586333
   state = MANUAL
 time 277.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.827938785711233
+  currentSpeed = 16.74646655121345
   state = MANUAL
 time 278.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.606894266333136
+  currentSpeed = 16.248363495113033
   state = MANUAL
 time 278.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.135201950957928
+  currentSpeed = 16.497728946553472
   state = MANUAL
 time 279.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.32283278180536
+  currentSpeed = 17.516518472002524
   state = MANUAL
 time 279.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.98405560756095
+  currentSpeed = 16.514443448656166
   state = MANUAL
 time 280.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.32319193897553
+  currentSpeed = 17.463723099564838
   state = MANUAL
 time 280.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.602330698682856
+  currentSpeed = 16.788339285883048
   state = MANUAL
 time 281.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.229635794956874
+  currentSpeed = 17.026352164412554
   state = MANUAL
 time 281.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.321063678095932
+  currentSpeed = 16.684150938717575
   state = MANUAL
 time 282.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.245412756556348
+  currentSpeed = 16.339616018564143
   state = MANUAL
 time 282.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.04858951351473
+  currentSpeed = 16.108314558728527
   state = MANUAL
 time 283.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.91683354965195
+  currentSpeed = 16.963178785711232
   state = MANUAL
 time 283.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.61221568583008
+  currentSpeed = 16.471654266333136
   state = MANUAL
 time 284.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.332429462166207
+  currentSpeed = 16.270441950957927
   state = MANUAL
 time 284.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.997326528425255
+  currentSpeed = 16.18759278180536
   state = MANUAL
 time 285.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.506890130120034
+  currentSpeed = 17.11929560756095
   state = MANUAL
 time 285.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.120975057016985
+  currentSpeed = 16.18795193897553
   state = MANUAL
 time 286.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.92255781105038
+  currentSpeed = 16.737570698682855
   state = MANUAL
 time 286.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.210765848644538
+  currentSpeed = 16.094395794956874
   state = MANUAL
 time 287.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.29704996122297
+  currentSpeed = 17.497239162360952
   state = MANUAL
 time 287.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.941554836141805
+  currentSpeed = 16.11017275655635
   state = MANUAL
 time 288.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.055124227453657
+  currentSpeed = 16.567789076578507
   state = MANUAL
 time 288.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.081419007454976
+  currentSpeed = 16.78159354965195
   state = MANUAL
 time 289.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.83298315846611
+  currentSpeed = 17.070376716933847
   state = MANUAL
 time 289.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.779700516099037
+  currentSpeed = 17.197189462166207
   state = MANUAL
 time 290.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.839072190837637
+  currentSpeed = 17.132566528425254
   state = MANUAL
 time 290.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.57406978682142
+  currentSpeed = 16.371650130120035
   state = MANUAL
 time 291.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.401393994509878
+  currentSpeed = 17.256215057016984
   state = MANUAL
 time 291.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.176648757308648
+  currentSpeed = 16.78731781105038
   state = MANUAL
 time 292.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.440318689013534
+  currentSpeed = 16.466409881909083
   state = MANUAL
 time 292.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.70121992824592
+  currentSpeed = 16.16180996122297
   state = MANUAL
 time 293.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.924342532137114
+  currentSpeed = 17.076794836141804
   state = MANUAL
 time 293.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.845886836787614
+  currentSpeed = 16.919884227453657
   state = MANUAL
 time 294.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.337460541941862
+  currentSpeed = 17.47762139552057
   state = MANUAL
 time 294.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.68327311301131
+  currentSpeed = 16.69774315846611
   state = MANUAL
 time 295.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.236554070220034
+  currentSpeed = 16.914940516099037
   state = MANUAL
 time 295.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.877218148652393
+  currentSpeed = 16.703832190837637
   state = MANUAL
 time 296.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.9375184847812
+  currentSpeed = 16.709309786821418
   state = MANUAL
 time 296.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.715764021598662
+  currentSpeed = 17.266153994509878
   state = MANUAL
 time 297.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.31502510638226
+  currentSpeed = 17.311888757308648
   state = MANUAL
 time 297.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.197438116073535
+  currentSpeed = 17.305078689013534
   state = MANUAL
 time 298.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.398870575691276
+  currentSpeed = 16.83645992824592
   state = MANUAL
 time 298.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.326686674756857
+  currentSpeed = 16.789102532137115
   state = MANUAL
 time 299.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.500004632685037
+  currentSpeed = 16.981126836787613
   state = MANUAL
 time 299.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.065389390550482
+  currentSpeed = 17.202220541941863
   state = MANUAL
 time 300.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.496967566509436
+  currentSpeed = 16.81851311301131
   state = MANUAL
 time 300.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.098416029448074
+  currentSpeed = 17.101314070220035
   state = MANUAL
 time 301.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.369364601520527
+  currentSpeed = 17.012458148652392
   state = MANUAL
 time 301.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.95221339716083
+  currentSpeed = 16.8022784847812
   state = MANUAL
 time 302.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.367060921045656
+  currentSpeed = 16.851004021598662
   state = MANUAL
 time 302.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 15.792942482639756
+  currentSpeed = 16.179785106382262
   state = MANUAL
 time 303.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.3988916407178
+  currentSpeed = 17.332678116073534
   state = MANUAL
 time 303.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.40142998202231
+  currentSpeed = 16.263630575691277
   state = MANUAL
 time 304.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.250781932154375
+  currentSpeed = 17.461926674756857
   state = MANUAL
 time 304.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.12026993588537
+  currentSpeed = 16.364764632685038
   state = MANUAL
 time 305.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.55209588767745
+  currentSpeed = 17.200629390550482
   state = MANUAL
 time 305.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.26583193347782
+  currentSpeed = 16.361727566509437
   state = MANUAL
 time 306.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.683735650668556
+  currentSpeed = 17.293913937227504
   state = MANUAL
 time 306.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.291944020967858
+  currentSpeed = 16.234124601520527
   state = MANUAL
 time 307.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.870930602082687
+  currentSpeed = 17.300351220306645
   state = MANUAL
 time 307.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.861273494251
+  currentSpeed = 17.231820921045657
   state = MANUAL
 time 308.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.873687617976852
+  currentSpeed = 16.38249472843733
   state = MANUAL
 time 308.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.163595175375157
+  currentSpeed = 17.2636516407178
   state = MANUAL
 time 309.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.98610174887132
+  currentSpeed = 16.53666998202231
   state = MANUAL
 time 309.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.879231479279625
+  currentSpeed = 17.115541932154375
   state = MANUAL
 time 310.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.601425835078285
+  currentSpeed = 17.25550993588537
   state = MANUAL
 time 310.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.508192601222472
+  currentSpeed = 16.41685588767745
   state = MANUAL
 time 311.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.631553559035698
+  currentSpeed = 17.40107193347782
   state = MANUAL
 time 311.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.362286485433508
+  currentSpeed = 16.548495650668556
   state = MANUAL
 time 312.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.60144149421964
+  currentSpeed = 16.427184020967857
   state = MANUAL
 time 312.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.359923625555748
+  currentSpeed = 16.735690602082688
   state = MANUAL
 time 313.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.42338326904707
+  currentSpeed = 16.996513494251
   state = MANUAL
 time 313.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.008218680582868
+  currentSpeed = 16.738447617976853
   state = MANUAL
 time 314.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.339177635249385
+  currentSpeed = 16.298835175375157
   state = MANUAL
 time 314.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.83153336393174
+  currentSpeed = 16.85086174887132
   state = MANUAL
 time 315.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.128998699838
+  currentSpeed = 17.014471479279624
   state = MANUAL
 time 315.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.585928192950316
+  currentSpeed = 16.466185835078285
   state = MANUAL
 time 316.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.656109703898135
+  currentSpeed = 16.64343260122247
   state = MANUAL
 time 316.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.524087515640932
+  currentSpeed = 16.4963135590357
   state = MANUAL
 time 317.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.41328866859682
+  currentSpeed = 17.497526485433507
   state = MANUAL
 time 317.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.40728024449658
+  currentSpeed = 16.46620149421964
   state = MANUAL
 time 318.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.878066915467084
+  currentSpeed = 16.495163625555747
   state = MANUAL
 time 318.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.63809756865252
+  currentSpeed = 16.28814326904707
   state = MANUAL
 time 319.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.868519256247843
+  currentSpeed = 17.143458680582867
   state = MANUAL
 time 319.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.149734045802543
+  currentSpeed = 16.203937635249385
   state = MANUAL
 time 320.0
-ToC device infos for vehicle 'ToC_veh'
-  currentAwareness = 1.00
-  currentSpeed = 17.128012483876834
-  state = MANUAL
-time 320.0
-ToC device infos for vehicle 'ToC_veh2'
-  currentAwareness = 1.00
-  currentSpeed = 16.755259485826755
-  state = MANUAL
-time 321.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
   currentSpeed = 16.505988715060692
   state = MANUAL
-time 321.0
+time 320.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.57959673244499
+  currentSpeed = 16.83153336393174
   state = MANUAL
-time 322.0
+time 321.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
   currentSpeed = 17.302784492571543
   state = MANUAL
+time 321.0
+ToC device infos for vehicle 'ToC_veh2'
+  currentAwareness = 1.00
+  currentSpeed = 16.993758699838
+  state = MANUAL
+time 322.0
+ToC device infos for vehicle 'ToC_veh'
+  currentAwareness = 1.00
+  currentSpeed = 16.538261116349773
+  state = MANUAL
 time 322.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.403021116349773
+  currentSpeed = 16.62948203015134
   state = MANUAL
 time 323.0
 ToC device infos for vehicle 'ToC_veh'
@@ -3792,587 +3792,587 @@ ToC device infos for vehicle 'ToC_veh2'
 time 378.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.840000132455195
+  currentSpeed = 16.806177144737617
   state = MANUAL
 time 378.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.10818485345684
+  currentSpeed = 16.704760132455196
   state = MANUAL
 time 379.0
-ToC device infos for vehicle 'ToC_veh'
-  currentAwareness = 1.00
-  currentSpeed = 16.806177144737617
-  state = MANUAL
-time 379.0
-ToC device infos for vehicle 'ToC_veh2'
-  currentAwareness = 1.00
-  currentSpeed = 16.87896277374115
-  state = MANUAL
-time 380.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
   currentSpeed = 16.867608910014557
   state = MANUAL
-time 380.0
+time 379.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.375274092499094
+  currentSpeed = 16.10818485345684
   state = MANUAL
-time 381.0
+time 380.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
   currentSpeed = 17.353606122785884
   state = MANUAL
-time 381.0
+time 380.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.112534707486557
+  currentSpeed = 16.87896277374115
   state = MANUAL
-time 382.0
+time 381.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
   currentSpeed = 16.713700718113856
   state = MANUAL
+time 381.0
+ToC device infos for vehicle 'ToC_veh2'
+  currentAwareness = 1.00
+  currentSpeed = 16.375274092499094
+  state = MANUAL
+time 382.0
+ToC device infos for vehicle 'ToC_veh'
+  currentAwareness = 1.00
+  currentSpeed = 16.738989428391385
+  state = MANUAL
 time 382.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.603749428391385
+  currentSpeed = 16.68736162174486
   state = MANUAL
 time 383.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.82260162174486
+  currentSpeed = 17.4261449553144
   state = MANUAL
 time 383.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.2909049553144
+  currentSpeed = 16.106481602885687
   state = MANUAL
 time 384.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.241721602885686
+  currentSpeed = 17.049526459591167
   state = MANUAL
 time 384.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.914286459591167
+  currentSpeed = 16.586535536036756
   state = MANUAL
 time 385.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.721775536036755
+  currentSpeed = 17.135852509115526
   state = MANUAL
 time 385.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.000612509115527
+  currentSpeed = 16.958325515319522
   state = MANUAL
 time 386.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.093565515319522
+  currentSpeed = 16.949582547282503
   state = MANUAL
 time 386.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.814342547282504
+  currentSpeed = 17.289446781580263
   state = MANUAL
 time 387.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.424686781580263
+  currentSpeed = 16.566956617736892
   state = MANUAL
 time 387.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.431716617736893
+  currentSpeed = 16.867958232625316
   state = MANUAL
 time 388.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.003198232625316
+  currentSpeed = 16.242292757618877
   state = MANUAL
 time 388.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.107052757618877
+  currentSpeed = 17.196700990786702
   state = MANUAL
 time 389.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.331940990786702
+  currentSpeed = 16.27894826350518
   state = MANUAL
 time 389.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.14370826350518
+  currentSpeed = 16.182010799907076
   state = MANUAL
 time 390.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.317250799907075
+  currentSpeed = 17.344974245929794
   state = MANUAL
 time 390.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.209734245929795
+  currentSpeed = 17.027622519973594
   state = MANUAL
 time 391.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.162862519973594
+  currentSpeed = 17.267565244885798
   state = MANUAL
 time 391.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.1323252448858
+  currentSpeed = 17.075819870601336
   state = MANUAL
 time 392.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.211059870601336
+  currentSpeed = 17.44746670944866
   state = MANUAL
 time 392.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.31222670944866
+  currentSpeed = 16.419721018993222
   state = MANUAL
 time 393.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.55496101899322
+  currentSpeed = 17.441391408450606
   state = MANUAL
 time 393.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.306151408450607
+  currentSpeed = 17.303453215355912
   state = MANUAL
 time 394.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.43869321535591
+  currentSpeed = 17.065353462945374
   state = MANUAL
 time 394.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.930113462945375
+  currentSpeed = 17.027368932082247
   state = MANUAL
 time 395.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.162608932082247
+  currentSpeed = 17.49908348685846
   state = MANUAL
 time 395.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.36384348685846
+  currentSpeed = 17.074769159620555
   state = MANUAL
 time 396.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.210009159620554
+  currentSpeed = 17.140844123375306
   state = MANUAL
 time 396.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.005604123375306
+  currentSpeed = 16.900392300663444
   state = MANUAL
 time 397.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.035632300663444
+  currentSpeed = 17.010314167484346
   state = MANUAL
 time 397.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.875074167484346
+  currentSpeed = 16.57775869975325
   state = MANUAL
 time 398.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.71299869975325
+  currentSpeed = 16.7902013930098
   state = MANUAL
 time 398.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.6549613930098
+  currentSpeed = 17.361633888031285
   state = MANUAL
 time 399.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.496873888031285
+  currentSpeed = 16.915919328208716
   state = MANUAL
 time 399.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.780679328208716
+  currentSpeed = 16.498051473712476
   state = MANUAL
 time 400.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.633291473712475
+  currentSpeed = 17.38211875772819
   state = MANUAL
 time 400.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.24687875772819
+  currentSpeed = 16.427490239548426
   state = MANUAL
 time 401.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.562730239548426
+  currentSpeed = 16.229183389998678
   state = MANUAL
 time 401.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.093943389998678
+  currentSpeed = 17.122500366046953
   state = MANUAL
 time 402.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.257740366046953
+  currentSpeed = 17.3168866918261
   state = MANUAL
 time 402.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.1816466918261
+  currentSpeed = 16.241459638746385
   state = MANUAL
 time 403.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.376699638746384
+  currentSpeed = 16.580667171681004
   state = MANUAL
 time 403.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.445427171681004
+  currentSpeed = 16.621539924624305
   state = MANUAL
 time 404.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.756779924624304
+  currentSpeed = 16.998988345342394
   state = MANUAL
 time 404.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.863748345342394
+  currentSpeed = 16.48671640409615
   state = MANUAL
 time 405.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.62195640409615
+  currentSpeed = 16.958279739723245
   state = MANUAL
 time 405.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.823039739723246
+  currentSpeed = 16.40419622571666
   state = MANUAL
 time 406.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.53943622571666
+  currentSpeed = 16.792199347198643
   state = MANUAL
 time 406.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.656959347198644
+  currentSpeed = 17.017674260358255
   state = MANUAL
 time 407.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.152914260358255
+  currentSpeed = 17.032953790535853
   state = MANUAL
 time 407.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.897713790535853
+  currentSpeed = 16.824665019665773
   state = MANUAL
 time 408.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.959905019665772
+  currentSpeed = 17.030840347644578
   state = MANUAL
 time 408.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.895600347644578
+  currentSpeed = 16.775836869426932
   state = MANUAL
 time 409.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.911076869426932
+  currentSpeed = 17.08165932698891
   state = MANUAL
 time 409.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.94641932698891
+  currentSpeed = 16.87813166152213
   state = MANUAL
 time 410.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.01337166152213
+  currentSpeed = 17.401596041170585
   state = MANUAL
 time 410.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.266356041170585
+  currentSpeed = 17.19876535928801
   state = MANUAL
 time 411.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.33400535928801
+  currentSpeed = 17.441805292556698
   state = MANUAL
 time 411.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.306565292556698
+  currentSpeed = 16.87663120371748
   state = MANUAL
 time 412.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.01187120371748
+  currentSpeed = 16.31627930205565
   state = MANUAL
 time 412.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.18103930205565
+  currentSpeed = 16.966578503004204
   state = MANUAL
 time 413.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.101818503004203
+  currentSpeed = 17.11399024385743
   state = MANUAL
 time 413.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.97875024385743
+  currentSpeed = 16.871890571275653
   state = MANUAL
 time 414.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.007130571275653
+  currentSpeed = 17.389908484842334
   state = MANUAL
 time 414.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.254668484842334
+  currentSpeed = 16.70686495502472
   state = MANUAL
 time 415.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.84210495502472
+  currentSpeed = 16.84329431425564
   state = MANUAL
 time 415.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.70805431425564
+  currentSpeed = 16.522568966965117
   state = MANUAL
 time 416.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.657808966965117
+  currentSpeed = 17.117018241745125
   state = MANUAL
 time 416.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.981778241745126
+  currentSpeed = 17.21802957640488
   state = MANUAL
 time 417.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.35326957640488
+  currentSpeed = 17.305898127665447
   state = MANUAL
 time 417.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.170658127665448
+  currentSpeed = 16.962585996142515
   state = MANUAL
 time 418.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.097825996142515
+  currentSpeed = 17.266686008388813
   state = MANUAL
 time 418.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.131446008388814
+  currentSpeed = 16.265722219883394
   state = MANUAL
 time 419.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.400962219883393
+  currentSpeed = 16.834992666549685
   state = MANUAL
 time 419.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.699752666549685
+  currentSpeed = 16.823778369328867
   state = MANUAL
 time 420.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.959018369328867
+  currentSpeed = 16.558152676474005
   state = MANUAL
 time 420.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.422912676474006
+  currentSpeed = 17.13553655264426
   state = MANUAL
 time 421.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.27077655264426
+  currentSpeed = 17.140416279977824
   state = MANUAL
 time 421.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.005176279977825
+  currentSpeed = 16.386318839788366
   state = MANUAL
 time 422.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.521558839788366
+  currentSpeed = 17.044742935903074
   state = MANUAL
 time 422.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.909502935903074
+  currentSpeed = 16.09745639539782
   state = MANUAL
 time 423.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.23269639539782
+  currentSpeed = 16.911423972069922
   state = MANUAL
 time 423.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.776183972069923
+  currentSpeed = 16.664458819786013
   state = MANUAL
 time 424.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.799698819786013
+  currentSpeed = 17.055026929809415
   state = MANUAL
 time 424.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.919786929809415
+  currentSpeed = 17.091235095290394
   state = MANUAL
 time 425.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.226475095290393
+  currentSpeed = 16.30439036768645
   state = MANUAL
 time 425.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.169150367686452
+  currentSpeed = 17.09105364690062
   state = MANUAL
 time 426.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.22629364690062
+  currentSpeed = 17.25421611397311
   state = MANUAL
 time 426.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.118976113973112
+  currentSpeed = 16.48575689599842
   state = MANUAL
 time 427.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.62099689599842
+  currentSpeed = 16.835822699412407
   state = MANUAL
 time 427.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.700582699412408
+  currentSpeed = 16.119301666091125
   state = MANUAL
 time 428.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.254541666091125
+  currentSpeed = 16.23248732717026
   state = MANUAL
 time 428.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.097247327170262
+  currentSpeed = 17.15440274063025
   state = MANUAL
 time 429.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.28964274063025
+  currentSpeed = 17.36765191946894
   state = MANUAL
 time 429.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.23241191946894
+  currentSpeed = 17.1535429764352
   state = MANUAL
 time 430.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.2887829764352
+  currentSpeed = 17.228289512295913
   state = MANUAL
 time 430.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.093049512295913
+  currentSpeed = 16.920501262396503
   state = MANUAL
 time 431.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.055741262396502
+  currentSpeed = 16.550822115580257
   state = MANUAL
 time 431.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.415582115580257
+  currentSpeed = 17.06626515379634
   state = MANUAL
 time 432.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.20150515379634
+  currentSpeed = 17.43631599879142
   state = MANUAL
 time 432.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.301075998791422
+  currentSpeed = 16.774603377962414
   state = MANUAL
 time 433.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.909843377962414
+  currentSpeed = 17.440761979071127
   state = MANUAL
 time 433.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.305521979071127
+  currentSpeed = 16.7296647958969
   state = MANUAL
 time 434.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.864904795896898
+  currentSpeed = 16.62205276222218
   state = MANUAL
 time 434.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.48681276222218
+  currentSpeed = 16.718415120434877
   state = MANUAL
 time 435.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.853655120434876
+  currentSpeed = 16.98622677198861
   state = MANUAL
 time 435.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.85098677198861
+  currentSpeed = 16.68099445233114
   state = MANUAL
 time 436.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.81623445233114
+  currentSpeed = 17.340661412694196
   state = MANUAL
 time 436.0
 ToC device infos for vehicle 'ToC_veh2'
@@ -4382,7 +4382,7 @@ ToC device infos for vehicle 'ToC_veh2'
 time 437.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.340661412694196
+  currentSpeed = 16.382815678331706
   state = MANUAL
 time 437.0
 ToC device infos for vehicle 'ToC_veh2'
@@ -4392,7 +4392,7 @@ ToC device infos for vehicle 'ToC_veh2'
 time 438.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.382815678331706
+  currentSpeed = 17.356600581023546
   state = MANUAL
 time 438.0
 ToC device infos for vehicle 'ToC_veh2'
@@ -4402,7 +4402,7 @@ ToC device infos for vehicle 'ToC_veh2'
 time 439.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.356600581023546
+  currentSpeed = 17.050799678692297
   state = MANUAL
 time 439.0
 ToC device infos for vehicle 'ToC_veh2'
@@ -4412,12 +4412,12 @@ ToC device infos for vehicle 'ToC_veh2'
 time 440.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.050799678692297
+  currentSpeed = 16.71744396722194
   state = MANUAL
 time 440.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.58220396722194
+  currentSpeed = 17.06332750372116
   state = MANUAL
 time 441.0
 ToC device infos for vehicle 'ToC_veh'
@@ -4952,80 +4952,80 @@ ToC device infos for vehicle 'ToC_veh2'
 time 494.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.920983217570633
+  currentSpeed = 17.386752356526145
   state = MANUAL
 time 494.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.99005513901815
+  currentSpeed = 16.785743217570634
   state = MANUAL
 time 495.0
-ToC device infos for vehicle 'ToC_veh'
-  currentAwareness = 1.00
-  currentSpeed = 17.386752356526145
-  state = MANUAL
-time 495.0
-ToC device infos for vehicle 'ToC_veh2'
-  currentAwareness = 1.00
-  currentSpeed = 17.36102567923248
-  state = MANUAL
-time 496.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
   currentSpeed = 16.321458761238198
   state = MANUAL
-time 496.0
+time 495.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.330451894462968
+  currentSpeed = 16.99005513901815
   state = MANUAL
-time 497.0
+time 496.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
   currentSpeed = 17.270274669218512
   state = MANUAL
-time 497.0
+time 496.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.17019874742713
+  currentSpeed = 17.36102567923248
   state = MANUAL
-time 498.0
+time 497.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
   currentSpeed = 17.447450843274297
   state = MANUAL
-time 498.0
+time 497.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 16.359223376056107
+  currentSpeed = 16.330451894462968
   state = MANUAL
-time 499.0
+time 498.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
   currentSpeed = 16.976694504039067
   state = MANUAL
+time 498.0
+ToC device infos for vehicle 'ToC_veh2'
+  currentAwareness = 1.00
+  currentSpeed = 16.17019874742713
+  state = MANUAL
+time 499.0
+ToC device infos for vehicle 'ToC_veh'
+  currentAwareness = 1.00
+  currentSpeed = 17.237394686888607
+  state = MANUAL
 time 499.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.102154686888607
+  currentSpeed = 17.260705099725094
   state = MANUAL
 time 500.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 17.395945099725093
+  currentSpeed = 17.220440555883275
   state = MANUAL
 time 500.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.085200555883276
+  currentSpeed = 16.42021126891945
   state = MANUAL
 time 501.0
 ToC device infos for vehicle 'ToC_veh'
   currentAwareness = 1.00
-  currentSpeed = 16.555451268919448
+  currentSpeed = 17.40916680454526
   state = MANUAL
 time 501.0
 ToC device infos for vehicle 'ToC_veh2'
   currentAwareness = 1.00
-  currentSpeed = 17.273926804545262
+  currentSpeed = 17.073193521592692
   state = MANUAL

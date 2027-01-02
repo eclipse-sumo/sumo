@@ -1,9 +1,9 @@
 Success.
 Written configuration to 'osm.polycfg'
-Parsing network projection from 'osm.net.xml.gz' ... done (18ms).
-Parsing nodes from osm-file '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/osm_bbox.osm.xml' ... done (718ms).
-Parsing relations from osm-file '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/osm_bbox.osm.xml' ... done (810ms).
-Parsing edges from osm-file '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/osm_bbox.osm.xml' ... done (651ms).
+Parsing network projection from 'osm.net.xml.gz' ... done (11ms).
+Parsing nodes from osm-file '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/osm_bbox.osm.xml' ... done (445ms).
+Parsing relations from osm-file '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/osm_bbox.osm.xml' ... done (409ms).
+Parsing edges from osm-file '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/osm_bbox.osm.xml' ... done (278ms).
 Assembled polygon from relation '3619' (name:Altes Museum)
 Assembled polygon from relation '6647' (name:Humboldt-Universität zu Berlin)
 Assembled polygon from relation '23745' (name:Altes Stadthaus)
@@ -167,58 +167,57 @@ done.
 creating routes...
 done.
 Written configuration to 'osm.sumocfg'
-Loading net-file from '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/test/osm.net.xml.gz' ... done (1403ms).
-Loading additional-files from '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/test/osm.poly.xml.gz' ... done (788ms).
-Loading additional-files from '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/test/osm_stops.add.xml' ... done (55ms).
-Loading additional-files from '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/test/output.add.xml' ... done (66ms).
+Loading net-file from '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/test/osm.net.xml.gz' ... done (1089ms).
+Loading additional-files from '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/test/osm.poly.xml.gz' ... done (629ms).
+Loading additional-files from '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/test/osm_stops.add.xml' ... done (95ms).
+Loading additional-files from '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/test/output.add.xml' ... done (132ms).
 Loading route-files incrementally from '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/test/osm.bicycle.trips.xml'
 Loading route-files incrementally from '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/test/osm.passenger.trips.xml'
 Loading route-files incrementally from '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/test/osm.pedestrian.rou.xml'
 Loading route-files incrementally from '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/test/osm.ship.trips.xml'
 Loading route-files incrementally from '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/test/osm_pt.rou.xml'
 Loading done.
-Simulation version v1_29_0+0819-a43b644d62ef started with time: 0.00.
-Simulation ended at time: 3651.00.
+Simulation version v1.29.0-0000000000 started with time: 0.00.
+Simulation ended at time: 3595.00.
 Reason: All vehicles have left the simulation.
 Performance:
- Duration: 13.98s
- Real time factor: 261.121
- UPS: 11767.415248
- UPS-Persons: 11352.953798
+ Duration: 10.87s
+ Real time factor: 330.636
+ UPS: 14940.862687
+ UPS-Persons: 14561.666513
 Vehicles:
  Inserted: 457
  Running: 0
  Waiting: 0
- Emergency Braking: 1
 Persons:
  Inserted: 190
  Running: 0
 Statistics (avg of 370):
- RouteLength: 1921.41
- Speed: 7.60
- Duration: 353.60
- WaitingTime: 73.71
- TimeLoss: 117.31
- DepartDelay: 9.89
+ RouteLength: 1921.85
+ Speed: 7.63
+ Duration: 348.40
+ WaitingTime: 68.79
+ TimeLoss: 111.96
+ DepartDelay: 9.87
 Bike Statistics (avg of 87):
  RouteLength: 1608.06
- Speed: 4.25
- Duration: 387.37
- WaitingTime: 45.11
- TimeLoss: 82.37
+ Speed: 4.26
+ Duration: 385.54
+ WaitingTime: 43.90
+ TimeLoss: 80.55
  DepartDelay: 0.48
 Pedestrian Statistics (avg of 462 walks):
  RouteLength: 255.78
- Duration: 214.33
- TimeLoss: 28.71
+ Duration: 214.46
+ TimeLoss: 28.84
 Ride Statistics (avg of 183 rides):
- WaitingTime: 121.26
+ WaitingTime: 120.41
  RouteLength: 879.81
- Duration: 121.43
+ Duration: 120.38
  Bus: 72
  Train: 104
  Aborted: 7
-DijkstraRouter answered 7098 queries and explored 11.17 edges on average.
-DijkstraRouter spent 0.15s answering queries (0.02ms on average).
-DijkstraRouter answered 296 queries and explored 639.77 edges on average.
-DijkstraRouter spent 0.69s answering queries (2.34ms on average).
+DijkstraRouter answered 7161 queries and explored 11.19 edges on average.
+DijkstraRouter spent 0.07s answering queries (0.01ms on average).
+DijkstraRouter answered 296 queries and explored 639.74 edges on average.
+DijkstraRouter spent 0.60s answering queries (2.04ms on average).

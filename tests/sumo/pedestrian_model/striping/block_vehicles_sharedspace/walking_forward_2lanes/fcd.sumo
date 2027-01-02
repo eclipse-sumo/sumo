@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-10-09T21:49:43.176802+01:00 by Eclipse SUMO sumo v1_24_0+1329-e45c39789b9
+<!-- generated on 2026-12-25T16:23:34.663190+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -28,10 +28,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </time>
 
     <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
+    </processing>
+
+    <persons>
         <pedestrian.model value="striping"/>
         <pedestrian.striping.dawdling value="0"/>
-    </processing>
+    </persons>
 
     <report>
         <xml-validation value="never"/>
@@ -179,7 +184,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </timestep>
     <timestep time="20.50">
         <vehicle id="car.0" x="47.80" y="-1.65" angle="90.00" type="car" speed="13.89" pos="47.80" lane="e1_1" slope="0.00"/>
-        <vehicle id="car.1" x="5.75" y="-4.95" angle="90.00" type="car" speed="1.30" pos="5.75" lane="e1_0" slope="0.00"/>
+        <vehicle id="car.1" x="5.75" y="-1.65" angle="90.00" type="car" speed="1.30" pos="5.75" lane="e1_1" slope="0.00"/>
         <person id="person" x="28.47" y="-6.23" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="28.47" edge="e1" slope="0.00"/>
     </timestep>
     <timestep time="21.00">
@@ -228,7 +233,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </timestep>
     <timestep time="25.50">
         <vehicle id="car.1" x="47.80" y="-1.65" angle="90.00" type="car" speed="13.89" pos="47.80" lane="e1_1" slope="0.00"/>
-        <vehicle id="car.2" x="5.75" y="-4.95" angle="90.00" type="car" speed="1.30" pos="5.75" lane="e1_0" slope="0.00"/>
+        <vehicle id="car.2" x="5.75" y="-1.65" angle="90.00" type="car" speed="1.30" pos="5.75" lane="e1_1" slope="0.00"/>
         <person id="person" x="35.42" y="-6.23" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="35.42" edge="e1" slope="0.00"/>
     </timestep>
     <timestep time="26.00">
@@ -277,7 +282,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </timestep>
     <timestep time="30.50">
         <vehicle id="car.2" x="47.80" y="-1.65" angle="90.00" type="car" speed="13.89" pos="47.80" lane="e1_1" slope="0.00"/>
-        <vehicle id="car.3" x="5.75" y="-4.95" angle="90.00" type="car" speed="1.30" pos="5.75" lane="e1_0" slope="0.00"/>
+        <vehicle id="car.3" x="5.75" y="-1.65" angle="90.00" type="car" speed="1.30" pos="5.75" lane="e1_1" slope="0.00"/>
         <person id="person" x="42.36" y="-6.23" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="42.36" edge="e1" slope="0.00"/>
     </timestep>
     <timestep time="31.00">
@@ -326,7 +331,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </timestep>
     <timestep time="35.50">
         <vehicle id="car.3" x="47.80" y="-1.65" angle="90.00" type="car" speed="13.89" pos="47.80" lane="e1_1" slope="0.00"/>
-        <vehicle id="car.4" x="5.75" y="-4.95" angle="90.00" type="car" speed="1.30" pos="5.75" lane="e1_0" slope="0.00"/>
+        <vehicle id="car.4" x="5.75" y="-1.65" angle="90.00" type="car" speed="1.30" pos="5.75" lane="e1_1" slope="0.00"/>
         <person id="person" x="49.31" y="-6.23" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="49.31" edge="e1" slope="0.00"/>
     </timestep>
     <timestep time="36.00">

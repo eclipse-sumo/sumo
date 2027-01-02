@@ -1,12 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on Fri Sep 25 08:35:33 2020 by Eclipse SUMO sumo Version v1_7_0+0205-1a47d7d093
+<!-- generated on 2026-12-25T16:23:30.989595+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
 http://www.eclipse.org/legal/epl-v20.html
-SPDX-License-Identifier: EPL-2.0
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
         <net-file value="motorway.net.xml"/>
@@ -20,17 +25,18 @@ SPDX-License-Identifier: EPL-2.0
     </output>
 
     <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
     </processing>
 
     <report>
         <xml-validation value="never"/>
-        <xml-validation.routes value="never"/>
         <duration-log.disable value="true"/>
         <no-step-log value="true"/>
     </report>
 
-</configuration>
+</sumoConfiguration>
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
@@ -58,19 +64,19 @@ SPDX-License-Identifier: EPL-2.0
         <route edges="beg beg2 merge end end2 end3"/>
     </vehicle>
 
-    <vehicle id="v0.3" depart="8.00" departEdge="3" arrival="114.00">
+    <vehicle id="v0.3" depart="6.00" departEdge="3" arrival="114.00">
         <route edges="beg beg2 merge end end2 end3"/>
     </vehicle>
 
-    <vehicle id="v0.7" depart="14.00" departEdge="3" arrival="118.00">
+    <vehicle id="v0.4" depart="8.00" departEdge="2" arrival="117.00">
         <route edges="beg beg2 merge end end2 end3"/>
     </vehicle>
 
-    <vehicle id="v0.4" depart="8.00" departEdge="2" arrival="120.00">
+    <vehicle id="v0.7" depart="14.00" departEdge="3" arrival="119.00">
         <route edges="beg beg2 merge end end2 end3"/>
     </vehicle>
 
-    <vehicle id="v0.16" depart="32.00" departEdge="4" arrival="131.00">
+    <vehicle id="v0.16" depart="32.00" departEdge="4" arrival="132.00">
         <route edges="beg beg2 merge end end2 end3"/>
     </vehicle>
 
@@ -78,7 +84,7 @@ SPDX-License-Identifier: EPL-2.0
         <route edges="beg beg2 merge end end2 end3"/>
     </vehicle>
 
-    <vehicle id="v0.12" depart="25.00" departEdge="3" arrival="134.00">
+    <vehicle id="v0.12" depart="25.00" departEdge="3" arrival="135.00">
         <route edges="beg beg2 merge end end2 end3"/>
     </vehicle>
 
@@ -86,11 +92,11 @@ SPDX-License-Identifier: EPL-2.0
         <route edges="beg beg2 merge end end2 end3"/>
     </vehicle>
 
-    <vehicle id="v0.18" depart="43.00" departEdge="4" arrival="143.00">
+    <vehicle id="v0.18" depart="44.00" departEdge="4" arrival="143.00">
         <route edges="beg beg2 merge end end2 end3"/>
     </vehicle>
 
-    <vehicle id="v0.17" depart="34.00" departEdge="3" arrival="144.00">
+    <vehicle id="v0.17" depart="34.00" departEdge="3" arrival="145.00">
         <route edges="beg beg2 merge end end2 end3"/>
     </vehicle>
 

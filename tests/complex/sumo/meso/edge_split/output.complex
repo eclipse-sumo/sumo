@@ -1,13 +1,13 @@
 Loading net-file from 'input_net.net.xml' ... done (0ms).
 Loading route-files incrementally from 'input_routes.rou.xml'
 Loading done.
-Simulation version v1_27_1+0322-9a92706ebda started with time: 0.00.
-Simulation ended at time: 5581.00.
+Simulation version v1.29.0-0000000000 started with time: 0.00.
+Simulation ended at time: 5573.00.
 Reason: All vehicles have left the simulation.
 Performance:
- Duration: 0.56s
- Real time factor: 10055.9
- UPS: 237915.315315
+ Duration: 7.60s
+ Real time factor: 733.289
+ UPS: 17369.210526
 Vehicles:
  Inserted: 4000
  Running: 0
@@ -15,23 +15,23 @@ Vehicles:
  Teleports: 1 (Yield: 1)
 Statistics (avg of 4000):
  RouteLength: 497.68
- Speed: 20.12
- Duration: 33.01
- WaitingTime: 7.74
- TimeLoss: 12.32
- DepartDelay: 534.89
+ Speed: 20.10
+ Duration: 33.00
+ WaitingTime: 7.75
+ TimeLoss: 12.31
+ DepartDelay: 533.85
 DijkstraRouter answered 4790 queries and explored 2.33 edges on average.
-DijkstraRouter spent 0.00s answering queries (0.00ms on average).
-Loading net-file from 'input_net.net.xml' ... done (0ms).
+DijkstraRouter spent 0.20s answering queries (0.04ms on average).
+Loading net-file from 'input_net.net.xml' ... done (1ms).
 Loading route-files incrementally from 'input_routes.rou.xml'
 Loading done.
-Simulation version v1_27_1+0322-9a92706ebda started with time: 0.00.
+Simulation version v1.29.0-0000000000 started with time: 0.00.
 Simulation ended at time: 3622.00.
 Reason: All vehicles have left the simulation.
 Performance:
- Duration: 0.19s
- Real time factor: 18963.4
- UPS: 478586.387435
+ Duration: 0.08s
+ Real time factor: 48293.3
+ UPS: 1218800.000000
 Vehicles:
  Inserted: 4000
  Running: 0
@@ -45,16 +45,16 @@ Statistics (avg of 4000):
  DepartDelay: 0.40
 DijkstraRouter answered 4000 queries and explored 2.20 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
-Loading net-file from 'input_net2.net.xml' ... done (0ms).
+Loading net-file from 'input_net2.net.xml' ... done (1ms).
 Loading route-files incrementally from 'input_routes.rou.xml'
 Loading done.
-Simulation version v1_27_1+0322-9a92706ebda started with time: 0.00.
-Simulation ended at time: 5583.00.
+Simulation version v1.29.0-0000000000 started with time: 0.00.
+Simulation ended at time: 5579.00.
 Reason: All vehicles have left the simulation.
 Performance:
- Duration: 0.50s
- Real time factor: 11143.7
- UPS: 264225.548902
+ Duration: 2.45s
+ Real time factor: 2280.87
+ UPS: 53647.179068
 Vehicles:
  Inserted: 4000
  Running: 0
@@ -62,23 +62,23 @@ Vehicles:
  Teleports: 1 (Yield: 1)
 Statistics (avg of 4000):
  RouteLength: 497.68
- Speed: 20.05
- Duration: 33.09
- WaitingTime: 7.75
- TimeLoss: 12.40
- DepartDelay: 535.73
+ Speed: 20.29
+ Duration: 32.80
+ WaitingTime: 7.80
+ TimeLoss: 12.11
+ DepartDelay: 537.04
 DijkstraRouter answered 4790 queries and explored 2.00 edges on average.
-DijkstraRouter spent 0.00s answering queries (0.00ms on average).
-Loading net-file from 'input_net2.net.xml' ... done (1ms).
+DijkstraRouter spent 0.02s answering queries (0.00ms on average).
+Loading net-file from 'input_net2.net.xml' ... done (2ms).
 Loading route-files incrementally from 'input_routes.rou.xml'
 Loading done.
-Simulation version v1_27_1+0322-9a92706ebda started with time: 0.00.
+Simulation version v1.29.0-0000000000 started with time: 0.00.
 Simulation ended at time: 3622.00.
 Reason: All vehicles have left the simulation.
 Performance:
- Duration: 0.19s
- Real time factor: 18864.6
- UPS: 476093.750000
+ Duration: 0.60s
+ Real time factor: 6077.18
+ UPS: 153372.483221
 Vehicles:
  Inserted: 4000
  Running: 0
@@ -91,8 +91,8 @@ Statistics (avg of 4000):
  TimeLoss: 1.91
  DepartDelay: 0.40
 DijkstraRouter answered 4000 queries and explored 2.00 edges on average.
-DijkstraRouter spent 0.00s answering queries (0.00ms on average).
+DijkstraRouter spent 0.04s answering queries (0.01ms on average).
 Deviation split vs. joined (meso): 0.0
-Deviation split vs. joined (micro): -0.0024176488365066605
-Deviation meso vs. micro (split): 0.30778551953953337
-Deviation meso vs. micro (joined): 0.3094590510728317
+Deviation split vs. joined (micro): 0.006097560975609843
+Deviation meso vs. micro (split): 0.30757575757575756
+Deviation meso vs. micro (joined): 0.30335365853658525
