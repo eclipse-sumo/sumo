@@ -1,0 +1,9 @@
+<configuration>
+    <net-file value="None" type="string" help="The .net.xml file to convert" category="processing"/>
+    <selected-objects-file value="None" type="string" help="The txt file including the line-by-line list of objects to select" category="processing"/>
+    <output-file value="None" type="string" help="The JuPedSim dxf output file name" category="processing"/>
+    <write-additional-file value="False" type="bool" help="Export boundaries and doors to XML additional file" category="processing"/>
+    <no-exclusive-sidewalks value="False" type="bool" help="Choose all lanes allowing pedestrians in case of ambiguities (experimental)" category="processing"/>
+    <allow-junctions value="False" type="bool" help="Allow junctions as feasible pedestrian areas for JuPedSim (experimental)" category="processing"/>
+    <fixed-metadata value="False" type="bool" help="Write fixed metadata (creation date etc.) for stable tests" category="processing"/>
+</configuration>
