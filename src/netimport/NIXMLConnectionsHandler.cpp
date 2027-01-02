@@ -439,6 +439,7 @@ NIXMLConnectionsHandler::addCrossing(const SUMOSAXAttributes& attrs) {
     if (discard) {
         node->removeCrossing(edges);
     } else {
+        Parameterised::Map parameters;
         if (node->checkCrossingDuplicated(edges)) {
             // possibly a diff
             NBNode::Crossing* existing =  node->getCrossing(edges);
@@ -463,10 +464,12 @@ NIXMLConnectionsHandler::addCrossing(const SUMOSAXAttributes& attrs) {
                 if (!attrs.hasAttribute(SUMO_ATTR_PRIORITY)) {
                     priority = existing->priority;
                 }
+                parameters = existing->getParametersMap();
                 node->removeCrossing(edges);
             }
         }
         NBNode::Crossing* c = node->addCrossing(edges, width, priority, tlIndex, tlIndex2, customShape);
+        c->updateParameters(parameters);
         myLastParameterised = c;
     }
 }
