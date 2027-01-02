@@ -100,7 +100,7 @@ testAPI:
     getLaneID: e_m4_2
     edges: e_m3 e_m4 e_m5 e_m6 e_shape1 e_vu2 e_m6 e_shape0 e_o1 e_o0
     edges: e_m4
-    edges: e_m3 e_m4 e_m5 e_m6 e_shape1 e_vu2 e_m6 e_shape0 e_o1 e_o0
+    edges: e_m4 e_m5 e_m6 e_shape1 e_vu2 e_m6 e_shape0 e_o1 e_o0
     add:
     getIDList: 0 1 2
     getWaitingTime: 0.00

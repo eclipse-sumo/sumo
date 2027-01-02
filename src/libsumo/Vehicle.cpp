@@ -20,6 +20,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
 #include <cmath>
 
 #include <foreign/tcpip/storage.h>
@@ -2112,7 +2113,8 @@ void
 Vehicle::setRoute(const std::string& vehID, const std::vector<std::string>& edgeIDs) {
     MSBaseVehicle* veh = Helper::getVehicle(vehID);
     ConstMSEdgeVector edges;
-    const bool onInit = veh->getLane() == nullptr;
+    const MSLane* const lane = veh->getLane();
+    const bool onInit = lane == nullptr && !veh->isOnRoad();
     try {
         MSEdge::parseEdgesList(edgeIDs, edges, "<unknown>");
         if (edges.size() > 0 && edges.front()->isInternal()) {
@@ -2121,13 +2123,32 @@ Vehicle::setRoute(const std::string& vehID, const std::vector<std::string>& edge
                 edges.push_back(edges.back()->getLanes()[0]->getNextNormal());
             } else {
                 // avoid internal edge in final route
-                if (edges.front() == &veh->getLane()->getEdge()) {
+                if (lane != nullptr && edges.front() == &lane->getEdge()) {
                     edges.erase(edges.begin());
                 }
             }
         }
     } catch (ProcessError& e) {
         throw TraCIException("Invalid edge list for vehicle '" + veh->getID() + "' (" + e.what() + ")");
+    }
+    if (!onInit && !edges.empty()) {
+        const auto current = veh->getCurrentRouteEdge();
+        if (edges.front() != *current && edges.front() != *veh->getRerouteOrigin()) {
+            auto start = std::find(edges.begin(), edges.end(), *current);
+            if (start != edges.end()) {
+                const auto historyLength = current + 1 - veh->getRoute().begin();
+                const auto maxPrefixLength = std::min(historyLength, edges.end() - edges.begin());
+                // Prefer the longest supplied prefix matching the driven route up to the current edge.
+                for (auto end = edges.begin() + maxPrefixLength; end > start + 1; --end) {
+                    const auto length = end - edges.begin();
+                    if (*(end - 1) == *current && std::equal(edges.begin(), end, current + 1 - length)) {
+                        start = end - 1;
+                        break;
+                    }
+                }
+                edges.erase(edges.begin(), start);
+            }
+        }
     }
     std::string errorMsg;
     if (!veh->replaceRouteEdges(edges, -1, 0, "traci:setRoute", onInit, true, true, &errorMsg)) {
