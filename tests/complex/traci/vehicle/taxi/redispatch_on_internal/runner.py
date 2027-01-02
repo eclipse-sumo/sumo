@@ -35,6 +35,8 @@ traci.start([sumoBinary,
              "-n", "input_net.net.xml",
              "-r", "input_routes2.rou.xml,input_routes.rou.xml",
              "--no-step-log",
+             # fixes the order of random speed factors so that the taxi is on an internal lane at time 100
+             "--route-steps", "1",
              "--stop-output", "stops.xml",
              "--device.taxi.dispatch-algorithm", "traci",
              "--vehroute-output", "vehroutes.xml",

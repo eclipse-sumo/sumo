@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-11-20T12:17:35.277451+01:00 by Eclipse SUMO sumo v1_28_0+0690-13c0e984c23
+<!-- generated on 2026-12-24T21:08:23.965427+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -29,7 +29,7 @@
 </sumoConfiguration>
 -->
 
-<snapshot type="micro" version="v1_28_0+0690-13c0e984c23" time="10.00" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
+<snapshot type="micro" version="v1.29.0-0000000000" time="10.00" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
     <route id="!v0" state="0" edges="3/1to2/1 1/1to0/1"/>
     <delay number="0" begin="1" end="0" depart="0.00" time="0.00" speedFactor="1.00" decel="4.50"/>
     <vType id="DEFAULT_PEDTYPE" vClass="pedestrian"/>
@@ -58,5 +58,5 @@
     <tlLogic id="4/0" programID="0" phase="0" duration="10000" until="31000" cycleTime="10000" active="1"/>
     <tlLogic id="4/1" programID="0" phase="0" duration="10000" until="31000" cycleTime="10000" active="1"/>
     <tlLogic id="4/2" programID="0" phase="0" duration="10000" until="31000" cycleTime="10000" active="1"/>
-    <routingEngine last="2000" index="0"/>
+    <routingEngine last="0" index="0"/>
 </snapshot>

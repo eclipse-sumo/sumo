@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-10-26T14:44:28.636052+01:00 by Eclipse SUMO sumo v1_28_0+0235-0f1f5b88cfd
+<!-- generated on 2026-12-24T21:08:17.628079+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -129,8 +129,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <flank lanes=""/>
             <conflictLinks signals=""/>
             <foes driveWays="D2.d0 F.0"/>
-            <deadlock foes="C.d0 I.d0 J0.d0"/>
             <deadlock foes="C.d0 G.0 J0.d0"/>
+            <deadlock foes="C.d0 I.d0 J0.d0"/>
         </driveWay>
     </departJunction>
     <departJunction id="I">
@@ -150,8 +150,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <flank lanes=""/>
             <conflictLinks signals="C2_0"/>
             <foes driveWays="C2.0 J0.d0"/>
-            <deadlock foes="C.d0 D2.d0 I.d0"/>
             <deadlock foes="C.d0 D2.d0 G.0"/>
+            <deadlock foes="C.d0 D2.d0 I.d0"/>
         </driveWay>
     </departJunction>
     <departJunction id="C">
@@ -162,8 +162,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <flank lanes=""/>
             <conflictLinks signals=""/>
             <foes driveWays="A.0 C.d0"/>
-            <deadlock foes="D2.d0 I.d0 J0.d0"/>
             <deadlock foes="D2.d0 G.0 J0.d0"/>
+            <deadlock foes="D2.d0 I.d0 J0.d0"/>
         </driveWay>
     </departJunction>
 </railsignal-block-output>

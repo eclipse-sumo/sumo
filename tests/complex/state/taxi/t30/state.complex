@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-11-20T12:17:35.438636+01:00 by Eclipse SUMO sumo v1_28_0+0690-13c0e984c23
+<!-- generated on 2026-12-24T21:08:24.809563+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -47,7 +47,7 @@
 </sumoConfiguration>
 -->
 
-<snapshot type="micro" version="v1_28_0+0690-13c0e984c23" time="30.000" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
+<snapshot type="micro" version="v1.29.0-0000000000" time="30.000" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
     <rngState default="0" routeHandler="8" insertionControl="0" device="0" device.btreceiver="0" driverState="0" device.toc="0">
         <rngLane index="0" state="0"/>
         <rngLane index="1" state="30"/>
@@ -118,7 +118,7 @@
     <dispatcher next="60000" count="1" customers="p0 0 "/>
     <route id="!trip_0!var#1" state="0" edges="A0B0 B0C0"/>
     <route id="r0" state="1" edges="A0B0"/>
-    <delay number="2" begin="2" end="0" depart="3.000000000000000" time="0.000000000000000" speedFactor="1.030000000000000" decel="4.500000000000000" loaderTime="50000"/>
+    <delay number="2" begin="2" end="0" depart="3.000000000000000" time="0.000000000000000" speedFactor="1.030000000000000" decel="4.500000000000000"/>
     <vType id="DEFAULT_PEDTYPE" vClass="pedestrian"/>
     <vType id="taxi" vClass="taxi">
         <param key="has.taxi.device" value="true"/>
