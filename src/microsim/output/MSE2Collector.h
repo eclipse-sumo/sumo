@@ -157,7 +157,9 @@ private:
      *          temporarily stored in myMoveNotifications for each step.
     */
     struct MoveNotificationInfo {
-        MoveNotificationInfo(std::string _vehID, double _oldPos, double _newPos, double _speed, double _accel, double _distToDetectorEnd, double _timeOnDetector, double _lengthOnDetector, double _timeLoss, double _waitingTime, bool _onDetector) :
+        MoveNotificationInfo(std::string _vehID, double _oldPos, double _newPos, double _speed, double _accel,
+                             double _distToDetectorEnd, double _timeOnDetector, double _lengthOnDetector,
+                             double _timeLoss, double _travelledDistance, double _waitingTime, bool _onDetector) :
             id(_vehID),
             oldPos(_oldPos),
             newPos(_newPos),
@@ -167,6 +169,7 @@ private:
             timeOnDetector(_timeOnDetector),
             lengthOnDetector(_lengthOnDetector),
             timeLoss(_timeLoss),
+            travelledDistance(_travelledDistance),
             waitingTime(_waitingTime),
             onDetector(_onDetector) {}
 
@@ -190,6 +193,8 @@ private:
         double lengthOnDetector;
         /// timeloss during the last integration step
         double timeLoss;
+        /// Integral of speed while on the detector during the last step
+        double travelledDistance;
         /// the current (consecutive) waitingTime on the detector in s
         double waitingTime;
         /// whether the vehicle is on the detector at the end of the current timestep
@@ -616,9 +621,11 @@ private:
      * @param[in] newPos Current position of the vehicle
      * @param[in] vi VehicleInfo corresponding to the vehicle
      * @param[in/out] timeOnDetector Total time spent on the detector during the last step
-     * @param[in/out] timeLoss Total time loss suffered during the last integration step
+     * @param[in,out] timeLoss Total time loss suffered during the last integration step
+     * @param[out] travelledDistance Distance travelled while on the detector
      */
-    void calculateTimeLossAndTimeOnDetector(const SUMOTrafficObject& veh, double oldPos, double newPos, const VehicleInfo& vi, double& timeOnDetector, double& timeLoss) const;
+    void calculateTimeLossAndTimeOnDetector(const SUMOTrafficObject& veh, double oldPos, double newPos, const VehicleInfo& vi, double& timeOnDetector, double& timeLoss,
+                                           double& travelledDistance) const;
 
     /** @brief Checks integrity of myLanes, adds internal-lane information, inits myLength, myFirstLane, myLastLane, myOffsets
      *         Called once at construction.
@@ -776,7 +783,7 @@ private:
     double myVehicleSamples = 0.;
     /// @brief The total amount of all time losses [time x vehicle] since the last reset
     double myTotalTimeLoss = 0.;
-    /// @brief The sum of collected vehicle speeds [m/s]
+    /// @brief The total distance covered during the vehicle samples [m]
     double mySpeedSum = 0.;
     /// @brief The number of started halts [#]
     int myStartedHalts = 0;
