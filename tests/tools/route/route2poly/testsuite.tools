@@ -1,5 +1,6 @@
 # test generating polygons from a route file
 basic
+gzip_output
 
 # filter output edges
 filter

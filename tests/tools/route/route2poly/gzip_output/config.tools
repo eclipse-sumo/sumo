@@ -1,0 +1,5 @@
+[collate_file]
+gzpolygons:polygons.add.xml.gz
+
+[collate_script]
+gzpolygons:$SUMO_HOME/tests/unzip.py
