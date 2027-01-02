@@ -152,7 +152,8 @@ public:
     }
 
     virtual inline double getPartialLength(const IntermodalTrip<E, N, V>* const /*trip*/) const {
-        return myLength;
+        // Connector lengths locate positions in the split-edge lookup without adding travel distance.
+        return myLine == "!connector" ? 0. : myLength;
     }
 
 

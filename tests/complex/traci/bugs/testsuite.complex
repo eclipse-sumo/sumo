@@ -75,6 +75,9 @@ ticket5114
 # invalid lane change when moving to a new edge
 ticket5309
 
+# measure the distance of walking stages through train-stop access paths
+ticket5310
+
 # crash when calling setRoute with a single internal edge
 ticket5390
 
