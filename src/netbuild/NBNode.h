@@ -929,6 +929,9 @@ private:
     /// @brief detect explict rail turns with potential geometry problem
     static bool isExplicitRailNoBidi(const NBEdge* incoming, const NBEdge* outgoing);
 
+    /// @brief whether the incoming edge lies to the left of its oncoming turning edge
+    static bool hasSwappedDirections(const NBEdge* incoming, const NBEdge* outgoing);
+
     /// @brief geometry helper that cuts the first shape where bordered by the other two
     PositionVector cutAtShapes(const PositionVector& cut, const PositionVector& border1, const PositionVector& border2, const PositionVector& def);
 
