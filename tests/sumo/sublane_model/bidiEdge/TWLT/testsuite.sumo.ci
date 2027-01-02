@@ -1,6 +1,15 @@
 # simulated shared median lane for turning (Two-Way-Left-Turn-lane)
 TWLT_basic
 
+# a vehicle changing onto the shared median lane must not slow down an oncoming vehicle
+TWLT_oncoming_request
+
+# a vehicle entering from a side road must not slow down a vehicle that has already passed in the opposite direction
+TWLT_passed_request
+
+# requests to vehicles in the same direction remain if the route uses both directions of the shared median lane
+TWLT_same_direction_request
+
 # successive vehicles driving on the shared median lane
 TWLT_sequence
 

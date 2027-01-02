@@ -1,0 +1,10 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <!-- the turnaround puts both directions of the shared median lane into the routes -->
+    <vType id="t" sigma="0"/>
+    <vehicle id="ego" type="t" depart="0" departPos="200" departLane="0" departSpeed="4">
+        <route edges="AB BA"/>
+    </vehicle>
+    <vehicle id="neighbor" type="t" depart="0" departPos="193" departLane="1" departSpeed="4">
+        <route edges="AB BA"/>
+    </vehicle>
+</routes>

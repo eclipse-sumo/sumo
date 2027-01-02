@@ -869,7 +869,10 @@ MSLCM_SL2015::informLeaders(int blocked, int dir,
     plannedSpeed = MIN2(plannedSpeed, safe);
 
     for (std::vector<CLeaderDist>::const_iterator it = blockers.begin(); it != blockers.end(); ++it) {
-        plannedSpeed = MIN2(plannedSpeed, informLeader(blocked, dir, *it, remainingSeconds));
+        // oncoming vehicles on bidi edges are not asked to adapt their speed
+        if (!MSLCHelper::isOncoming(myVehicle, it->first, true)) {
+            plannedSpeed = MIN2(plannedSpeed, informLeader(blocked, dir, *it, remainingSeconds));
+        }
     }
     return plannedSpeed;
 }
@@ -882,7 +885,9 @@ MSLCM_SL2015::informFollowers(int blocked, int dir,
                               double plannedSpeed) {
     // #3727
     for (std::vector<CLeaderDist>::const_iterator it = blockers.begin(); it != blockers.end(); ++it) {
-        informFollower(blocked, dir, *it, remainingSeconds, plannedSpeed);
+        if (!MSLCHelper::isOncoming(myVehicle, it->first, false)) {
+            informFollower(blocked, dir, *it, remainingSeconds, plannedSpeed);
+        }
     }
 }
 

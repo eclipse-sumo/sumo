@@ -1,0 +1,11 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <!-- the front of the oncoming vehicle is already on the next edge while its back is still on the edge of ego -->
+    <vType id="car" sigma="0" length="12"/>
+    <vType id="ego" sigma="0" vClass="bicycle" maxSpeed="7" latAlignment="right" carFollowModel="IDM" lcStrategic="0.5" lcTurnAlignmentDistance="20"/>
+    <vehicle id="ego" type="ego" departPosLat="right" depart="0" departPos="95" departSpeed="5">
+        <route edges="-E3 -E2 -E1"/>
+    </vehicle>
+    <vehicle id="oncoming" type="car" departPosLat="right" depart="0" departPos="90" departSpeed="5">
+        <route edges="E2 E3"/>
+    </vehicle>
+</routes>
