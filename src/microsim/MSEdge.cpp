@@ -27,6 +27,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <libsumo/TraCIConstants.h>
 #include <iostream>
 #include <cassert>
 #ifdef HAVE_FOX
@@ -362,7 +363,40 @@ MSEdge::getMesoPermissions(SVCPermissions p, SVCPermissions ignoreIgnored) {
 
 
 void
-MSEdge::rebuildAllowedLanes(const bool onInit, bool updateVehicles) {
+MSEdge::buildLanePermissions(bool original) {
+    SVCPermissions& minimum = original ? myOriginalMinimumPermissions : myMinimumPermissions;
+    SVCPermissions& combined = original ? myOriginalCombinedPermissions : myCombinedPermissions;
+    AllowedLanesCont& allowed = original ? myOrigAllowed : myAllowed;
+    minimum = SVCAll;
+    combined = 0;
+    for (MSLane* const lane : *myLanes) {
+        // same dedicated lanes are ignored in meso to avoid capacity errors.
+        // Here we have to make sure that vehicles which are set to depart on
+        // such lanes trigger an error.
+        SVCPermissions allow = getMesoPermissions(lane->getPermissions(original), SVC_PEDESTRIAN);
+        minimum &= allow;
+        combined |= allow;
+    }
+    allowed.clear();
+    if (combined != minimum) {
+        allowed.push_back(std::make_pair(SVC_IGNORING, myLanes));
+        for (SVCPermissions vclass = SVC_PRIVATE; vclass <= SUMOVehicleClass_MAX; vclass *= 2) {
+            if ((combined & vclass) == vclass) {
+                std::shared_ptr<std::vector<MSLane*> > allowedLanes = std::make_shared<std::vector<MSLane*> >();
+                for (MSLane* const lane : *myLanes) {
+                    if ((lane->getPermissions(original) & vclass) == vclass) {
+                        allowedLanes->push_back(lane);
+                    }
+                }
+                addToAllowed(vclass, allowedLanes, allowed);
+            }
+        }
+    }
+}
+
+
+void
+MSEdge::rebuildAllowedLanes(const bool onInit, bool updateVehicles, bool permanentChange) {
     // hadPermissionChanges() only tracks transient (rerouter/TraCI-temporary)
     // changes; a permanent change (e.g. traci.lane.setDisallowed /
     // traci.edge.setAllowed) goes straight through MSLane::setPermissions and
@@ -370,26 +404,16 @@ MSEdge::rebuildAllowedLanes(const bool onInit, bool updateVehicles) {
     // after this rebuild catches that case too.
     const SVCPermissions oldMinimumPermissions = myMinimumPermissions;
     const SVCPermissions oldCombinedPermissions = myCombinedPermissions;
-    // rebuild myMinimumPermissions and myCombinedPermissions
-    myMinimumPermissions = SVCAll;
-    myCombinedPermissions = 0;
-    bool lanesChangedPermission = false;
-    for (MSLane* const lane : *myLanes) {
-        // same dedicated lanes are ignored in meso to avoid capacity errors.
-        // Here we have to make sure that vehicles which are set to depart on
-        // such lanes trigger an error.
-        SVCPermissions allow = getMesoPermissions(lane->getPermissions(), SVC_PEDESTRIAN);
-        myMinimumPermissions &= allow;
-        myCombinedPermissions |= allow;
-        lanesChangedPermission |= lane->hadPermissionChanges();
-    }
-    if (!onInit && !myHaveTransientPermissions && lanesChangedPermission) {
+    const bool lanesChangedPermission = std::any_of(myLanes->begin(), myLanes->end(),
+                                        [](const MSLane* lane) { return lane->hadPermissionChanges(); });
+    if (!onInit && !myHaveTransientPermissions && (lanesChangedPermission || !permanentChange)) {
         myHaveTransientPermissions = true;
-        // backup original structures when first needed
+        // Save the previous routing state before a temporary link update.
         myOrigAllowed = myAllowed;
         myOrigAllowedTargets = myAllowedTargets;
         myOrigClassesViaSuccessorMap = myClassesViaSuccessorMap;
     }
+    buildLanePermissions(false);
     if (!onInit && (lanesChangedPermission
                     || myMinimumPermissions != oldMinimumPermissions
                     || myCombinedPermissions != oldCombinedPermissions)) {
@@ -397,22 +421,6 @@ MSEdge::rebuildAllowedLanes(const bool onInit, bool updateVehicles) {
         // permanent) must reach the CCH metric even though the speed table
         // does not move
         MSRoutingEngine::invalidateCCHEdge(this);
-    }
-    // rebuild myAllowed
-    myAllowed.clear();
-    if (myCombinedPermissions != myMinimumPermissions) {
-        myAllowed.push_back(std::make_pair(SVC_IGNORING, myLanes));
-        for (SVCPermissions vclass = SVC_PRIVATE; vclass <= SUMOVehicleClass_MAX; vclass *= 2) {
-            if ((myCombinedPermissions & vclass) == vclass) {
-                std::shared_ptr<std::vector<MSLane*> > allowedLanes = std::make_shared<std::vector<MSLane*> >();
-                for (MSLane* const lane : *myLanes) {
-                    if (lane->allowsVehicleClass((SUMOVehicleClass)vclass)) {
-                        allowedLanes->push_back(lane);
-                    }
-                }
-                addToAllowed(vclass, allowedLanes, myAllowed);
-            }
-        }
     }
     if (onInit) {
         myOriginalMinimumPermissions = myMinimumPermissions;
@@ -425,10 +433,10 @@ MSEdge::rebuildAllowedLanes(const bool onInit, bool updateVehicles) {
         }
         for (MSLane* const lane : *myLanes) {
             for (MSLink* link : lane->getLinkCont()) {
-                link->updatePermissions();
+                link->updatePermissions(permanentChange);
             }
             for (auto ili : lane->getIncomingLanes()) {
-                ili.viaLink->updatePermissions();
+                ili.viaLink->updatePermissions(permanentChange);
             }
         }
         // permissions of links entering this edge also depend on its new permissions,
@@ -437,12 +445,18 @@ MSEdge::rebuildAllowedLanes(const bool onInit, bool updateVehicles) {
             for (MSLane* const lane : *pred->myLanes) {
                 for (MSLink* link : lane->getLinkCont()) {
                     if (&link->getLane()->getEdge() == this) {
-                        link->updatePermissions();
+                        link->updatePermissions(permanentChange);
                     }
                 }
             }
         }
-        // allowed targets must be built after link permissions are updated
+        // Allowed targets must be built after link permissions are updated.
+        if (permanentChange) {
+            buildLanePermissions(true);
+            if (myHaveTransientPermissions) {
+                rebuildAllowedTargets(false, true);
+            }
+        }
         rebuildAllowedTargets(updateVehicles);
         for (MSEdge* pred : myPredecessors) {
             if (myHaveTransientPermissions && !pred->myHaveTransientPermissions) {
@@ -450,6 +464,9 @@ MSEdge::rebuildAllowedLanes(const bool onInit, bool updateVehicles) {
                 pred->myOrigAllowedTargets = pred->myAllowedTargets;
                 pred->myOrigClassesViaSuccessorMap = pred->myClassesViaSuccessorMap;
                 pred->myHaveTransientPermissions = true;
+            }
+            if (permanentChange && pred->myHaveTransientPermissions) {
+                pred->rebuildAllowedTargets(false, true);
             }
             pred->rebuildAllowedTargets(updateVehicles);
         }
@@ -462,8 +479,13 @@ MSEdge::rebuildAllowedLanes(const bool onInit, bool updateVehicles) {
 
 
 void
-MSEdge::rebuildAllowedTargets(const bool updateVehicles) {
-    myAllowedTargets.clear();
+MSEdge::rebuildAllowedTargets(const bool updateVehicles, bool original) {
+    AllowedLanesByTarget& targets = original ? myOrigAllowedTargets : myAllowedTargets;
+    const AllowedLanesCont& allowed = original ? myOrigAllowed : myAllowed;
+    const SVCPermissions minimum = original ? myOriginalMinimumPermissions : myMinimumPermissions;
+    const SVCPermissions combined = original ? myOriginalCombinedPermissions : myCombinedPermissions;
+    const int mode = original ? libsumo::ROUTING_MODE_IGNORE_TRANSIENT_PERMISSIONS : 0;
+    targets.clear();
     for (const MSEdge* target : mySuccessors) {
         bool universalMap = true; // whether the mapping for SVC_IGNORING is also valid for all vehicle classes
         std::shared_ptr<std::vector<MSLane*> > allLanes = std::make_shared<std::vector<MSLane*> >();
@@ -473,47 +495,53 @@ MSEdge::rebuildAllowedTargets(const bool updateVehicles) {
             for (const MSLink* const link : lane->getLinkCont()) {
                 if (&link->getLane()->getEdge() == target) {
                     allLanes->push_back(lane);
-                    combinedTargetPermissions |= link->getLane()->getPermissions() & link->getPermissions();
-                    if (link->getPermissions() != (lane->getPermissions() & link->getLane()->getPermissions())) {
+                    const SVCPermissions linkPermissions = original ? link->getPermanentPermissions() : link->getPermissions();
+                    combinedTargetPermissions |= link->getLane()->getPermissions(original) & linkPermissions;
+                    if (linkPermissions != (lane->getPermissions(original) & link->getLane()->getPermissions(original))) {
                         // custom connection permissions
                         universalMap = false;
                     }
                 }
             }
-            if (combinedTargetPermissions == 0 || (lane->getPermissions() & combinedTargetPermissions) != lane->getPermissions()) {
+            if (combinedTargetPermissions == 0 || (lane->getPermissions(original) & combinedTargetPermissions) != lane->getPermissions(original)) {
                 universalMap = false;
             }
         }
         if (universalMap) {
-            if (myAllowed.empty()) {
+            if (allowed.empty()) {
                 // we have no lane specific permissions
-                myAllowedTargets[target].push_back(std::make_pair(myMinimumPermissions, myLanes));
+                targets[target].push_back(std::make_pair(minimum, myLanes));
             } else {
-                for (const auto& i : myAllowed) {
-                    addToAllowed(i.first, i.second, myAllowedTargets[target]);
+                for (const auto& i : allowed) {
+                    addToAllowed(i.first, i.second, targets[target]);
                 }
             }
         } else {
-            addToAllowed(SVC_IGNORING, allLanes, myAllowedTargets[target]);
+            addToAllowed(SVC_IGNORING, allLanes, targets[target]);
             // compute the vclass specific mapping
             for (SVCPermissions vclass = SVC_PRIVATE; vclass <= SUMOVehicleClass_MAX; vclass *= 2) {
-                if ((myCombinedPermissions & vclass) == vclass) {
+                if ((combined & vclass) == vclass) {
                     std::shared_ptr<std::vector<MSLane*> > allowedLanes = std::make_shared<std::vector<MSLane*> >();
                     for (MSLane* const lane : *myLanes) {
-                        if (lane->allowsVehicleClass((SUMOVehicleClass)vclass)) {
+                        if (lane->allowsVehicleClass((SUMOVehicleClass)vclass, mode)) {
                             for (const MSLink* const link : lane->getLinkCont()) {
-                                if (link->getLane()->allowsVehicleClass((SUMOVehicleClass)vclass)
+                                const SVCPermissions linkPermissions = original ? link->getPermanentPermissions() : link->getPermissions();
+                                if (link->getLane()->allowsVehicleClass((SUMOVehicleClass)vclass, mode)
                                         && &link->getLane()->getEdge() == target
-                                        && (link->getPermissions() & vclass) == vclass) {
+                                        && (linkPermissions & vclass) == vclass) {
                                     allowedLanes->push_back(lane);
                                 }
                             }
                         }
                     }
-                    addToAllowed(vclass, allowedLanes, myAllowedTargets[target]);
+                    addToAllowed(vclass, allowedLanes, targets[target]);
                 }
             }
         }
+    }
+    if (original) {
+        myOrigClassesViaSuccessorMap.clear();
+        return;
     }
     if (updateVehicles) {
         for (const MSLane* const lane : *myLanes) {
