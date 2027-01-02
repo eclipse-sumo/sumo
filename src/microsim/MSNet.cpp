@@ -1121,10 +1121,15 @@ MSNet::clearState(const SUMOTime step, bool quickReload) {
     myDetectorControl->writeOutput(myStep, true);
     myDetectorControl->clearState(step);
 
+    // A rewind abandons the route output that is still buffered for the old timeline.
+    const bool writePendingRoutes = step >= myStep;
+    MSDevice_Vehroutes::resetSortedOutput(writePendingRoutes);
     if (myPersonControl != nullptr) {
+        myPersonControl->resetSortedOutput(writePendingRoutes);
         myPersonControl->clearState();
     }
     if (myContainerControl != nullptr) {
+        myContainerControl->resetSortedOutput(writePendingRoutes);
         myContainerControl->clearState();
     }
     // delete vtypes after transportables have removed their types

@@ -38,6 +38,7 @@
 #include <microsim/traffic_lights/MSRailSignal.h>
 #include <microsim/traffic_lights/MSDriveWay.h>
 #include <microsim/devices/MSDevice_Routing.h>
+#include <microsim/devices/MSDevice_Vehroutes.h>
 #include <microsim/devices/MSRoutingEngine.h>
 #include <microsim/devices/MSDevice_BTreceiver.h>
 #include <microsim/devices/MSDevice_ToC.h>
@@ -633,6 +634,11 @@ MSStateHandler::closeVehicle() {
             vc.handleTriggeredDepart(v, false);
             if (v->hasArrived()) {
                 myArrived.insert(v);
+            } else {
+                auto* routeDevice = static_cast<MSDevice_Vehroutes*>(v->getDevice(typeid(MSDevice_Vehroutes)));
+                if (routeDevice != nullptr) {
+                    routeDevice->registerDeparture(v->getDeparture());
+                }
             }
         }
         while (!myDeviceAttrs.empty()) {

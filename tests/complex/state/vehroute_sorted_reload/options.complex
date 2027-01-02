@@ -1,0 +1,10 @@
+-n input_net.net.xml -r input_routes.rou.xml --no-step-log --no-duration-log
+--pedestrian.model nonInteracting
+--vehroute-output vehroutes.xml --vehroute-output.sorted --vehroute-output.intended-depart
+--save-state.transportables --save-state.times 20 --save-state.files checkpoint.xml
+:
+-n input_net.net.xml --begin 20 --no-step-log --no-duration-log
+--pedestrian.model nonInteracting
+--vehroute-output vehroutes2.xml --vehroute-output.sorted --vehroute-output.intended-depart
+--load-state checkpoint.xml --compare vehroutes
+tests/complex/state/runner.py

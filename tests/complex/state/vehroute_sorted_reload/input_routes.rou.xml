@@ -1,0 +1,12 @@
+<routes>
+    <vType id="DEFAULT_VEHTYPE" sigma="0" speedFactor="1" speedDev="0"/>
+    <vehicle id="z-first" depart="0">
+        <route edges="1/0to2/0 2/0to2/1 2/1to2/2 2/2to1/2 1/2to0/2"/>
+    </vehicle>
+    <person id="walker" depart="1" departPos="0">
+        <walk edges="1/0to2/0" arrivalPos="390" speed="1.5"/>
+    </person>
+    <vehicle id="a-second" depart="45">
+        <route edges="1/2to0/2"/>
+    </vehicle>
+</routes>

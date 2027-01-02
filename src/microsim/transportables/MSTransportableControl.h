@@ -322,11 +322,13 @@ public:
     /// @brief Resets transportables when quick-loading state
     void clearState();
 
-    const MSDevice_Vehroutes::SortedRouteInfo& getRouteInfo() {
-        return myRouteInfos;
+    void resetSortedOutput(bool writePending) {
+        myRouteInfos.reset(writePending);
     }
 
 protected:
+    void registerRouteDeparture(const MSTransportable& transportable);
+
     /// all currently created transportables by id
     std::map<std::string, MSTransportable*> myTransportables;
 
