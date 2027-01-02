@@ -1,0 +1,17 @@
+<edges>
+    <edge id="west" from="A" to="B" spreadType="center" allow="rail" length="100"/>
+    <edge id="-west" from="B" to="A" spreadType="center" allow="rail" length="100"/>
+    <edge id="anchor" from="B" to="C" spreadType="center" allow="rail" length="150" distance="500"/>
+    <edge id="-anchor" from="C" to="B" spreadType="center" allow="rail" length="150" distance="-650"/>
+    <edge id="east" from="C" to="D" spreadType="center" allow="rail" length="200"/>
+    <edge id="-east" from="D" to="C" spreadType="center" allow="rail" length="200"/>
+    <edge id="branch1" from="D" to="E" spreadType="center" allow="rail"/>
+    <edge id="branch2" from="D" to="F" spreadType="center" allow="rail"/>
+    <edge id="mergeBranch" from="mergeArm" to="C" spreadType="center" allow="rail"/>
+    <edge id="splitBranch" from="B" to="splitArm" spreadType="center" allow="rail"/>
+    <edge id="gapLeft" from="conflictA" to="conflictB" spreadType="center" allow="rail" length="100" distance="500"/>
+    <edge id="gap" from="conflictB" to="conflictC" spreadType="center" allow="rail" length="100"/>
+    <edge id="gapRight" from="conflictC" to="conflictD" spreadType="center" allow="rail" length="100" distance="900"/>
+    <edge id="road1" from="roadA" to="roadB" allow="passenger" distance="300"/>
+    <edge id="road2" from="roadB" to="roadC" allow="passenger"/>
+</edges>

@@ -362,6 +362,7 @@
             <xsd:element name="railway.topology.direction-priority" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="railway.topology.ptline-priority" type="strArrayOptionType" minOccurs="0"/>
             <xsd:element name="railway.topology.extend-priority" type="boolOptionType" minOccurs="0"/>
+            <xsd:element name="railway.kilometrage.extend" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="railway.geometry.straighten" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="railway.signal.guess.by-stops" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="railway.signal.guess.by-stops.split" type="boolOptionType" minOccurs="0"/>

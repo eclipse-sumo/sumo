@@ -132,6 +132,75 @@ NBRailwayTopologyAnalyzer::repairTopology(NBEdgeCont& ec, NBPTStopCont& sc, NBPT
 }
 
 
+void
+NBRailwayTopologyAnalyzer::extendKilometrage(NBEdgeCont& ec) {
+    std::map<NBEdge*, NBEdge*> successors;
+    std::map<NBEdge*, NBEdge*> predecessors;
+    const auto recordConnection = [](std::map<NBEdge*, NBEdge*>& connections, NBEdge* edge, NBEdge* connected) {
+        const auto found = connections.emplace(edge, connected);
+        if (!found.second && found.first->second != connected) {
+            found.first->second = nullptr;
+        }
+    };
+    for (const auto& item : ec) {
+        NBEdge* edge = item.second;
+        if (!hasRailway(edge->getPermissions())) {
+            continue;
+        }
+        const NBEdge* bidi = edge->getBidiEdge();
+        for (const NBEdge::Connection& connection : edge->getConnections()) {
+            NBEdge* next = connection.toEdge;
+            if (next != nullptr && next != bidi && hasRailway(next->getPermissions())
+                    && (edge->getPermissions(connection.fromLane) & next->getPermissions(connection.toLane)
+                        & connection.permissions & SVC_RAIL_CLASSES) != 0) {
+                recordConnection(successors, edge, next);
+                recordConnection(predecessors, next, edge);
+            }
+        }
+    }
+
+    const auto length = [](const NBEdge* edge) {
+        const NBEdge* bidi = edge->getBidiEdge();
+        return bidi == nullptr ? edge->getFinalLength() : (edge->getFinalLength() + bidi->getFinalLength()) / 2;
+    };
+    std::map<NBEdge*, std::pair<double, double>> estimates;
+    for (const auto& item : ec) {
+        NBEdge* anchor = item.second;
+        if (!hasRailway(anchor->getPermissions()) || anchor->getDistance() == 0) {
+            continue;
+        }
+        for (const bool forward : {true, false}) {
+            const auto& nextEdges = forward ? successors : predecessors;
+            std::set<NBEdge*> visited;
+            double distance = anchor->getDistance();
+            for (NBEdge* edge = anchor;;) {
+                const auto found = nextEdges.find(edge);
+                if (found == nextEdges.end() || found->second == nullptr) {
+                    break;
+                }
+                NBEdge* next = found->second;
+                if (next->getDistance() != 0 || !visited.insert(next).second) {
+                    break;
+                }
+                distance += forward ? length(edge) : -length(next);
+                const auto estimate = estimates.emplace(next, std::make_pair(distance, distance));
+                auto& range = estimate.first->second;
+                range.first = MIN2(range.first, distance);
+                range.second = MAX2(range.second, distance);
+                edge = next;
+            }
+        }
+    }
+
+    for (const auto& estimate : estimates) {
+        // Preserve gaps when estimates from different walks disagree.
+        if (estimate.second.second - estimate.second.first <= POSITION_EPS) {
+            estimate.first->setDistance(estimate.second.first);
+        }
+    }
+}
+
+
 int
 NBRailwayTopologyAnalyzer::makeAllBidi(NBEdgeCont& ec) {
     int numNotCenterEdges = 0;
