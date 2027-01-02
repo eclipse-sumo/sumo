@@ -1,0 +1,17 @@
+Loading net-file from 'net3.net.xml' ... done (1ms).
+Loading route-files incrementally from 'input_routes.rou.xml'
+Loading done.
+Simulation version v1.29.0-0000000000 started with time: 0.00.
+Simulation ended at time: 95.00.
+Reason: The final simulation step has been reached.
+Statistics (avg of 0):
+ RouteLength: 0.00
+ Speed: 0.00
+ Duration: 0.00
+ WaitingTime: 0.00
+ TimeLoss: 0.00
+ DepartDelay: 0.00
+Pedestrian Statistics (avg of 8 walks):
+ RouteLength: 46.23
+ Duration: 65.00
+ TimeLoss: 31.98

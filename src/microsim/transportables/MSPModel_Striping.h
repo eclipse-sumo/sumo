@@ -154,6 +154,8 @@ public:
 
     /// @brief the minimum distance to the next obstacle in order to start walking after stopped
     static const double MIN_STARTUP_DIST;
+    static const SUMOTime JAM_GROUP_MIN_WAIT;
+    static const SUMOTime JAM_GROUP_MAX_WAIT_DIFF;
 
     ///@}
 
@@ -296,7 +298,8 @@ protected:
         bool moveToNextLane(SUMOTime currentTime);
 
         /// @brief perform position update
-        void walk(const Obstacles& obs);
+        /// @brief Move one step and return the waiting time of a newly started squeeze group, or zero.
+        SUMOTime walk(const Obstacles& obs, int current, int other, SUMOTime groupWaiting);
 
         /// @brief returns the impatience
         double getImpatience() const;
