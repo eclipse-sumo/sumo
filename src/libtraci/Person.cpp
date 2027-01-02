@@ -363,6 +363,11 @@ Person::setImpatience(const std::string& personID, double impatience) {
 }
 
 void
+Person::setPersonCapacity(const std::string& personID, int personCapacity) {
+    Dom::setInt(libsumo::VAR_PERSON_CAPACITY, personID, personCapacity);
+}
+
+void
 Person::setBoardingDuration(const std::string& personID, double boardingDuration) {
     Dom::setDouble(libsumo::VAR_BOARDING_DURATION, personID, boardingDuration);
 }

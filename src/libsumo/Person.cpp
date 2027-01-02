@@ -1213,6 +1213,12 @@ Person::setImperfection(const std::string& personID, double imperfection) {
 
 
 void
+Person::setPersonCapacity(const std::string& personID, int personCapacity)  {
+    VehicleType::setPersonCapacity(Helper::getPerson(personID)->getSingularType().getID(), personCapacity);
+}
+
+
+void
 Person::setBoardingDuration(const std::string& personID, double boardingDuration)  {
     Helper::getPerson(personID)->getSingularType().setBoardingDuration(TIME2STEPS(boardingDuration));
 }

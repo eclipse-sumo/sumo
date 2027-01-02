@@ -280,6 +280,13 @@ MSVehicleType::setMass(double mass) {
 
 
 void
+MSVehicleType::setPersonCapacity(int capacity) {
+    myParameter.personCapacity = capacity;
+    myParameter.parametersSet |= VTYPEPARS_PERSON_CAPACITY;
+}
+
+
+void
 MSVehicleType::setColor(const RGBColor& color) {
     myParameter.color = color;
     myParameter.parametersSet |= VTYPEPARS_COLOR_SET;

@@ -213,6 +213,11 @@ VehicleType::setImpatience(const std::string& typeID, double impatience) {
 }
 
 void
+VehicleType::setPersonCapacity(const std::string& typeID, int personCapacity) {
+    Dom::setInt(libsumo::VAR_PERSON_CAPACITY, typeID, personCapacity);
+}
+
+void
 VehicleType::setBoardingDuration(const std::string& typeID, double boardingDuration) {
     Dom::setDouble(libsumo::VAR_BOARDING_DURATION, typeID, boardingDuration);
 }

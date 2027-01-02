@@ -273,6 +273,15 @@ class VTypeDomain(Domain):
         """
         self._setCmd(tc.VAR_BOARDING_DURATION, typeID, "d", boardingDuration)
 
+    def setPersonCapacity(self, typeID, personCapacity):
+        """setPersonCapacity(string, int) -> None
+
+        Sets the person capacity of this type. Persons already on board stay.
+        If called in the context of a person or vehicle, it will change the value just for the single instance.
+        Use the respective object ID as typeID value in said context.
+        """
+        self._setCmd(tc.VAR_PERSON_CAPACITY, typeID, "i", personCapacity)
+
     def setLength(self, typeID, length):
         """setLength(string, double) -> None
 

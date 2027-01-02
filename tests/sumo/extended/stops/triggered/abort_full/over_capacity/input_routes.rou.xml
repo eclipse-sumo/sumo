@@ -1,0 +1,72 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+   <vType id="DEFAULT_VEHTYPE" sigma="0" personCapacity="1" containerCapacity="1" boardingDuration="5" loadingDuration="5"/>
+   <!-- persons and containers with a triggered departure are placed in the vehicle regardless of its capacity -->
+   <vehicle id="v1" depart="10" departPos="30">
+       <route edges="beg middle end"/>
+       <stop lane="beg_0" endPos="50" triggered="true"/>
+   </vehicle>
+   <person id="p0" depart="triggered">
+       <ride from="beg" to="end" lines="v1"/>
+   </person>
+   <person id="p1" depart="triggered">
+       <ride from="beg" to="end" lines="v1"/>
+   </person>
+   <vehicle id="v2" depart="20" departPos="30">
+       <route edges="beg middle end"/>
+       <stop lane="beg_0" endPos="50" containerTriggered="true"/>
+   </vehicle>
+   <container id="c0" depart="triggered">
+       <transport from="beg" to="end" lines="v2"/>
+   </container>
+   <container id="c1" depart="triggered">
+       <transport from="beg" to="end" lines="v2"/>
+   </container>
+   <!-- everyone on board leaves at the triggered stop, one after another. The vehicle waits for p4 and c4 -->
+   <vehicle id="v3" depart="30" departPos="30">
+       <route edges="beg middle end"/>
+       <stop lane="beg_0" endPos="50" duration="5"/>
+       <stop lane="middle_0" endPos="80" triggered="true" containerTriggered="true" parking="true"/>
+   </vehicle>
+   <person id="p2" depart="triggered">
+       <ride from="beg" to="middle" lines="v3" arrivalPos="75"/>
+   </person>
+   <person id="p3" depart="triggered">
+       <ride from="beg" to="middle" lines="v3" arrivalPos="75"/>
+   </person>
+   <container id="c2" depart="triggered">
+       <transport from="beg" to="middle" lines="v3" arrivalPos="75"/>
+   </container>
+   <container id="c3" depart="triggered">
+       <transport from="beg" to="middle" lines="v3" arrivalPos="75"/>
+   </container>
+   <person id="p4" depart="150" departPos="75">
+       <ride from="middle" to="end" lines="v3"/>
+   </person>
+   <container id="c4" depart="150" departPos="75">
+       <transport from="middle" to="end" lines="v3"/>
+   </container>
+   <!-- the last vehicle in the simulation is full after some of the persons and containers have left -->
+   <vehicle id="v4" depart="200" departPos="30">
+       <route edges="beg middle end"/>
+       <stop lane="beg_0" endPos="50" duration="5"/>
+       <stop lane="middle_0" endPos="80" triggered="true" containerTriggered="true" parking="true"/>
+   </vehicle>
+   <person id="p5" depart="triggered">
+       <ride from="beg" to="end" lines="v4"/>
+   </person>
+   <person id="p6" depart="triggered">
+       <ride from="beg" to="middle" lines="v4" arrivalPos="75"/>
+   </person>
+   <person id="p7" depart="triggered">
+       <ride from="beg" to="middle" lines="v4" arrivalPos="75"/>
+   </person>
+   <container id="c5" depart="triggered">
+       <transport from="beg" to="end" lines="v4"/>
+   </container>
+   <container id="c6" depart="triggered">
+       <transport from="beg" to="middle" lines="v4" arrivalPos="75"/>
+   </container>
+   <container id="c7" depart="triggered">
+       <transport from="beg" to="middle" lines="v4" arrivalPos="75"/>
+   </container>
+</routes>

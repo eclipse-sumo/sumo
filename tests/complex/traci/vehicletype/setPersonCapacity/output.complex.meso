@@ -1,0 +1,14 @@
+ Retrying in 1 seconds
+type capacity 1
+left the first stop: time=63.0 edge=1o capacity=1 persons=('p0',)
+waiting p1: 2si ''
+capacity lowered: time=63.0 edge=1o capacity=0 persons=('p0',)
+type capacity 1
+left the triggered stop: time=273.0 edge=4o capacity=0 persons=('p0',)
+person capacity 7 of default type 4
+error: Person capacity must not be negative.
+capacity 1
+error: Person capacity must not be negative.
+capacity 0
+error: Person capacity must not be negative.
+capacity 7

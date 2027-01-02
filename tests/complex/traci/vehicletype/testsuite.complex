@@ -9,3 +9,6 @@ mass
 
 # a speed factor distribution which cannot be sampled is rejected
 setSpeedFactor_invalid
+
+# change the person capacity of a type, a vehicle and a person
+setPersonCapacity
