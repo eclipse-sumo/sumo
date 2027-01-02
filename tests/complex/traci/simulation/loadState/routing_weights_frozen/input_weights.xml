@@ -1,0 +1,8 @@
+<meandata>
+    <interval begin="0" end="10">
+        <edge id="middle" traveltime="60"/>
+    </interval>
+    <interval begin="10" end="3600">
+        <edge id="middle" traveltime="200"/>
+    </interval>
+</meandata>

@@ -89,7 +89,7 @@ public:
     static void scheduleWeightUpdate(SUMOTime lastAdaption);
 
     /// @brief initialize the edge weights if not done before
-    static void initEdgeWeights(SUMOVehicleClass svc, SUMOTime lastAdaption = -1, int index = -1);
+    static void initEdgeWeights(SUMOVehicleClass svc, SUMOTime lastAdaptation = -1, int index = -1);
 
     /// @brief returns whether any edge weight updates will take place
     static bool hasEdgeUpdates() {
@@ -298,7 +298,7 @@ private:
     /// @}
 
     /// @brief initialized edge speed storage into the given containers
-    static void _initEdgeWeights(std::vector<double>& edgeSpeeds, std::vector<std::vector<double> >& pastEdgeSpeeds);
+    static void _initEdgeWeights(std::vector<double>& edgeSpeeds, std::vector<std::vector<double> >& pastEdgeSpeeds, double weightTime);
 
     /// @brief returns RNG associated with the current thread
     static SumoRNG* getThreadRNG();
