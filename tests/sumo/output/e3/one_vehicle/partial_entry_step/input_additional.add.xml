@@ -1,0 +1,6 @@
+<additional>
+    <e3Detector id="e3" period="1" file="detector.xml">
+        <detEntry lane="3/1to2/1_0" pos="103"/>
+        <detExit lane="3/1to2/1_0" pos="132"/>
+    </e3Detector>
+</additional>
