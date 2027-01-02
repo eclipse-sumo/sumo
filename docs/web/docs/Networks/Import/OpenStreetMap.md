@@ -417,7 +417,7 @@ To fix this, the option **--edges.join-tram-dist FLOAT** may be used. When this 
 When setting option **--output.street-names**, the 'name' attribute of every edge will be set to the street name defined in the OSM data.
 
 When setting option **--osm.all-attributes**, all OSM tags of a way are exported as [generic params](../../Simulation/GenericParameters.md) of the edge.
-If only a specific selection of tags should be imported, this can be set with option **--osm.extra-attributes**.
+Use **--osm.extra-attributes** with a comma-separated list of tag names to import a selection. For example, **--osm.extra-attributes maxheight,maxweight** stores mapped vehicle height and weight limits as edge parameters with their original tag values.
 
 ## Railway signals
 
