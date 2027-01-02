@@ -63,6 +63,10 @@ public:
                     ((trip->vehicle == nullptr ? SVC_PEDESTRIAN : trip->vehicle->getVClass()) & myVehicleRestriction) == 0));
     }
 
+    bool hasTaxiPickupDelay() const {
+        return myModeRestrictions == SVC_TAXI && myTraveltime > 0;
+    }
+
     SVCPermissions getVehicleRetriction() const {
         return myVehicleRestriction;
     }
