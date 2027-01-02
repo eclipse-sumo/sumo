@@ -108,6 +108,17 @@ public:
 
     /// @brief Draws the vehicle's best lanes
     void drawBestLanes() const override;
+
+    /** @brief draw markers for the secure gaps to the leaders and followers on the
+     * current and the neighboring lanes of the edge (like the brake gap marker)
+     */
+    void drawAction_drawSecureGaps(const GUIVisualizationSettings& s) const override;
+
+    /** @brief draw the secure gap of the follower as a line from the given start
+     * position (vehicle coordinates) with a cross bar at its end
+     */
+    static void drawSecureGapMarker(const MSVehicle* const follower, const MSVehicle* const leader,
+                                    const double x, const double start, const int sign);
     /// @}
 
     /// @brief adds the blocking foes to the current selection
