@@ -25,7 +25,7 @@
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <vehicle id="ego" depart="0.00" arrival="44.00">
+    <vehicle id="ego" depart="0.00" arrival="42.00">
         <route edges="SC CN"/>
         <stop lane="SC_0" endPos="60.00" duration="5.00"/>
         <stop lane=":C_11_0" startPos="4.90" endPos="5.00" duration="10.00"/>

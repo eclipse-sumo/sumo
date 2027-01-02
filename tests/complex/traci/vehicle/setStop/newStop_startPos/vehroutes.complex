@@ -24,7 +24,7 @@
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <vehicle id="0" depart="0.00" arrival="430.00">
+    <vehicle id="0" depart="0.00" arrival="429.00">
         <route edges="1fi"/>
         <stop lane="1fi_0" startPos="30.00" endPos="60.00" duration="400.00"/>
     </vehicle>
@@ -34,7 +34,7 @@
         <stop lane="1fi_0" startPos="30.00" endPos="60.00" duration="400.00"/>
     </vehicle>
 
-    <vehicle id="2" depart="6.00" arrival="437.00">
+    <vehicle id="2" depart="6.00" arrival="438.00">
         <route edges="1fi"/>
         <stop lane="1fi_0" startPos="30.00" endPos="60.00" duration="400.00"/>
     </vehicle>

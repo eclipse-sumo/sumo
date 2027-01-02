@@ -36,19 +36,19 @@
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <person id="a" depart="0.00" departPos="50.00" arrival="59.00">
+    <person id="a" depart="0.00" departPos="50.00" arrival="45.00">
         <ride from="A1B1" to="C1D1" arrivalPos="50.00" lines="taxi"/>
     </person>
 
-    <person id="c" depart="0.00" departPos="50.00" arrival="59.00">
+    <person id="c" depart="0.00" departPos="50.00" arrival="45.00">
         <ride from="B1C1" to="C1D1" arrivalPos="50.00" lines="taxi"/>
     </person>
 
-    <person id="d" depart="0.00" departPos="50.00" arrival="121.00">
+    <person id="d" depart="0.00" departPos="50.00" arrival="101.00">
         <ride from="C1D1" to="B1B0" arrivalPos="50.00" lines="taxi"/>
     </person>
 
-    <person id="b" depart="0.00" departPos="50.00" arrival="121.00">
+    <person id="b" depart="0.00" departPos="50.00" arrival="101.00">
         <ride from="A1B1" to="B1B0" arrivalPos="50.00" lines="taxi"/>
     </person>
 

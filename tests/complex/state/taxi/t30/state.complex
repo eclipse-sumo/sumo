@@ -114,7 +114,7 @@
         <rngLane index="62" state="0"/>
         <rngLane index="63" state="0"/>
     </rngState>
-    <edgeControl lanes="A0B0_1"/>
+    <edgeControl lanes="B0C0_1"/>
     <dispatcher next="60000" count="1" customers="p0 0 "/>
     <route id="!trip_0!var#1" state="0" edges="A0B0 B0C0"/>
     <route id="r0" state="1" edges="A0B0"/>
@@ -123,12 +123,12 @@
     <vType id="taxi" vClass="taxi">
         <param key="has.taxi.device" value="true"/>
     </vType>
-    <vehicle id="trip_0" type="taxi" depart="0.000" route="!trip_0!var#1" distance="0.000000000000000 1" speedFactor="1.030000000000000" line="taxi" state="2050 0 0 5.100000000000000 0 6.621343334327465 29000 0 0 1 9223372036854774807 9223372036854774807 9223372036854774807" pos="251.358378587936642 246.358378587936642 13.571504251422175" speed="13.571504251422175 13.854048832339050" angle="90.000000000000000" posLat="0.000000000000000" waitingTime="100000 1 21000 23000" lcStateBase="0.000000000000000" lcState2="0 0 0 0 0">
-        <stop lane="A0B0_1" startPos="20.000000000000000" endPos="20.000000000000000" duration="0.000" triggered="person" parking="1" permitted="p0" actType="pickup p0 (0)" started="9.000" ended="10.000"/>
+    <vehicle id="trip_0" type="taxi" depart="0.000" route="!trip_0!var#1" distance="300.000000000000000 1" speedFactor="1.030000000000000" line="taxi" state="2050 0 1 5.100000000000000 0 4.121774967638783 29000 0 0 1 9223372036854774807 9223372036854774807 9223372036854774807" pos="8.952268000183267 3.952268000183267 13.571504251422175" speed="13.571504251422175 13.854048832339050" angle="90.000000000000000" posLat="0.000000000000000" waitingTime="100000 0" lcStateBase="0.000000000000000" lcState2="0 0 0 0 0">
+        <stop lane="A0B0_1" startPos="20.000000000000000" endPos="20.000000000000000" duration="0.000" triggered="person" parking="1" permitted="p0" actType="pickup p0 (0)" started="5.000" ended="6.000"/>
         <stop lane="B0C0_1" startPos="300.000000000000000" endPos="300.000000000000000" duration="60.000" parking="1" actType="dropOff p0 (0)"/>
         <device id="vehroute_trip_0" state="1 0.000000000000000 0.000000000000000 5.100000000000000 -1.000000000000000 1 A0B0 0 r0 taxi:prepare_dispatch 0 0 1"/>
-        <device id="tripinfo_trip_0" state="A0B0_1 0.000000000000000 0.000000000000000 -5.100000000000000 2000 0 1 1000 -1 -1000 NONE -1.000000000000000 0.000000000000000 -1.000000000000000"/>
-        <device id="taxi_trip_0" state="2 0 231.359 21000" customers="p0" reservations="0"/>
+        <device id="tripinfo_trip_0" state="A0B0_1 0.000000000000000 0.000000000000000 294.899999999999977 0 0 0 1000 -1 -1000 NONE -1.000000000000000 0.000000000000000 -1.000000000000000"/>
+        <device id="taxi_trip_0" state="2 0 288.952 25000" customers="p0" reservations="0"/>
         <device id="person_trip_0" state="0 0 0"/>
     </vehicle>
     <vehicle id="trip_1" type="taxi" depart="0.000" route="r0" distance="0.000000000000000 0" speedFactor="0.969200000000000" line="taxi" state="2050 3000 0 5.100000000000000 0 0.000000000000000 4000 1 -25001 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="5.100000000000000 0.100000000000000 0.000000000000000" speed="0.000000000000000 0.000000000000000" angle="90.000000000000000" posLat="0.000000000000000" waitingTime="100000 0" lcStateBase="0.000000000000000" lcState2="0 0 0 0 0">
@@ -138,18 +138,19 @@
         <device id="taxi_trip_1" state="0 0 0 0"/>
     </vehicle>
     <transportables type="person" state="1 2 0 1 0 0 0 0 0">
-        <person id="p0" type="DEFAULT_PEDTYPE" depart="0.000" departPos="20.000000000000000" speedFactor="1.010400000000000" state="8 1 0 4467 -1 1 10000 trip_0 14.8992">
-            <ride from="A0B0" to="B0C0" lines="taxi" routeLength="14.899156919880733" vehicle="trip_0" started="10.000" ended="-1"/>
+        <person id="p0" type="DEFAULT_PEDTYPE" depart="0.000" departPos="20.000000000000000" speedFactor="1.010400000000000" state="8 1 0 2128 -1 1 6000 trip_0 14.9">
+            <ride from="A0B0" to="B0C0" lines="taxi" routeLength="14.899999999999947" vehicle="trip_0" started="6.000" ended="-1"/>
         </person>
         <person id="p5" type="DEFAULT_PEDTYPE" depart="50.000" departPos="20.000000000000000" speedFactor="1.082700000000000" state="8 0 -1">
             <ride from="A0B0" to="C0D0" lines="taxi"/>
         </person>
     </transportables>
     <vehicleTransfer id="trip_1" depart="-1" parking="A0B0_1"/>
-    <lane id="A0B0_1">
+    <lane id="B0C0_1">
         <vehicles value="trip_0"/>
     </lane>
     <routingEngine last="20000" index="3">
-        <edge id="A0B0" speed="7.755080436720551" pastSpeed="6.945000000000000 7.952132425939199 14.038671941266303 6.945000000000000 6.945000000000000 6.945000000000000 6.945000000000000 6.945000000000000 6.945000000000000 6.945000000000000"/>
+        <edge id="A0B0" speed="8.156104713742193" pastSpeed="6.945000000000000 11.962375196155627 14.038671941266303 6.945000000000000 6.945000000000000 6.945000000000000 6.945000000000000 6.945000000000000 6.945000000000000 6.945000000000000"/>
+        <edge id="B0C0" speed="13.890000000000001" pastSpeed="13.890000000000001 13.890000000000001 13.890000000000001 13.890000000000001 13.890000000000001 13.890000000000001 13.890000000000001 13.890000000000001 13.890000000000001 13.890000000000001"/>
     </routingEngine>
 </snapshot>

@@ -35,10 +35,10 @@
 -->
 
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
-    <personinfo id="p1" depart="1.00" type="DEFAULT_PEDTYPE" speedFactor="1.01" duration="468.00" waitingTime="211.00" timeLoss="18.12" traveltime="257.00">
-        <ride waitingTime="211.00" vehicle="taxi_0" depart="212.00" arrival="390.00" arrivalPos="894.80" duration="178.00" routeLength="1493.16" timeLoss="10.38"/>
-        <walk depart="390.00" departPos="0.00" arrival="469.00" arrivalPos="100.00" duration="79.00" routeLength="100.00" timeLoss="7.74" maxSpeed="1.40" waitingTime="0.00"/>
-        <access stop="stopB_N" depart="469.00" arrival="469.00" duration="0.00" routeLength="0.04"/>
+    <personinfo id="p1" depart="1.00" type="DEFAULT_PEDTYPE" speedFactor="1.01" duration="461.00" waitingTime="207.00" timeLoss="15.60" traveltime="254.00">
+        <ride waitingTime="207.00" vehicle="taxi_0" depart="208.00" arrival="383.00" arrivalPos="894.80" duration="175.00" routeLength="1493.16" timeLoss="7.86"/>
+        <walk depart="383.00" departPos="0.00" arrival="462.00" arrivalPos="100.00" duration="79.00" routeLength="100.00" timeLoss="7.74" maxSpeed="1.40" waitingTime="0.00"/>
+        <access stop="stopB_N" depart="462.00" arrival="462.00" duration="0.00" routeLength="0.04"/>
     </personinfo>
     <personinfo id="p0" depart="1.00" type="DEFAULT_PEDTYPE" speedFactor="0.94" duration="1069.00" waitingTime="650.00" timeLoss="16.66" traveltime="419.00">
         <walk depart="1.00" departPos="900.00" arrival="160.00" arrivalPos="91.90" duration="159.00" routeLength="186.75" timeLoss="15.70" maxSpeed="1.30" waitingTime="0.00"/>

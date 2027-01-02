@@ -25,9 +25,9 @@
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <vehicle id="ego" depart="0.00" arrival="16.00">
+    <vehicle id="ego" depart="0.00" arrival="15.00">
         <routeDistribution>
-            <route replacedOnEdge="CE" reason="traci:moveToXY" replacedAtTime="12.00" probability="0" edges="SC CN"/>
+            <route replacedOnEdge="CE" reason="traci:moveToXY" replacedAtTime="11.00" probability="0" edges="SC CN"/>
             <route edges="CE"/>
         </routeDistribution>
         <stop lane="SC_0" startPos="59.90" endPos="60.00" duration="7.00"/>

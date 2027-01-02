@@ -41,21 +41,21 @@
     </route>
     <delay number="1" begin="1" end="0" depart="0.00" time="0.00" speedFactor="1.00" decel="4.00"/>
     <vType id="bus" vClass="bus"/>
-    <vehicle id="bus" type="bus" depart="0.00" line="B7" route="r1" distance="1530.51 0" speedFactor="1.0000" state="34818 0 15 12.10 16000 285.61 499000 0 0 8 9223372036854774807 9223372036854774807 9223372036854774807" pos="91.94 79.94 0.00" speed="0.00 0.00" angle="0.00" posLat="0.00" waitingTime="100000 3 0 16000 24000 25000 50000 73000" lcStateBase="0.00" lcState2="0 0 0 0 0">
-        <stop lane="NC_0" duration="10.00" until="20.00" started="25.00" ended="35.00"/>
+    <vehicle id="bus" type="bus" depart="0.00" line="B7" route="r1" distance="1735.33 0" speedFactor="1.0000" state="34818 0 17 12.10 0 241.82 499000 0 0 8 9223372036854774807 9223372036854774807 9223372036854774807" pos="30.61 18.61 13.60" speed="13.60 13.30" angle="180.00" posLat="0.00" waitingTime="100000 1 50000 105000" lcStateBase="9.00" lcState2="0 0 0 136003004 0">
+        <stop lane="NC_0" duration="10.00" until="20.00" started="24.00" ended="34.00"/>
         <stop lane="SC_0" duration="8.00" until="80.00" started="114.00" ended="122.00"/>
         <stop lane="NC_0" duration="10.00" until="140.00" started="146.00" ended="156.00"/>
-        <stop lane="SC_0" duration="8.00" until="200.00" started="205.00" ended="213.00"/>
-        <stop lane="NC_0" duration="10.00" until="260.00" started="296.00" ended="306.00"/>
-        <stop lane="SC_0" duration="8.00" until="320.00" started="384.00" ended="392.00"/>
-        <stop lane="NC_0" duration="10.00" until="380.00" started="417.00" ended="427.00"/>
-        <stop lane="SC_0" duration="8.00" until="440.00" started="476.00" ended="484.00"/>
+        <stop lane="SC_0" duration="8.00" until="200.00" started="204.00" ended="212.00"/>
+        <stop lane="NC_0" duration="10.00" until="260.00" started="236.00" ended="260.00"/>
+        <stop lane="SC_0" duration="8.00" until="320.00" started="295.00" ended="320.00"/>
+        <stop lane="NC_0" duration="10.00" until="380.00" started="385.00" ended="395.00"/>
+        <stop lane="SC_0" duration="8.00" until="440.00" started="474.00" ended="482.00"/>
         <stop lane="NC_0" duration="10.00" until="500.00"/>
         <stop lane="SC_0" duration="8.00" until="560.00"/>
         <stop lane="NC_0" duration="10.00" until="620.00"/>
         <stop lane="SC_0" duration="8.00" until="680.00"/>
     </vehicle>
-    <lane id="SC_0">
+    <lane id="NC_0">
         <vehicles value="bus"/>
     </lane>
     <tlLogic id="C" programID="0" phase="4" duration="5000" until="528000" cycleTime="50000" active="1"/>

@@ -36,8 +36,8 @@
 -->
 
 <stops xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/stopinfo_file.xsd">
-    <stopinfo id="taxi_0" type="taxi" lane="A1B1_0" pos="50.00" parking="1" started="20.00" ended="21.00" initialPersons="0" loadedPersons="1" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00" actType="pickup a (0)"/>
-    <stopinfo id="taxi_0" type="taxi" lane="B1C1_0" pos="50.00" parking="1" started="41.00" ended="42.00" initialPersons="1" loadedPersons="1" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00" actType="pickup c (2)"/>
-    <stopinfo id="taxi_0" type="taxi" lane="C1D1_0" pos="50.00" parking="1" started="59.00" ended="61.00" initialPersons="2" loadedPersons="1" unloadedPersons="2" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00" actType="dropOff a (0),dropOff c (2),pickup d (3)"/>
-    <stopinfo id="taxi_0" type="taxi" lane="A1B1_0" pos="50.00" parking="1" started="105.00" ended="106.00" initialPersons="1" loadedPersons="1" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00" actType="pickup b (1)"/>
+    <stopinfo id="taxi_0" type="taxi" lane="A1B1_0" pos="50.00" parking="1" started="16.00" ended="17.00" initialPersons="0" loadedPersons="1" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00" actType="pickup a (0)"/>
+    <stopinfo id="taxi_0" type="taxi" lane="B1C1_0" pos="50.00" parking="1" started="30.00" ended="31.00" initialPersons="1" loadedPersons="1" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00" actType="pickup c (2)"/>
+    <stopinfo id="taxi_0" type="taxi" lane="C1D1_0" pos="50.00" parking="1" started="45.00" ended="47.00" initialPersons="2" loadedPersons="1" unloadedPersons="2" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00" actType="dropOff a (0),dropOff c (2),pickup d (3)"/>
+    <stopinfo id="taxi_0" type="taxi" lane="A1B1_0" pos="50.00" parking="1" started="88.00" ended="89.00" initialPersons="1" loadedPersons="1" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00" actType="pickup b (1)"/>
 </stops>

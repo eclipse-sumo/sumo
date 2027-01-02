@@ -11,7 +11,7 @@ Loading done.
 Simulation version v1_26_0+1074-0d0ca2f0495 started with time: 0.00.
 Warning: Teleporting vehicle 'p0_0'; waited too long (blocked), lane='e2_4', time=318.00.
 Warning: Vehicle 'p0_0' ends teleporting on edge 'e3', time=318.00.
-Simulation ended at time: 3466.00.
+Simulation ended at time: 3468.00.
 Reason: All vehicles have left the simulation.
 Performance:
  Duration: 0.11s
@@ -42,7 +42,7 @@ Simulation version v1_26_0+1074-0d0ca2f0495 started with time: 0.00.
 Warning: Teleporting vehicle 'p1_0'; waited too long (blocked), lane='e2_4', time=318.00.
 Warning: Vehicle 'p1_0' ends teleporting on edge 'e3', time=318.00.
 Warning: Vehicle 'p0_0' aborted waiting at insertion for a person that will never come.
-Simulation ended at time: 3466.00.
+Simulation ended at time: 3468.00.
 Reason: All vehicles have left the simulation.
 Performance:
  Duration: 0.12s
@@ -72,7 +72,7 @@ Loading done.
 Simulation version v1_26_0+1074-0d0ca2f0495 started with time: 0.00.
 Warning: Vehicle 'p0_0' aborted waiting at insertion for a person that will never come.
 Warning: Vehicle 'p1_0' aborted waiting at insertion for a person that will never come.
-Simulation ended at time: 3466.00.
+Simulation ended at time: 3468.00.
 Reason: All vehicles have left the simulation.
 Performance:
  Duration: 0.09s
@@ -102,7 +102,7 @@ Simulation version v1_26_0+1074-0d0ca2f0495 started with time: 0.00.
 Warning: Teleporting vehicle 'p1_0'; waited too long (blocked), lane='e2_4', time=318.00.
 Warning: Vehicle 'p1_0' ends teleporting on edge 'e3', time=318.00.
 Warning: Vehicle 'p0_0' aborted waiting at insertion for a person that will never come.
-Simulation ended at time: 3466.00.
+Simulation ended at time: 3468.00.
 Reason: All vehicles have left the simulation.
 Performance:
  Duration: 0.28s
@@ -132,7 +132,7 @@ Loading done.
 Simulation version v1_26_0+1074-0d0ca2f0495 started with time: 0.00.
 Warning: Vehicle 'p0_0' aborted waiting at insertion for a person that will never come.
 Warning: Vehicle 'p1_0' aborted waiting at insertion for a person that will never come.
-Simulation ended at time: 3466.00.
+Simulation ended at time: 3468.00.
 Reason: All vehicles have left the simulation.
 Performance:
  Duration: 0.41s

@@ -60,4 +60,4 @@ time 190.0
   alighting passengers ['pSC.0', 'pSC.1', 'pSC.2', 'pSC.3', 'pSC.4', 'pNC.0', 'pNC.1', 'pNC.2']
 time 200.0
   next stop stop_CS
-  alighting passengers ['pNC.2']
+  alighting passengers []

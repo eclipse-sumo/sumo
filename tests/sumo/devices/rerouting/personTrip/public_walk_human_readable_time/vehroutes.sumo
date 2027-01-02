@@ -41,7 +41,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <person id="p0" depart="00:00:00" arrival="00:10:58">
+    <person id="p0" depart="00:00:00" arrival="00:10:56">
         <walk edges="beg" busStop="beg_0"/>
         <ride from="beg" to="end" busStop="end_0" intended="bus.1" depart="00:05:10"/>
         <walk edges="end"/>

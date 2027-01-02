@@ -33,6 +33,6 @@
 -->
 
 <stops xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/stopinfo_file.xsd">
-    <stopinfo id="taxiC" type="taxi" lane="C1C2_1" pos="4.99" parking="1" started="73.00" ended="74.00" initialPersons="0" loadedPersons="1" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00" actType="pickup 0 (0)"/>
-    <stopinfo id="taxiC" type="taxi" lane="C2C1_1" pos="5.00" parking="1" started="88.00" ended="89.00" initialPersons="1" loadedPersons="1" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00" actType="pickup 2 (2)"/>
+    <stopinfo id="taxiC" type="taxi" lane="C1C2_1" pos="5.00" parking="1" started="67.00" ended="68.00" initialPersons="0" loadedPersons="1" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00" actType="pickup 0 (0)"/>
+    <stopinfo id="taxiC" type="taxi" lane="C2C1_1" pos="5.00" parking="1" started="82.00" ended="83.00" initialPersons="1" loadedPersons="1" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00" actType="pickup 2 (2)"/>
 </stops>

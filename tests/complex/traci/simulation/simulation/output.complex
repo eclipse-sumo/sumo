@@ -147,8 +147,8 @@ arrived ('collider',)
 parkstart ()
 #parkend 0
 parkend ()
-#stopstart 0
-stopstart ()
+#stopstart 1
+stopstart ('suddenStop',)
 #stopend 0
 stopend ()
 #colliding 2

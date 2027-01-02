@@ -40,14 +40,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
-    <personinfo id="p0" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="265.00" waitingTime="45.00" timeLoss="16.26" traveltime="220.00">
-        <ride waitingTime="45.00" vehicle="trip_0" depart="45.00" arrival="187.00" arrivalPos="985.60" duration="142.00" routeLength="980.66" timeLoss="7.66"/>
-        <walk depart="187.00" departPos="0.00" arrival="265.00" arrivalPos="96.40" duration="78.00" routeLength="96.40" timeLoss="8.59" maxSpeed="1.39" waitingTime="0.00"/>
+    <personinfo id="p0" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="259.00" waitingTime="44.00" timeLoss="13.18" traveltime="215.00">
+        <ride waitingTime="44.00" vehicle="trip_0" depart="44.00" arrival="182.00" arrivalPos="985.60" duration="138.00" routeLength="980.60" timeLoss="5.59"/>
+        <walk depart="182.00" departPos="0.00" arrival="259.00" arrivalPos="96.40" duration="77.00" routeLength="96.40" timeLoss="7.59" maxSpeed="1.39" waitingTime="0.00"/>
     </personinfo>
-    <personinfo id="p_mustwalk" depart="10.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="873.00" waitingTime="0.00" timeLoss="87.30" traveltime="873.00">
-        <walk depart="10.00" departPos="0.00" arrival="883.00" arrivalPos="96.40" duration="873.00" routeLength="1091.25" timeLoss="87.30" maxSpeed="1.39" waitingTime="0.00"/>
+    <personinfo id="p_mustwalk" depart="10.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="875.00" waitingTime="0.00" timeLoss="89.30" traveltime="875.00">
+        <walk depart="10.00" departPos="0.00" arrival="885.00" arrivalPos="96.40" duration="875.00" routeLength="1091.25" timeLoss="89.30" maxSpeed="1.39" waitingTime="0.00"/>
     </personinfo>
-    <tripinfo id="trip_0" depart="0.00" departLane="A1A0_1" departPos="5.10" departSpeed="0.00" departDelay="0.00" arrival="-1.00" arrivalLane="" arrivalPos="-1.00" arrivalSpeed="-1.00" duration="884.00" routeLength="1480.29" waitingTime="3.00" waitingCount="1" stopTime="758.00" timeLoss="12.40" rerouteNo="2" devices="tripinfo_trip_0 routing_trip_0 taxi_trip_0 person_trip_0" vType="taxi" speedFactor="1.00" vaporized="">
-        <taxi customers="1" occupiedDistance="980.66" occupiedTime="85.00"/>
+    <tripinfo id="trip_0" depart="0.00" departLane="A1A0_1" departPos="5.10" departSpeed="0.00" departDelay="0.00" arrival="-1.00" arrivalLane="" arrivalPos="-1.00" arrivalSpeed="-1.00" duration="886.00" routeLength="1480.29" waitingTime="0.00" waitingCount="0" stopTime="765.00" timeLoss="9.94" rerouteNo="2" devices="tripinfo_trip_0 routing_trip_0 taxi_trip_0 person_trip_0" vType="taxi" speedFactor="1.00" vaporized="">
+        <taxi customers="1" occupiedDistance="980.60" occupiedTime="81.00"/>
     </tripinfo>
 </tripinfos>
