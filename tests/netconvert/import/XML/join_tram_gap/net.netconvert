@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03T18:24:56.798686+00:00 by Eclipse SUMO netconvert v1.28.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_nodes.nod.xml"/>
+        <edge-files value="input_edges.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <processing>
+        <edges.join-tram-dist value="0.3"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,4.00" convBoundary="0.00,0.00,400.00,8.00" origBoundary="0.00,-4.00,400.00,4.00" projParameter="!"/>
+
+    <edge id=":B_0" function="internal">
+        <lane id=":B_0_0" index="0" allow="passenger" speed="13.89" length="23.06" shape="98.44,4.00 121.43,2.29"/>
+    </edge>
+    <edge id=":B_1" function="internal">
+        <lane id=":B_1_0" index="0" allow="tram" speed="13.89" length="23.06" shape="98.44,4.00 121.43,5.71"/>
+    </edge>
+    <edge id=":C_0" function="internal">
+        <lane id=":C_0_0" index="0" allow="passenger" speed="13.89" length="23.06" shape="178.57,2.29 201.56,4.00"/>
+    </edge>
+    <edge id=":C_1" function="internal">
+        <lane id=":C_1_0" index="0" allow="tram" speed="13.89" length="23.06" shape="178.57,5.71 201.56,4.00"/>
+    </edge>
+    <edge id=":D_0" function="internal">
+        <lane id=":D_0_0" index="0" allow="tram" speed="13.89" length="0.10" shape="300.00,4.00 300.00,4.00"/>
+    </edge>
+
+    <edge id="gap" from="B" to="C" priority="-1" spreadType="center" shape="100.00,4.00 150.00,8.00 200.00,4.00">
+        <lane id="gap_0" index="0" allow="tram" speed="13.89" length="57.32" shape="121.43,5.71 150.00,8.00 178.57,5.71"/>
+    </edge>
+    <edge id="road0" from="A" to="B" priority="-1" spreadType="center">
+        <lane id="road0_0" index="0" allow="passenger tram" speed="13.89" length="98.44" shape="0.00,4.00 98.44,4.00"/>
+    </edge>
+    <edge id="road1" from="B" to="C" priority="-1" spreadType="center" shape="100.00,4.00 150.00,0.00 200.00,4.00">
+        <lane id="road1_0" index="0" allow="passenger" speed="13.89" length="57.32" shape="121.43,2.29 150.00,0.00 178.57,2.29"/>
+    </edge>
+    <edge id="road2" from="C" to="D" priority="-1" spreadType="center">
+        <lane id="road2_0" index="0" allow="passenger tram" speed="13.89" length="98.44" shape="201.56,4.00 300.00,4.00"/>
+    </edge>
+    <edge id="trackEnd" from="D" to="TE" priority="-1" spreadType="center">
+        <lane id="trackEnd_0" index="0" allow="tram" speed="13.89" length="100.00" shape="300.00,4.00 400.00,4.00"/>
+    </edge>
+
+    <junction id="A" type="dead_end" x="0.00" y="4.00" incLanes="" intLanes="" shape="0.00,5.60 0.00,2.40"/>
+    <junction id="B" type="priority" x="100.00" y="4.00" incLanes="road0_0" intLanes=":B_0_0 :B_1_0" shape="121.30,7.31 121.56,4.12 121.56,3.88 121.30,0.69 98.44,2.40 98.44,5.60">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="C" type="priority" x="200.00" y="4.00" incLanes="road1_0 gap_0" intLanes=":C_0_0 :C_1_0" shape="201.56,5.60 201.56,2.40 178.70,0.69 178.44,3.88 178.44,4.12 178.70,7.31">
+        <request index="0" response="00" foes="10" cont="0"/>
+        <request index="1" response="01" foes="01" cont="0"/>
+    </junction>
+    <junction id="D" type="priority" x="300.00" y="4.00" incLanes="road2_0" intLanes=":D_0_0" shape="300.00,5.60 300.00,2.40 300.00,5.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="TE" type="dead_end" x="400.00" y="4.00" incLanes="trackEnd_0" intLanes="" shape="400.00,2.40 400.00,5.60"/>
+
+    <connection from="gap" to="road2" fromLane="0" toLane="0" via=":C_1_0" dir="s" state="m"/>
+    <connection from="road0" to="road1" fromLane="0" toLane="0" via=":B_0_0" dir="s" state="M"/>
+    <connection from="road0" to="gap" fromLane="0" toLane="0" via=":B_1_0" dir="s" state="M"/>
+    <connection from="road1" to="road2" fromLane="0" toLane="0" via=":C_0_0" dir="s" state="M"/>
+    <connection from="road2" to="trackEnd" fromLane="0" toLane="0" via=":D_0_0" dir="s" state="M"/>
+
+    <connection from=":B_0" to="road1" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":B_1" to="gap" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":C_0" to="road2" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":C_1" to="road2" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":D_0" to="trackEnd" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>
