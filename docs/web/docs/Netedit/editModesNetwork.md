@@ -104,6 +104,8 @@ Editing signal states can be accomplished in either of the following ways:
 
 You can also change the state by editing the phase table directly.
 
+Undo and redo are available in this mode as long as the selected program has no unsaved changes. Save or cancel the changes to enable them again.
+
 ### Joined Traffic Lights
 To edit the program of a joined traffic light, any of its junctions can be clicked in traffic light mode. This will cause connections from all controlled junctions to be highlighted. To create a joined traffic light you need to use inspect mode:
 

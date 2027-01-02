@@ -226,6 +226,28 @@ GNETLSEditorFrame::isTLSSaved() {
 }
 
 
+void
+GNETLSEditorFrame::updateFrameAfterUndoRedo() {
+    GNEJunction* junction = myTLSJunction->getCurrentJunction();
+    // loading data elements calls this function too. Keep unsaved changes, their undo group is still open
+    if ((junction != nullptr) && !myViewNet->getUndoList()->hasCommandGroup()) {
+        // leave the special modes, they refer to the state before undo/redo
+        myTLSAttributes->disableE1DetectorMode();
+        myTLSJunction->abortJoinTLS();
+        const std::string programID = myTLSPrograms->getCurrentTLSProgramID();
+        cleanup();
+        // undo/redo may have removed the junction
+        if (myViewNet->getNet()->getAttributeCarriers()->retrieveJunction(junction->getID(), false) == junction) {
+            editJunction(junction);
+            // keep the program if it still exists
+            myTLSPrograms->selectProgram(programID);
+        }
+        updateModules();
+        myViewNet->updateViewNet();
+    }
+}
+
+
 bool
 GNETLSEditorFrame::parseTLSPrograms(const std::string& file) {
     NBTrafficLightLogicCont& tllCont = myViewNet->getNet()->getTLLogicCont();
@@ -296,10 +318,9 @@ void
 GNETLSEditorFrame::cleanup() {
     if (myTLSJunction->getCurrentJunction()) {
         myTLSJunction->getCurrentJunction()->selectTLS(false);
-        if (myTLSPrograms->getNumberOfPrograms() > 0) {
-            for (const auto& node : myTLSPrograms->getCurrentTLSPrograms()->getNodes()) {
-                myViewNet->getNet()->getAttributeCarriers()->retrieveJunction(node->getID())->selectTLS(false);
-            }
+        // undo/redo may have changed the junctions of the programs, thus deselect all of them
+        for (const auto& junction : myViewNet->getNet()->getAttributeCarriers()->getJunctions()) {
+            junction.second->selectTLS(false);
         }
     }
     // clean data structures
@@ -525,8 +546,6 @@ GNETLSEditorFrame::editJunction(GNEJunction* junction) {
         if (myTLSPrograms->initTLSPrograms()) {
             // init TLSAttributes
             myTLSAttributes->initTLSAttributes();
-            // begin undo-list
-            myViewNet->getUndoList()->begin(GUIIcon::MODETLS, TL("modifying TLS definition"));
             // only select TLS if getCurrentJunction exist
             if (myTLSJunction->getCurrentJunction()) {
                 myTLSJunction->getCurrentJunction()->selectTLS(true);
@@ -1290,6 +1309,18 @@ GNETLSEditorFrame::TLSJunction::onCmdCancelJoin(FXObject*, FXSelector, void*) {
 
 
 void
+GNETLSEditorFrame::TLSJunction::abortJoinTLS() {
+    if (isJoiningJunctions()) {
+        // don't notify the target, because onCmdToggleJoinTLS would apply the selection
+        myJoinTLSToggleButton->setState(FALSE, FALSE);
+        myJoinTLSToggleButton->setBackColor(4293980400);
+        myJoinControlButtons->hide();
+        mySelectedJunctionIDs.clear();
+    }
+}
+
+
+void
 GNETLSEditorFrame::TLSJunction::refreshTLSJunction() {
     // first reset junction label
     myJunctionIDLabel->setText(TL("Junction ID"));
@@ -1526,7 +1557,11 @@ GNETLSEditorFrame::TLSPrograms::checkHaveModifications() const {
 
 void
 GNETLSEditorFrame::TLSPrograms::markAsModified() {
-    myHaveModifications = true;
+    if (!myHaveModifications) {
+        // the group is closed in onCmdSaveChanges or aborted in discardChanges. It disables undo/redo
+        myTLSEditorParent->getViewNet()->getUndoList()->begin(GUIIcon::MODETLS, TL("modifying TLS definition"));
+        myHaveModifications = true;
+    }
     myTLSEditorParent->updateModules();
 }
 
@@ -1554,11 +1589,23 @@ GNETLSEditorFrame::TLSPrograms::getCurrentTLSProgramID() const {
 
 
 void
+GNETLSEditorFrame::TLSPrograms::selectProgram(const std::string& programID) {
+    for (int i = 0; i < myProgramComboBox->getNumItems(); i++) {
+        if ((myProgramComboBox->getItemText(i) == programID) && (i != myProgramComboBox->getCurrentItem())) {
+            myProgramComboBox->setCurrentItem(i, TRUE);
+            break;
+        }
+    }
+}
+
+
+void
 GNETLSEditorFrame::TLSPrograms::discardChanges(const bool editJunctionAgain) {
     // get junction copy
     auto currentJunction = myTLSEditorParent->myTLSJunction->getCurrentJunction();
     if (currentJunction != nullptr) {
         myTLSEditorParent->getViewNet()->getUndoList()->abortAllChangeGroups();
+        myHaveModifications = false;
         myTLSEditorParent->cleanup();
         myTLSEditorParent->getViewNet()->updateViewNet();
         // edit junction again
@@ -1670,15 +1717,7 @@ GNETLSEditorFrame::TLSPrograms::onCmdResetCurrentProgram(FXObject*, FXSelector, 
     // inspect junction again
     myTLSEditorParent->editJunction(junction);
     // switch to programID
-    int index = -1;
-    for (int i = 0; i < myProgramComboBox->getNumItems(); i++) {
-        if (myProgramComboBox->getItemText(i) == programID) {
-            index = i;
-        }
-    }
-    if (index != -1) {
-        myProgramComboBox->setCurrentItem(index, TRUE);
-    }
+    selectProgram(programID);
     myTLSEditorParent->updateModules();
     return 1;
 }
@@ -2940,6 +2979,8 @@ GNETLSEditorFrame::TLSFile::onCmdLoadTLSProgram(FXObject*, FXSelector, void*) {
         NBTrafficLightLogicCont tmpTLLCont;
         NIXMLTrafficLightsHandler tllHandler(tmpTLLCont, myTLSEditorParent->getViewNet()->getNet()->getEdgeCont(), true);
         tmpTLLCont.insert(myTLSEditorParent->myEditedDef);
+        // open the undo group before new programs are added
+        myTLSEditorParent->myTLSPrograms->markAsModified();
         XMLSubSys::runParser(tllHandler, opendialog.getFilename().text());
 
         NBLoadedSUMOTLDef* newDefSameProgram = nullptr;
@@ -2983,7 +3024,6 @@ GNETLSEditorFrame::TLSFile::onCmdLoadTLSProgram(FXObject*, FXSelector, void*) {
         }
 
         myTLSEditorParent->myTLSPhases->initPhaseTable();
-        myTLSEditorParent->myTLSPrograms->markAsModified();
     }
     myTLSEditorParent->updateModules();
     return 0;

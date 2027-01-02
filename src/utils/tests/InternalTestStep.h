@@ -256,6 +256,9 @@ private:
     /// @brief process typeKey function
     void typeKey() const;
 
+    /// @brief process typeTwoKeys function
+    void typeTwoKeys() const;
+
     /// @brief process contextualMenuOperation function
     void contextualMenuOperation() const;
 

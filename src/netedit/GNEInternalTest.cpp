@@ -50,6 +50,10 @@ GNEInternalTest::runNeteditInternalTests(GNEApplicationWindow* applicationWindow
         while (getCurrentStep() && myRunning) {
             // get current step and set next step
             const auto testStep = setNextStep();
+            // accelerators like Ctrl+Z depend on the state of the menu commands, which the GUI only updates when idle
+            if ((FXSELTYPE(testStep->getSelector()) == SEL_KEYPRESS) && (static_cast<const FXEvent*>(testStep->getEvent())->state != 0)) {
+                applicationWindow->getApp()->forceRefresh();
+            }
             // check if we have to process it in main windows, abstract view or specific view
             if (testStep->getCategory() == InternalTestStep::Category::APP) {
                 applicationWindow->handle(this, testStep->getSelector(), testStep->getEvent());
