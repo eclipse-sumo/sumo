@@ -53,7 +53,7 @@
     </lane>
     <lane id=":C_26_0">
         <link to="CN_1">
-            <approaching id="left" arrivalTime="169310" arrivalSpeed="0.000000000" departSpeed="0.000000000" request="1" arrivalSpeedBraking="0.000000000" waitingTime="2000" distance="9.331000000"/>
+            <approaching id="left" arrivalTime="79789" arrivalSpeed="0.000000000" departSpeed="0.000000000" request="1" arrivalSpeedBraking="0.000000000" waitingTime="2000" distance="9.331000000"/>
         </link>
     </lane>
     <tlLogic id="C" programID="0" phase="4" duration="33000" until="78000" cycleTime="78000" active="1"/>
