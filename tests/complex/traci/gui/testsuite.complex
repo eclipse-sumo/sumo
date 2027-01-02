@@ -1,6 +1,8 @@
 # Tests the gui API
 gui
 
+# Change the simulation delay shared by two views
+delay
 # Test viewport zoom and aspect ratio changes
 viewport_zoom
 

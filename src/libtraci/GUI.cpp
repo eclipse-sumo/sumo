@@ -50,6 +50,12 @@ GUI::getZoom(const std::string& viewID) {
 
 
 double
+GUI::getDelay(const std::string& viewID) {
+    return Dom::getDouble(libsumo::VAR_VIEW_DELAY, viewID);
+}
+
+
+double
 GUI::getAngle(const std::string& viewID) {
     return Dom::getDouble(libsumo::VAR_ANGLE, viewID);
 }
@@ -79,6 +85,12 @@ LIBTRACI_PARAMETER_IMPLEMENTATION(GUI, GUI)
 void
 GUI::setZoom(const std::string& viewID, double zoom) {
     Dom::setDouble(libsumo::VAR_VIEW_ZOOM, viewID, zoom);
+}
+
+
+void
+GUI::setDelay(const std::string& viewID, double delay) {
+    Dom::setDouble(libsumo::VAR_VIEW_DELAY, viewID, delay);
 }
 
 

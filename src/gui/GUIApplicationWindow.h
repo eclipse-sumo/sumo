@@ -23,6 +23,7 @@
 #pragma once
 #include <config.h>
 
+#include <atomic>
 #include <utils/foxtools/MFXRecentNetworks.h>
 #include <utils/foxtools/MFXInterThreadEventClient.h>
 #include <utils/gui/windows/GUIMainWindow.h>
@@ -247,6 +248,10 @@ public:
     /// @brief Called on "time toggle"
     long onCmdTimeToggle(FXObject*, FXSelector, void*);
 
+    /// @brief Exchange the simulation delay with its slider and spinner
+    long onCmdDelay(FXObject*, FXSelector, void*);
+    long onUpdDelay(FXObject*, FXSelector, void*);
+
     /// @brief Called on "delay inc"
     long onCmdDelayInc(FXObject*, FXSelector, void*);
 
@@ -467,10 +472,7 @@ protected:
                          *myToolBarDrag8 = nullptr;
 
     /// @brief the simulation delay in milliseconds
-    double mySimDelay = 0.;
-
-    /// @brief Simulation delay target
-    FXDataTarget* mySimDelayTarget = nullptr;
+    std::atomic<double> mySimDelay{0.};
 
     /// @brief Simulation delay spinner
     FXRealSpinner* mySimDelaySpinner = nullptr;

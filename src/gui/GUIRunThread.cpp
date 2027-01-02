@@ -48,7 +48,7 @@
 // ===========================================================================
 // member method definitions
 // ===========================================================================
-GUIRunThread::GUIRunThread(FXApp* app, MFXInterThreadEventClient* parent, double& simDelay,
+GUIRunThread::GUIRunThread(FXApp* app, MFXInterThreadEventClient* parent, const std::atomic<double>& simDelay,
                            MFXSynchQue<GUIEvent*>& eq, FXEX::MFXThreadEvent& ev) :
     MFXSingleEventThread(app, parent),
     myNet(nullptr),
@@ -172,7 +172,8 @@ GUIRunThread::tryStep() {
         makeStep();
         waitForSnapshots(myNet->getCurrentTimeStep() - DELTA_T);
         // wait if wanted (delay is per simulated second)
-        long wait = (long)(mySimDelay * TS);
+        const double delay = mySimDelay.load();
+        long wait = (long)(delay * TS);
         myLastEndMillis = SysUtils::getCurrentMillis();
         getNet().setSimDuration((int)(myLastEndMillis - beg));
         wait -= (myLastEndMillis - beg);
@@ -181,7 +182,7 @@ GUIRunThread::tryStep() {
             myAccumulatedWait += wait;
             if (myAccumulatedWait > myMinWait) {
 #ifdef WIN32
-                if (mySimDelay < myMinWait) {
+                if (delay < myMinWait) {
                     myAccumulatedWait /= 2;
                 }
 #endif

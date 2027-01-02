@@ -1450,6 +1450,9 @@ public class Constants {
     // presence of view
     public static final int VAR_HAS_VIEW = 0xa7;
 
+    // delay in milliseconds per simulated second (gui)
+    public static final int VAR_VIEW_DELAY = 0xa8;
+
     // charging station power
     public static final int VAR_CS_POWER = 0x97;
 
