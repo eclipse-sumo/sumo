@@ -225,6 +225,8 @@ private:
         SUMOTime targetTime;
         /// @brief whether a "half step" has been done, executing only the move
         bool executeMove = false;
+        /// @brief whether the client is waiting for a simulation step response
+        bool waitingForStep = false;
         /// @brief Socket object for this client
         tcpip::Socket* socket;
         /// @brief container for vehicle state changes since last step taken by this client
@@ -268,7 +270,10 @@ private:
     SUMOTime nextTargetTime() const;
 
     /// @brief send out subscription results (actually just the content of myOutputStorage) to clients which will act in this step (i.e. with client target time <= myTargetTime)
-    void sendOutputToAll() const;
+    void sendOutputToAll();
+
+    /// @brief reset client target times after loading a simulation or state
+    void resetTargetTimes(SUMOTime targetTime);
 
     /// @brief sends an empty response to a simstep command to the current client. (This applies to a situation where the TraCI step frequency is higher than the SUMO step frequency)
     void sendSingleSimStepResponse();
