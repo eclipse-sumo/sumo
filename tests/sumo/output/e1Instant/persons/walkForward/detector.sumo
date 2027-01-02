@@ -33,4 +33,50 @@ SPDX-License-Identifier: EPL-2.0
 -->
 
 <instantE1 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/instant_e1_file.xsd">
+    <instantOut id="det0" time="39.49" state="enter" vehID="SE.0" speed="1.32" length="0.21" type="DEFAULT_PEDTYPE"/>
+    <instantOut id="det0" time="39.65" state="leave" vehID="SE.0" speed="1.32" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="det0" time="49.93" state="enter" vehID="SE.1" speed="1.37" length="0.21" type="DEFAULT_PEDTYPE" gap="10.27"/>
+    <instantOut id="det0" time="50.00" state="stay" vehID="SE.1" speed="1.37" length="0.21" type="DEFAULT_PEDTYPE"/>
+    <instantOut id="det0" time="50.10" state="leave" vehID="SE.1" speed="1.15" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.17"/>
+    <instantOut id="det0" time="60.17" state="enter" vehID="SE.2" speed="1.23" length="0.21" type="DEFAULT_PEDTYPE" gap="10.07"/>
+    <instantOut id="det0" time="60.34" state="leave" vehID="SE.2" speed="1.23" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.17"/>
+    <instantOut id="det0" time="70.23" state="enter" vehID="SE.3" speed="1.23" length="0.21" type="DEFAULT_PEDTYPE" gap="9.88"/>
+    <instantOut id="det0" time="70.40" state="leave" vehID="SE.3" speed="1.23" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.17"/>
+    <instantOut id="det0" time="79.77" state="enter" vehID="SE.4" speed="1.34" length="0.21" type="DEFAULT_PEDTYPE" gap="9.37"/>
+    <instantOut id="det0" time="79.93" state="leave" vehID="SE.4" speed="1.34" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="det0" time="89.43" state="enter" vehID="SE.5" speed="1.24" length="0.21" type="DEFAULT_PEDTYPE" gap="9.49"/>
+    <instantOut id="det0" time="89.60" state="leave" vehID="SE.5" speed="1.24" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.17"/>
+    <instantOut id="det0" time="100.42" state="enter" vehID="SE.6" speed="1.16" length="0.21" type="DEFAULT_PEDTYPE" gap="10.82"/>
+    <instantOut id="det0" time="100.61" state="leave" vehID="SE.6" speed="1.16" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.19"/>
+    <instantOut id="det0" time="110.21" state="enter" vehID="SE.7" speed="1.37" length="0.21" type="DEFAULT_PEDTYPE" gap="9.60"/>
+    <instantOut id="det0" time="110.36" state="leave" vehID="SE.7" speed="1.37" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="det0" time="120.08" state="enter" vehID="SE.8" speed="1.25" length="0.21" type="DEFAULT_PEDTYPE" gap="9.71"/>
+    <instantOut id="det0" time="120.25" state="leave" vehID="SE.8" speed="1.25" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.17"/>
+    <instantOut id="det0" time="130.18" state="enter" vehID="SE.9" speed="1.18" length="0.21" type="DEFAULT_PEDTYPE" gap="9.94"/>
+    <instantOut id="det0" time="130.37" state="leave" vehID="SE.9" speed="1.18" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.18"/>
+    <instantOut id="det0" time="139.84" state="enter" vehID="SE.10" speed="1.19" length="0.21" type="DEFAULT_PEDTYPE" gap="9.47"/>
+    <instantOut id="det0" time="140.00" state="stay" vehID="SE.10" speed="1.19" length="0.21" type="DEFAULT_PEDTYPE"/>
+    <instantOut id="det0" time="140.02" state="leave" vehID="SE.10" speed="1.17" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.18"/>
+    <instantOut id="det0" time="149.68" state="enter" vehID="SE.11" speed="1.28" length="0.21" type="DEFAULT_PEDTYPE" gap="9.66"/>
+    <instantOut id="det0" time="149.85" state="leave" vehID="SE.11" speed="1.28" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.17"/>
+    <instantOut id="det0" time="160.03" state="enter" vehID="SE.12" speed="1.18" length="0.21" type="DEFAULT_PEDTYPE" gap="10.19"/>
+    <instantOut id="det0" time="160.22" state="leave" vehID="SE.12" speed="1.18" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.18"/>
+    <instantOut id="det0" time="169.52" state="enter" vehID="SE.13" speed="1.13" length="0.21" type="DEFAULT_PEDTYPE" gap="9.31"/>
+    <instantOut id="det0" time="169.71" state="leave" vehID="SE.13" speed="1.13" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.19"/>
+    <instantOut id="det0" time="179.87" state="enter" vehID="SE.14" speed="1.29" length="0.21" type="DEFAULT_PEDTYPE" gap="10.16"/>
+    <instantOut id="det0" time="180.00" state="stay" vehID="SE.14" speed="1.29" length="0.21" type="DEFAULT_PEDTYPE"/>
+    <instantOut id="det0" time="180.04" state="leave" vehID="SE.14" speed="1.22" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.17"/>
+    <instantOut id="det0" time="190.32" state="enter" vehID="SE.15" speed="1.32" length="0.21" type="DEFAULT_PEDTYPE" gap="10.28"/>
+    <instantOut id="det0" time="190.48" state="leave" vehID="SE.15" speed="1.32" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="det0" time="199.97" state="enter" vehID="SE.16" speed="1.27" length="0.21" type="DEFAULT_PEDTYPE" gap="9.48"/>
+    <instantOut id="det0" time="200.00" state="stay" vehID="SE.16" speed="1.27" length="0.21" type="DEFAULT_PEDTYPE"/>
+    <instantOut id="det0" time="200.14" state="leave" vehID="SE.16" speed="1.19" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.18"/>
+    <instantOut id="det0" time="209.82" state="enter" vehID="SE.17" speed="1.14" length="0.21" type="DEFAULT_PEDTYPE" gap="9.68"/>
+    <instantOut id="det0" time="210.00" state="stay" vehID="SE.17" speed="1.14" length="0.21" type="DEFAULT_PEDTYPE"/>
+    <instantOut id="det0" time="210.01" state="leave" vehID="SE.17" speed="1.24" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.19"/>
+    <instantOut id="det0" time="220.27" state="enter" vehID="SE.18" speed="1.16" length="0.21" type="DEFAULT_PEDTYPE" gap="10.26"/>
+    <instantOut id="det0" time="220.46" state="leave" vehID="SE.18" speed="1.16" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.19"/>
+    <instantOut id="det0" time="229.91" state="enter" vehID="SE.19" speed="1.26" length="0.21" type="DEFAULT_PEDTYPE" gap="9.45"/>
+    <instantOut id="det0" time="230.00" state="stay" vehID="SE.19" speed="1.26" length="0.21" type="DEFAULT_PEDTYPE"/>
+    <instantOut id="det0" time="230.07" state="leave" vehID="SE.19" speed="1.30" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.17"/>
 </instantE1>

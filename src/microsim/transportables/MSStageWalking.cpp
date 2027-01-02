@@ -399,7 +399,10 @@ MSStageWalking::moveToNextEdge(MSTransportable* person, SUMOTime currentTime, in
 
 void
 MSStageWalking::activateEntryReminders(MSTransportable* person, const bool isDepart) {
-    const MSLane* const nextLane = getSidewalk<MSEdge, MSLane>(getEdge());
+    const MSLane* nextLane = getLane();
+    if (nextLane == nullptr) {
+        nextLane = getSidewalk<MSEdge, MSLane>(getEdge());
+    }
     if (nextLane != nullptr) {
         for (MSMoveReminder* const rem : nextLane->getMoveReminders()) {
             if (rem->notifyEnter(*person, isDepart ? MSMoveReminder::NOTIFICATION_DEPARTED : MSMoveReminder::NOTIFICATION_JUNCTION, nextLane)) {
