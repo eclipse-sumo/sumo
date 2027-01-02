@@ -60,6 +60,8 @@ public:
     static double getNoiseEmission(const std::string& edgeID);
     static double getElectricityConsumption(const std::string& edgeID);
     static int getLastStepVehicleNumber(const std::string& edgeID);
+    static int getLastStepPedestrianNumber(const std::string& edgeID);
+    static double getLastStepPedestrianMeanSpeed(const std::string& edgeID);
     static double getLastStepMeanSpeed(const std::string& edgeID);
     static double getMeanFriction(const std::string& edgeID);
     static double getMaxSpeed(const std::string& edgeID);
