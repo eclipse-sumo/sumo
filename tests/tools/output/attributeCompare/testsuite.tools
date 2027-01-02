@@ -1,3 +1,6 @@
+# Export the tool options
+save_template
+
 # subtract all attributes in the input files
 default
 
