@@ -1,5 +1,5 @@
 [build-system]
-requires = ["scikit-build-core>=0.10"]
+requires = ["scikit-build-core>=0.10", "delvewheel>=1.13; sys_platform == 'win32'"]
 build-backend = "scikit_build_core.build"
 
 [project]
