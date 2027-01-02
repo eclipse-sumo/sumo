@@ -392,12 +392,26 @@ MSStateHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) {
             bool ok;
             myCurrentLink = nullptr;
             const std::string toLaneID = attrs.get<std::string>(SUMO_ATTR_TO, nullptr, ok);
-            for (MSLink* link : myCurrentLane->getLinkCont()) {
+            const auto& links = myCurrentLane->getLinkCont();
+            for (MSLink* link : links) {
                 if (link->getViaLaneOrLane()->getID() == toLaneID) {
                     myCurrentLink = link;
                 }
             }
             if (myCurrentLink == nullptr) {
+                const MSLane* const toLane = MSLane::dictionary(toLaneID);
+                if (toLane != nullptr) {
+                    for (const MSLink* link : links) {
+                        if (link->getLane() == toLane && link->getViaLane() != nullptr) {
+                            throw ProcessError(TLF("State link from lane '%' to lane '%' bypasses an internal lane in the current network. "
+                                                   "Load the state with --no-internal-links.", myCurrentLane->getID(), toLaneID));
+                        }
+                    }
+                }
+                if (!MSGlobals::gUsingInternalLanes && (myCurrentLane->isInternal() || (toLane != nullptr && toLane->isInternal()))) {
+                    throw ProcessError(TLF("State link from lane '%' to lane '%' uses an internal lane. "
+                                           "Load the state without --no-internal-links.", myCurrentLane->getID(), toLaneID));
+                }
                 throw ProcessError("Unknown link from lane '" + myCurrentLane->getID() + "' to lane '" + toLaneID + "' in loaded state");
             }
             break;
