@@ -572,7 +572,12 @@ public:
     /** @brief Returns the cumulative length of all internal lanes after this link
      *  @return sum of the lengths of all internal lanes following this link
      */
-    double getInternalLengthsAfter() const;
+    double getInternalLengthsAfter() const {
+        return myInternalLengthsAfter;
+    }
+
+    /// @brief Refresh the cumulative length after a change to an internal lane.
+    void updateInternalLengthsAfter();
 
     /** @brief Returns the cumulative length of all internal lanes before this link
      *  @return sum of the lengths of all internal lanes before this link
@@ -717,8 +722,8 @@ public:
 
     void updatePermissions();
 
-    /// @brief initialize parallel links (to be called after all links are loaded)
-    void initParallelLinks();
+    /// @brief Initialize the connection length and parallel links after loading all links.
+    void postLoadInit();
 
     /// @brief return lateral shift that must be applied when passing this link
     inline double getLateralShift() const {
@@ -837,6 +842,9 @@ private:
 
     /// @brief Explicit connection speed when no internal lane is used
     const double myCustomSpeed;
+
+    /// @brief Sum of the lengths of the internal lanes following this link.
+    double myInternalLengthsAfter;
 
     /// @brief distance from which an approaching vehicle is able to
     ///        see all relevant foes and may accelerate if the link is minor
