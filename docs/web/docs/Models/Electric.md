@@ -37,10 +37,12 @@ These values have the following meanings (the defaults are from the Kia below):
 | key                               | Value Type | Default           | Description                                             |
 | --------------------------------- | ---------- | ----------------- | ------------------------------------------------------- |
 | device.battery.capacity           | float      | 35000 (Wh)        | Maximum battery capacity *E<sub>max</sub>*              |
+| device.battery.chargeLevel        | float      | 0.5 * capacity (Wh) | Initial energy content of the battery                 |
 | device.battery.maximumChargeRate  | float      | 150000 (W)        | Maximum charging rate of the battery                    |
+| device.battery.stoppingThreshold  | float      | 0.1 (m/s)         | Maximum velocity to start charging                      |
 | device.battery.chargeLevelTable   | float list |                   | Ordered list of state of charge values (from 0 to 1) for which maximum charge rates are defined in `device.battery.chargeCurveTable` |
 | device.battery.chargeCurveTable   | float list |                   | Corresponding maximum charge rates to each state of charge value in `device.battery.chargeLevelTable` |
-| maximumPower                      | float      | 150000 (W)        | Maximum power which the vehicle can reach (unused)      |
+| maximumPower                      | float      | 150000 (W)        | Maximum power which the vehicle can reach (unused by the default Energy model) |
 | vehicleMass                       | float      | 1830 (kg)         | Vehicle mass *m<sub>veh</sub>* (deprecated)             |
 | loading                           | float      | 0 (kg)            | Additional mass **(to be defined in the vehicle type)** |
 | frontSurfaceArea                  | float      | 2.6 (m<sup>2</sup>) | Front surface area *A<sub>veh</sub>*                  |
@@ -51,7 +53,6 @@ These values have the following meanings (the defaults are from the Kia below):
 | constantPowerIntake               | float      | 100 (W)           | Avg. (constant) power of consumers *P<sub>const</sub>*  |
 | propulsionEfficiency              | float      | 0.98              | Drive efficiency *η<sub>prop</sub>*                     |
 | recuperationEfficiency            | float      | 0.96              | Recuperation efficiency *η<sub>recup</sub>*             |
-| stoppingThreshold                 | float      | 0.1 (m/s)         | Maximum velocity to start charging                      |
 
 !!! note
     Before SUMO 1.20.0 the `rotatingMass` was called `internalMomentOfInertia` but it has been renamed to make clear
@@ -74,7 +75,7 @@ An example of a vehicle with electric attribute (those are the values for a city
         <param key="constantPowerIntake" value="100"/>
         <param key="propulsionEfficiency" value="0.9"/>
         <param key="recuperationEfficiency" value="0.9"/>
-        <param key="stoppingThreshold" value="0.1"/>
+        <param key="device.battery.stoppingThreshold" value="0.1"/>
         <param key="device.battery.maximumChargeRate" value="150000"/>
     </vType>
 </routes>
@@ -453,7 +454,7 @@ The values are provided by courtesy of Jim Div based on his own calibration.
     <param key="radialDragCoefficient" value="0.1"/>     <!-- as above -->
     <param key="recuperationEfficiency" value=".96"/>    <!-- as above -->
     <param key="rollDragCoefficient" value="0.01"/>      <!-- as above -->
-    <param key="stoppingThreshold" value="0.1"/>         <!-- as above -->
+    <param key="device.battery.stoppingThreshold" value="0.1"/> <!-- as above -->
 </vType>
 ```
 

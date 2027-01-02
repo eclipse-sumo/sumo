@@ -26,7 +26,7 @@
     <vType emissionClass="MMPEVEM" id="Hyundai_Ioniq_5" vClass="passenger" mass="1986">
         <param key="has.battery.device" value="true"/>
         <param key="device.battery.capacity" value="58000"/>
-        <param key="device.battery.maxPower" value="125000"/>
+        <param key="maximumPower" value="125000"/>
         <param key="maximumTorque" value="350"/>
         <param key="maximumRecuperationTorque" value="116.67"/>
         <param key="maximumRecuperationPower" value="41666.67"/>

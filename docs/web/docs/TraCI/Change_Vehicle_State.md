@@ -546,9 +546,10 @@ call](../TraCI/GenericParameters.md#set_parameter).
 
 ## Supported Device Parameters
 
-- device.battery.actualBatteryCapacity (double literal)
-- device.battery.maximumBatteryCapacity (double literal)
-- device.battery.vehicleMass (double literal)
+- device.battery.chargeLevel (double literal)
+- device.battery.capacity (double literal)
+- device.battery.maximumChargeRate (double literal)
+- device.battery.stoppingThreshold (double literal)
 - device.rerouting.period (double literal, set rerouting period in
   seconds)
 - device.rerouting.edge:EDGE_ID (double literal, set assumed travel

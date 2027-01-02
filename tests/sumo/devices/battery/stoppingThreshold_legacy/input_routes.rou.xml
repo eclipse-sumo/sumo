@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <vType id="ev_legacy" accel="1.0" decel="5.0" length="5" maxSpeed="0.4" sigma="0.0" mass="1600" emissionClass="Energy/unknown">
+        <param key="device.battery.capacity" value="35000"/>
+        <param key="stoppingThreshold" value="0.5"/>
+    </vType>
+    <vType id="ev_typo" accel="1.0" decel="5.0" length="5" maxSpeed="0.4" sigma="0.0" mass="1600" emissionClass="Energy/unknown">
+        <param key="device.battery.capacity" value="35000"/>
+        <param key="stoppingTreshold" value="0.5"/>
+    </vType>
+    <vType id="ev_invalid" accel="1.0" decel="5.0" length="5" maxSpeed="0.4" sigma="0.0" mass="1600" emissionClass="Energy/unknown">
+        <param key="device.battery.capacity" value="35000"/>
+        <param key="device.battery.stoppingThreshold" value="-1"/>
+    </vType>
+    <route id="route01" edges="D2 L2"/>
+    <vehicle id="veh0" type="ev_legacy" route="route01" depart="0" departLane="0" departPos="20" departSpeed="0.4">
+        <param key="device.battery.chargeLevel" value="13000"/>
+    </vehicle>
+    <vehicle id="veh1" type="ev_typo" route="route01" depart="0" departLane="1" departPos="20" departSpeed="0.4">
+        <param key="device.battery.chargeLevel" value="13000"/>
+    </vehicle>
+    <vehicle id="veh2" type="ev_invalid" route="route01" depart="0" departLane="0" departPos="35" departSpeed="0.4">
+        <param key="device.battery.chargeLevel" value="13000"/>
+    </vehicle>
+</routes>

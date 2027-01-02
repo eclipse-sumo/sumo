@@ -26,7 +26,7 @@
   <vType emissionClass="MMPEVEM" id="BMW_i3" vClass="passenger" mass="1417">
     <param key="has.battery.device" value="true"/>
     <param key="device.battery.capacity" value="39000"/>
-    <param key="device.battery.maxPower" value="125000"/>
+    <param key="maximumPower" value="125000"/>
     <param key="maximumTorque" value="250"/>
     <param key="maximumRecuperationTorque" value="77"/>
     <param key="maximumRecuperationPower" value="50000"/>

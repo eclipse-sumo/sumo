@@ -26,7 +26,7 @@
   <vType emissionClass="MMPEVEM" id="VW_eUp" vClass="passenger" mass="1235">
     <param key="has.battery.device" value="true"/>
     <param key="device.battery.capacity" value="32300"/>
-    <param key="device.battery.maxPower" value="61000"/>
+    <param key="maximumPower" value="61000"/>
     <param key="maximumTorque" value="212"/>
     <param key="maximumRecuperationTorque" value="64.7"/>
     <param key="maximumRecuperationPower" value="24400"/>

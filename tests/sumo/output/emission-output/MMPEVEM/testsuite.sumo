@@ -12,3 +12,6 @@ VW_ID3
 
 # a small driving cycle
 VW_ID4
+
+# verify maximumPower above default 107 kW is applied
+SUV_maxPower
