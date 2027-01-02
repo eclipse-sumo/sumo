@@ -22,7 +22,7 @@ Use `sumo-gui` to view the replay, or compare `replayed.xml` with `recorded.xml`
 
 # Replay input
 
-- Use FCD XML with timestamped `<timestep>` elements that contain `<vehicle>` or `<person>` elements. The standard FCD output includes positions in the network's Cartesian coordinate system. If you recorded with **--fcd-output.geo** or **--fcd-output.utm**, convert the positions to network coordinates before replaying them.
+- Use FCD XML with timestamped `<timestep>` elements that contain `<vehicle>` or `<person>` elements. The standard FCD output includes positions in the network's Cartesian coordinate system. For output recorded with **--fcd-output.geo**, use **--device.fcd-replay.geo** on a network with a geographic projection. For output recorded with **--fcd-output.utm**, use **--device.fcd-replay.utm**. Use one format for the replay input files.
 - Keep the vehicle `lane` and person `edge` attributes when you have them. If a vehicle's initial sample omits its lane, SUMO uses its coordinates to find a nearby lane.
 - Load any custom vehicle or person types referenced in the recording, for example with **--additional-files**. When SUMO creates vehicles or persons from a recording, assign distinct IDs to any separate demand.
 
@@ -55,4 +55,6 @@ SUMO reads samples at the times recorded in the file. With a coarser simulation 
 | Option | Description |
 | --- | --- |
 | **--device.fcd-replay.files** | Read one or more FCD XML files. Separate multiple paths with commas. **--device.fcd-replay.file** is an alias. |
-| **--device.fcd-replay.consistency** | Select which attributes to use. The default, `all`, uses all supported fields. To select individual fields, give a comma-separated list from `x`, `y`, `edge`, `lane`, `speed`, `position` (the XML attribute `pos`), `angle`, and `type`. Include both `x` and `y` to replay Cartesian positions. |
+| **--device.fcd-replay.geo** | Interpret positions as longitude and latitude and project them onto the replay network. |
+| **--device.fcd-replay.utm** | Add the network offset to unshifted vehicle positions. Person positions use network coordinates, as written by **--fcd-output.utm**. |
+| **--device.fcd-replay.consistency** | Select which attributes to use. The default, `all`, uses all supported fields. To select individual fields, give a comma-separated list from `x`, `y`, `edge`, `lane`, `speed`, `position` (the XML attribute `pos`), `angle`, and `type`. Include both `x` and `y` to replay positions. |

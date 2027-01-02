@@ -19,9 +19,11 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <cmath>
 #include <utils/common/StaticCommand.h>
 #include <utils/geom/Position.h>
 #include <utils/options/OptionsCont.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/xml/SUMOSAXReader.h>
 #include <utils/xml/XMLSubSys.h>
 #include <libsumo/Vehicle.h>
@@ -61,6 +63,10 @@ MSDevice_FCDReplay::insertOptions(OptionsCont& oc) {
     oc.doRegister("device.fcd-replay.files", new Option_FileName());
     oc.addSynonyme("device.fcd-replay.files", "device.fcd-replay.file");
     oc.addDescription("device.fcd-replay.files", "FCD Replay Device", TL("FCD files to read"));
+    oc.doRegister("device.fcd-replay.geo", new Option_Bool(false));
+    oc.addDescription("device.fcd-replay.geo", "FCD Replay Device", TL("Read FCD positions as longitude and latitude"));
+    oc.doRegister("device.fcd-replay.utm", new Option_Bool(false));
+    oc.addDescription("device.fcd-replay.utm", "FCD Replay Device", TL("Read FCD vehicle positions as unshifted network coordinates"));
     oc.doRegister("device.fcd-replay.consistency", new Option_StringVector(StringVector({ "all" })));
     oc.addDescription("device.fcd-replay.consistency", "FCD Replay Device", TL("Values to use when replaying ('all' or any combination of 'x', 'y', 'edge', 'lane', 'speed', 'position', 'angle', 'type')"));
 }
@@ -109,8 +115,23 @@ MSDevice_FCDReplay::init() {
     myParsers.clear();
     myHandlers.clear();
     if (oc.isSet("device.fcd-replay.files")) {
+        const bool useGeo = oc.getBool("device.fcd-replay.geo");
+        const bool useUTM = oc.getBool("device.fcd-replay.utm");
+        if (useGeo && useUTM) {
+            throw ProcessError(TL("Options 'device.fcd-replay.geo' and 'device.fcd-replay.utm' cannot be used together."));
+        }
+        if (useGeo && !GeoConvHelper::getFinal().usingGeoProjection()) {
+            throw ProcessError(TL("Option 'device.fcd-replay.geo' requires a network with a geographic projection."));
+        }
+        CoordinateMode coordinateMode = CoordinateMode::CARTESIAN;
+        if (useGeo) {
+            coordinateMode = CoordinateMode::GEO;
+        } else if (useUTM) {
+            coordinateMode = CoordinateMode::UTM;
+        }
         for (const std::string& filename : oc.getStringVector("device.fcd-replay.files")) {
-            myHandlers.push_back(std::unique_ptr<MSDevice_FCDReplay::FCDHandler>(new MSDevice_FCDReplay::FCDHandler(filename)));
+            myHandlers.push_back(std::unique_ptr<MSDevice_FCDReplay::FCDHandler>(
+                                     new MSDevice_FCDReplay::FCDHandler(filename, coordinateMode)));
             myParsers.push_back(std::unique_ptr<SUMOSAXReader>(XMLSubSys::getSAXReader(*myHandlers.back())));
             if (!myParsers.back()->parseFirst(filename)) {
                 throw ProcessError(TLF("Can not read XML-file '%'.", filename));
@@ -225,11 +246,12 @@ MSDevice_FCDReplay::MoveVehicles::execute(SUMOTime currentTime) {
 // ---------------------------------------------------------------------------
 // MSDevice_FCDReplay::FCDHandler-methods
 // ---------------------------------------------------------------------------
-MSDevice_FCDReplay::FCDHandler::FCDHandler(const std::string& file) :
+MSDevice_FCDReplay::FCDHandler::FCDHandler(const std::string& file, CoordinateMode coordinateMode) :
     SUMOSAXHandler(file),
     MapMatcher(false, false,
                OptionsCont::getOptions().getFloat("mapmatch.distance"),
-               MsgHandler::getErrorInstance()) {}
+               MsgHandler::getErrorInstance()),
+    myCoordinateMode(coordinateMode) {}
 
 
 void
@@ -248,7 +270,23 @@ MSDevice_FCDReplay::FCDHandler::myStartElement(int element, const SUMOSAXAttribu
                 auto getOptDouble = [&](const SumoXMLAttr attr) {
                     return myUsedAttributes.test(attr) ? attrs.getOpt<double>(attr, id.c_str(), ok, libsumo::INVALID_DOUBLE_VALUE) : libsumo::INVALID_DOUBLE_VALUE;
                 };
-                const Position xy = Position(getOptDouble(SUMO_ATTR_X), getOptDouble(SUMO_ATTR_Y));
+                Position xy(getOptDouble(SUMO_ATTR_X), getOptDouble(SUMO_ATTR_Y));
+                if (myCoordinateMode != CoordinateMode::CARTESIAN && ok &&
+                        xy.x() != libsumo::INVALID_DOUBLE_VALUE && xy.y() != libsumo::INVALID_DOUBLE_VALUE) {
+                    const GeoConvHelper& projection = GeoConvHelper::getFinal();
+                    if (myCoordinateMode == CoordinateMode::GEO && !projection.x2cartesian_const(xy)) {
+                        WRITE_WARNINGF(TL("Could not project FCD position for '%'."), id);
+                        return;
+                    }
+                    // UTM FCD output only removes the network offset for vehicles.
+                    if (myCoordinateMode == CoordinateMode::UTM && !isPerson) {
+                        xy.add(projection.getOffset());
+                    }
+                    if (!std::isfinite(xy.x()) || !std::isfinite(xy.y())) {
+                        WRITE_WARNINGF(TL("Non-finite FCD position for '%'."), id);
+                        return;
+                    }
+                }
                 const std::string type = myUsedAttributes.test(SUMO_ATTR_TYPE) ? attrs.getOpt<std::string>(SUMO_ATTR_TYPE, id.c_str(), ok, "") : "";
                 std::string edgeOrLane;
                 if (myUsedAttributes.test(SUMO_ATTR_EDGE) || myUsedAttributes.test(SUMO_ATTR_LANE)) {
