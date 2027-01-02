@@ -1,0 +1,63 @@
+name: Nightly Flatpak
+
+on:
+  schedule:
+    - cron: '35 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: flatpak-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  flatpak:
+    if: github.repository == 'eclipse-sumo/sumo' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-25.08
+      options: --privileged
+    steps:
+    - name: Get the Flathub recipe
+      uses: actions/checkout@v7
+      with:
+        repository: flathub/org.eclipse.sumo
+        ref: fc721aa00eed6b5cb190822e34b4dce28332bf3c
+        submodules: recursive
+        persist-credentials: false
+    - name: Set the SUMO source to the workflow commit
+      shell: bash
+      run: |
+        flatpak-builder --show-manifest org.eclipse.sumo.yaml > org.eclipse.sumo-nightly.json
+        python3 - <<'PY'
+        import json
+        import os
+        from pathlib import Path
+
+        path = Path("org.eclipse.sumo-nightly.json")
+        manifest = json.loads(path.read_text())
+        module, = (module for module in manifest["modules"] if module["name"] == "SUMO")
+        source, = module["sources"]
+        if source["type"] != "archive":
+            raise ValueError("Expected the SUMO release archive in the Flathub recipe")
+        repository = os.environ["GITHUB_REPOSITORY"]
+        module["sources"] = [{
+            "type": "git",
+            "url": f"https://github.com/{repository}.git",
+            "commit": os.environ["GITHUB_SHA"],
+            "disable-submodules": True,
+        }]
+        path.write_text(json.dumps(manifest, indent=2) + "\n")
+        PY
+    - name: Build the Flatpak
+      uses: flatpak/flatpak-github-actions/flatpak-builder@79327416609af08178ad73b352877e51450790b3 # v6.8
+      with:
+        manifest-path: org.eclipse.sumo-nightly.json
+        cache-key: sumo-flatpak-${{ hashFiles('org.eclipse.sumo.yaml', 'shared-modules/glu/glu-9.json') }}
+        build-bundle: 'false'
+        upload-artifact: 'false'
+    - name: Check the packaged executable
+      run: flatpak-builder --run flatpak_app org.eclipse.sumo-nightly.json /app/bin/sumo --version
