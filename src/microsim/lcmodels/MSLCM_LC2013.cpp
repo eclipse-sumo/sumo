@@ -104,23 +104,8 @@ MSLCM_LC2013::MSLCM_LC2013(MSVehicle& v) :
     myLeadingBlockerLength(0),
     myLeftSpace(0),
     myLookAheadSpeed(LOOK_AHEAD_MIN_SPEED),
-    myDontBrake(false),
-    myStrategicParam(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_STRATEGIC_PARAM, 1)),
-    myCooperativeParam(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_COOPERATIVE_PARAM, 1)),
-    mySpeedGainParam(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_SPEEDGAIN_PARAM, 1)),
-    myKeepRightParam(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_KEEPRIGHT_PARAM, 1)),
-    myOppositeParam(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_OPPOSITE_PARAM, 1)),
-    myLookaheadLeft(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_LOOKAHEADLEFT, 2.0)),
-    mySpeedGainRight(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_SPEEDGAINRIGHT, 0.1)),
-    mySpeedGainLookahead(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_SPEEDGAIN_LOOKAHEAD, 0)),
-    mySpeedGainRemainTime(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_SPEEDGAIN_REMAIN_TIME, 20)),
-    mySpeedGainUrgency(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_SPEEDGAIN_URGENCY, 50)),
-    myRoundaboutBonus(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_COOPERATIVE_ROUNDABOUT, myCooperativeParam)),
-    myCooperativeSpeed(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_COOPERATIVE_SPEED, myCooperativeParam)),
-    myKeepRightAcceptanceTime(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_KEEPRIGHT_ACCEPTANCE_TIME, -1)),
-    myOvertakeDeltaSpeedFactor(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_OVERTAKE_DELTASPEED_FACTOR, 0)),
-    myExperimentalParam1(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_EXPERIMENTAL1, 0)) {
-    initDerivedParameters();
+    myDontBrake(false) {
+    initModelParameters();
 #ifdef DEBUG_CONSTRUCTOR
     if (DEBUG_COND) {
         std::cout << SIMTIME
@@ -132,6 +117,28 @@ MSLCM_LC2013::MSLCM_LC2013(MSVehicle& v) :
                   << "\n";
     }
 #endif
+}
+
+
+void
+MSLCM_LC2013::initModelParameters() {
+    const auto& params = myVehicle.getVehicleType().getParameter();
+    myStrategicParam = params.getLCParam(SUMO_ATTR_LCA_STRATEGIC_PARAM, 1);
+    myCooperativeParam = params.getLCParam(SUMO_ATTR_LCA_COOPERATIVE_PARAM, 1);
+    mySpeedGainParam = params.getLCParam(SUMO_ATTR_LCA_SPEEDGAIN_PARAM, 1);
+    myKeepRightParam = params.getLCParam(SUMO_ATTR_LCA_KEEPRIGHT_PARAM, 1);
+    myOppositeParam = params.getLCParam(SUMO_ATTR_LCA_OPPOSITE_PARAM, 1);
+    myLookaheadLeft = params.getLCParam(SUMO_ATTR_LCA_LOOKAHEADLEFT, 2.0);
+    mySpeedGainRight = params.getLCParam(SUMO_ATTR_LCA_SPEEDGAINRIGHT, 0.1);
+    mySpeedGainLookahead = params.getLCParam(SUMO_ATTR_LCA_SPEEDGAIN_LOOKAHEAD, 0);
+    mySpeedGainRemainTime = params.getLCParam(SUMO_ATTR_LCA_SPEEDGAIN_REMAIN_TIME, 20);
+    mySpeedGainUrgency = params.getLCParam(SUMO_ATTR_LCA_SPEEDGAIN_URGENCY, 50);
+    myRoundaboutBonus = params.getLCParam(SUMO_ATTR_LCA_COOPERATIVE_ROUNDABOUT, myCooperativeParam);
+    myCooperativeSpeed = params.getLCParam(SUMO_ATTR_LCA_COOPERATIVE_SPEED, myCooperativeParam);
+    myKeepRightAcceptanceTime = params.getLCParam(SUMO_ATTR_LCA_KEEPRIGHT_ACCEPTANCE_TIME, -1);
+    myOvertakeDeltaSpeedFactor = params.getLCParam(SUMO_ATTR_LCA_OVERTAKE_DELTASPEED_FACTOR, 0);
+    myExperimentalParam1 = params.getLCParam(SUMO_ATTR_LCA_EXPERIMENTAL1, 0);
+    initDerivedParameters();
 }
 
 MSLCM_LC2013::~MSLCM_LC2013() {

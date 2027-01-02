@@ -124,6 +124,8 @@ public:
     virtual void loadState(const SUMOSAXAttributes& attrs) override;
 
 protected:
+    void initModelParameters() override;
+
 
     /** helper function which contains the actual logic */
     double _patchSpeed(double min, const double wanted, double max,
@@ -258,7 +260,7 @@ protected:
     double myOvertakeDeltaSpeedFactor;
 
     // for feature testing
-    const double myExperimentalParam1;
+    double myExperimentalParam1;
 
     //@}
 
