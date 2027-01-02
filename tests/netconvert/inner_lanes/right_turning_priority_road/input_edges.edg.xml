@@ -1,0 +1,11 @@
+<edges>
+    <!-- the priority road connects S and E -->
+    <edge id="SC" from="S" to="C" priority="2" numLanes="2"/>
+    <edge id="CS" from="C" to="S" priority="2" numLanes="2"/>
+    <edge id="EC" from="E" to="C" priority="2" numLanes="2"/>
+    <edge id="CE" from="C" to="E" priority="2" numLanes="2"/>
+    <edge id="NC" from="N" to="C" priority="1" numLanes="2"/>
+    <edge id="CN" from="C" to="N" priority="1" numLanes="2"/>
+    <edge id="WC" from="W" to="C" priority="1" numLanes="2"/>
+    <edge id="CW" from="C" to="W" priority="1" numLanes="2"/>
+</edges>

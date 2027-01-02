@@ -624,6 +624,9 @@ public:
     bool needsCont(const NBEdge* fromE, const NBEdge* otherFromE,
                    const NBEdge::Connection& c, const NBEdge::Connection& otherC, bool checkOnlyTLS = false) const;
 
+    /// @brief whether the connection leaves a priority road that turns right (at a junction without traffic light)
+    bool leavesRightTurningPriorityRoad(const NBEdge* from, const NBEdge* to) const;
+
     /// @brief whether the connection must yield if the foe remains on the intersection after its phase ends
     bool tlsStrandedConflict(const NBEdge* from, const NBEdge::Connection& c,
                              const NBEdge* foeFrom, const NBEdge::Connection& foe) const;

@@ -85,8 +85,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":61050789_14_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="6.46" length="9.08" shape="99.50,109.27 99.43,106.75 98.58,104.92 96.94,103.76 94.47,103.23"/>
     </edge>
     <edge id=":61050789_15" function="internal">
-        <lane id=":61050789_15_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="20.84" shape="99.50,109.27 101.58,88.56"/>
-        <lane id=":61050789_15_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="20.84" shape="102.68,109.61 104.77,88.85"/>
+        <lane id=":61050789_15_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="7.27" shape="99.50,109.27 100.23,102.05"/>
+        <lane id=":61050789_15_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="2.54" shape="102.68,109.61 102.94,107.09"/>
     </edge>
     <edge id=":61050789_17" function="internal">
         <lane id=":61050789_17_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="9.65" length="2.81" shape="102.68,109.61 103.31,106.87"/>
@@ -95,10 +95,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":61050789_18_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="3.65" length="1.31" shape="102.68,109.61 103.52,108.61"/>
     </edge>
     <edge id=":61050789_20" function="internal">
-        <lane id=":61050789_20_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="9.65" length="16.93" shape="103.31,106.87 103.91,104.22 106.35,100.54 110.18,98.45 115.58,97.87"/>
+        <lane id=":61050789_20_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="13.56" shape="100.23,102.05 101.58,88.56"/>
+        <lane id=":61050789_20_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="18.32" shape="102.94,107.09 104.77,88.85"/>
     </edge>
     <edge id=":61050789_21" function="internal">
-        <lane id=":61050789_21_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="3.65" length="3.36" shape="103.52,108.61 103.61,108.51 104.45,108.19 105.20,108.68 105.87,109.95"/>
+        <lane id=":61050789_21_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="9.65" length="16.93" shape="103.31,106.87 103.91,104.22 106.35,100.54 110.18,98.45 115.58,97.87"/>
+    </edge>
+    <edge id=":61050789_22" function="internal">
+        <lane id=":61050789_22_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="3.65" length="3.36" shape="103.52,108.61 103.61,108.51 104.45,108.19 105.20,108.68 105.87,109.95"/>
     </edge>
     <edge id=":61050794_0" function="internal">
         <lane id=":61050794_0_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="3.65" length="4.67" shape="156.37,98.74 157.56,99.57 157.94,100.37 157.52,101.17 156.31,101.94"/>
@@ -149,7 +153,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="61050787" type="traffic_light" x="114.72" y="0.00" incLanes="-53500609_0 -53500609_1" intLanes=":61050787_0_0" shape="114.72,-0.00 108.35,-0.60 114.72,-0.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="61050789" type="priority" x="105.40" y="99.25" incLanes="-53500554_0 53500609_0 810268295_0 810268295_1 -572713710_0 -572713710_1" intLanes=":61050789_0_0 :61050789_1_0 :61050789_1_1 :61050789_3_0 :61050789_4_0 :61050789_5_0 :61050789_6_0 :61050789_6_1 :61050789_8_0 :61050789_9_0 :61050789_10_0 :61050789_11_0 :61050789_12_0 :61050789_19_0 :61050789_14_0 :61050789_15_0 :61050789_15_1 :61050789_20_0 :61050789_21_0" shape="115.48,102.67 115.62,96.27 113.58,96.03 111.96,95.43 110.75,94.45 109.94,93.11 109.54,91.39 109.55,89.30 99.99,88.41 99.31,90.58 98.64,91.31 97.75,91.80 96.65,92.05 95.33,92.06 94.35,104.82 96.52,105.43 97.23,106.05 97.70,106.86 97.93,107.88 97.91,109.10 110.64,110.46 111.01,108.06 111.55,106.09 112.27,104.57 113.16,103.49 114.23,102.86">
+    <junction id="61050789" type="priority" x="105.40" y="99.25" incLanes="-53500554_0 53500609_0 810268295_0 810268295_1 -572713710_0 -572713710_1" intLanes=":61050789_0_0 :61050789_1_0 :61050789_1_1 :61050789_3_0 :61050789_4_0 :61050789_5_0 :61050789_6_0 :61050789_6_1 :61050789_8_0 :61050789_9_0 :61050789_10_0 :61050789_11_0 :61050789_12_0 :61050789_19_0 :61050789_14_0 :61050789_20_0 :61050789_20_1 :61050789_21_0 :61050789_22_0" shape="115.48,102.67 115.62,96.27 113.58,96.03 111.96,95.43 110.75,94.45 109.94,93.11 109.54,91.39 109.55,89.30 99.99,88.41 99.31,90.58 98.64,91.31 97.75,91.80 96.65,92.05 95.33,92.06 94.35,104.82 96.52,105.43 97.23,106.05 97.70,106.86 97.93,107.88 97.91,109.10 110.64,110.46 111.01,108.06 111.55,106.09 112.27,104.57 113.16,103.49 114.23,102.86">
         <request index="0"  response="0000000000000000000" foes="0000000000011000000" cont="0"/>
         <request index="1"  response="0111101000000000000" foes="0111111000111000000" cont="0"/>
         <request index="2"  response="0111101000000000000" foes="0111111000111000000" cont="0"/>
@@ -165,8 +169,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="12" response="0000000000000000000" foes="1111000000111000110" cont="0"/>
         <request index="13" response="0000000000100000110" foes="0000000000100000110" cont="1"/>
         <request index="14" response="0000000000000000000" foes="0000000000000000110" cont="0"/>
-        <request index="15" response="0000001110000000000" foes="0000001111100001110" cont="0"/>
-        <request index="16" response="0000001110000000000" foes="0000001111100001110" cont="0"/>
+        <request index="15" response="0000001110000000000" foes="0000001111100001110" cont="1"/>
+        <request index="16" response="0000001110000000000" foes="0000001111100001110" cont="1"/>
         <request index="17" response="0000001100000000000" foes="0000001100011111110" cont="1"/>
         <request index="18" response="0000001000011000000" foes="0000001000011000000" cont="1"/>
     </junction>
@@ -178,8 +182,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </junction>
 
     <junction id=":61050789_19_0" type="internal" x="96.43" y="98.56" incLanes=":61050789_13_0 -53500554_0 -572713710_0 53500609_0" intLanes=":61050789_1_0 :61050789_1_1 :61050789_8_0 :61050789_14_0"/>
-    <junction id=":61050789_20_0" type="internal" x="103.31" y="106.87" incLanes=":61050789_17_0 810268295_0 810268295_1" intLanes=":61050789_1_0 :61050789_1_1 :61050789_3_0 :61050789_4_0 :61050789_5_0 :61050789_6_0 :61050789_6_1 :61050789_11_0 :61050789_12_0"/>
-    <junction id=":61050789_21_0" type="internal" x="103.52" y="108.61" incLanes=":61050789_18_0 -53500554_0 53500609_0 810268295_1" intLanes=":61050789_0_0 :61050789_6_0 :61050789_6_1 :61050789_12_0"/>
+    <junction id=":61050789_20_0" type="internal" x="100.23" y="102.05" incLanes=":61050789_15_0 810268295_0 810268295_1" intLanes=":61050789_1_0 :61050789_1_1 :61050789_3_0 :61050789_8_0 :61050789_9_0 :61050789_10_0 :61050789_11_0 :61050789_12_0"/>
+    <junction id=":61050789_20_1" type="internal" x="102.94" y="107.09" incLanes=":61050789_15_1 810268295_0 810268295_1" intLanes=":61050789_1_0 :61050789_1_1 :61050789_3_0 :61050789_8_0 :61050789_9_0 :61050789_10_0 :61050789_11_0 :61050789_12_0"/>
+    <junction id=":61050789_21_0" type="internal" x="103.31" y="106.87" incLanes=":61050789_17_0 810268295_0 810268295_1" intLanes=":61050789_1_0 :61050789_1_1 :61050789_3_0 :61050789_4_0 :61050789_5_0 :61050789_6_0 :61050789_6_1 :61050789_11_0 :61050789_12_0"/>
+    <junction id=":61050789_22_0" type="internal" x="103.52" y="108.61" incLanes=":61050789_18_0 -53500554_0 53500609_0 810268295_1" intLanes=":61050789_0_0 :61050789_6_0 :61050789_6_1 :61050789_12_0"/>
 
     <connection from="-53500554" to="572713710" fromLane="0" toLane="0" via=":61050789_0_0" dir="r" state="M"/>
     <connection from="-53500554" to="-724151417" fromLane="0" toLane="0" via=":61050789_1_0" dir="s" state="m"/>
@@ -223,12 +229,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from=":61050789_13" to="-724151417" fromLane="0" toLane="1" via=":61050789_19_0" dir="t" state="m"/>
     <connection from=":61050789_19" to="-724151417" fromLane="0" toLane="1" dir="t" state="M"/>
     <connection from=":61050789_14" to="-724151417" fromLane="0" toLane="0" dir="r" state="M"/>
-    <connection from=":61050789_15" to="-53500609" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from=":61050789_15" to="-53500609" fromLane="1" toLane="1" dir="s" state="M"/>
-    <connection from=":61050789_17" to="53500554" fromLane="0" toLane="0" via=":61050789_20_0" dir="l" state="m"/>
-    <connection from=":61050789_20" to="53500554" fromLane="0" toLane="0" dir="l" state="M"/>
-    <connection from=":61050789_18" to="572713710" fromLane="0" toLane="1" via=":61050789_21_0" dir="t" state="m"/>
-    <connection from=":61050789_21" to="572713710" fromLane="0" toLane="1" dir="t" state="M"/>
+    <connection from=":61050789_15" to="-53500609" fromLane="0" toLane="0" via=":61050789_20_0" dir="s" state="m"/>
+    <connection from=":61050789_20" to="-53500609" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":61050789_15" to="-53500609" fromLane="1" toLane="1" via=":61050789_20_1" dir="s" state="m"/>
+    <connection from=":61050789_20" to="-53500609" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":61050789_17" to="53500554" fromLane="0" toLane="0" via=":61050789_21_0" dir="l" state="m"/>
+    <connection from=":61050789_21" to="53500554" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":61050789_18" to="572713710" fromLane="0" toLane="1" via=":61050789_22_0" dir="t" state="m"/>
+    <connection from=":61050789_22" to="572713710" fromLane="0" toLane="1" dir="t" state="M"/>
     <connection from=":61050794_0" to="-53500554" fromLane="0" toLane="0" dir="t" state="M"/>
     <connection from=":727608522_0" to="-572713710" fromLane="0" toLane="1" dir="t" state="M"/>
 

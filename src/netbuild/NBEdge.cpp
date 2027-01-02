@@ -1787,8 +1787,10 @@ NBEdge::buildInnerEdges(const NBNode& n, int noInternalNoSplits, int& linkIndex,
             maxCross = MAX2(maxCross, assignInternalLaneLength(i, numLanes, lengthSum, averageLength));
             numLanes = 0;
             lengthSum = 0;
+            averageLength = !isTurn || joinTurns; // legacy behavior
         }
-        averageLength = !isTurn || joinTurns; // legacy behavior
+        // a straight connection which leaves a right-turning priority road waits at an internal junction like a left turn
+        const bool leavesPrio = dir == LinkDirection::STRAIGHT && n.leavesRightTurningPriorityRoad(this, con.toEdge);
         SVCPermissions conPermissions = getPermissions(con.fromLane) & con.toEdge->getPermissions(con.toLane);
         const int conShapeFlag = (conPermissions & ~SVC_PEDESTRIAN) != 0 ? 0 : NBNode::SCURVE_IGNORE;
         PositionVector shape = n.computeInternalLaneShape(this, con, numPoints, myTo, conShapeFlag);
@@ -1801,7 +1803,7 @@ NBEdge::buildInnerEdges(const NBNode& n, int noInternalNoSplits, int& linkIndex,
         // crossingPosition, list of foe link indices
         std::pair<double, std::vector<int> > crossingPositions(-1, std::vector<int>());
         std::set<std::string> tmpFoeIncomingLanes;
-        if (dir != LinkDirection::STRAIGHT || con.contPos != UNSPECIFIED_CONTPOS) {
+        if (dir != LinkDirection::STRAIGHT || con.contPos != UNSPECIFIED_CONTPOS || leavesPrio) {
             int index = 0;
             std::vector<PositionVector> otherShapes;
             const double width1 = MIN2(interalJunctionVehicleWidth / 2, getLaneWidth(con.fromLane) / 2);
@@ -1869,8 +1871,13 @@ NBEdge::buildInnerEdges(const NBNode& n, int noInternalNoSplits, int& linkIndex,
                         const PositionVector otherShape = n.computeInternalLaneShape(i2, k2, numPoints, 0, shapeFlag);
                         otherShapes.push_back(otherShape);
                         const bool secondIntersection = con.indirectLeft && this == i2 && con.fromLane == k2.fromLane;
-                        const double minDV = firstIntersection(shape, otherShape, width1, width2,
-                                                               "Could not compute intersection of conflicting internal lanes at node '" + myTo->getID() + "'", secondIntersection);
+                        double minDV = firstIntersection(shape, otherShape, width1, width2,
+                                                         "Could not compute intersection of conflicting internal lanes at node '" + myTo->getID() + "'", secondIntersection);
+                        if (leavesPrio && (dir2 == LinkDirection::LEFT || dir2 == LinkDirection::PARTLEFT)) {
+                            // the foe may drive a tighter curve to avoid the opposite left turn
+                            const PositionVector tightShape = n.computeInternalLaneShape(i2, k2, numPoints, 0, NBNode::AVOID_INTERSECTING_LEFT_TURNS);
+                            minDV = MIN2(minDV, firstIntersection(shape, tightShape, width1, width2));
+                        }
                         if (minDV < shape.length() - POSITION_EPS && minDV > POSITION_EPS) { // !!!?
                             assert(minDV >= 0);
                             if (crossingPositions.first < 0 || crossingPositions.first > minDV) {
@@ -2032,6 +2039,10 @@ NBEdge::buildInnerEdges(const NBNode& n, int noInternalNoSplits, int& linkIndex,
         double firstLength = shapeLength;
         con.internalViaLaneIndex = 0; // reset to default for netedit
         if (crossingPositions.first > 0 && crossingPositions.first < shapeLength) {
+            if (leavesPrio) {
+                // parallel lanes wait at different positions, so their lengths differ
+                averageLength = joinTurns;
+            }
             std::pair<PositionVector, PositionVector> split = shape.splitAt(crossingPositions.first);
             con.shape = split.first;
             con.foeIncomingLanes = std::vector<std::string>(tmpFoeIncomingLanes.begin(), tmpFoeIncomingLanes.end());
