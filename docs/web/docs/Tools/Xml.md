@@ -36,6 +36,8 @@ The application is limited to simple hierarchies, where the root element
 may contain several different child elements but all of those are
 limited to only one type of child elements.
 
+Use **--expand-lists** {{DT_STR}} with a comma-separated list of CSV column names to expand whitespace-separated values into rows. For vehicle routes with edge exit times, use **--expand-lists route_edges,route_exitTimes** to write the edge and exit time at each position in the same row. The converter repeats other columns, such as **vehicle_id**, for every row of the input record. Shorter lists leave empty cells, and records with only empty lists keep one row.
+
 !!! note
     Excel may be able to open XML files directly. see[\[1\]](https://www.google.de/search?q=Import+an+XML+data+file+as+an+XML+table).
 

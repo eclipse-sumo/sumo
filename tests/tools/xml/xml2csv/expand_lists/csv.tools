@@ -1,0 +1,7 @@
+vehicle_id;route_edges;route_exitTimes
+v0;4/1to3/1;31.00
+v0;3/1to2/1;71.00
+v1;2/1to1/1;111.00
+v1;1/1to0/1;
+v2;1/1to0/1;
+v3;;
