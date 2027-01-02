@@ -72,7 +72,7 @@ public:
     static int getLastStepVehicleNumber(const std::string& laneID);
     static int getLastStepHaltingNumber(const std::string& laneID);
     static std::vector<std::string> getLastStepVehicleIDs(const std::string& laneID);
-    static std::vector<std::string> getFoes(const std::string& laneID, const std::string& toLaneID);
+    static std::vector<std::string> getFoes(const std::string& laneID, const std::string& toLaneID, const bool internal = false, const bool allFoes = false);
     static std::vector<std::string> getInternalFoes(const std::string& laneID);
     static const std::vector<std::string> getPendingVehicles(const std::string& laneID);
     static double getAngle(const std::string& laneID, double relativePosition = libsumo::INVALID_DOUBLE_VALUE);

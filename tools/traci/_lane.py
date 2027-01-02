@@ -276,11 +276,16 @@ class LaneDomain(Domain):
         """
         return self._getUniversal(tc.LAST_STEP_VEHICLE_ID_LIST, laneID)
 
-    def getFoes(self, laneID, toLaneID):
-        """getFoes(string, string) -> tuple(string)
+    def getFoes(self, laneID, toLaneID, internal=False, allFoes=False):
+        """getFoes(string, string, bool, bool) -> tuple(string)
         Returns the ids of incoming lanes that have right of way over the connection from laneID to toLaneID.
+        If internal is True, the internal lanes of these foe connections are returned instead.
+        If allFoes is True, all conflicting connections are regarded, also those without right of way.
+        Both flags are ignored if toLaneID is empty.
         """
-        return self._getUniversal(tc.VAR_FOES, laneID, "s", toLaneID)
+        if not internal and not allFoes:
+            return self._getUniversal(tc.VAR_FOES, laneID, "s", toLaneID)
+        return self._getUniversal(tc.VAR_FOES, laneID, "tsbb", 3, toLaneID, internal, allFoes)
 
     def getInternalFoes(self, laneID):
         """getFoes(string) -> tuple(string)

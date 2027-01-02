@@ -72,6 +72,9 @@ public:
         return myLinkFoeLinks.find(srcLink)->second;
     }
 
+    /// @brief return all links in conflict with the given link, also those without right of way over it
+    std::vector<MSLink*> getAllFoeLinks(const MSLink* const srcLink) const;
+
     const std::vector<MSLane*>& getFoeInternalLanes(const MSLink* const srcLink) const {
         return myLinkFoeInternalLanes.find(srcLink)->second;
     }

@@ -53,3 +53,5 @@ pending 2fi_0: ()
 step 5
 pending 2fi_0: ()
 {16: 2, 67: 270.0}
+all foes ('4si_1', '2si_2', '3si_2')
+all internal foes ()
