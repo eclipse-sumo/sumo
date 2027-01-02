@@ -11,6 +11,8 @@
 FROM ubuntu:26.04 AS build
 
 ENV SUMO_HOME=/usr/share/sumo
+# single purpose container: let pip install into the system python (PEP 668 marks it as externally managed)
+ENV PIP_BREAK_SYSTEM_PACKAGES=1
 ARG DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get -qq update && \
@@ -43,6 +45,8 @@ LABEL org.opencontainers.image.authors="SUMO Developers <sumo-dev@eclipse.org>" 
 
 # Setup environment
 ENV SUMO_HOME=/usr/share/sumo
+# single purpose container: let pip install into the system python (PEP 668 marks it as externally managed)
+ENV PIP_BREAK_SYSTEM_PACKAGES=1
 ARG DEBIAN_FRONTEND=noninteractive
 ARG ARROW_VERSION=2300
 
