@@ -65,7 +65,8 @@ public:
                         const ROEdge* const from, const ROEdge* const to, const SVCPermissions modeSet, const std::string& vTypes,
                         const double departPos, const std::string& stopOrigin,
                         const double arrivalPos, const std::string& busStop,
-                        double walkFactor, const std::string& group);
+                        double walkFactor, const std::string& group,
+                        const std::string& lines = "");
 
     static void addRide(std::vector<PlanItem*>& plan, const ROEdge* const from, const ROEdge* const to, const std::string& lines,
                         double arrivalPos, const std::string& destStop, const std::string& group);
@@ -306,8 +307,8 @@ public:
         PersonTrip(const ROEdge* _to, const std::string _stopDest) :
             from(0), to(_to), modes(SVC_PEDESTRIAN), dep(0), arr(0), stopDest(_stopDest), walkFactor(1.0) {}
         PersonTrip(const ROEdge* const _from, const ROEdge* const _to, const SVCPermissions modeSet,
-                   const double departPos, const std::string& _stopOrigin, const double arrivalPos, const std::string& _stopDest, double _walkFactor, const std::string& _group) :
-            from(_from), to(_to), modes(modeSet), dep(departPos), arr(arrivalPos), stopOrigin(_stopOrigin), stopDest(_stopDest), walkFactor(_walkFactor), group(_group) { }
+                   const double departPos, const std::string& _stopOrigin, const double arrivalPos, const std::string& _stopDest, double _walkFactor, const std::string& _group, const std::string& _lines = "") :
+            from(_from), to(_to), modes(modeSet), dep(departPos), arr(arrivalPos), stopOrigin(_stopOrigin), stopDest(_stopDest), walkFactor(_walkFactor), group(_group), lines(_lines) { }
         /// @brief Destructor
         virtual ~PersonTrip() {
             for (TripItem* const it : myTripItems) {
@@ -413,6 +414,8 @@ public:
         double walkFactor;
         /// @brief group id for travelling in groups
         const std::string group;
+        /// @brief lines attribute for rides
+        const std::string lines;
 
     private:
         /// @brief Invalidated assignment operator

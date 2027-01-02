@@ -65,8 +65,9 @@ ROPerson::addTrip(std::vector<PlanItem*>& plan, const std::string& id,
                   const std::string& vTypes,
                   const double departPos, const std::string& stopOrigin,
                   const double arrivalPos, const std::string& busStop,
-                  double walkFactor, const std::string& group) {
-    PersonTrip* trip = new PersonTrip(from, to, modeSet, departPos, stopOrigin, arrivalPos, busStop, walkFactor, group);
+                  double walkFactor, const std::string& group,
+                  const std::string& lines) {
+    PersonTrip* trip = new PersonTrip(from, to, modeSet, departPos, stopOrigin, arrivalPos, busStop, walkFactor, group, lines);
     RONet* net = RONet::getInstance();
     SUMOVehicleParameter pars;
     pars.departProcedure = DepartDefinition::TRIGGERED;
@@ -105,7 +106,20 @@ ROPerson::addTrip(std::vector<PlanItem*>& plan, const std::string& id,
         }
         if ((modeSet & SVC_TAXI) != 0) {
             // add dummy taxi for routing (never added to output)
-            pars.id = "taxi"; // id is written as 'line'
+            std::string taxiLine = "taxi";
+            bool found = false;
+            for (StringTokenizer st(lines); st.hasNext();) {
+                const std::string line = st.next();
+                if (StringUtils::startsWith(line, "taxi:")) {
+                    if (!found) {
+                        taxiLine = line;
+                        found = true;
+                    } else {
+                        WRITE_WARNINGF(TL("Ignoring additional taxi line '%' in personTrip for person '%'."), line, id);
+                    }
+                }
+            }
+            pars.id = taxiLine; // id is written as 'line'
             pars.vtypeid = DEFAULT_TAXITYPE_ID;
             trip->addVehicle(new ROVehicle(pars, new RORouteDef("!" + pars.id, 0, false, false), net->getVehicleTypeSecure(DEFAULT_TAXITYPE_ID), net));
         }
@@ -244,7 +258,7 @@ ROPerson::Walk::saveAsXML(OutputDevice& os, const bool extended, OptionsCont& op
 
 ROPerson::PlanItem*
 ROPerson::PersonTrip::clone() const {
-    PersonTrip* result = new PersonTrip(from, to, modes, dep, stopOrigin, arr, stopDest, walkFactor, group);
+    PersonTrip* result = new PersonTrip(from, to, modes, dep, stopOrigin, arr, stopDest, walkFactor, group, lines);
     for (auto* item : myTripItems) {
         result->myTripItems.push_back(item->clone());
     }
@@ -306,6 +320,9 @@ ROPerson::PersonTrip::saveAsXML(OutputDevice& os, const bool extended, const boo
         }
         if (allowedModes.size() > 0) {
             os.writeAttr(SUMO_ATTR_MODES, toString(allowedModes));
+        }
+        if (!lines.empty() && lines != LINE_ANY) {
+            os.writeAttr(SUMO_ATTR_LINES, lines);
         }
         if (!writeGeoTrip) {
             if (dep != 0 && dep != std::numeric_limits<double>::infinity()) {
