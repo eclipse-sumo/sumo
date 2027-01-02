@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<network version="100">
+    <links>
+        <link no="1">
+            <geometry>
+                <points3D>
+                    <point3D x="-100.0" y="-50.0" z="0.0"/>
+                    <point3D x="-75.0" y="-49.0" z="0.0"/>
+                    <point3D x="-50.0" y="-50.0" z="0.0"/>
+                </points3D>
+            </geometry>
+            <lanes>
+                <lane width="3.50"/>
+                <lane width="3.50"/>
+            </lanes>
+        </link>
+        <link no="2">
+            <geometry>
+                <points3D>
+                    <point3D x="-50.0" y="-50.0" z="0.0"/>
+                    <point3D x="0.0" y="-50.0" z="0.0"/>
+                </points3D>
+            </geometry>
+            <lanes>
+                <lane width="3.50"/>
+                <lane width="3.50"/>
+            </lanes>
+        </link>
+        <link no="3">
+            <geometry>
+                <points3D>
+                    <point3D x="-50.0" y="-50.0" z="0.0"/>
+                    <point3D x="-50.0" y="-10.0" z="0.0"/>
+                </points3D>
+            </geometry>
+            <lanes>
+                <lane width="3.50"/>
+            </lanes>
+        </link>
+    </links>
+    <vehicleTravelTimeMeasurements>
+        <vehicleTravelTimeMeasurement no="tt_interior">
+            <start link="1" pos="10.0"/>
+            <end link="3" pos="20.0"/>
+        </vehicleTravelTimeMeasurement>
+        <vehicleTravelTimeMeasurement no="tt_clamped">
+            <start link="1" pos="49.5"/>
+            <end link="2" pos="49.5"/>
+        </vehicleTravelTimeMeasurement>
+        <vehicleTravelTimeMeasurement no="tt_unimported">
+            <start link="99" pos="5.0"/>
+            <end link="98" pos="5.0"/>
+        </vehicleTravelTimeMeasurement>
+    </vehicleTravelTimeMeasurements>
+</network>
