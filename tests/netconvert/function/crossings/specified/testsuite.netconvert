@@ -90,3 +90,6 @@ rail_crossing
 
 # see #15136
 custom_shape_proj
+
+# a side of the crossing outline meets only one of the two walkingareas (#15037)
+crossing_outline_one_walkingarea

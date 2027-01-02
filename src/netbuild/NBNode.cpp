@@ -4040,6 +4040,25 @@ NBNode::cutAtShapes(const PositionVector& cut, const PositionVector& border1, co
             is2.push_back(nOp);
         }
     }
+    if (def.size() > 0 && is1.empty() != is2.empty()) {
+        // only one walkingarea is met: keep the default end point which is closer to the other one
+        const PositionVector& met = is1.empty() ? border2 : border1;
+        const PositionVector& missed = is1.empty() ? border1 : border2;
+        const bool keepFront = missed.distance2D(def.front()) < missed.distance2D(def.back());
+        // cut only if the default side runs past the walkingarea that it meets
+        if (met.distance2D(keepFront ? def.back() : def.front()) > POSITION_EPS) {
+            std::vector<double>& isMet = is1.empty() ? is2 : is1;
+            std::vector<double>& isMissed = is1.empty() ? is1 : is2;
+            const double front = cut.nearest_offset_to_point2D(def.front(), false);
+            const double back = cut.nearest_offset_to_point2D(def.back(), false);
+            isMet.erase(std::remove_if(isMet.begin(), isMet.end(), [&](const double offset) {
+                return offset <= front || offset >= back;
+            }), isMet.end());
+            if (!isMet.empty()) {
+                isMissed.push_back(keepFront ? front : back);
+            }
+        }
+    }
     if (is1.size() > 0 && is2.size() > 0) {
         double of1 = VectorHelper<double>::maxValue(is1);
         double of2 = VectorHelper<double>::minValue(is2);

@@ -122,7 +122,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":23126_7_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="20.12" length="3.79" shape="80.46,42.31 84.20,41.71"/>
     </edge>
     <edge id=":23126_c0" function="crossing" crossingEdges="1762 -1762">
-        <lane id=":23126_c0_0" index="0" allow="pedestrian" speed="2.78" length="6.45" width="4.00" shape="82.25,40.04 82.85,46.47" outlineShape="84.24,39.86 84.85,46.28 84.05,46.84 83.48,47.68 83.15,48.82 80.86,46.65 80.26,40.23 80.10,38.52 69.62,39.81 68.08,42.39 71.15,43.65 73.58,43.59 75.74,42.71 77.99,41.51 80.71,40.47"/>
+        <lane id=":23126_c0_0" index="0" allow="pedestrian" speed="2.78" length="6.45" width="4.00" shape="82.25,40.04 82.85,46.47" outlineShape="84.24,39.86 84.85,46.28 84.05,46.84 83.48,47.68 80.86,46.65 80.30,40.63 80.71,40.47"/>
     </edge>
     <edge id=":23126_w0" function="walkingarea">
         <lane id=":23126_w0_0" index="0" allow="pedestrian" speed="2.78" length="18.47" width="3.00" shape="64.81,47.89 63.28,50.47 79.14,59.93 80.67,57.35"/>
