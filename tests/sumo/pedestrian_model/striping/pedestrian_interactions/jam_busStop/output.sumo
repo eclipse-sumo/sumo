@@ -34,5 +34,5 @@ Ride Statistics (avg of 10 rides):
  RouteLength: 0.00
  Duration: 0.00
  Aborted: 10
-DijkstraRouter answered 10 queries and explored 10.00 edges on average.
+DijkstraRouter answered 10 queries and explored 9.00 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).

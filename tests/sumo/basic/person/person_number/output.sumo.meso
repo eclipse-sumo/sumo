@@ -17,5 +17,5 @@ Vehicles:
 Persons:
  Inserted: 1
  Running: 1
-DijkstraRouter answered 2 queries and explored 101.50 edges on average.
+DijkstraRouter answered 2 queries and explored 73.00 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
