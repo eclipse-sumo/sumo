@@ -1,0 +1,8 @@
+<routes>
+    <vType id="taxi" vClass="taxi" maxSpeed="6" speedFactor="0.5" speedDev="0">
+        <param key="has.taxi.device" value="true"/>
+    </vType>
+    <trip id="taxi0" type="taxi" depart="0" from="A" to="A_B">
+        <stop lane="A_0" triggered="person"/>
+    </trip>
+</routes>
