@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<queue-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/queue_file.xsd">
+    <data timestep="00:00:43.50">
+        <lanes>
+            <lane id="4/1to3/1_0" queueing_time="0.50" queueing_length="4.00" queueing_length_experimental="4.00"/>
+        </lanes>
+    </data>
+</queue-export>
