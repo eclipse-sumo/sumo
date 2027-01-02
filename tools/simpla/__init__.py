@@ -118,6 +118,13 @@ def update():
             warn("call simpla.load(<config_file>) before simpla.update()!")
 
 
+def setMaxVehicles(maxVehicles):
+    """Set the maximum number of vehicles per platoon for the current simulation."""
+    if _mgr is None:
+        raise SimplaException("call simpla.load(<config_file>) before simpla.setMaxVehicles()!")
+    _mgr.setMaxVehicles(maxVehicles)
+
+
 def getAveragePlatoonLength():
     '''
     Get average platoon length from simpla.PlatoonManager

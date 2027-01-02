@@ -168,6 +168,14 @@ as a
 There are some statistical helper functions to get information about the existing platoons listed below.
 They are available after starting simpla like [explained above](#integrating_simpla_into_your_traci_script).
 
+## setMaxVehicles()
+
+Call `simpla.setMaxVehicles(maxVehicles)` after `simpla.load()` to change the maximum number of vehicles per platoon. The limit must be a positive integer. Simpla applies it to existing platoons and newly departing vehicles. When the limit decreases, Simpla checks for the required splits at each control update. A follower that needs more space to become a leader slows down according to `switchImpatienceFactor`. Increasing the limit allows eligible platoons to join again.
+
+```python
+simpla.setMaxVehicles(2)
+```
+
 ## getAveragePlatoonLength()
 The function computes the average platoon length in terms of vehicles across all currently formed platoons:
 ```python
