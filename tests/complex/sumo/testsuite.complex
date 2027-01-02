@@ -79,3 +79,6 @@ fcd_replay
 
 # pedestrians turning around at a dead end stay inside the walkingarea
 walkingarea_deadend
+
+# Reload an approaching walk before its next sidewalk closes.
+walk_closure_reload
