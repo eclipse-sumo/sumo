@@ -501,6 +501,15 @@ public:
         return it->second;
     }
 
+    /// @brief Returns the depart connector edge for the given stopping place
+    _IntermodalEdge* getStopDepartEdge(const std::string& stopId) const {
+        auto it = myStopDepartConnections.find(stopId);
+        if (it == myStopDepartConnections.end()) {
+            return nullptr;
+        }
+        return it->second;
+    }
+
     /** @brief Adds access edges for stopping places to the intermodal network
     *
     * This method creates an intermodal stop edge to represent the stopping place
@@ -534,8 +543,12 @@ public:
         if (myStopConnections.count(stopId) == 0) {
             myStopConnections[stopId] = new StopEdge<E, L, N, V>(stopId, myNumericalID++, stopEdge, startPos, endPos);
             addEdge(myStopConnections[stopId]);
+            myStopDepartConnections[stopId] = new StopDepartConnector(stopId, myNumericalID++, stopEdge, startPos, endPos);
+            addEdge(myStopDepartConnections[stopId]);
+            myStopDepartConnections[stopId]->addSuccessor(myStopConnections[stopId]);
         }
         _IntermodalEdge* const stopConn = myStopConnections[stopId];
+        _IntermodalEdge* const stopDepConn = myStopDepartConnections[stopId];
         const L* lane = getSidewalk<E, L>(stopEdge);
         if (lane != nullptr) {
             const std::pair<_IntermodalEdge*, _IntermodalEdge*>& pair = getBothDirections(stopEdge);
@@ -552,6 +565,9 @@ public:
                     carSplit = new CarEdge<E, L, N, V>(myNumericalID++, stopEdge, pos);
                 }
                 splitEdge(myCarLookup[stopEdge], splitIndex, carSplit, relPos, length, needSplit, stopConn, true, false, transferCarWalk);
+                if (!isAccess) {
+                    addStopCarDeparture(stopDepConn, myAccessSplits[myCarLookup[stopEdge]][splitIndex + 1]);
+                }
             }
             if (needSplit) {
                 if (carSplit != nullptr && (transferCarWalk || transferTaxiWalk)) {
@@ -603,65 +619,57 @@ public:
                 fwdBeforeSplit->addSuccessor(prevArr);
                 prevArr->setLength(backSplit->getLength());
                 if (carSplit != nullptr) {
-                    if (carSplit->removeSuccessor(prevArr)) {
-                        carSplit->addSuccessor(arrConn);
-                        myAccessSplits[myCarLookup[stopEdge]][splitIndex]->addSuccessor(prevArr);
-                    } else {
-                        // check for restricted access
-                        for (_IntermodalEdge* out : carSplit->getSuccessors()) {
-                            _AccessEdge* aOut = dynamic_cast<_AccessEdge*>(out);
-                            if (aOut != nullptr && aOut->removeSuccessor(prevArr)) {
-                                aOut->addSuccessor(arrConn);
-                                addRestrictedCarExit(
-                                    myAccessSplits[myCarLookup[stopEdge]][splitIndex],
-                                    prevArr,
-                                    aOut->getVehicleRetriction());
-                                break;
-                            }
-                        }
-                    }
+                    splitCarArrivalConnector(myAccessSplits[myCarLookup[stopEdge]][splitIndex], carSplit, prevArr, arrConn);
                 }
                 addConnectors(depConn, arrConn, splitIndex + 1);
             }
         } else {
             // pedestrians cannot walk here:
-            // add stop edge as depart connector so that pedestrians may start at the stop
+            // add stop depart connector so that persons may start at the stop
             std::vector<_IntermodalEdge*>& splitList = myDepartLookup[stopEdge];
             assert(splitList.size() > 0);
             typename std::vector<_IntermodalEdge*>::iterator splitIt = splitList.begin();
             while (splitIt != splitList.end() && startPos > (*splitIt)->getEndPos()) {
                 ++splitIt;
             }
-            splitList.insert(splitIt, stopConn);
+            splitList.insert(splitIt, isAccess ? stopConn : stopDepConn);
 
-            if (!isAccess && (transferWalkTaxi || transferCarWalk || transferTaxiWalk)) {
-                _IntermodalEdge* carEdge =  myCarLookup[stopEdge];
+            if (!isAccess && myCarLookup.count(stopEdge) > 0) {
+                _IntermodalEdge* carEdge = myCarLookup[stopEdge];
                 double relPos;
                 bool needSplit;
                 const int splitIndex = findSplitIndex(carEdge, pos, relPos, needSplit);
                 if (needSplit) {
                     _IntermodalEdge* carSplit = new CarEdge<E, L, N, V>(myNumericalID++, stopEdge, pos);
                     splitEdge(carEdge, splitIndex, carSplit, relPos, length, needSplit, stopConn, true, false, false);
-
-                    if (transferCarWalk || transferTaxiWalk) {
-                        // adding access from car to walk
-                        _IntermodalEdge* const beforeSplit = myAccessSplits[myCarLookup[stopEdge]][splitIndex];
-                        if (transferCarWalk) {
-                            _AccessEdge* access = new _AccessEdge(myNumericalID++, beforeSplit, stopConn, length);
-                            addEdge(access);
-                            beforeSplit->addSuccessor(access);
-                            access->addSuccessor(stopConn);
-                        } else if (transferTaxiWalk) {
-                            addRestrictedCarExit(beforeSplit, stopConn, gTaxiClasses);
-                        }
-                    }
-                    if (transferWalkTaxi) {
-                        _AccessEdge* access = new _AccessEdge(myNumericalID++, stopConn, carSplit, 0, SVC_TAXI, SVC_IGNORING, taxiWait);
+                    _IntermodalEdge* const prevArr = getArrivalConnector(stopEdge, splitIndex);
+                    _IntermodalEdge* const arrConn = new _IntermodalEdge(stopEdge->getID() + "_arrival_connector" + toString(pos), myNumericalID++, stopEdge, "!connector");
+                    arrConn->setLength(carSplit->getLength());
+                    prevArr->setLength(myAccessSplits[carEdge][splitIndex]->getLength());
+                    splitCarArrivalConnector(myAccessSplits[carEdge][splitIndex], carSplit, prevArr, arrConn);
+                    addEdge(arrConn);
+                    myArrivalLookup[stopEdge].insert(myArrivalLookup[stopEdge].begin() + splitIndex + 1, arrConn);
+                }
+                _IntermodalEdge* const carAfterSplit = myAccessSplits[carEdge][splitIndex + 1];
+                if (transferCarWalk || transferTaxiWalk) {
+                    // adding access from car to walk
+                    _IntermodalEdge* const beforeSplit = myAccessSplits[carEdge][splitIndex];
+                    if (transferCarWalk) {
+                        _AccessEdge* access = new _AccessEdge(myNumericalID++, beforeSplit, stopConn, length);
                         addEdge(access);
-                        stopConn->addSuccessor(access);
-                        access->addSuccessor(carSplit);
+                        beforeSplit->addSuccessor(access);
+                        access->addSuccessor(stopConn);
+                    } else if (transferTaxiWalk) {
+                        addRestrictedCarExit(beforeSplit, stopConn, gTaxiClasses);
                     }
                 }
+                if (transferWalkTaxi) {
+                    _AccessEdge* access = new _AccessEdge(myNumericalID++, stopConn, carAfterSplit, 0, SVC_TAXI, SVC_IGNORING, taxiWait);
+                    addEdge(access);
+                    stopConn->addSuccessor(access);
+                    access->addSuccessor(carAfterSplit);
+                }
+                addStopCarDeparture(stopDepConn, carAfterSplit);
             }
         }
     }
@@ -929,6 +937,51 @@ private:
     /// @brief retrieve the car edge for the given input edge E
     std::map<const E*, _IntermodalEdge*, ComparatorNumericalIdLess> myCarLookup;
 
+    class StopDepartConnector : public _IntermodalEdge {
+    public:
+        StopDepartConnector(const std::string& id, int numericalID, const E* edge, const double startPos, const double endPos) :
+            _IntermodalEdge(id + "_depart_connector", numericalID, edge, "!connector", 0),
+            myStartPos(startPos), myEndPos(endPos) { }
+
+        double getStartPos() const override {
+            return myStartPos;
+        }
+
+        double getEndPos() const override {
+            return myEndPos;
+        }
+
+    private:
+        const double myStartPos;
+        const double myEndPos;
+    };
+
+    void addStopCarDeparture(_IntermodalEdge* stopDepConn, _IntermodalEdge* carSplit) {
+        _AccessEdge* access = new _AccessEdge(myNumericalID++, stopDepConn, carSplit, 0,
+                                              (SVCAll & ~(SVC_TAXI | SVC_BUS)), (SVCAll & ~gTaxiClasses));
+        addEdge(access);
+        stopDepConn->addSuccessor(access);
+        access->addSuccessor(carSplit);
+    }
+
+    void splitCarArrivalConnector(_IntermodalEdge* beforeSplit, _IntermodalEdge* carSplit,
+                                  _IntermodalEdge* prevArr, _IntermodalEdge* arrConn) {
+        if (carSplit->removeSuccessor(prevArr)) {
+            carSplit->addSuccessor(arrConn);
+            beforeSplit->addSuccessor(prevArr);
+        } else {
+            // check for restricted access
+            for (_IntermodalEdge* out : carSplit->getSuccessors()) {
+                _AccessEdge* aOut = dynamic_cast<_AccessEdge*>(out);
+                if (aOut != nullptr && aOut->removeSuccessor(prevArr)) {
+                    aOut->addSuccessor(arrConn);
+                    addRestrictedCarExit(beforeSplit, prevArr, aOut->getVehicleRetriction());
+                    break;
+                }
+            }
+        }
+    }
+
     class PassengerAccess : public _IntermodalEdge {
     public:
         PassengerAccess(int numericalID, const _IntermodalEdge& from, const _IntermodalEdge& to, SVCPermissions permissions)
@@ -960,6 +1013,9 @@ private:
 
     /// @brief retrieve the representing edge for the given stopping place
     std::map<std::string, _IntermodalEdge*> myStopConnections;
+
+    /// @brief retrieve the depart connector edge for the given stopping place
+    std::map<std::string, _IntermodalEdge*> myStopDepartConnections;
 
     /// @brief retrieve the splitted edges for the given "original"
     std::map<_IntermodalEdge*, std::vector<_IntermodalEdge*> > myAccessSplits;
