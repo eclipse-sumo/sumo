@@ -75,19 +75,19 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <param key="roof:levels" value="1"/>
         <param key="roof:shape" value="gabled"/>
     </poly>
-    <poi id="6022079080" type="natural.tree" color="140,196,107" layer="1.00" lon="10.534859" lat="52.275550">
+    <poi id="6022079080" type="natural.tree" icon="tree" color="140,196,107" layer="1.00" lon="10.534859" lat="52.275550">
         <param key="leaf_type" value="broadleaved"/>
         <param key="natural" value="tree"/>
     </poi>
-    <poi id="6022079081" type="natural.tree" color="140,196,107" layer="1.00" lon="10.534681" lat="52.275545">
+    <poi id="6022079081" type="natural.tree" icon="tree" color="140,196,107" layer="1.00" lon="10.534681" lat="52.275545">
         <param key="leaf_type" value="broadleaved"/>
         <param key="natural" value="tree"/>
     </poi>
-    <poi id="6022079082" type="natural.tree" color="140,196,107" layer="1.00" lon="10.534529" lat="52.275521">
+    <poi id="6022079082" type="natural.tree" icon="tree" color="140,196,107" layer="1.00" lon="10.534529" lat="52.275521">
         <param key="leaf_type" value="broadleaved"/>
         <param key="natural" value="tree"/>
     </poi>
-    <poi id="6022079083" type="natural.tree" color="140,196,107" layer="1.00" lon="10.534260" lat="52.275520">
+    <poi id="6022079083" type="natural.tree" icon="tree" color="140,196,107" layer="1.00" lon="10.534260" lat="52.275520">
         <param key="leaf_type" value="broadleaved"/>
         <param key="natural" value="tree"/>
     </poi>
