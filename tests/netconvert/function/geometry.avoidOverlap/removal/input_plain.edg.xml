@@ -1,0 +1,14 @@
+<edges>
+    <edge id="in" from="a" to="m" spreadType="center" allow="passenger"/>
+    <edge id="out" from="m" to="z" spreadType="center" allow="passenger"/>
+    <edge id="revIn" from="z" to="m" spreadType="center" allow="passenger"/>
+    <edge id="revOut" from="m" to="a" spreadType="center" allow="passenger"/>
+    <edge id="railIn" from="railA" to="railM" spreadType="center" allow="rail"/>
+    <edge id="railOut" from="railM" to="railZ" spreadType="roadCenter" allow="rail"/>
+    <edge id="railRevIn" from="railZ" to="railM" spreadType="center" allow="rail"/>
+    <edge id="railRevOut" from="railM" to="railA" spreadType="roadCenter" allow="rail"/>
+    <edge id="mixedIn" from="mixedA" to="mixedM" spreadType="center" numLanes="2" allow="passenger"/>
+    <edge id="mixedOut" from="mixedM" to="mixedZ" spreadType="roadCenter" numLanes="2" allow="passenger"/>
+    <edge id="mixedRevIn" from="mixedZ" to="mixedM" spreadType="roadCenter" numLanes="2" allow="passenger"/>
+    <edge id="mixedRevOut" from="mixedM" to="mixedA" spreadType="roadCenter" numLanes="2" allow="passenger"/>
+</edges>

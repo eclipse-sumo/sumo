@@ -5,3 +5,6 @@ avoid_overlap
 
 # import network where geometr.avoid-verlap false was set
 sumo_net
+
+# remove geometry junctions between opposing edges
+removal
