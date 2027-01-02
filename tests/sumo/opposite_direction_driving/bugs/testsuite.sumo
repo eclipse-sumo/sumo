@@ -23,3 +23,6 @@ ticket10314
 
 # stuck without bluelight
 ticket16501
+
+# invalid opposite-direction leader ranking on consecutive opposite lane
+ticket8196
