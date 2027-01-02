@@ -54,6 +54,7 @@ reworking the ones obtained from [netconvert](../netconvert.md) or
 SUMO road networks are encoded as XML files. The contents are grouped by
 the instances in the following order:
 
+- optional metadata with the generating application and its configuration
 - cartographic projection valid for this network
 - edges; at first, internal edges are given, then plain edges; each
   edge contains the list of lanes that belong to it
@@ -62,6 +63,10 @@ the instances in the following order:
   first, then internal junctions
 - connections, plain first, then internal
 - optionally roundabouts
+
+### Network input metadata
+
+Use **--write-metadata** when building a network to record the generating application, creation time, and configuration as XML. The optional `<metadata>` element precedes `<location>`. For OpenStreetMap imports, the `value` attribute at `net/metadata/netconvertConfiguration/input/osm-files` contains the recorded list of OSM inputs.
 
 ### Coordinates and alignment
 
