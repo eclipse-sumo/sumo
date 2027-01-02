@@ -1,0 +1,6 @@
+<routes>
+    <route id="r" edges="beg middle end rend"/>
+    <flow id="old" route="r" begin="0" end="10" probability="1"/>
+    <flow id="wide" route="r" begin="10" end="70" probability=".55"/>
+    <flow id="new" route="r" begin="40" end="70" probability=".1"/>
+</routes>
