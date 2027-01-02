@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-10-25T07:05:17.172190+01:00 by Eclipse SUMO marouter v1_28_0+0202-00ab3302464d
+<!-- generated on 2026-12-15T07:25:22.347261+00:00 by Eclipse SUMO marouter v1_29_0+0375-7ac04d8c142
 -->
 
 <marouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/marouterConfiguration.xsd">
@@ -71,6 +71,7 @@
         <weights.reversal-penalty value="60" type="FLOAT" help="Apply the given time penalty when computing routing costs for train reversal. Negative values disable reversal"/>
         <aggregation-interval value="3600" type="TIME" help="Defines the time interval when aggregating single vehicle input; Defaults to one hour"/>
         <capacities.default value="false" type="BOOL" help="Ignore edge priorities when calculating capacities and restraints"/>
+        <capacities.tls-flow-penalty value="0" type="FLOAT" help="Scale capacities of traffic-light controlled edges based on green split using FLOAT as penalty factor"/>
         <weights.priority-factor value="0" type="FLOAT" help="Consider edge priorities in addition to travel times, weighted by factor"/>
         <bulk-routing.vtypes value="false" type="BOOL" help="Aggregate routing queries with the same origin for different vehicle types"/>
         <weight-period value="3600" type="TIME" help="Aggregation period for the given weight files; triggers rebuilding of Contraction Hierarchy"/>

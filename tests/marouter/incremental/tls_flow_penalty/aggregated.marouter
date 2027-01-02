@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-15T07:25:04.030568+00:00 by Eclipse SUMO marouter v1_29_0+0375-7ac04d8c142
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<marouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/marouterConfiguration.xsd">
+
+    <input>
+        <net-file value="input_net.net.xml"/>
+        <additional-files value="input_taz.taz.xml"/>
+        <od-matrix-files value="input_od_vm.fma"/>
+    </input>
+
+    <output>
+        <output-file value="routes.rou.xml"/>
+        <write-license value="true"/>
+        <netload-output value="aggregated.xml"/>
+    </output>
+
+    <processing>
+        <capacities.tls-flow-penalty value="1"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</marouterConfiguration>
+-->
+
+<meandata>
+    <interval begin="0.00" end="86400.00">
+        <edge id="D1" traveltime="14.29" speed="14.00" speedRelative="0.93" entered="800.00" density="0.66" laneDensity="0.66" flowCapacityRatio="50.54"/>
+        <edge id="D2" traveltime="13.57" speed="14.74" speedRelative="0.98" entered="200.00" density="0.16" laneDensity="0.16" flowCapacityRatio="12.63"/>
+        <edge id="D3" traveltime="14.53" speed="13.77" speedRelative="0.92" entered="1000.00" density="0.84" laneDensity="0.84" flowCapacityRatio="63.17"/>
+        <edge id="L10" traveltime="20.43" speed="14.30" speedRelative="0.95" entered="550.00" density="0.45" laneDensity="0.45" flowCapacityRatio="34.74"/>
+        <edge id="L11" traveltime="41.22" speed="10.00" speedRelative="1.00" entered="0.00" density="0.00" laneDensity="0.00" flowCapacityRatio="0.00"/>
+        <edge id="L12" traveltime="99.68" speed="18.00" speedRelative="1.00" entered="0.00" density="0.00" laneDensity="0.00" flowCapacityRatio="0.00"/>
+        <edge id="L13" traveltime="20.43" speed="14.30" speedRelative="0.95" entered="550.00" density="0.45" laneDensity="0.45" flowCapacityRatio="34.74"/>
+        <edge id="L14" traveltime="20.38" speed="14.42" speedRelative="0.96" entered="450.00" density="0.36" laneDensity="0.36" flowCapacityRatio="28.43"/>
+        <edge id="L15" traveltime="38.50" speed="12.72" speedRelative="0.85" entered="1000.00" density="0.91" laneDensity="0.91" flowCapacityRatio="126.34"/>
+        <edge id="L16" traveltime="36.21" speed="13.77" speedRelative="0.92" entered="1000.00" density="0.84" laneDensity="0.84" flowCapacityRatio="63.17"/>
+        <edge id="L2" traveltime="42.76" speed="14.00" speedRelative="0.93" entered="800.00" density="0.66" laneDensity="0.66" flowCapacityRatio="50.54"/>
+        <edge id="L3" traveltime="40.39" speed="14.74" speedRelative="0.98" entered="200.00" density="0.16" laneDensity="0.16" flowCapacityRatio="12.63"/>
+        <edge id="L4" traveltime="99.68" speed="18.00" speedRelative="1.00" entered="0.00" density="0.00" laneDensity="0.00" flowCapacityRatio="0.00"/>
+        <edge id="L5" traveltime="35.58" speed="13.77" speedRelative="0.92" entered="1000.00" density="0.84" laneDensity="0.84" flowCapacityRatio="63.17"/>
+        <edge id="L6" traveltime="48.71" speed="14.30" speedRelative="0.95" entered="550.00" density="0.45" laneDensity="0.45" flowCapacityRatio="34.74"/>
+        <edge id="L7" traveltime="20.66" speed="14.30" speedRelative="0.95" entered="550.00" density="0.45" laneDensity="0.45" flowCapacityRatio="34.74"/>
+        <edge id="L8" traveltime="20.48" speed="14.42" speedRelative="0.96" entered="450.00" density="0.36" laneDensity="0.36" flowCapacityRatio="28.43"/>
+        <edge id="L9" traveltime="69.36" speed="14.42" speedRelative="0.96" entered="450.00" density="0.36" laneDensity="0.36" flowCapacityRatio="28.43"/>
+    </interval>
+</meandata>

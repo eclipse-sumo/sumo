@@ -1,4 +1,4 @@
-Eclipse SUMO marouter v1_28_0+0202-00ab3302464d
+Eclipse SUMO marouter v1_29_0+0375-7ac04d8c142
  Copyright (C) 2001-2026 German Aerospace Center (DLR) and others; https://sumo.dlr.de
 Import O/D-matrices for macroscopic traffic assignment to generate SUMO routes.
 
@@ -123,6 +123,9 @@ Processing Options:
                                        Defaults to one hour
   --capacities.default                Ignore edge priorities when calculating
                                        capacities and restraints
+  --capacities.tls-flow-penalty FLOAT  Scale capacities of traffic-light
+                                       controlled edges based on green split
+                                       using FLOAT as penalty factor
   --weights.priority-factor FLOAT     Consider edge priorities in addition to
                                        travel times, weighted by factor
   --bulk-routing.vtypes               Aggregate routing queries with the same
