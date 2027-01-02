@@ -22,3 +22,6 @@ bikes_lefthand_matching_shift_center
 
 # mopeds make an indirect left turn and wait at the internal junction until the flow across gets the green light. 
 moped_indirect_left
+
+# opt-in centered approach for a bicycle's direct left turn
+bikes_center_for_left_turn
