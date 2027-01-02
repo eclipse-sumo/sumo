@@ -68,6 +68,9 @@ marginal_cost
 # pass negative argument
 disable_teleport
 
+# disable teleporting with a negative value given as a separate argument
+disable_teleport_space
+
 # pass negative argument
 disable_teleport_cfg
 
