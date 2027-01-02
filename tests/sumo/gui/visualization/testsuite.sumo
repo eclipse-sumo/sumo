@@ -34,3 +34,6 @@ paradeOSG
 
 # draw objects at their true z level
 trueZ
+
+# rails drawn as alternating black and white parts when zoomed out
+rail_zoomed_out

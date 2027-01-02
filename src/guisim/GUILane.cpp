@@ -686,6 +686,15 @@ GUILane::drawGL(const GUIVisualizationSettings& s) const {
                     setColor(s);
                     GLHelper::drawCrossTies(shape, getShapeRotations(s2), getShapeLengths(s2), 0.26 * exaggeration, 0.6 * exaggeration,
                                             halfCrossTieWidth, 0, s.forceDrawForRectangleSelection);
+                } else if (s.scale * exaggeration >= 1) {
+                    // alternate between lane color and white in parts of 10 pixels (s.scale is in pixels per lane width)
+                    // narrower tracks stay solid regardless of the junction size settings
+                    const double pixelSize = SUMO_const_laneWidth / s.scale;
+                    // a white part below the width of one pixel could miss all pixel centers and stay invisible
+                    const double halfDashWidth = MAX2(0.6 * halfRailWidth, 0.5 * pixelSize);
+                    glColor3d(1, 1, 1);
+                    GLHelper::drawDashes(shape, getShapeRotations(s2), getShapeLengths(s2), 10 * pixelSize, halfDashWidth);
+                    setColor(s);
                 }
             } else if (isCrossing) {
                 if (s.drawCrossingsAndWalkingareas && (s.scale > 3.0 || s.junctionSize.minSize == 0)) {

@@ -883,6 +883,38 @@ GLHelper::drawCrossTies(const PositionVector& geom, const std::vector<double>& r
 }
 
 void
+GLHelper::drawDashes(const PositionVector& geom, const std::vector<double>& rots,
+                     const std::vector<double>& lengths, double length, double halfWidth) {
+    GLHelper::pushMatrix();
+    // draw on top of the geometry
+    glTranslated(0, 0, 0.1);
+    // length of the geometry before the current segment
+    double seen = 0;
+    const int e = (int) geom.size() - 1;
+    for (int i = 0; i < e; ++i) {
+        GLHelper::pushMatrix();
+        glTranslated(geom[i].x(), geom[i].y(), 0.0);
+        glRotated(rots[i], 0, 0, 1);
+        for (double t = length - fmod(seen, 2 * length); t < lengths[i]; t += 2 * length) {
+            const double begin = MAX2(t, 0.);
+            const double end = MIN2(t + length, lengths[i]);
+            glBegin(GL_QUADS);
+            glVertex2d(-halfWidth, -begin);
+            glVertex2d(-halfWidth, -end);
+            glVertex2d(halfWidth, -end);
+            glVertex2d(halfWidth, -begin);
+            glEnd();
+#ifdef CHECK_ELEMENTCOUNTER
+            myVertexCounter += 4;
+#endif
+        }
+        seen += lengths[i];
+        GLHelper::popMatrix();
+    }
+    GLHelper::popMatrix();
+}
+
+void
 GLHelper::drawInverseMarkings(const PositionVector& geom,
                               const std::vector<double>& rots,
                               const std::vector<double>& lengths,
