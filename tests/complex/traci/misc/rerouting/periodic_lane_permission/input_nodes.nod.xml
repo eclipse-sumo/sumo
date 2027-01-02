@@ -1,0 +1,9 @@
+<nodes>
+    <node id="start" x="-12" y="0" type="priority"/>
+    <node id="split" x="0" y="0" type="priority"/>
+    <node id="fast" x="10" y="0" type="priority"/>
+    <node id="slow" x="10" y="6" type="priority"/>
+    <node id="merge" x="20" y="0" type="priority"/>
+    <node id="end" x="28" y="0" type="priority"/>
+    <node id="exit" x="25" y="-20" type="priority"/>
+</nodes>

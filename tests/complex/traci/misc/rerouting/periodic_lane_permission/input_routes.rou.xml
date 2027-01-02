@@ -1,0 +1,6 @@
+<routes>
+    <vType id="driver" speedDev="0" sigma="0" maxSpeed="1" length="0.4" minGap="0.1"/>
+    <vehicle id="case" type="driver" depart="0" departLane="0" departSpeed="max">
+        <route edges="origin bSlow dSlow target"/>
+    </vehicle>
+</routes>
