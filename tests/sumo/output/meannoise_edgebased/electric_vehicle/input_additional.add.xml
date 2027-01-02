@@ -1,0 +1,3 @@
+<additional>
+    <edgeData id="noise" type="harmonoise" file="aggregated.xml" period="10" excludeEmpty="true"/>
+</additional>

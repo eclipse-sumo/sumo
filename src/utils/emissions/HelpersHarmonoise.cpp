@@ -23,8 +23,10 @@
 
 #include "PollutantsInterface.h"
 #include "HelpersHarmonoise.h"
-#include <limits>
+#include <atomic>
 #include <cmath>
+#include <limits>
+#include <utils/common/MsgHandler.h>
 
 
 // ===========================================================================
@@ -101,6 +103,15 @@ HelpersHarmonoise::computeNoise(SUMOEmissionClass c, double v, double a) {
         ac = 4.4;
     } else {
         return 0;
+    }
+    static std::atomic<bool> warnedAboutElectricNoise{false};
+    static thread_local SUMOEmissionClass checkedClass = -1;
+    if (c != checkedClass && !warnedAboutElectricNoise.load(std::memory_order_relaxed)) {
+        checkedClass = c;
+        if (PollutantsInterface::getFuel(c) == "Electricity"
+                && !warnedAboutElectricNoise.exchange(true, std::memory_order_relaxed)) {
+            WRITE_WARNING(TL("Harmonoise uses the same powertrain noise model for electric and combustion vehicles."));
+        }
     }
     //
     double L_low = 0;

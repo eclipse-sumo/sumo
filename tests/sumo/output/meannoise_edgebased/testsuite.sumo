@@ -10,6 +10,9 @@ no_vehicles
 # one vehicle is moving
 one_vehicle
 
+# two electric vehicles use the same powertrain model
+electric_vehicle
+
 # one vehicle is moving in subseconds
 one_vehicle_subsecond
 
