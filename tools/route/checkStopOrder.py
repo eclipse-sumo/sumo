@@ -28,6 +28,7 @@ import os
 import sys
 from collections import defaultdict
 import fnmatch
+import math
 
 if 'SUMO_HOME' in os.environ:
     sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
@@ -38,9 +39,9 @@ else:
 
 
 def get_options(args=None):
-    parser = sumolib.options.ArgumentParser(description="Sample routes to match counts")
+    parser = sumolib.options.ArgumentParser(description="Check stop order and timetable consistency")
     parser.add_argument("-r", "--route-files", category='input', dest="routeFiles",
-                        help="Input route file")
+                        type=parser.route_file_list, required=True, help="Input route files")
     parser.add_argument("-H", "--human-readable-time", dest="hrTime", action="store_true", default=False,
                         help="Write time values as hour:minute:second or day:hour:minute:second rathern than seconds")
     parser.add_argument("-p", "--ignore-parking", dest="ignoreParking", action="store_true", default=False,
@@ -53,11 +54,9 @@ def get_options(args=None):
                         help="Print timetable information for the given list of busStops")
 
     options = parser.parse_args(args=args)
-    if options.routeFiles:
-        options.routeFiles = options.routeFiles.split(',')
-    else:
-        print("Argument --route-files is mandatory", file=sys.stderr)
-        sys.exit()
+    options.routeFiles = options.routeFiles.split(',')
+    if not all(options.routeFiles):
+        parser.error("--route-files requires a comma-separated list of nonempty filenames")
 
     if options.filterIDs:
         options.filterIDs = set(options.filterIDs.split(','))
@@ -65,11 +64,25 @@ def get_options(args=None):
     return options
 
 
+def readStopTime(stop, attribute):
+    value = stop.getAttributeSecure(attribute, None)
+    if value is None:
+        raise ValueError("missing '{}'".format(attribute))
+    try:
+        time = parseTime(value)
+    except ValueError:
+        time = None
+    if time is None or math.isnan(time) or math.isinf(time):
+        raise ValueError("invalid '{}' value '{}'".format(attribute, value))
+    return time
+
+
 def main(options):
 
     tf = humanReadableTime if options.hrTime else lambda x: x
 
     stopTimes = defaultdict(list)
+    hadErrors = False
     for routefile in options.routeFiles:
         for vehicle in sumolib.xml.parse(routefile, ['vehicle', 'trip'], heterogeneous=True):
             if vehicle.stop is None:
@@ -82,15 +95,20 @@ def main(options):
                 isParking = stop.parking in ["true", "True", "1"]
                 if isParking and options.ignoreParking:
                     continue
-                if options.untilFromDuration:
-                    if stop.arrival:
-                        until = parseTime(stop.arrival) + parseTime(stop.duration)
+                try:
+                    if options.untilFromDuration:
+                        arrival = readStopTime(stop, "arrival")
+                        until = arrival + readStopTime(stop, "duration")
                     else:
-                        print("Cannot compute 'until' for Vehicle %s because 'arrival' is not defined" %
-                              vehicle.id, file=sys.stderr)
-                else:
-                    until = parseTime(stop.until)
-                arrival = parseTime(stop.arrival) if stop.arrival else until - parseTime(stop.duration)
+                        until = readStopTime(stop, "until")
+                        if stop.getAttributeSecure("arrival", None) is None:
+                            arrival = until - readStopTime(stop, "duration")
+                        else:
+                            arrival = readStopTime(stop, "arrival")
+                except ValueError as error:
+                    print("Cannot check vehicle '{}' stop {} ({})".format(vehicle.id, i + 1, error), file=sys.stderr)
+                    hadErrors = True
+                    continue
                 if until < arrival:
                     print("Vehicle %s has 'until' before 'arrival' (%s, %s) at stop %s" % (
                         vehicle.id, tf(arrival), tf(until), stop.busStop), file=sys.stderr)
@@ -157,6 +175,8 @@ def main(options):
                 for a, u, v, t, s, e, f, i in sorted(times):
                     print("%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s" % (tf(a), tf(u), v, t, s, e, f, i))
 
+    return int(hadErrors)
+
 
 if __name__ == "__main__":
-    main(get_options())
+    sys.exit(main(get_options()))
