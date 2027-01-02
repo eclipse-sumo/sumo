@@ -32,6 +32,8 @@ except ImportError:
     from io import StringIO
 from xml.dom import pulldom
 from xml.dom import Node
+from xml.dom.minidom import parse as parse_dom
+from xml.etree import ElementTree
 from subprocess import call
 from collections import defaultdict
 
@@ -63,6 +65,8 @@ def parse_args(args=None):
     optParser.add_option("--path", help="Path to binaries")
     optParser.add_option("--remove-plain", action="store_true",
                          help="avoid saving plain xml files of source and destination networks")
+    optParser.add_option("--group-by-region", action="store_true",
+                         help="group changes at connected junctions into numbered sections of the patch files")
     optParser.add_option("-l", "--write-selections", category="output", action="store_true", default=False,
                          help="Write selection files for created, deleted and changed elements")
     optParser.add_option("-s", "--write-shapes", category="output", action="store_true", default=False,
@@ -73,6 +77,8 @@ def parse_args(args=None):
     if options.use_prefix and options.direct:
         optParser.error(
             "Options --use-prefix and --direct are mutually exclusive")
+    if options.group_by_region and options.direct:
+        optParser.error("Options --group-by-region and --direct are mutually exclusive")
 
     if options.write_shapes:
         if options.direct:
@@ -671,6 +677,111 @@ def handle_children(xmlfile, handle_parsenode):
         return root, schema, version
 
 
+def group_patches(options):
+    # A changed edge joins its old and new endpoints. Unchanged edges only
+    # locate connections, so a long unchanged road cannot join distant edits.
+    edge_nodes = defaultdict(set)
+    edge_ends = defaultdict(set)
+    signal_nodes = defaultdict(set)
+    patches = {}
+    for suffix in PLAIN_TYPES:
+        for prefix in (options.source, options.dest):
+            if not os.path.isfile(prefix + suffix):
+                continue
+            if suffix not in patches:
+                patches[suffix] = parse_dom(options.outprefix + suffix)
+            if suffix not in (TYPE_EDGES, TYPE_NODES):
+                continue
+            with open(prefix + suffix, 'rb') as source:
+                for _, element in ElementTree.iterparse(source):
+                    if element.tag == TAG_EDGE and 'from' in element.attrib and 'to' in element.attrib:
+                        edge = element.get('id')
+                        edge_nodes[edge].update((element.attrib['from'], element.attrib['to']))
+                        edge_ends[edge].add(element.attrib['to'])
+                    elif element.tag == TAG_NODE and (element.get('tl') or
+                                                      element.get('type', '').startswith('traffic_light')):
+                        node = element.attrib['id']
+                        signal_nodes[element.get('tl', node)].add(node)
+                    element.clear()
+
+    def junctions(suffix, element):
+        attr = element.getAttribute
+        if suffix == TYPE_NODES and element.tagName in (TAG_NODE, DELETE_ELEMENT) and element.hasAttribute('id'):
+            return {attr('id')}
+        if suffix == TYPE_EDGES and element.tagName in (TAG_EDGE, DELETE_ELEMENT):
+            return edge_nodes[attr('id')]
+        if element.tagName == TAG_TLL:
+            return signal_nodes.get(attr('id'), {attr('id')})
+        if element.hasAttribute('node'):
+            return {attr('node')}
+        if element.hasAttribute('nodes'):
+            return set(attr('nodes').split() + attr('id').split())
+        if element.hasAttribute('from'):
+            return edge_ends[attr('from')]
+        if element.hasAttribute('edges'):
+            return {node for edge in attr('edges').split() for node in edge_nodes[edge]}
+        return set()
+
+    locations = {}
+    neighbors = defaultdict(set)
+    for suffix, doc in patches.items():
+        for element in doc.documentElement.childNodes:
+            if element.nodeType == Node.ELEMENT_NODE:
+                nodes = junctions(suffix, element)
+                if nodes:
+                    anchor = min(nodes)
+                    locations[element] = anchor
+                    neighbors[anchor].update(nodes)
+                    for node in nodes:
+                        neighbors[node].add(anchor)
+
+    regions = {}
+    region = 0
+    for node in sorted(neighbors):
+        if node not in regions:
+            region += 1
+            pending = [node]
+            regions[node] = region
+            while pending:
+                for other in neighbors[pending.pop()]:
+                    if other not in regions:
+                        regions[other] = region
+                        pending.append(other)
+
+    for suffix, doc in patches.items():
+        write_region_sections(options.outprefix + suffix, doc, locations, regions)
+
+
+def write_region_sections(path, doc, locations, regions):
+    root = doc.documentElement
+    grouped = defaultdict(list)
+    with open(path, 'w', encoding='utf-8') as output:
+        output.write('<?xml version="1.0" encoding="UTF-8"?>\n\n')
+        for child in doc.childNodes:
+            if child is not root:
+                output.write(child.toxml() + '\n\n')
+        # Keep the existing schema, version and plain-XML options on the root.
+        output.write(root.cloneNode(False).toxml()[:-2] + '>\n')
+
+        def flush():
+            for region in sorted(grouped):
+                label = 'Region %s' % region if region else 'Network-wide changes'
+                output.write('    <!-- %s -->\n' % label)
+                for element in grouped[region]:
+                    output.write('    %s\n' % element.toxml())
+            grouped.clear()
+
+        for child in root.childNodes:
+            if child.nodeType == Node.ELEMENT_NODE:
+                grouped[regions.get(locations.get(child), 0)].append(child)
+            elif child.nodeType == Node.COMMENT_NODE:
+                # Preserve the operation order and special traffic-light order.
+                flush()
+                output.write('    %s\n' % child.toxml())
+        flush()
+        output.write('</%s>\n' % root.tagName)
+
+
 # run
 def main(options):
     copy_tags = options.copy.split(',') if options.copy else []
@@ -724,9 +835,13 @@ def main(options):
                     shapeOutputFiles,
                     sourceNet, destNet,
                     ignore_attrs=ignore_attrs)
-            if options.remove_plain:
-                os.remove(options.source + type)
-                os.remove(options.dest + type)
+        if options.group_by_region:
+            group_patches(options)
+        if options.remove_plain:
+            for type in PLAIN_TYPES:
+                for prefix in (options.source, options.dest):
+                    if os.path.isfile(prefix + type):
+                        os.remove(prefix + type)
 
     for f in selectionOutputFiles:
         f.close()

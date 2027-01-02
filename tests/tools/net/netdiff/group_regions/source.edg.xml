@@ -1,0 +1,6 @@
+<edges>
+    <edge id="ab" from="A" to="B" speed="10"/>
+    <edge id="bc" from="B" to="C" speed="10"/>
+    <edge id="cd" from="C" to="D" speed="10"/>
+    <edge id="de" from="D" to="E" speed="10"/>
+</edges>

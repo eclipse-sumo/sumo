@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-04 22:38:37.613981 by Eclipse SUMO netdiff.py v1.29.0-0000000000
+<configuration>
+    <source value="source"/>
+    <dest value="dest"/>
+    <outprefix value="diff"/>
+    <use-prefix value="True"/>
+    <group-by-region value="True"/>
+</configuration>
+-->
+
+<nodes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
+    <!-- Deleted Elements -->
+    <!-- Created Elements -->
+    <!-- Changed Elements -->
+    <!-- Region 1 -->
+    <node id="A" y="1"/>
+    <node id="B" y="1"/>
+    <!-- Region 2 -->
+    <node id="D" y="1"/>
+</nodes>

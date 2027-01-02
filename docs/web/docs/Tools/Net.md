@@ -17,6 +17,8 @@ will produce 4 [plain-XML network](../Networks/PlainXML.md) files:
 - diff.con.xml
 - diff.tll.xml
 
+Use `--group-by-region` to review edits in separate parts of a network. Each patch file uses the same numbered regions. Changes that share a junction belong to one region. A changed edge links its endpoints in both input networks. An unchanged road between two edited junctions leaves their edits in separate regions. Changes without a junction, such as an edge type definition, appear under `Network-wide changes`. The sections preserve the order of patch operations and can be loaded together with netconvert.
+
 These files contain groups of xml elements (i.e. nodes) that have been
 deleted, created, or modified and can be used to investigate differences
 between the two networks ***A*** and ***B***. Furthermore, these files can be used to
