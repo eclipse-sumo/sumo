@@ -15,3 +15,15 @@ insertion_density_vehicle_class
 
 # Test for multiple periods with multiple flows.
 multiple_periods_multiple_flows
+
+# End time is exclusive for a fractional period derived from an insertion rate.
+fractional_insertion_rate
+
+# Each departure phase excludes its end time.
+fractional_phase_boundaries
+
+# Random departures use the same trip count as fixed-spacing departures.
+fractional_random_departures
+
+# A fractional period may begin before the end without fitting completely.
+partial_final_period
