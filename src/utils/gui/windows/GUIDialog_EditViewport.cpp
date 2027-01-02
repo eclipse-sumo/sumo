@@ -22,6 +22,7 @@
 #include <config.h>
 
 #include <utils/common/MsgHandler.h>
+#include <utils/common/iodevices/OutputDevice_String.h>
 #include <utils/geom/Position.h>
 #include <utils/foxtools/MFXUtils.h>
 #include <utils/gui/windows/GUIAppEnum.h>
@@ -46,6 +47,8 @@ FXDEFMAP(GUIDialog_EditViewport) GUIDialog_EditViewportMap[] = {
     FXMAPFUNC(SEL_COMMAND, GUIDialog_EditViewport::MID_CANCEL,  GUIDialog_EditViewport::onCmdCancel),
     FXMAPFUNC(SEL_COMMAND, GUIDialog_EditViewport::MID_LOAD,    GUIDialog_EditViewport::onCmdLoad),
     FXMAPFUNC(SEL_COMMAND, GUIDialog_EditViewport::MID_SAVE,    GUIDialog_EditViewport::onCmdSave),
+    FXMAPFUNC(SEL_COMMAND, GUIDialog_EditViewport::MID_STORE,   GUIDialog_EditViewport::onCmdSharedViewport),
+    FXMAPFUNC(SEL_COMMAND, GUIDialog_EditViewport::MID_RESTORE, GUIDialog_EditViewport::onCmdSharedViewport),
 };
 
 // Object implementation
@@ -146,6 +149,14 @@ GUIDialog_EditViewport::GUIDialog_EditViewport(GUISUMOAbstractView* parent, cons
     } else {
         lookAtFrame->hide();
     }
+
+    FXHorizontalFrame* sharedView = new FXHorizontalFrame(contentsFrame, GUIDesignHorizontalFrameIcons);
+    GUIDesigns::buildFXButton(sharedView, TL("Remember"), "Ctrl+Alt+C", TL("Remember this viewport for all SUMO GUI and Netedit windows"),
+                             GUIIconSubSys::getIcon(GUIIcon::COPY), this, MID_STORE, GUIDesignButtonToolbarWithText);
+    GUIDesigns::buildFXButton(sharedView, TL("Restore"), "Ctrl+Alt+V", TL("Restore the viewport remembered in SUMO GUI or Netedit"),
+                             GUIIconSubSys::getIcon(GUIIcon::PASTE), this, MID_RESTORE, GUIDesignButtonToolbarWithText);
+    getAccelTable()->addAccel(parseAccel("Ctrl+Alt+C"), this, FXSEL(SEL_COMMAND, MID_STORE));
+    getAccelTable()->addAccel(parseAccel("Ctrl+Alt+V"), this, FXSEL(SEL_COMMAND, MID_RESTORE));
 
     // create buttons ok/cancel
     new FXHorizontalSeparator(contentsFrame, GUIDesignHorizontalSeparator);
@@ -276,6 +287,36 @@ GUIDialog_EditViewport::onCmdSave(FXObject*, FXSelector, void*) {
         dev.close();
     } catch (IOError& e) {
         FXMessageBox::error(this, MBOX_OK, TL("Storing failed!"), "%s", e.what());
+    }
+    return 1;
+}
+
+
+long
+GUIDialog_EditViewport::onCmdSharedViewport(FXObject*, FXSelector sel, void*) {
+    FXRegistry shared("Shared Viewport", "sumo-gui");
+    shared.setAsciiMode(getApp()->reg().getAsciiMode());
+    shared.read();
+    if (FXSELID(sel) == MID_STORE) {
+        OutputDevice_String output;
+        writeXML(output);
+        shared.writeStringEntry("viewport", "xml", output.getString().c_str());
+        if (!shared.write()) {
+            FXMessageBox::error(this, MBOX_OK, TL("Remember viewport"), "%s", TL("Could not store the shared viewport."));
+        }
+    } else {
+        const std::string xml = shared.readStringEntry("viewport", "xml", "");
+        if (xml.empty()) {
+            FXMessageBox::information(this, MBOX_OK, TL("Restore viewport"), "%s", TL("No viewport has been remembered yet."));
+            return 1;
+        }
+        try {
+            GUISettingsHandler handler(getApp(), xml, false);
+            handler.applyViewport(myParent);
+            myParent->updateViewportValues();
+        } catch (const ProcessError& e) {
+            FXMessageBox::error(this, MBOX_OK, TL("Restore viewport"), "%s", e.what());
+        }
     }
     return 1;
 }

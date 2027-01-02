@@ -1420,6 +1420,13 @@ GUISUMOAbstractView::onKeyPress(FXObject* o, FXSelector sel, void* ptr) {
     if (myPopup != nullptr) {
         return myPopup->onKeyPress(o, sel, ptr);
     } else {
+        if ((e->state & (CONTROLMASK | ALTMASK | SHIFTMASK)) == (CONTROLMASK | ALTMASK)) {
+            if (e->code == FX::KEY_c || e->code == FX::KEY_C) {
+                return getViewportEditor()->handle(this, FXSEL(SEL_COMMAND, GUIDialog_EditViewport::MID_STORE), nullptr);
+            } else if (e->code == FX::KEY_v || e->code == FX::KEY_V) {
+                return getViewportEditor()->handle(this, FXSEL(SEL_COMMAND, GUIDialog_EditViewport::MID_RESTORE), nullptr);
+            }
+        }
         if (e->state & CONTROLMASK) {
             if (e->code == FX::KEY_Page_Up) {
                 myVisualizationSettings->gridXSize *= 2;
