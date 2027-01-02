@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nodes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
+    <!-- Folded zero-delta bidirectional hairpin -->
+    <node id="h0" x="0" y="0"/>
+    <node id="h1" x="100" y="0"/>
+    <node id="h2" x="0" y="0"/>
+    <node id="h3" x="100" y="0"/>
+    <node id="h4" x="200" y="0"/>
+
+    <!-- Coincident non-kink endpoints requiring upstream extension -->
+    <node id="u0" x="-100" y="-100"/>
+    <node id="u1" x="0" y="-100"/>
+    <node id="u2" x="0" y="0"/>
+    <node id="u3" x="0" y="-100"/>
+    <node id="u4" x="100" y="-100"/>
+
+    <!-- Dead-end rail track with default right spreadType -->
+    <node id="d0" x="0" y="-200"/>
+    <node id="d1" x="100" y="-200"/>
+</nodes>

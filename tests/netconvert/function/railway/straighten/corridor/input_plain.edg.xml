@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <!-- Multi-kink bidirectional corridor with custom lengths and parallel curved bypass -->
+    <edge id="in" from="s0" to="s1" allow="rail" spreadType="center"/>
+    <edge id="-in" from="s1" to="s0" allow="rail" spreadType="center"/>
+    <edge id="bypass" from="s1" to="s2" allow="rail" spreadType="center" shape="0,0 100,-40 200,0"/>
+    <edge id="e0" from="s1" to="sig1" allow="rail" spreadType="center" length="100"/>
+    <edge id="-e0" from="sig1" to="s1" allow="rail" spreadType="center" length="100"/>
+    <edge id="e1" from="sig1" to="sig2" allow="rail" spreadType="center" length="300"/>
+    <edge id="-e1" from="sig2" to="sig1" allow="rail" spreadType="center" length="300"/>
+    <edge id="e2" from="sig2" to="sig3" allow="rail" spreadType="center" length="400"/>
+    <edge id="-e2" from="sig3" to="sig2" allow="rail" spreadType="center" length="400"/>
+    <edge id="e3" from="sig3" to="s2" allow="rail" spreadType="center" length="200"/>
+    <edge id="-e3" from="s2" to="sig3" allow="rail" spreadType="center" length="200"/>
+    <edge id="out" from="s2" to="s3" allow="rail" spreadType="center"/>
+    <edge id="-out" from="s3" to="s2" allow="rail" spreadType="center"/>
+
+    <!-- Switchback -->
+    <edge id="sw0" from="a0" to="a1" allow="rail" spreadType="center"/>
+    <edge id="sw1" from="a1" to="a2" allow="rail" spreadType="center"/>
+    <edge id="sw2" from="a2" to="a3" allow="rail" spreadType="center"/>
+    <edge id="sw3" from="a3" to="a4" allow="rail" spreadType="center"/>
+    <edge id="sw4" from="a4" to="a5" allow="rail" spreadType="center"/>
+
+    <!-- Curved inner shape -->
+    <edge id="cv0" from="c0" to="c1" allow="rail" spreadType="center" shape="0,-200 0,-300 50,-100"/>
+    <edge id="cv1" from="c1" to="c2" allow="rail" spreadType="center"/>
+</edges>

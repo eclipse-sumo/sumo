@@ -690,6 +690,7 @@ Such abstract networks can make it easier so see all tracks and switches on a si
   - The user may switch between the visualization of either geometry via the hotkey <kbd>Ctrl</kbd> + <kbd>K</kbd> or by setting Street visualization setting *secondary shape*.
   - All outputs that include geometry information (i.e. [fcd-output](Output/FCDOutput.md)) will be according to the network loaded with option **-n**
  - the tool [abstractRail.py](../Tools/Net.md#abstractrailpy) can be used to convert geographic rail networks in abstract rail networks
+- [netconvert](../netconvert.md) provides option **--railway.geometry.straighten** to move intermediate rail junctions onto straight corridors whenever the angle between consecutive railway edges exceeds **--geometry.max-angle**.
 
 # Outputs
 Rail simulation provides optional outputs related to driveways (Fahrstraßen)

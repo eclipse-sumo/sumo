@@ -108,16 +108,16 @@ public:
     static double getTravelTimeStatic(const Track* const track, const NBVehicle* const veh, double time);
     static std::set<NBNode*> getRailNodes(NBEdgeCont& ec, bool verbose = false);
 
+    /// @brief filter for rail edges but do not return (legacy) all purpose edges
+    static bool hasRailway(SVCPermissions permissions) {
+        return (permissions & SVC_RAIL_CLASSES) > 0 && permissions != SVCAll;
+    }
+
 private:
     static std::set<NBNode*> getBrokenRailNodes(NBEdgeCont& ec, bool verbose = false);
 
     /// @brief filter out rail edges among all edges of a the given node
     static void getRailEdges(const NBNode* node, EdgeVector& inEdges, EdgeVector& outEdges);
-
-    /// @brief filter for rail edges but do not return (legacy) all purpose edges
-    static bool hasRailway(SVCPermissions permissions) {
-        return (permissions & SVC_RAIL_CLASSES) > 0 && permissions != SVCAll;
-    }
 
     static bool isStraight(const NBNode* node, const NBEdge* e1, const NBEdge* e2);
     static bool hasStraightPair(const NBNode* node, const EdgeVector& edges, const EdgeVector& edges2);
@@ -175,6 +175,11 @@ private:
 class NBRailwayGeometryHelper {
 
 public:
-    static int straigthenCorrdidor(NBEdgeCont& ec, double maxAngle);
+    static int straightenCorridor(NBEdgeCont& ec, double maxAngle);
+
+private:
+    static bool isCorridorNode(const NBNode* node);
+    static NBEdge* getStraightSuccessor(const NBNode* node, const NBEdge* in);
+    static NBEdge* getStraightPredecessor(const NBNode* node, const NBEdge* out);
 
 };
