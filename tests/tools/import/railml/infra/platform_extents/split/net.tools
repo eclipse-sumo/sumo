@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11T16:38:08.462622+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="out.tmp.net.xml"/>
+        <connection-files value="out.con.xml"/>
+    </input>
+
+    <output>
+        <output-file value="out.net.xml"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <building_defaults>
+        <default.spreadtype value="center"/>
+    </building_defaults>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+        <junctions.limit-turn-speed value="-1"/>
+    </junctions>
+
+    <report>
+        <no-warnings value="true"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" spreadType="center" junctionCornerDetail="5" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="1100.00,-3.00,3500.00,3.00" origBoundary="1100.00,-3.00,3500.00,3.00" projParameter="!"/>
+
+    <edge id=":begin_0" function="internal">
+        <lane id=":begin_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="1100.00,0.00 1100.00,0.00"/>
+    </edge>
+    <edge id=":end_0" function="internal">
+        <lane id=":end_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="3500.00,0.00 3500.00,0.00"/>
+    </edge>
+    <edge id=":speed_speed_0" function="internal" bidi=":speed_speed_1">
+        <lane id=":speed_speed_0_0" index="0" allow="rail" speed="18.05" length="0.10" shape="1610.00,0.00 1610.00,0.00"/>
+    </edge>
+    <edge id=":speed_speed_1" function="internal" bidi=":speed_speed_0">
+        <lane id=":speed_speed_1_0" index="0" allow="rail" speed="18.05" length="0.10" shape="1610.00,0.00 1610.00,0.00"/>
+    </edge>
+
+    <edge id="-tr" from="end" to="speed_speed" priority="-1" type="None" routingType="0" length="1889.90" bidi="tr.510" distance="-3500.00">
+        <lane id="-tr_0" index="0" allow="rail" speed="13.89" length="1889.90" shape="3500.00,0.00 1610.00,0.00"/>
+    </edge>
+    <edge id="-tr.1890" from="speed_speed" to="begin" priority="-1" type="None" routingType="0" length="509.90" bidi="tr" distance="-1610.00">
+        <lane id="-tr.1890_0" index="0" allow="rail" speed="22.22" length="509.90" shape="1610.00,0.00 1100.00,0.00"/>
+    </edge>
+    <edge id="downB" from="downB.begin" to="downB.end" priority="-1" length="130.00">
+        <lane id="downB_0" index="0" allow="pedestrian" speed="13.89" length="130.00" shape="2270.00,3.00 2400.00,3.00"/>
+        <param key="dir" value="down"/>
+    </edge>
+    <edge id="farA" from="farA.begin" to="farA.end" priority="-1" length="75.00">
+        <lane id="farA_0" index="0" allow="pedestrian" speed="13.89" length="75.00" shape="2600.00,-3.00 2675.00,-3.00"/>
+    </edge>
+    <edge id="nearA" from="nearA.begin" to="nearA.end" name="Main &amp; West" priority="-1" length="120.00">
+        <lane id="nearA_0" index="0" allow="pedestrian" speed="13.89" length="120.00" shape="1600.00,-3.00 1720.00,-3.00"/>
+    </edge>
+    <edge id="tr" from="begin" to="speed_speed" priority="-1" type="None" routingType="4" length="509.90" bidi="-tr.1890" distance="1100.00">
+        <lane id="tr_0" index="0" allow="rail" speed="13.89" length="509.90" shape="1100.00,0.00 1610.00,0.00"/>
+    </edge>
+    <edge id="tr.510" from="speed_speed" to="end" priority="-1" type="None" routingType="4" length="1889.90" bidi="-tr" distance="1610.00">
+        <lane id="tr.510_0" index="0" allow="rail" speed="22.22" length="1889.90" shape="1610.00,0.00 3500.00,0.00"/>
+    </edge>
+    <edge id="upB" from="upB.begin" to="upB.end" priority="-1" length="85.00">
+        <lane id="upB_0" index="0" allow="pedestrian" speed="13.89" length="85.00" shape="2290.00,3.00 2375.00,3.00"/>
+        <param key="dir" value="up"/>
+    </edge>
+
+    <junction id="begin" type="priority" x="1100.00" y="0.00" incLanes="-tr.1890_0" intLanes=":begin_0_0" shape="1100.00,1.60 1100.00,-1.60 1100.00,1.60 1100.00,-1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="downB.begin" type="dead_end" x="2270.00" y="3.00" incLanes="" intLanes="" shape="2270.00,4.60 2270.00,1.40"/>
+    <junction id="downB.end" type="dead_end" x="2400.00" y="3.00" incLanes="downB_0" intLanes="" shape="2400.00,1.40 2400.00,4.60"/>
+    <junction id="end" type="priority" x="3500.00" y="0.00" incLanes="tr.510_0" intLanes=":end_0_0" shape="3500.00,-1.60 3500.00,1.60 3500.00,-1.60 3500.00,1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="farA.begin" type="dead_end" x="2600.00" y="-3.00" incLanes="" intLanes="" shape="2600.00,-1.40 2600.00,-4.60"/>
+    <junction id="farA.end" type="dead_end" x="2675.00" y="-3.00" incLanes="farA_0" intLanes="" shape="2675.00,-4.60 2675.00,-1.40"/>
+    <junction id="nearA.begin" type="dead_end" x="1600.00" y="-3.00" incLanes="" intLanes="" shape="1600.00,-1.40 1600.00,-4.60"/>
+    <junction id="nearA.end" type="dead_end" x="1720.00" y="-3.00" incLanes="nearA_0" intLanes="" shape="1720.00,-4.60 1720.00,-1.40"/>
+    <junction id="speed_speed" type="priority" x="1610.00" y="0.00" incLanes="-tr_0 tr_0" intLanes=":speed_speed_0_0 :speed_speed_1_0" shape="1610.00,1.60 1610.00,-1.60 1610.00,1.60">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="upB.begin" type="dead_end" x="2290.00" y="3.00" incLanes="" intLanes="" shape="2290.00,4.60 2290.00,1.40"/>
+    <junction id="upB.end" type="dead_end" x="2375.00" y="3.00" incLanes="upB_0" intLanes="" shape="2375.00,1.40 2375.00,4.60"/>
+
+    <connection from="-tr" to="-tr.1890" fromLane="0" toLane="0" via=":speed_speed_0_0" dir="s" state="M"/>
+    <connection from="-tr.1890" to="tr" fromLane="0" toLane="0" speed="0.10" via=":begin_0_0" dir="t" state="M"/>
+    <connection from="tr" to="tr.510" fromLane="0" toLane="0" via=":speed_speed_1_0" dir="s" state="M"/>
+    <connection from="tr.510" to="-tr" fromLane="0" toLane="0" speed="0.10" via=":end_0_0" dir="t" state="M"/>
+
+    <connection from=":begin_0" to="tr" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":end_0" to="-tr" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":speed_speed_0" to="-tr.1890" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":speed_speed_1" to="tr.510" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>

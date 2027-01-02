@@ -14,6 +14,9 @@ level_crossing_angle
 # road widths at level crossings
 level_crossing_width
 
+# physical platform extents with and without rail splits
+platform_extents
+
 # level crossing that is missing in the visualization
 vis_missing_element
 
