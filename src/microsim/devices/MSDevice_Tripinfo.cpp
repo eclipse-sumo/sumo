@@ -93,8 +93,9 @@ void
 MSDevice_Tripinfo::buildVehicleDevices(SUMOVehicle& v, std::vector<MSVehicleDevice*>& into) {
     OptionsCont& oc = OptionsCont::getOptions();
     const bool enableByOutputOption = oc.isSet("tripinfo-output") || oc.getBool("duration-log.statistics");
-    if (equippedByDefaultAssignmentOptions(oc, "tripinfo", v, enableByOutputOption)) {
-        MSDevice_Tripinfo* device = new MSDevice_Tripinfo(v, "tripinfo_" + v.getID());
+    const bool writeTripinfo = equippedByDefaultAssignmentOptions(oc, "tripinfo", v, enableByOutputOption);
+    if (writeTripinfo || oc.isSet("statistic-output")) {
+        MSDevice_Tripinfo* device = new MSDevice_Tripinfo(v, "tripinfo_" + v.getID(), writeTripinfo);
         into.push_back(device);
         myPendingOutput.insert(device);
     }
@@ -104,8 +105,9 @@ MSDevice_Tripinfo::buildVehicleDevices(SUMOVehicle& v, std::vector<MSVehicleDevi
 // ---------------------------------------------------------------------------
 // MSDevice_Tripinfo-methods
 // ---------------------------------------------------------------------------
-MSDevice_Tripinfo::MSDevice_Tripinfo(SUMOVehicle& holder, const std::string& id) :
+MSDevice_Tripinfo::MSDevice_Tripinfo(SUMOVehicle& holder, const std::string& id, bool writeTripinfo) :
     MSVehicleDevice(holder, id),
+    myWriteTripinfo(writeTripinfo),
     myDepartLane(""),
     myDepartSpeed(-1),
     myDepartPosLat(0),
@@ -429,16 +431,17 @@ MSDevice_Tripinfo::generateOutputForUnfinished() {
         }
         if (departed || (writeUndeparted && departDelayed)) {
             const_cast<MSDevice_Tripinfo*>(d)->updateParkingStopTime();
-            d->generateOutput(tripinfoOut);
-            if (tripinfoOut != nullptr) {
+            OutputDevice* const vehicleTripinfoOut = d->writesTripinfo() ? tripinfoOut : nullptr;
+            d->generateOutput(vehicleTripinfoOut);
+            if (vehicleTripinfoOut != nullptr) {
                 for (MSVehicleDevice* const dev : d->myHolder.getDevices()) {
                     if (typeid(*dev) == typeid(MSDevice_Tripinfo) || typeid(*dev) == typeid(MSDevice_Vehroutes)) {
                         // tripinfo is special and vehroute has its own write-unfinished option
                         continue;
                     }
-                    dev->generateOutput(tripinfoOut);
+                    dev->generateOutput(vehicleTripinfoOut);
                 }
-                OptionsCont::getDeviceByOption("tripinfo-output").closeTag();
+                vehicleTripinfoOut->closeTag();
             }
         } else {
             myPendingOutput.erase(d);
