@@ -2,6 +2,9 @@
 parameters
 desAccelProfile
 
+# maxAccelProfile depends on the slope and desAccelProfile does not
+accelProfile_slope
+
 # create fundamental diagram. to plot:
 # visualization/plotXMLAttributes.py edgedata.xml -i id -x density -y left -s --scatterplot --yfactor 60 --ylabel vehs/hour
 fundamental

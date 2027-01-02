@@ -1,0 +1,7 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="max" speedDev="0" sigma="0" speedTable="0 40" maxAccelProfile="1.5 0"/>
+    <vType id="des" speedDev="0" sigma="0" speedTable="0 40" desAccelProfile="1.5 0"/>
+    <route id="r0" edges="level up down"/>
+    <vehicle id="max" type="max" depart="0" route="r0"/>
+    <vehicle id="des" type="des" depart="100" route="r0"/>
+</routes>

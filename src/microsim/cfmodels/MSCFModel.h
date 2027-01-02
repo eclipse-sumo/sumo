@@ -310,10 +310,12 @@ public:
         return myStartupDelay;
     }
 
-    /** @brief Get the vehicle type's maximum acceleration [m/s^2]
-     * @return The maximum acceleration (in m/s^2) of vehicles of this class
+    /** @brief Get the vehicle type's maximum acceleration at the given speed and slope [m/s^2]
+     * @param[in] speed The speed for evaluating maxAccelProfile and desAccelProfile (in m/s)
+     * @param[in] slope The road slope (in degrees), only affects maxAccelProfile
+     * @return The maximum acceleration (in m/s^2), negative if maxAccelProfile cannot overcome the slope
      */
-    virtual double getCurrentAccel(const double speed) const;
+    virtual double getCurrentAccel(const double speed, const double slope = 0.) const;
 
 
     /** @brief Get the vehicle type's maximum acceleration profile depending on the velocity [m/s^2]
