@@ -19,6 +19,9 @@ additional
 # Testing tls definitions
 tls
 
+# Testing vehicle departures in shifted tripinfo
+shifted_vehicle_departure
+
 # Testing jtrrouter files
 jtrrouter
 
