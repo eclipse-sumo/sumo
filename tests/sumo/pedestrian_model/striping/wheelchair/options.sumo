@@ -1,0 +1,3 @@
+--net-file net.net.xml --route-files input_routes.rou.xml --no-step-log
+--fcd-output fcd.xml --fcd-output.attributes edge,x,y --device.fcd.period 5
+--pedestrian.striping.dawdling 0

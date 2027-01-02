@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-26T02:38:42.573335+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <fcd-output value="fcd.xml"/>
+        <fcd-output.attributes value="edge,x,y"/>
+    </output>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <persons>
+        <pedestrian.model value="striping"/>
+        <pedestrian.striping.dawdling value="0"/>
+    </persons>
+
+    <report>
+        <xml-validation value="never"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <fcd_device>
+        <device.fcd.period value="5"/>
+    </fcd_device>
+
+</sumoConfiguration>
+-->
+
+<fcd-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/fcd_file.xsd">
+    <timestep time="0.00">
+        <person id="p" x="20.00" y="3.52" edge="-E0"/>
+        <person id="w" x="20.00" y="3.52" edge="-E0"/>
+    </timestep>
+    <timestep time="5.00">
+        <person id="p" x="26.94" y="3.52" edge="-E0"/>
+        <person id="w" x="26.23" y="3.52" edge="-E0"/>
+    </timestep>
+    <timestep time="10.00">
+        <person id="p" x="33.89" y="3.52" edge="-E0"/>
+        <person id="w" x="33.17" y="3.52" edge="-E0"/>
+    </timestep>
+    <timestep time="15.00">
+        <person id="p" x="40.83" y="3.52" edge="-E0"/>
+        <person id="w" x="40.12" y="3.52" edge="-E0"/>
+    </timestep>
+    <timestep time="20.00">
+        <person id="p" x="47.78" y="3.52" edge="-E0"/>
+        <person id="w" x="47.06" y="3.52" edge="-E0"/>
+    </timestep>
+    <timestep time="25.00">
+        <person id="p" x="54.72" y="3.52" edge="-E0"/>
+        <person id="w" x="54.01" y="3.52" edge="-E0"/>
+    </timestep>
+    <timestep time="30.00">
+        <person id="p" x="61.67" y="3.52" edge="-E0"/>
+        <person id="w" x="60.95" y="3.52" edge="-E0"/>
+    </timestep>
+    <timestep time="35.00">
+        <person id="p" x="68.61" y="3.52" edge="-E0"/>
+        <person id="w" x="67.90" y="3.52" edge="-E0"/>
+    </timestep>
+    <timestep time="40.00">
+        <person id="p" x="75.56" y="3.52" edge="-E0"/>
+        <person id="w" x="74.84" y="3.52" edge="-E0"/>
+    </timestep>
+    <timestep time="45.00">
+        <person id="p" x="82.50" y="3.52" edge="-E0"/>
+        <person id="w" x="81.78" y="3.52" edge="-E0"/>
+    </timestep>
+    <timestep time="50.00">
+        <person id="p" x="89.44" y="3.52" edge="-E0"/>
+        <person id="w" x="88.73" y="3.52" edge="-E0"/>
+    </timestep>
+    <timestep time="55.00">
+        <person id="p" x="96.39" y="3.52" edge="-E0"/>
+        <person id="w" x="95.67" y="3.52" edge="-E0"/>
+    </timestep>
+    <timestep time="60.00">
+        <person id="w" x="99.12" y="1.21" edge=":J1_c0"/>
+        <person id="p" x="99.12" y="0.49" edge=":J1_c0"/>
+    </timestep>
+    <timestep time="65.00">
+        <person id="w" x="100.49" y="-4.16" edge=":J1_w1"/>
+        <person id="p" x="102.63" y="-4.80" edge="E1"/>
+    </timestep>
+    <timestep time="70.00">
+        <person id="w" x="107.47" y="-4.80" edge="E1"/>
+        <person id="p" x="109.57" y="-4.80" edge="E1"/>
+    </timestep>
+    <timestep time="75.00">
+        <person id="w" x="114.41" y="-4.80" edge="E1"/>
+        <person id="p" x="116.52" y="-4.80" edge="E1"/>
+    </timestep>
+    <timestep time="80.00">
+        <person id="w" x="121.36" y="-4.80" edge="E1"/>
+    </timestep>
+</fcd-export>
