@@ -1,0 +1,1 @@
+-n input_plain.nod.xml -e input_plain.edg.xml --no-internal-links --geometry.max-segment-length 30

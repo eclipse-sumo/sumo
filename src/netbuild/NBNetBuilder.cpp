@@ -850,7 +850,7 @@ NBNetBuilder::transformCoordinate(Position& from, bool includeInBoundary, GeoCon
 
 
 bool
-NBNetBuilder::transformCoordinates(PositionVector& from, bool includeInBoundary, GeoConvHelper* from_srs) {
+NBNetBuilder::transformCoordinates(PositionVector& from, bool includeInBoundary, GeoConvHelper* from_srs, bool reverseSegments) {
     const double maxLength = OptionsCont::getOptions().getFloat("geometry.max-segment-length");
     if (maxLength > 0 && from.size() > 1) {
         // transformation to cartesian coordinates must happen before we can check segment length
@@ -858,7 +858,7 @@ NBNetBuilder::transformCoordinates(PositionVector& from, bool includeInBoundary,
         for (int i = 0; i < (int) from.size(); i++) {
             transformCoordinate(copy[i], false);
         }
-        addGeometrySegments(from, copy, maxLength);
+        addGeometrySegments(from, copy, maxLength, reverseSegments);
     }
     bool ok = true;
     for (int i = 0; i < (int) from.size(); i++) {
@@ -869,7 +869,14 @@ NBNetBuilder::transformCoordinates(PositionVector& from, bool includeInBoundary,
 
 
 int
-NBNetBuilder::addGeometrySegments(PositionVector& from, const PositionVector& cartesian, const double maxLength) {
+NBNetBuilder::addGeometrySegments(PositionVector& from, const PositionVector& cartesian, const double maxLength, bool reverseSegments) {
+    if (reverseSegments) {
+        // Subdivide both directions of a track from the same end.
+        std::reverse(from.begin(), from.end());
+        const int inserted = addGeometrySegments(from, cartesian.reverse(), maxLength);
+        std::reverse(from.begin(), from.end());
+        return inserted;
+    }
     // check lengths and insert new points where needed (in the original
     // coordinate system)
     int inserted = 0;
