@@ -34,3 +34,6 @@ paradeOSG
 
 # draw objects at their true z level
 trueZ
+
+# coloring lanes by the allowed speed for a vehicle class
+speedVClass

@@ -639,6 +639,8 @@ GUIDialog_ViewSettings::onCmdColorChange(FXObject* sender, FXSelector, void* /*v
             tmpSettings.edgeData = myParamKey->getText().text();
         } else if (tmpSettings.getLaneEdgeScheme().getName() == GUIVisualizationSettings::SCHEME_NAME_EDGEDATA_LIVE) {
             tmpSettings.edgeData = myParamKey->getText().text();
+        } else if (tmpSettings.getLaneEdgeScheme().getName() == GUIVisualizationSettings::SCHEME_NAME_LANE_SPEED_VCLASS) {
+            tmpSettings.speedVClass = myParamKey->getText().text();
         }
     } else if (sender == myScalingParamKey) {
         if (tmpSettings.getLaneEdgeScaleScheme().getName() == GUIVisualizationSettings::SCHEME_NAME_EDGEDATA_NUMERICAL) {
@@ -1545,6 +1547,14 @@ GUIDialog_ViewSettings::rebuildColorMatrices(bool doCreate) {
             }
             myParamKey->enable();
         }
+    } else if (activeSchemeName == GUIVisualizationSettings::SCHEME_NAME_LANE_SPEED_VCLASS) {
+        myParamKey->appendItem(mySettings->speedVClass.c_str());
+        for (const std::string& vClass : SumoVehicleClassStrings.getStrings()) {
+            if (vClass != mySettings->speedVClass) {
+                myParamKey->appendItem(vClass.c_str());
+            }
+        }
+        myParamKey->enable();
     } else {
         myParamKey->disable();
     }

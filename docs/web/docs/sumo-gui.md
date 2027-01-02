@@ -747,6 +747,7 @@ Each text can be configured with regard to its size color and background color. 
 | by thread index                          |       | Index of the thread that is computing this lane (when running with option **--threads**) |
 | free parking spaces                      |       | Total number of free parkingArea spaces on that edge |
 | by live edgeData                         |       | By the selected attribute value of the selected meanData id being recorded in the current simulation (configuration via two drop-down lists) |
+| by allowed speed for vClass (lanewise)   | m/s     | The maximum velocity allowed on this lane for the vehicle class configured in the drop-down list (default *passenger*). Lanes that forbid the class are colored as missing data. |
 
 **Table 2.2 Lane scaling schemes**
 
