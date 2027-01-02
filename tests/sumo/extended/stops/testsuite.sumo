@@ -30,6 +30,9 @@ very_close_to_start
 # stop on position 0 of a lane
 at_start
 
+# Stop at the start of the last edge after crossing a short junction
+at_start_of_final_edge
+
 # tests  behavior when duration 0 is set
 duration_0
 
