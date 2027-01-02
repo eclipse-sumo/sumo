@@ -1,0 +1,7 @@
+<edges>
+    <edge id="1" from="0" to="1" length="35" numLanes="3" speed="8">
+        <split id="splitB" pos="-23.0" lanes="0 1 2"/>
+        <split id="splitA" pos="-23.5" lanes="0 1"/>
+        <split pos="-23.75" lanes="0 1 2"/>
+    </edge>
+</edges>
