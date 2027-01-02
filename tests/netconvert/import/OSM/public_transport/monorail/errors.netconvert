@@ -7,3 +7,7 @@ Warning: Stop '-271135683' named 'Robert-Daum-Platz' from line '2973510' on edge
 Warning: Stop '-271135646' named 'Pestalozzistraße' from line '2973510' on edge '-326203720' is not part of the route.
 Warning: Stop '-1609100922' named 'Westende' from line '2973510' on edge '-326203720' is not part of the route.
 Warning: Stop '-380536713' named 'Varresbecker Straße' from line '2973510' on edge '-326203720' is not part of the route.
+Warning: Railway stop '-271135683' has no access to the nearby pedestrian network.
+Warning: Railway stop '-3125935756' has no access to the nearby pedestrian network.
+Warning: Railway stop '271135683' has no access to the nearby pedestrian network.
+Warning: Railway stop '3125935756' has no access to the nearby pedestrian network.

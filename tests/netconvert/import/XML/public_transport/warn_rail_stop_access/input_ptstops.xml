@@ -1,0 +1,12 @@
+<additional>
+    <busStop id="reachable" lane="near_0" startPos="80" endPos="120"/>
+    <busStop id="unreachable" lane="unlinked_0" startPos="80" endPos="120"/>
+    <busStop id="invalidAccess" lane="unlinked_0" startPos="130" endPos="160">
+        <access lane="bus_0" pos="140"/>
+    </busStop>
+    <busStop id="manual" lane="manual_0" startPos="80" endPos="120">
+        <access lane="walk_0" pos="100" length="2200"/>
+    </busStop>
+    <busStop id="remote" lane="remote_0" startPos="80" endPos="120"/>
+    <busStop id="bus" lane="bus_0" startPos="80" endPos="120"/>
+</additional>

@@ -40,3 +40,6 @@ split_stop_edge_multiple
 
 # load ptstops and ptlines when an edge is deleted via edg.xml patch (#8528)
 delete_edge_ptline
+
+# warn about rail stops missing access near a pedestrian network
+warn_rail_stop_access

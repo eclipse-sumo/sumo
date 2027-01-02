@@ -12,4 +12,5 @@ Warning: PT stop '3812676497' has been moved to edge '-93704176#0'.
 Warning: PT stop '3895454719' has been moved to edge '-93704176#0'.
 Warning: PT stop '3812676489' has been moved to edge '403449586#0'.
 Warning: The rail crossing '1865677206' does not have any roads.
+Warning: Railway stop '3257062967' has no access to the nearby pedestrian network.
 Warning: 7 total messages of type: Discarding unknown compound '%' in type '%' (first occurrence for edge '%').

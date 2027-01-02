@@ -1,0 +1,8 @@
+<edges>
+    <edge id="walk" from="walkA" to="walkB" allow="pedestrian"/>
+    <edge id="near" from="goodA" to="goodB" allow="rail"/>
+    <edge id="unlinked" from="missA" to="missB" allow="rail"/>
+    <edge id="manual" from="manualA" to="manualB" allow="rail"/>
+    <edge id="remote" from="diagA" to="diagB" allow="rail"/>
+    <edge id="bus" from="busA" to="busB" allow="bus"/>
+</edges>
