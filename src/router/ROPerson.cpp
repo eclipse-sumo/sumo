@@ -141,7 +141,7 @@ void
 ROPerson::Ride::saveAsXML(OutputDevice& os, const bool extended, OptionsCont& options) const {
     os.openTag(SUMO_TAG_RIDE);
     std::string comment = "";
-    if ((extended || options.getBool("write-costs")) && myCost >= 0.) {
+    if ((extended || (options.exists("write-costs") && options.getBool("write-costs"))) && myCost >= 0.) {
         os.writeAttr(SUMO_ATTR_COST, myCost);
     }
     if (from != nullptr) {
@@ -177,7 +177,7 @@ ROPerson::Ride::saveAsXML(OutputDevice& os, const bool extended, OptionsCont& op
         os.writeAttr("started", time2string(getStart()));
         os.writeAttr("ended", time2string(getStart() + getDuration()));
     }
-    if (options.getBool("route-length") && length != -1) {
+    if (options.exists("route-length") && options.getBool("route-length") && length != -1) {
         os.writeAttr("routeLength", length);
     }
     os.closeTag(comment);
@@ -205,7 +205,7 @@ void
 ROPerson::Walk::saveAsXML(OutputDevice& os, const bool extended, OptionsCont& options) const {
     os.openTag(SUMO_TAG_WALK);
     std::string comment = "";
-    if ((extended || options.getBool("write-costs")) && myCost >= 0.) {
+    if ((extended || (options.exists("write-costs") && options.getBool("write-costs"))) && myCost >= 0.) {
         os.writeAttr(SUMO_ATTR_COST, myCost);
     }
     if (dur > 0) {
@@ -222,7 +222,7 @@ ROPerson::Walk::saveAsXML(OutputDevice& os, const bool extended, OptionsCont& op
             os.writeAttr("exitTimes", exitTimes);
         }
     }
-    if (options.getBool("route-length")) {
+    if (options.exists("route-length") && options.getBool("route-length")) {
         double length = 0;
         for (const ROEdge* roe : edges) {
             length += roe->getLength();
