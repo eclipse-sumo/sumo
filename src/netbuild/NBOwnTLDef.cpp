@@ -375,6 +375,18 @@ NBOwnTLDef::computeLogicAndConts(int brakingTimeSeconds, bool onlyConts) {
             //std::cout << " from=" << fromEdge->getID() << "_" << i2 << " hasTurnLane=" << hasTurnLane.back() << " s=" << hasStraight << " l=" << hasLeft << " r=" << hasRight << " t=" << hasTurnaround << "\n";
         }
     }
+    // an indirect left turn is cleared in two parts: the part up to the internal junction by the phase of
+    // its link index and the remaining part by the phase of its second link index
+    NBConnectionVector links;
+    collectAllLinks(links);
+    for (const NBConnection& c : links) {
+        if (c.getTLIndex2() != NBConnection::InvalidTlIndex && crossingTime[c.getTLIndex()] > 0) {
+            const NBEdge::Connection& con = c.getFrom()->getConnection(c.getFromLane(), c.getTo(), c.getToLane());
+            const double vmax = MAX2(con.vmax, MIN_SPEED_CROSSING_TIME);
+            crossingTime[c.getTLIndex()] = TIME2STEPS(con.length / vmax);
+            crossingTime[c.getTLIndex2()] = MAX2(crossingTime[c.getTLIndex2()], TIME2STEPS(con.viaLength / vmax));
+        }
+    }
     // collect crossings
     std::vector<NBNode::Crossing*> crossings;
     for (NBNode* const node : myControlledNodes) {
