@@ -349,6 +349,9 @@ MSStateHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) {
                 throw ProcessError(TLF("Unknown segment '%' in loaded state.", segmentID));
             }
             myQueIndex = 0;
+            if (attrs.hasAttribute(SUMO_ATTR_STATE)) {
+                mySegment->loadLinkBlockState(attrs.getString(SUMO_ATTR_STATE), myOffset);
+            }
             break;
         }
         case SUMO_TAG_LANE: {
