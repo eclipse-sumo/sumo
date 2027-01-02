@@ -1,0 +1,5 @@
+Warning: Speed change at s=20.00 on edge '-1' does not apply to all lanes; applying speed 22.22 to all lanes.
+Warning: Speed change at s=40.00 on edge '1' does not apply to all lanes; applying speed 11.11 to all lanes.
+Warning: Speed change at s=60.00 on edge '-1' does not apply to all lanes; applying speed 16.67 to all lanes.
+Warning: Speed change at s=0.00 on edge '-2' does not apply to all lanes; applying speed 22.22 to all lanes.
+Warning: Speed change at s=20.00 on edge '2' does not apply to all lanes; applying speed 16.67 to all lanes.
