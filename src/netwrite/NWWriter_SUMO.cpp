@@ -702,6 +702,9 @@ NWWriter_SUMO::writeJunction(OutputDevice& into, const NBNode& n) {
     if (n.getRoundaboutType() != RoundaboutType::DEFAULT) {
         into.writeAttr<std::string>(SUMO_ATTR_ROUNDABOUT, toString(n.getRoundaboutType()));
     }
+    if (n.getShapeStyle() != JunctionShapeStyle::DEFAULT) {
+        into.writeAttr<std::string>(SUMO_ATTR_SHAPE_STYLE, toString(n.getShapeStyle()));
+    }
     if (n.getName() != "") {
         into.writeAttr<std::string>(SUMO_ATTR_NAME, StringUtils::escapeXML(n.getName()));
     }

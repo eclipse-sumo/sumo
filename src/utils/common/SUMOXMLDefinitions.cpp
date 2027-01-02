@@ -1070,6 +1070,7 @@ SequentialStringBijection::Entry SUMOXMLDefinitions::attrs[] = {
     { "rightOfWay",             SUMO_ATTR_RIGHT_OF_WAY },
     { "fringe",                 SUMO_ATTR_FRINGE },
     { "roundabout",             SUMO_ATTR_ROUNDABOUT },
+    { "shapeStyle",             SUMO_ATTR_SHAPE_STYLE },
     { "color",                  SUMO_ATTR_COLOR },
     { "dir",                    SUMO_ATTR_DIR },
     { "state",                  SUMO_ATTR_STATE },
@@ -1522,6 +1523,12 @@ StringBijection<RoundaboutType>::Entry SUMOXMLDefinitions::roundaboutTypeValuesI
     {"default", RoundaboutType::DEFAULT } // default (must be the last one)
 };
 
+StringBijection<JunctionShapeStyle>::Entry SUMOXMLDefinitions::junctionShapeStyleValuesInitializer[] = {
+    {"endpoints", JunctionShapeStyle::ENDPOINTS },
+    {"minimal",   JunctionShapeStyle::MINIMAL },
+    {"default",   JunctionShapeStyle::DEFAULT } // default (must be the last one)
+};
+
 StringBijection<PersonMode>::Entry SUMOXMLDefinitions::personModeValuesInitializer[] = {
     {"none",         PersonMode::NONE},
     {"walkForward",  PersonMode::WALK_FORWARD},
@@ -1909,6 +1916,9 @@ StringBijection<FringeType> SUMOXMLDefinitions::FringeTypeValues(
 
 StringBijection<RoundaboutType> SUMOXMLDefinitions::RoundaboutTypeValues(
     SUMOXMLDefinitions::roundaboutTypeValuesInitializer, RoundaboutType::DEFAULT);
+
+StringBijection<JunctionShapeStyle> SUMOXMLDefinitions::JunctionShapeStyleValues(
+    SUMOXMLDefinitions::junctionShapeStyleValuesInitializer, JunctionShapeStyle::DEFAULT);
 
 StringBijection<PersonMode> SUMOXMLDefinitions::PersonModeValues(
     SUMOXMLDefinitions::personModeValuesInitializer, PersonMode::PUBLIC);

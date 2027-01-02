@@ -396,6 +396,15 @@ RoundaboutType SUMOSAXAttributes::fromString(const std::string& value) const {
     throw FormatException("is not a valid roundabout type");
 }
 
+const JunctionShapeStyle invalid_return<JunctionShapeStyle>::value = JunctionShapeStyle::DEFAULT;
+template<>
+JunctionShapeStyle SUMOSAXAttributes::fromString(const std::string& value) const {
+    if (SUMOXMLDefinitions::JunctionShapeStyleValues.hasString(value)) {
+        return SUMOXMLDefinitions::JunctionShapeStyleValues.get(value);
+    }
+    throw FormatException("is not a valid junction shape style");
+}
+
 
 const ParkingType invalid_return<ParkingType>::value = ParkingType::ONROAD;
 template<>

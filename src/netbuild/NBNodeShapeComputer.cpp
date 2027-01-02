@@ -134,7 +134,9 @@ NBNodeShapeComputer::computeNodeShapeDefault(bool simpleContinuation) {
     double smallRadius = useDefaultRadius ? oc.getFloat("junctions.small-radius") : myRadius;
     const int cornerDetail = oc.getInt("junctions.corner-detail");
     const double sCurveStretch = oc.getFloat("junctions.scurve-stretch");
-    const bool useEndpoints = oc.getBool("junctions.endpoint-shape");
+    const bool useEndpoints = myNode.getShapeStyle() == JunctionShapeStyle::DEFAULT
+                              ? oc.getBool("junctions.endpoint-shape")
+                              : myNode.getShapeStyle() == JunctionShapeStyle::ENDPOINTS;
     const bool rectangularCut = oc.getBool("rectangular-lane-cut");
     const bool openDriveOutput = oc.isSet("opendrive-output");
 

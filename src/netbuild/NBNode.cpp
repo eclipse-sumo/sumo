@@ -313,6 +313,7 @@ NBNode::NBNode(const std::string& id, const Position& position,
     myRightOfWay(SUMOXMLDefinitions::RightOfWayValues.get(OptionsCont::getOptions().getString("default.right-of-way"))),
     myFringeType(FringeType::DEFAULT),
     myRoundaboutType(RoundaboutType::DEFAULT),
+    myShapeStyle(JunctionShapeStyle::DEFAULT),
     myDiscardAllCrossings(false),
     myCrossingsLoadedFromSumoNet(0),
     myDisplacementError(0),
@@ -339,6 +340,7 @@ NBNode::NBNode(const std::string& id, const Position& position, NBDistrict* dist
     myRightOfWay(SUMOXMLDefinitions::RightOfWayValues.get(OptionsCont::getOptions().getString("default.right-of-way"))),
     myFringeType(FringeType::DEFAULT),
     myRoundaboutType(RoundaboutType::DEFAULT),
+    myShapeStyle(JunctionShapeStyle::DEFAULT),
     myDiscardAllCrossings(false),
     myCrossingsLoadedFromSumoNet(0),
     myDisplacementError(0),
@@ -1314,7 +1316,10 @@ NBNode::computeNodeShape(double mismatchThreshold) {
     }
     try {
         NBNodeShapeComputer computer(*this);
-        myPoly = computer.compute(OptionsCont::getOptions().getBool("junctions.minimal-shape"));
+        const bool minimalShape = myShapeStyle == JunctionShapeStyle::DEFAULT
+                                  ? OptionsCont::getOptions().getBool("junctions.minimal-shape")
+                                  : myShapeStyle == JunctionShapeStyle::MINIMAL;
+        myPoly = computer.compute(minimalShape);
         if (myRadius == UNSPECIFIED_RADIUS && !OptionsCont::getOptions().isDefault("default.junctions.radius")) {
             myRadius = computer.getRadius();
         }

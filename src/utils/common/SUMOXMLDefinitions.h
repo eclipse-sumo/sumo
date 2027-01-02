@@ -1429,6 +1429,8 @@ enum SumoXMLAttr {
     SUMO_ATTR_FRINGE,
     /// @brief Roundabout type of node
     SUMO_ATTR_ROUNDABOUT,
+    /// @brief How to compute the shape of a node
+    SUMO_ATTR_SHAPE_STYLE,
     /// @brief whether a given shape is user-defined
     SUMO_ATTR_CUSTOMSHAPE,
     /// @brief A color information
@@ -2057,6 +2059,16 @@ enum class FringeType {
     DEFAULT
 };
 
+/// @brief how to compute the shape of a node
+enum class JunctionShapeStyle {
+    // shape based on the edge endpoints (see option junctions.endpoint-shape)
+    ENDPOINTS,
+    // minimal shape (see option junctions.minimal-shape)
+    MINIMAL,
+    // determined by options
+    DEFAULT
+};
+
 /// @brief classifying roundabout type for nodes
 enum class RoundaboutType {
     // forced to be roundabout
@@ -2579,6 +2591,9 @@ public:
     /// @brief fringe types
     static StringBijection<RoundaboutType> RoundaboutTypeValues;
 
+    /// @brief junction shape styles
+    static StringBijection<JunctionShapeStyle> JunctionShapeStyleValues;
+
     /// @brief person modes
     static StringBijection<PersonMode> PersonModeValues;
 
@@ -2748,6 +2763,9 @@ private:
 
     /// @brief lane spread function values
     static StringBijection<RoundaboutType>::Entry roundaboutTypeValuesInitializer[];
+
+    /// @brief junction shape style values
+    static StringBijection<JunctionShapeStyle>::Entry junctionShapeStyleValuesInitializer[];
 
     /// @brief person mode values
     static StringBijection<PersonMode>::Entry personModeValuesInitializer[];

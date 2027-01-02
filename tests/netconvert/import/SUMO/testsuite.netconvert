@@ -147,6 +147,9 @@ minimal-shape
 # build junctions based on (custom) edge endpoints
 endpoint-shape
 
+# load and write junction attribute shapeStyle (#14377)
+shape_style
+
 # load bidi attribute from input network
 bidi
 no_internal_lanes_add_crossings

@@ -310,6 +310,7 @@ The junction itself is described by the following attributes:
 | **intLanes** | id list           | The IDs of the lanes within the intersection                                                                                                                           |
 | **shape**    | position list     | A polygon describing the road boundaries of the intersection                                                                                                           |
 | customShape  | bool              | Whether the shape was customized by the user (and should thus not be rebuilt by [netconvert](../netconvert.md) or [netedit](../Netedit/index.md)), default *False* |
+| shapeStyle   | enum              | How [netconvert](../netconvert.md) and [netedit](../Netedit/index.md) compute the shape of this junction: *endpoints* or *minimal* (see [PlainXML node descriptions](PlainXML.md#node_descriptions)). If not set, the options **--junctions.endpoint-shape** and **--junctions.minimal-shape** apply |
 
 Please note, that the x/y-positions of the junction describe the given,
 not the computed center of the junction. It is allowed for two nodes to
