@@ -1,0 +1,8 @@
+<edges>
+    <edge id="ab" from="a" to="b" allow="rail" spreadType="center" bidi="-ab"/>
+    <edge id="-ab" from="b" to="a" allow="rail" spreadType="center" bidi="ab"/>
+    <edge id="bc" from="b" to="c" allow="rail" spreadType="center" bidi="-bc"/>
+    <edge id="-bc" from="c" to="b" allow="rail" spreadType="center" bidi="bc"/>
+    <edge id="xy" from="x" to="y" allow="passenger"/>
+    <edge id="-xy" from="y" to="x" allow="passenger"/>
+</edges>
