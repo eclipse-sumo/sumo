@@ -26,6 +26,7 @@
 #include <netbuild/NBCapacity2Lanes.h>
 #include <utils/xml/SUMOSAXHandler.h>
 #include <utils/common/UtilExceptions.h>
+#include <utils/geom/PositionVector.h>
 
 
 // ===========================================================================
@@ -147,12 +148,31 @@ private:
          * @exception ProcessError If something fails
          * @see GenericSAXHandler::myStartElement
          */
-        void myStartElement(int element, const SUMOSAXAttributes& attrs);
+        void myStartElement(int element, const SUMOSAXAttributes& attrs) override;
+        void myCharacters(int element, const std::string& chars) override;
+        void myEndElement(int element) override;
         //@}
 
     private:
-        void insertEdge(const std::string& id, NBNode* fromNode, NBNode* toNode, double freeSpeed, int numLanes, double capacity, double length, SVCPermissions perm = SVCAll);
+        void insertEdge(const std::string& id, NBNode* fromNode, NBNode* toNode, double freeSpeed, int numLanes,
+                        double capacity, double length, SVCPermissions perm, const PositionVector& shape);
         SVCPermissions computePermission(std::string modes);
+
+        struct Link {
+            std::string id;
+            NBNode* from = nullptr;
+            NBNode* to = nullptr;
+            double freeSpeed = 0;
+            int numLanes = 0;
+            double capacity = 0;
+            double length = 0;
+            SVCPermissions permissions = SVCAll;
+            PositionVector shape;
+        };
+
+        Link myLink;
+        bool myReadingShape = false;
+        std::string myShapeText;
 
     private:
         /// @brief The previously parsed nodes
@@ -194,7 +214,8 @@ private:
         MATSIM_TAG_NETWORK,
         MATSIM_TAG_NODE,
         MATSIM_TAG_LINK,
-        MATSIM_TAG_LINKS
+        MATSIM_TAG_LINKS,
+        MATSIM_TAG_ATTRIBUTE
     };
 
 
@@ -218,7 +239,9 @@ private:
         MATSIM_ATTR_MODES,
         MATSIM_ATTR_ORIGID,
         MATSIM_ATTR_CAPPERIOD,
-        MATSIM_ATTR_CAPDIVIDER
+        MATSIM_ATTR_CAPDIVIDER,
+        MATSIM_ATTR_NAME,
+        MATSIM_ATTR_Z
     };
 
     /// The names of MATSIM-XML elements (for passing to GenericSAXHandler)

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE network SYSTEM "http://www.matsim.org/files/dtd/network_v2.dtd">
+<network>
+    <attributes>
+        <attribute name="sumo:shape" class="java.lang.String">network metadata</attribute>
+    </attributes>
+    <nodes>
+        <node id="a" x="0" y="0" z="1"/>
+        <node id="b" x="100" y="0" z="4"/>
+        <node id="c" x="200" y="0" z="4"/>
+        <node id="d" x="300" y="0" z="4"/>
+    </nodes>
+    <links capperiod="01:00:00">
+        <link id="bend" from="a" to="b" length="91.03" capacity="1800" freespeed="13.89" permlanes="1">
+            <attributes>
+                <attribute name="sumo:shape" class="java.lang.String">3,1,1 50,21,2
+                    96,12,4</attribute>
+            </attributes>
+        </link>
+        <link id="next" from="b" to="c" length="81.82" capacity="1800" freespeed="13.89" permlanes="1">
+            <attributes>
+                <attribute name="sumo:shape" class="java.lang.String">108,14,4 190,15,4</attribute>
+            </attributes>
+        </link>
+        <link id="straight" from="c" to="d" length="100" capacity="1800" freespeed="13.89" permlanes="1">
+            <attributes>
+                <attribute name="unrelated" class="java.lang.String">link metadata</attribute>
+            </attributes>
+        </link>
+    </links>
+</network>

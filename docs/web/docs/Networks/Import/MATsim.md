@@ -22,6 +22,17 @@ LANE_NUMBER = MAXIMUM_FLOW / CAPACITY_NORM
 The value of CAPACITY_NORM is controlled via the option **--capacity-norm** {{DT_FLOAT}} (default:
 1800).
 
+## Preserving edge geometry
+
+Export with **--matsim-output.geometry** to keep edge shapes in the MATSim version 2 file.
+
+```sh
+netconvert --sumo-net-file original.net.xml --matsim-output network.xml --matsim-output.geometry
+netconvert --matsim-files network.xml --output-file rebuilt.net.xml
+```
+
+SUMO stores the complete edge shape in the `sumo:shape` link attribute. The attribute contains a space-separated sequence of `x,y` or `x,y,z` coordinates and preserves endpoints that differ from the junction positions. Netconvert reads the attribute automatically. MATSim can read the version 2 XML as link metadata. The default MATSim export uses version 1.
+
 ## Access permissions
 
 MATSim features a number of so-called transport modes defined in its **org.matsim.api.core.v01.TransportMode** class. The lane access
