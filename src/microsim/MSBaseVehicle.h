@@ -23,6 +23,7 @@
 #include <config.h>
 
 #include <iostream>
+#include <memory>
 #include <vector>
 #include <set>
 #include <utils/common/StdDefs.h>
@@ -1208,6 +1209,25 @@ protected:
     int myRoutingMode;
 
 private:
+    /// @brief An input stop that could not be assigned during initial route loading
+    struct DeferredStop {
+        SUMOVehicleParameter::Stop parameters;
+        int declarationOrder;
+    };
+
+    /// @brief Input stops to reconsider after a change to the departure route
+    std::unique_ptr<std::vector<DeferredStop> > myDeferredStops;
+
+    /// @brief Whether the vehicle's stop plan has been edited through the runtime API
+    bool myStopPlanModified = false;
+
+    /// @brief Insert into an ordered stop plan or return its end if the stop cannot be assigned
+    std::list<MSStop>::iterator addStopToPlan(std::list<MSStop>& plan, const SUMOVehicleParameter::Stop& stopPar,
+            std::string& errorMsg, SUMOTime untilOffset, MSRouteIterator* searchStart);
+
+    /// @brief Add newly reachable input stops to the live stop plan
+    void recoverDeferredStops();
+
     const NumericalID myNumericalID;
 
     const long long int myRandomSeed;
