@@ -45,13 +45,14 @@
 // method definitions
 // ===========================================================================
 NIXMLTrafficLightsHandler::NIXMLTrafficLightsHandler(
-    NBTrafficLightLogicCont& tlCont, NBEdgeCont& ec, bool ignoreUnknown) :
+    NBTrafficLightLogicCont& tlCont, NBEdgeCont& ec, bool ignoreUnknown, bool translateLaneIndices) :
     SUMOSAXHandler("xml-tllogics"),
     myTLLCont(tlCont),
     myEdgeCont(ec),
     myCurrentTL(nullptr),
     myResetPhases(false),
-    myIgnoreUnknown(ignoreUnknown)
+    myIgnoreUnknown(ignoreUnknown),
+    myTranslateLaneIndices(translateLaneIndices)
 { }
 
 
@@ -231,7 +232,7 @@ NIXMLTrafficLightsHandler::addTlConnection(const SUMOSAXAttributes& attrs) {
                      NBEdge::connections_finder(fromLane, to, toLane));
     if (con_it == connections.end()) {
         WRITE_ERROR("Connection from=" + from->getID() + " to=" + to->getID() +
-                    " fromLane=" + toString(fromLane) + " toLane=" + toString(toLane) + " not found");
+                    " fromLane=" + attrs.getString(SUMO_ATTR_FROM_LANE) + " toLane=" + attrs.getString(SUMO_ATTR_TO_LANE) + " not found");
         return;
     }
     NBEdge::Connection c = *con_it;
@@ -327,10 +328,11 @@ NIXMLTrafficLightsHandler::retrieveEdge(
 int
 NIXMLTrafficLightsHandler::retrieveLaneIndex(
     const SUMOSAXAttributes& attrs, SumoXMLAttr attr, NBEdge* edge, bool& ok, bool isDelete) {
-    int laneIndex = attrs.get<int>(attr, nullptr, ok);
+    const int loadedIndex = attrs.get<int>(attr, nullptr, ok);
+    const int laneIndex = myTranslateLaneIndices ? edge->getLaneIndexFromPlainXML(loadedIndex) : loadedIndex;
     if (edge->getNumLanes() <= laneIndex) {
         if (!isDelete) {
-            WRITE_ERRORF(TL("Invalid lane index '%' for edge '%'."), toString(laneIndex), edge->getID());
+            WRITE_ERRORF(TL("Invalid lane index '%' for edge '%'."), toString(loadedIndex), edge->getID());
         }
         ok = false;
     }
