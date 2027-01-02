@@ -573,6 +573,10 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
     before = PROGRESS_BEGIN_TIME_MESSAGE(TL("Rechecking of lane endings"));
     myEdgeCont.recheckLanes();
     PROGRESS_TIME_MESSAGE(before);
+    // requires the final connections
+    for (std::map<std::string, NBEdge*>::const_iterator i = myEdgeCont.begin(); i != myEdgeCont.end(); ++i) {
+        i->second->limitNegativeEndOffsets();
+    }
 
     if (myNetworkHaveCrossings && !oc.getBool("no-internal-links")) {
         for (std::map<std::string, NBNode*>::const_iterator i = myNodeCont.begin(); i != myNodeCont.end(); ++i) {

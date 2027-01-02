@@ -1,0 +1,4 @@
+Warning: Limiting endOffset -4.00 of lane '1o_0' to 0.00 to keep the stop line inside junction '1' and in front of the target lanes.
+Warning: Limiting endOffset -10.00 of lane '2i_0' to -8.78 to keep the stop line inside junction '0' and in front of the target lanes.
+Warning: Limiting endOffset -50.00 of lane '2i_1' to -5.29 to keep the stop line inside junction '0' and in front of the target lanes.
+Warning: Limiting endOffset -2.00 of lane '4i_1' to -1.62 to keep the stop line inside junction '0' and in front of the target lanes.

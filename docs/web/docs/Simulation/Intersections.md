@@ -76,6 +76,8 @@ is to [set a custom endpoint for an edge](../Netedit/neteditUsageExamples.md#spe
 
 Another possibility is the set the *endOffset* attribute for either the `<edge>`
 or `<lane>` element. This will shorten the edge/lane by a set amount.
+A [negative value](../Networks/PlainXML.md#negative_endoffset) will extend the
+edge/lane into the junction instead.
 
 !!! note
     using *endOffset* currently does not affect junction shape so there will be a visible gap between the end of the lane and the start of the junction shape. The shape of internal lanes will be lengthened to compensate for this gap.

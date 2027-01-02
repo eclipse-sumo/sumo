@@ -947,12 +947,23 @@ NBNode::computeInternalLaneShape(const NBEdge* fromE, const NBEdge::Connection& 
     PositionVector fromShape = fromE->getLaneShape(con.fromLane);
     PositionVector toShape = con.toEdge->getLaneShape(con.toLane);
     PositionVector ret;
+    // negative end offsets move the stop line into the junction
+    const NBEdge::Lane& lane = fromE->getLaneStruct(con.fromLane);
+    if (lane.endOffset < 0) {
+        fromShape.extrapolate(-lane.endOffset, false, true);
+    }
+    const double toStartOffset = con.toEdge->isBidiRail() ? con.toEdge->getTurnDestination(true)->getEndOffset() : 0;
+    if (toStartOffset < 0) {
+        toShape.extrapolate(-toStartOffset, true);
+    }
     bool useCustomShape = con.customShape.size() > 0;
     if (useCustomShape) {
         // ensure that the shape starts and ends at the intersection boundary
         PositionVector startBorder = fromE->getClippedNodeBorder(this);
         if (startBorder.size() == 0) {
             startBorder = fromShape.getOrthogonal(fromShape.back(), 1, true);
+        } else if (lane.endOffset < 0) {
+            startBorder.add(fromShape.back() - lane.shape.back());
         }
         PositionVector tmp = NBEdge::startShapeAt(con.customShape, this, startBorder);
         if (tmp.size() < 2) {
@@ -971,6 +982,8 @@ NBNode::computeInternalLaneShape(const NBEdge* fromE, const NBEdge::Connection& 
             PositionVector endBorder = con.toEdge->getClippedNodeBorder(this);
             if (endBorder.size() == 0) {
                 endBorder = toShape.getOrthogonal(toShape.front(), 1, false);
+            } else if (toStartOffset < 0) {
+                endBorder.add(toShape.front() - con.toEdge->getLaneShape(con.toLane).front());
             }
             ret = NBEdge::startShapeAt(tmp.reverse(), this, endBorder).reverse();
             if (ret.size() < 2) {
@@ -1008,14 +1021,13 @@ NBNode::computeInternalLaneShape(const NBEdge* fromE, const NBEdge::Connection& 
                                  extrapolateBeg, extrapolateEnd, recordError,
                                  shapeFlag | HOBBY_CURVE);
     }
-    const NBEdge::Lane& lane = fromE->getLaneStruct(con.fromLane);
     if (lane.endOffset > 0) {
         PositionVector beg = lane.shape.getSubpart(lane.shape.length() - lane.endOffset, lane.shape.length());
         beg.append(ret);
         ret = beg;
     }
-    if (con.toEdge->isBidiRail() && con.toEdge->getTurnDestination(true)->getEndOffset() > 0) {
-        PositionVector end = toShape.getSubpart(0, con.toEdge->getTurnDestination(true)->getEndOffset());
+    if (toStartOffset > 0) {
+        PositionVector end = toShape.getSubpart(0, toStartOffset);
         ret.append(end);
     }
     return ret;

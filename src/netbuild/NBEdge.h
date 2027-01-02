@@ -1401,6 +1401,15 @@ public:
     /// @brief set lane specific end-offset (negative lane implies set for all lanes)
     void setEndOffset(int lane, double offset);
 
+    /** @brief Limits negative end offsets so that the stop line stays inside the junction
+     *
+     * A negative offset extends the lane into the junction. The stop line must lie
+     * before the start of all target lanes so that internal lanes keep a positive length.
+     * Sidewalks are not extended. Must be called after the connections, the lane shapes
+     * and the junction shapes are built.
+     */
+    void limitNegativeEndOffsets();
+
     /// @brief set lane specific speed (negative lane implies set for all lanes)
     void setSpeed(int lane, double speed);
 

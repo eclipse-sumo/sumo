@@ -459,7 +459,7 @@ Let's list an edge's attributes again:
 | disallow       | list of vehicle classes               | List of forbidden vehicle classes (see [access permissions](#road_access_permissions_allow_disallow))|
 | width          | float                                 | lane width for all lanes of this edge in meters (used for visualization) |
 | name           | string                                | street name (need not be unique, used for visualization)  |
-| endOffset      | float \>= 0                           | Move the stop line back from the intersection by the given amount (effectively shortening the edge and locally enlarging the intersection)  |
+| endOffset      | float                                 | Move the stop line back from the intersection by the given amount (effectively shortening the edge and locally enlarging the intersection). [Negative values](#negative_endoffset) move it into the intersection  |
 | sidewalkWidth  | float \>= 0                           | Adds a sidewalk with the given width (defaults to -1 which adds nothing).  |
 | bikeLaneWidth  | float \>= 0                           | Adds a bicycle lane with the given width (defaults to -1 which adds nothing).  |
 | grade          | float (optional)                      | Overrides the slope of the entire edge with a signed percentage. Positive values are uphill in the driving direction, and zero represents level travel. TraCI reports the corresponding slope in degrees. |
@@ -506,6 +506,22 @@ example for using types is described in the chapter [Type Descriptions](#type_de
 
 !!! caution
     There are some constraints about the streets' ids. They must not contain any of the following characters: '_' (underline - used for lane ids), '[' and ']' (used for enumerations), ' ' (space - used as list divider), '*' (star, used as wildcard), ':' (used as marker for internal lanes).
+
+## Negative endOffset
+
+A negative *endOffset* of `-x` moves the stop line `x` meters from the computed
+intersection border into the intersection. The lane becomes longer by `x` and the
+internal lanes start at the new stop line. The intersection shape does not change.
+
+- netconvert limits `x` with a warning so that the stop line stays inside the
+  intersection and in front of all target lanes (turnarounds do not limit it).
+- Sidewalks are not extended.
+- If the values differ between the lanes of an edge, the *length* of all lanes is
+  computed from the average value.
+- Turnarounds from an extended lane get no internal junction.
+
+Vehicles at the stop line stand inside the intersection, so a large `x` puts them
+into the path of crossing traffic or onto a pedestrian crossing.
 
 ## SpreadType
 Each edge has a geometry definition (which defaults to the straight-line between from-junction and to-junction position).
@@ -570,7 +586,7 @@ The definition of a lane contains the following optional attributes:
 | changeRight       | list of vehicle classes | List of vehicle classes that may change right from this lane |
 | speed          | float                                                                                                               | speed in meters per second                                                                                                                 |
 | width          | float                                                                                                               | width in meters (used for visualization)                                                                                                   |
-| endOffset      | float \>= 0                                                                                                         | Move the stop line back from the intersection by the given amount (effectively shortening the lane and locally enlarging the intersection) |
+| endOffset      | float                                                                                                                | Move the stop line back from the intersection by the given amount (effectively shortening the lane and locally enlarging the intersection). [Negative values](#negative_endoffset) move it into the intersection |
 | shape          | List of positions; each position is encoded in x,y or x,y,z in meters (do not separate the numbers with a space\!). | A custom shape for this lane.<br><br>**Note:** The lane lengths will be averaged in the generated network. Lane-changing will ignore gaps between lanes.
 | type          | string | a custom type description for this lane (only informational) |
 | acceleration  | bool | whether this lane is a motorway acceleration lane (default *false*) |
