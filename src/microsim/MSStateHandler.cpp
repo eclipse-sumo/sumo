@@ -483,8 +483,14 @@ MSStateHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) {
             const bool active = attrs.get<bool>(SUMO_ATTR_ACTIVE, tlID.c_str(), ok);
             MSTLLogicControl& tlc = MSNet::getInstance()->getTLSControl();
             MSTrafficLightLogic* tl = tlc.get(tlID, programID);
+            if (programID == MSTLLogicControl::ONLINE_PROGRAM && attrs.hasAttribute(SUMO_ATTR_SIGNALS) && tlc.knows(tlID)) {
+                if (phase != 0) {
+                    throw ProcessError(TLF("Invalid phase '%' in saved online program for traffic light '%'.", phase, tlID));
+                }
+                tl = tlc.get(tlID).setStateInstantiatingOnline(tlc, attrs.getString(SUMO_ATTR_SIGNALS), false);
+            }
             if (tl == nullptr) {
-                if (programID == "online") {
+                if (programID == MSTLLogicControl::ONLINE_PROGRAM) {
                     WRITE_WARNINGF(TL("Ignoring program '%' for traffic light '%' in loaded state"), programID, tlID);
                     return;
                 } else {

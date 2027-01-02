@@ -86,6 +86,8 @@ state and must be loaded from input files. When loading vehicles from an
 input file that are already present in the simulation state, these
 vehicles are automatically ignored and loading proceeds without errors.
 
+A saved state includes the signals set by `traci.trafficlight.setRedYellowGreenState` or `traci.trafficlight.setLinkState`. Loading restores the online program's signals and its activation status.
+
 # Random number generators (RNG)
 By default, the state of the [random number generators](Randomness.md) is not saved. Thus,
 simulations will behave differently from the original after being reloaded from a state.
