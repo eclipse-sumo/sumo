@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-10-01T13:13:24.797553+01:00 by Eclipse SUMO sumo v1_27_1+0847-f9af083ba51
+<!-- generated on 2026-12-25T14:51:36.550733+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -40,7 +40,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <e3Detector xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/det_e3_file.xsd">
     <interval begin="0.00" end="300.00" id="e3_C" meanTravelTime="52.89" meanOverlapTravelTime="54.72" meanSpeed="6.14" meanHaltsPerVehicle="1.07" meanTimeLoss="36.65" vehicleSum="258" meanSpeedWithin="5.27" meanHaltsPerVehicleWithin="1.67" meanDurationWithin="64.13" vehicleSumWithin="104" meanIntervalSpeedWithin="5.27" meanIntervalHaltsPerVehicleWithin="1.67" meanIntervalDurationWithin="64.13" meanTimeLossWithin="50.30"/>
-    <interval begin="300.00" end="600.00" id="e3_C" meanTravelTime="90.01" meanOverlapTravelTime="91.96" meanSpeed="4.54" meanHaltsPerVehicle="1.97" meanTimeLoss="73.97" vehicleSum="315" meanSpeedWithin="3.40" meanHaltsPerVehicleWithin="3.08" meanDurationWithin="99.77" vehicleSumWithin="137" meanIntervalSpeedWithin="3.40" meanIntervalHaltsPerVehicleWithin="3.08" meanIntervalDurationWithin="99.76" meanTimeLossWithin="87.47"/>
-    <interval begin="600.00" end="900.00" id="e3_C" meanTravelTime="119.18" meanOverlapTravelTime="121.18" meanSpeed="4.64" meanHaltsPerVehicle="2.91" meanTimeLoss="103.22" vehicleSum="283" meanSpeedWithin="3.83" meanHaltsPerVehicleWithin="3.83" meanDurationWithin="143.49" vehicleSumWithin="103" meanIntervalSpeedWithin="3.81" meanIntervalHaltsPerVehicleWithin="3.35" meanIntervalDurationWithin="129.50" meanTimeLossWithin="116.30"/>
-    <interval begin="900.00" end="1150.00" id="e3_C" meanTravelTime="172.81" meanOverlapTravelTime="174.31" meanSpeed="3.68" meanHaltsPerVehicle="4.20" meanTimeLoss="155.89" vehicleSum="144" meanSpeedWithin="-1.00" meanHaltsPerVehicleWithin="-1.00" meanDurationWithin="-1.00" vehicleSumWithin="0" meanIntervalSpeedWithin="-1.00" meanIntervalHaltsPerVehicleWithin="-1.00" meanIntervalDurationWithin="-1.00" meanTimeLossWithin="-1.00"/>
+    <interval begin="300.00" end="600.00" id="e3_C" meanTravelTime="88.51" meanOverlapTravelTime="90.47" meanSpeed="4.62" meanHaltsPerVehicle="1.92" meanTimeLoss="72.48" vehicleSum="317" meanSpeedWithin="3.36" meanHaltsPerVehicleWithin="3.29" meanDurationWithin="103.26" vehicleSumWithin="135" meanIntervalSpeedWithin="3.36" meanIntervalHaltsPerVehicleWithin="3.29" meanIntervalDurationWithin="103.25" meanTimeLossWithin="91.10"/>
+    <interval begin="600.00" end="900.00" id="e3_C" meanTravelTime="124.21" meanOverlapTravelTime="126.20" meanSpeed="4.43" meanHaltsPerVehicle="3.17" meanTimeLoss="108.23" vehicleSum="275" meanSpeedWithin="3.94" meanHaltsPerVehicleWithin="3.69" meanDurationWithin="136.76" vehicleSumWithin="94" meanIntervalSpeedWithin="3.93" meanIntervalHaltsPerVehicleWithin="3.29" meanIntervalDurationWithin="126.97" meanTimeLossWithin="113.01"/>
+    <interval begin="900.00" end="1163.00" id="e3_C" meanTravelTime="156.95" meanOverlapTravelTime="158.53" meanSpeed="4.06" meanHaltsPerVehicle="3.84" meanTimeLoss="140.15" vehicleSum="150" meanSpeedWithin="-1.00" meanHaltsPerVehicleWithin="-1.00" meanDurationWithin="-1.00" vehicleSumWithin="0" meanIntervalSpeedWithin="-1.00" meanIntervalHaltsPerVehicleWithin="-1.00" meanIntervalDurationWithin="-1.00" meanTimeLossWithin="-1.00"/>
 </e3Detector>

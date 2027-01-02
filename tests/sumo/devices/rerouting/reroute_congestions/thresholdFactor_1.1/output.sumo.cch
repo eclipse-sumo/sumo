@@ -1,23 +1,23 @@
-Loading net-file from 'net.net.xml' ... done (46ms).
+Loading net-file from 'net.net.xml' ... done (149ms).
 Loading route-files incrementally from 'input_trips.trips.xml'
 Loading done.
-Simulation version v1_27_1+0474-0c9d4dc8aff started with time: 0.00.
+Simulation version v1.29.0-0000000000 started with time: 0.00.
 Simulation ended at time: 4193.00.
 Reason: All vehicles have left the simulation.
 Performance:
- Duration: 3.60s
- Real time factor: 1166.34
- UPS: 101418.080668
+ Duration: 3.45s
+ Real time factor: 1215.01
+ UPS: 105381.338742
 Vehicles:
  Inserted: 900
  Running: 0
  Waiting: 0
 Statistics (avg of 900):
- RouteLength: 3720.25
- Speed: 9.34
- Duration: 405.11
- WaitingTime: 85.93
- TimeLoss: 133.02
+ RouteLength: 3719.84
+ Speed: 9.36
+ Duration: 404.08
+ WaitingTime: 85.04
+ TimeLoss: 131.98
  DepartDelay: 0.03
-CCHRouter answered 3289 queries and explored 8.65 edges on average.
-CCHRouter spent 0.01s answering queries (0.00ms on average).
+CCHRouter answered 3282 queries and explored 8.66 edges on average.
+CCHRouter spent 0.04s answering queries (0.01ms on average).

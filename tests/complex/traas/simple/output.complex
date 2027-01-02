@@ -2615,9 +2615,13 @@ Step 215.8, tlsPhase 0 (North-South)
 Step 215.9, tlsPhase 0 (North-South)
 Step 216.0, tlsPhase 0 (North-South)
 Step 216.1, tlsPhase 0 (North-South)
+  veh=v146 len=4.5 entry=216.021244922658 leave=-1.0 type=car
 Step 216.2, tlsPhase 0 (North-South)
+  veh=v146 len=4.5 entry=216.021244922658 leave=-1.0 type=car
 Step 216.3, tlsPhase 0 (North-South)
+  veh=v146 len=4.5 entry=216.021244922658 leave=-1.0 type=car
 Step 216.4, tlsPhase 0 (North-South)
+  veh=v146 len=4.5 entry=216.021244922658 leave=216.38657428900157 type=car
 Step 216.5, tlsPhase 0 (North-South)
 Step 216.6, tlsPhase 0 (North-South)
 Step 216.7, tlsPhase 0 (North-South)
@@ -2626,19 +2630,19 @@ Step 216.9, tlsPhase 0 (North-South)
 Step 217.0, tlsPhase 0 (North-South)
 Step 217.1, tlsPhase 0 (North-South)
 Step 217.2, tlsPhase 0 (North-South)
-  veh=v148 len=4.5 entry=217.1649344275375 leave=-1.0 type=car
 Step 217.3, tlsPhase 0 (North-South)
-  veh=v148 len=4.5 entry=217.1649344275375 leave=-1.0 type=car
 Step 217.4, tlsPhase 0 (North-South)
-  veh=v148 len=4.5 entry=217.1649344275375 leave=-1.0 type=car
 Step 217.5, tlsPhase 0 (North-South)
-  veh=v148 len=4.5 entry=217.1649344275375 leave=-1.0 type=car
 Step 217.6, tlsPhase 0 (North-South)
-  veh=v148 len=4.5 entry=217.1649344275375 leave=217.50003380907808 type=car
+  veh=v148 len=4.5 entry=217.53974344926965 leave=-1.0 type=car
 Step 217.7, tlsPhase 0 (North-South)
+  veh=v148 len=4.5 entry=217.53974344926965 leave=-1.0 type=car
 Step 217.8, tlsPhase 0 (North-South)
+  veh=v148 len=4.5 entry=217.53974344926965 leave=-1.0 type=car
 Step 217.9, tlsPhase 0 (North-South)
+  veh=v148 len=4.5 entry=217.53974344926965 leave=-1.0 type=car
 Step 218.0, tlsPhase 0 (North-South)
+  veh=v148 len=4.5 entry=217.53974344926965 leave=217.90289892219946 type=car
 Step 218.1, tlsPhase 0 (North-South)
 Step 218.2, tlsPhase 0 (North-South)
 Step 218.3, tlsPhase 0 (North-South)
@@ -2674,13 +2678,13 @@ Step 220.8, tlsPhase 0 (North-South)
 Step 220.9, tlsPhase 0 (North-South)
 Step 221.0, tlsPhase 0 (North-South)
 Step 221.1, tlsPhase 0 (North-South)
-  veh=v152 len=4.5 entry=221.02995147289823 leave=-1.0 type=car
+  veh=v152 len=4.5 entry=221.04412755722612 leave=-1.0 type=car
 Step 221.2, tlsPhase 0 (North-South)
-  veh=v152 len=4.5 entry=221.02995147289823 leave=-1.0 type=car
+  veh=v152 len=4.5 entry=221.04412755722612 leave=-1.0 type=car
 Step 221.3, tlsPhase 0 (North-South)
-  veh=v152 len=4.5 entry=221.02995147289823 leave=-1.0 type=car
+  veh=v152 len=4.5 entry=221.04412755722612 leave=-1.0 type=car
 Step 221.4, tlsPhase 0 (North-South)
-  veh=v152 len=4.5 entry=221.02995147289823 leave=221.36223702162349 type=car
+  veh=v152 len=4.5 entry=221.04412755722612 leave=221.39566580416718 type=car
 Step 221.5, tlsPhase 0 (North-South)
 Step 221.6, tlsPhase 0 (North-South)
 Step 221.7, tlsPhase 0 (North-South)
@@ -2698,15 +2702,16 @@ Step 222.8, tlsPhase 0 (North-South)
 Step 222.9, tlsPhase 0 (North-South)
 Step 223.0, tlsPhase 0 (North-South)
 Step 223.1, tlsPhase 0 (North-South)
-  veh=v154 len=4.5 entry=223.02411697069283 leave=-1.0 type=car
 Step 223.2, tlsPhase 0 (North-South)
-  veh=v154 len=4.5 entry=223.02411697069283 leave=-1.0 type=car
+  veh=v154 len=4.5 entry=223.15731513470163 leave=-1.0 type=car
 Step 223.3, tlsPhase 0 (North-South)
-  veh=v154 len=4.5 entry=223.02411697069283 leave=-1.0 type=car
+  veh=v154 len=4.5 entry=223.15731513470163 leave=-1.0 type=car
 Step 223.4, tlsPhase 0 (North-South)
-  veh=v154 len=4.5 entry=223.02411697069283 leave=223.3394173279026 type=car
+  veh=v154 len=4.5 entry=223.15731513470163 leave=-1.0 type=car
 Step 223.5, tlsPhase 0 (North-South)
+  veh=v154 len=4.5 entry=223.15731513470163 leave=-1.0 type=car
 Step 223.6, tlsPhase 0 (North-South)
+  veh=v154 len=4.5 entry=223.15731513470163 leave=223.5138436024199 type=car
 Step 223.7, tlsPhase 0 (North-South)
 Step 223.8, tlsPhase 0 (North-South)
 Step 223.9, tlsPhase 0 (North-South)
@@ -2718,32 +2723,27 @@ Step 224.4, tlsPhase 0 (North-South)
 Step 224.5, tlsPhase 0 (North-South)
 Step 224.6, tlsPhase 0 (North-South)
 Step 224.7, tlsPhase 0 (North-South)
-  veh=v156 len=4.5 entry=224.67249715013224 leave=-1.0 type=car
 Step 224.8, tlsPhase 0 (North-South)
-  veh=v156 len=4.5 entry=224.67249715013224 leave=-1.0 type=car
 Step 224.9, tlsPhase 0 (North-South)
-  veh=v156 len=4.5 entry=224.67249715013224 leave=-1.0 type=car
 Step 225.0, tlsPhase 0 (North-South)
-  veh=v156 len=4.5 entry=224.67249715013224 leave=-1.0 type=car
+  veh=v156 len=4.5 entry=224.9395110327891 leave=-1.0 type=car
 Step 225.1, tlsPhase 0 (North-South)
-  veh=v156 len=4.5 entry=224.67249715013224 leave=225.01454394816602 type=car
+  veh=v156 len=4.5 entry=224.9395110327891 leave=-1.0 type=car
 Step 225.2, tlsPhase 0 (North-South)
+  veh=v156 len=4.5 entry=224.9395110327891 leave=-1.0 type=car
 Step 225.3, tlsPhase 0 (North-South)
+  veh=v156 len=4.5 entry=224.9395110327891 leave=-1.0 type=car
 Step 225.4, tlsPhase 0 (North-South)
+  veh=v156 len=4.5 entry=224.9395110327891 leave=225.3191278513249 type=car
 Step 225.5, tlsPhase 0 (North-South)
 Step 225.6, tlsPhase 0 (North-South)
 Step 225.7, tlsPhase 0 (North-South)
 Step 225.8, tlsPhase 0 (North-South)
 Step 225.9, tlsPhase 0 (North-South)
-  veh=v155 len=4.5 entry=225.8926229685579 leave=-1.0 type=car
 Step 226.0, tlsPhase 0 (North-South)
-  veh=v155 len=4.5 entry=225.8926229685579 leave=-1.0 type=car
 Step 226.1, tlsPhase 0 (North-South)
-  veh=v155 len=4.5 entry=225.8926229685579 leave=-1.0 type=car
 Step 226.2, tlsPhase 0 (North-South)
-  veh=v155 len=4.5 entry=225.8926229685579 leave=-1.0 type=car
 Step 226.3, tlsPhase 0 (North-South)
-  veh=v155 len=4.5 entry=225.8926229685579 leave=226.28480126138678 type=car
 Step 226.4, tlsPhase 0 (North-South)
 Step 226.5, tlsPhase 0 (North-South)
 Step 226.6, tlsPhase 0 (North-South)
@@ -2755,9 +2755,13 @@ Step 227.1, tlsPhase 0 (North-South)
 Step 227.2, tlsPhase 0 (North-South)
 Step 227.3, tlsPhase 0 (North-South)
 Step 227.4, tlsPhase 0 (North-South)
+  veh=v157 len=4.5 entry=227.30907038952293 leave=-1.0 type=car
 Step 227.5, tlsPhase 0 (North-South)
+  veh=v157 len=4.5 entry=227.30907038952293 leave=-1.0 type=car
 Step 227.6, tlsPhase 0 (North-South)
+  veh=v157 len=4.5 entry=227.30907038952293 leave=-1.0 type=car
 Step 227.7, tlsPhase 0 (North-South)
+  veh=v157 len=4.5 entry=227.30907038952293 leave=227.68512450730702 type=car
 Step 227.8, tlsPhase 0 (North-South)
 Step 227.9, tlsPhase 0 (North-South)
 Step 228.0, tlsPhase 0 (North-South)
@@ -2772,13 +2776,9 @@ Step 228.8, tlsPhase 0 (North-South)
 Step 228.9, tlsPhase 0 (North-South)
 Step 229.0, tlsPhase 0 (North-South)
 Step 229.1, tlsPhase 0 (North-South)
-  veh=v159 len=4.5 entry=229.01578937008574 leave=-1.0 type=car
 Step 229.2, tlsPhase 0 (North-South)
-  veh=v159 len=4.5 entry=229.01578937008574 leave=-1.0 type=car
 Step 229.3, tlsPhase 0 (North-South)
-  veh=v159 len=4.5 entry=229.01578937008574 leave=-1.0 type=car
 Step 229.4, tlsPhase 0 (North-South)
-  veh=v159 len=4.5 entry=229.01578937008574 leave=229.36742080320772 type=car
 Step 229.5, tlsPhase 0 (North-South)
 Step 229.6, tlsPhase 0 (North-South)
 Step 229.7, tlsPhase 0 (North-South)
@@ -2809,15 +2809,14 @@ Step 232.1, tlsPhase 0 (North-South)
 Step 232.2, tlsPhase 0 (North-South)
 Step 232.3, tlsPhase 0 (North-South)
 Step 232.4, tlsPhase 0 (North-South)
-  veh=v161 len=4.5 entry=232.39147586255777 leave=-1.0 type=car
+  veh=v161 len=4.5 entry=232.36396496971338 leave=-1.0 type=car
 Step 232.5, tlsPhase 0 (North-South)
-  veh=v161 len=4.5 entry=232.39147586255777 leave=-1.0 type=car
+  veh=v161 len=4.5 entry=232.36396496971338 leave=-1.0 type=car
 Step 232.6, tlsPhase 0 (North-South)
-  veh=v161 len=4.5 entry=232.39147586255777 leave=-1.0 type=car
+  veh=v161 len=4.5 entry=232.36396496971338 leave=-1.0 type=car
 Step 232.7, tlsPhase 0 (North-South)
-  veh=v161 len=4.5 entry=232.39147586255777 leave=-1.0 type=car
+  veh=v161 len=4.5 entry=232.36396496971338 leave=232.67088150021735 type=car
 Step 232.8, tlsPhase 0 (North-South)
-  veh=v161 len=4.5 entry=232.39147586255777 leave=232.72180560109868 type=car
 Step 232.9, tlsPhase 0 (North-South)
 Step 233.0, tlsPhase 0 (North-South)
 Step 233.1, tlsPhase 0 (North-South)
@@ -2862,14 +2861,15 @@ Step 236.5, tlsPhase 0 (North-South)
 Step 236.6, tlsPhase 0 (North-South)
 Step 236.7, tlsPhase 0 (North-South)
 Step 236.8, tlsPhase 0 (North-South)
+  veh=v164 len=4.5 entry=236.77116660667724 leave=-1.0 type=car
 Step 236.9, tlsPhase 0 (North-South)
-  veh=v164 len=4.5 entry=236.81637828694448 leave=-1.0 type=car
+  veh=v164 len=4.5 entry=236.77116660667724 leave=-1.0 type=car
 Step 237.0, tlsPhase 0 (North-South)
-  veh=v164 len=4.5 entry=236.81637828694448 leave=-1.0 type=car
+  veh=v164 len=4.5 entry=236.77116660667724 leave=-1.0 type=car
 Step 237.1, tlsPhase 0 (North-South)
-  veh=v164 len=4.5 entry=236.81637828694448 leave=-1.0 type=car
+  veh=v164 len=4.5 entry=236.77116660667724 leave=-1.0 type=car
 Step 237.2, tlsPhase 0 (North-South)
-  veh=v164 len=4.5 entry=236.81637828694448 leave=237.1964613645988 type=car
+  veh=v164 len=4.5 entry=236.77116660667724 leave=237.1381156163598 type=car
 Step 237.3, tlsPhase 0 (North-South)
 Step 237.4, tlsPhase 0 (North-South)
 Step 237.5, tlsPhase 0 (North-South)
@@ -2898,14 +2898,15 @@ Step 239.7, tlsPhase 0 (North-South)
 Step 239.8, tlsPhase 0 (North-South)
 Step 239.9, tlsPhase 0 (North-South)
 Step 240.0, tlsPhase 0 (North-South)
+  veh=v166 len=4.5 entry=239.99644718157901 leave=-1.0 type=car
 Step 240.1, tlsPhase 0 (North-South)
-  veh=v166 len=4.5 entry=240.01754037726317 leave=-1.0 type=car
+  veh=v166 len=4.5 entry=239.99644718157901 leave=-1.0 type=car
 Step 240.2, tlsPhase 0 (North-South)
-  veh=v166 len=4.5 entry=240.01754037726317 leave=-1.0 type=car
+  veh=v166 len=4.5 entry=239.99644718157901 leave=-1.0 type=car
 Step 240.3, tlsPhase 0 (North-South)
-  veh=v166 len=4.5 entry=240.01754037726317 leave=-1.0 type=car
+  veh=v166 len=4.5 entry=239.99644718157901 leave=-1.0 type=car
 Step 240.4, tlsPhase 0 (North-South)
-  veh=v166 len=4.5 entry=240.01754037726317 leave=240.39168771671302 type=car
+  veh=v166 len=4.5 entry=239.99644718157901 leave=240.36266205903405 type=car
 Step 240.5, tlsPhase 0 (North-South)
 Step 240.6, tlsPhase 0 (North-South)
 Step 240.7, tlsPhase 0 (North-South)
@@ -2933,15 +2934,15 @@ Step 242.8, tlsPhase 0 (North-South)
 Step 242.9, tlsPhase 0 (North-South)
 Step 243.0, tlsPhase 0 (North-South)
 Step 243.1, tlsPhase 0 (North-South)
-  veh=v168 len=4.5 entry=243.0942004369661 leave=-1.0 type=car
+  veh=v168 len=4.5 entry=243.0803143532151 leave=-1.0 type=car
 Step 243.2, tlsPhase 0 (North-South)
-  veh=v168 len=4.5 entry=243.0942004369661 leave=-1.0 type=car
+  veh=v168 len=4.5 entry=243.0803143532151 leave=-1.0 type=car
 Step 243.3, tlsPhase 0 (North-South)
-  veh=v168 len=4.5 entry=243.0942004369661 leave=-1.0 type=car
+  veh=v168 len=4.5 entry=243.0803143532151 leave=-1.0 type=car
 Step 243.4, tlsPhase 0 (North-South)
-  veh=v168 len=4.5 entry=243.0942004369661 leave=-1.0 type=car
+  veh=v168 len=4.5 entry=243.0803143532151 leave=-1.0 type=car
 Step 243.5, tlsPhase 0 (North-South)
-  veh=v168 len=4.5 entry=243.0942004369661 leave=243.48018302141912 type=car
+  veh=v168 len=4.5 entry=243.0803143532151 leave=243.46079583530704 type=car
 Step 243.6, tlsPhase 0 (North-South)
 Step 243.7, tlsPhase 0 (North-South)
 Step 243.8, tlsPhase 0 (North-South)
@@ -2956,16 +2957,17 @@ Step 244.6, tlsPhase 0 (North-South)
 Step 244.7, tlsPhase 0 (North-South)
 Step 244.8, tlsPhase 0 (North-South)
 Step 244.9, tlsPhase 0 (North-South)
+  veh=v170 len=4.5 entry=244.88684870728724 leave=-1.0 type=car
 Step 245.0, tlsPhase 0 (North-South)
-  veh=v170 len=4.5 entry=244.9167133099505 leave=-1.0 type=car
+  veh=v170 len=4.5 entry=244.88684870728724 leave=-1.0 type=car
 Step 245.1, tlsPhase 0 (North-South)
-  veh=v170 len=4.5 entry=244.9167133099505 leave=-1.0 type=car
+  veh=v170 len=4.5 entry=244.88684870728724 leave=-1.0 type=car
 Step 245.2, tlsPhase 0 (North-South)
-  veh=v170 len=4.5 entry=244.9167133099505 leave=-1.0 type=car
+  veh=v170 len=4.5 entry=244.88684870728724 leave=-1.0 type=car
 Step 245.3, tlsPhase 0 (North-South)
-  veh=v170 len=4.5 entry=244.9167133099505 leave=-1.0 type=car
+  veh=v170 len=4.5 entry=244.88684870728724 leave=-1.0 type=car
 Step 245.4, tlsPhase 0 (North-South)
-  veh=v170 len=4.5 entry=244.9167133099505 leave=245.37030746842672 type=car
+  veh=v170 len=4.5 entry=244.88684870728724 leave=245.3354879283577 type=car
 Step 245.5, tlsPhase 0 (North-South)
 Step 245.6, tlsPhase 0 (North-South)
 Step 245.7, tlsPhase 0 (North-South)
@@ -3015,15 +3017,15 @@ Step 250.0, tlsPhase 0 (North-South)
 Step 250.1, tlsPhase 0 (North-South)
 Step 250.2, tlsPhase 0 (North-South)
 Step 250.3, tlsPhase 0 (North-South)
-  veh=v172 len=4.5 entry=250.20840319019632 leave=-1.0 type=car
+  veh=v172 len=4.5 entry=250.20625152457114 leave=-1.0 type=car
 Step 250.4, tlsPhase 0 (North-South)
-  veh=v172 len=4.5 entry=250.20840319019632 leave=-1.0 type=car
+  veh=v172 len=4.5 entry=250.20625152457114 leave=-1.0 type=car
 Step 250.5, tlsPhase 0 (North-South)
-  veh=v172 len=4.5 entry=250.20840319019632 leave=-1.0 type=car
+  veh=v172 len=4.5 entry=250.20625152457114 leave=-1.0 type=car
 Step 250.6, tlsPhase 0 (North-South)
-  veh=v172 len=4.5 entry=250.20840319019632 leave=-1.0 type=car
+  veh=v172 len=4.5 entry=250.20625152457114 leave=-1.0 type=car
 Step 250.7, tlsPhase 0 (North-South)
-  veh=v172 len=4.5 entry=250.20840319019632 leave=250.61326757278877 type=car
+  veh=v172 len=4.5 entry=250.20625152457114 leave=250.60908861603752 type=car
 Step 250.8, tlsPhase 0 (North-South)
 Step 250.9, tlsPhase 0 (North-South)
 Step 251.0, tlsPhase 0 (North-South)
@@ -3038,17 +3040,17 @@ Step 251.8, tlsPhase 0 (North-South)
 Step 251.9, tlsPhase 0 (North-South)
 Step 252.0, tlsPhase 0 (North-South)
 Step 252.1, tlsPhase 0 (North-South)
-  veh=v174 len=4.5 entry=252.04031342883061 leave=-1.0 type=car
+  veh=v174 len=4.5 entry=252.03214207666363 leave=-1.0 type=car
 Step 252.2, tlsPhase 0 (North-South)
-  veh=v174 len=4.5 entry=252.04031342883061 leave=-1.0 type=car
+  veh=v174 len=4.5 entry=252.03214207666363 leave=-1.0 type=car
 Step 252.3, tlsPhase 0 (North-South)
-  veh=v174 len=4.5 entry=252.04031342883061 leave=-1.0 type=car
+  veh=v174 len=4.5 entry=252.03214207666363 leave=-1.0 type=car
 Step 252.4, tlsPhase 0 (North-South)
-  veh=v174 len=4.5 entry=252.04031342883061 leave=-1.0 type=car
+  veh=v174 len=4.5 entry=252.03214207666363 leave=-1.0 type=car
 Step 252.5, tlsPhase 0 (North-South)
-  veh=v174 len=4.5 entry=252.04031342883061 leave=-1.0 type=car
+  veh=v174 len=4.5 entry=252.03214207666363 leave=-1.0 type=car
 Step 252.6, tlsPhase 0 (North-South)
-  veh=v174 len=4.5 entry=252.04031342883061 leave=252.5514602653576 type=car
+  veh=v174 len=4.5 entry=252.03214207666363 leave=252.54144577684735 type=car
 Step 252.7, tlsPhase 0 (North-South)
 Step 252.8, tlsPhase 0 (North-South)
 Step 252.9, tlsPhase 0 (North-South)
@@ -3065,21 +3067,20 @@ Step 253.9, tlsPhase 0 (North-South)
 Step 254.0, tlsPhase 0 (North-South)
 Step 254.1, tlsPhase 0 (North-South)
 Step 254.2, tlsPhase 0 (North-South)
-  veh=v176 len=4.5 entry=254.16627324921967 leave=-1.0 type=car
+  veh=v176 len=4.5 entry=254.15521760012447 leave=-1.0 type=car
 Step 254.3, tlsPhase 0 (North-South)
-  veh=v176 len=4.5 entry=254.16627324921967 leave=-1.0 type=car
+  veh=v176 len=4.5 entry=254.15521760012447 leave=-1.0 type=car
 Step 254.4, tlsPhase 0 (North-South)
-  veh=v176 len=4.5 entry=254.16627324921967 leave=-1.0 type=car
+  veh=v176 len=4.5 entry=254.15521760012447 leave=-1.0 type=car
 Step 254.5, tlsPhase 0 (North-South)
-  veh=v176 len=4.5 entry=254.16627324921967 leave=-1.0 type=car
+  veh=v176 len=4.5 entry=254.15521760012447 leave=-1.0 type=car
 Step 254.6, tlsPhase 0 (North-South)
-  veh=v176 len=4.5 entry=254.16627324921967 leave=-1.0 type=car
+  veh=v176 len=4.5 entry=254.15521760012447 leave=-1.0 type=car
 Step 254.7, tlsPhase 0 (North-South)
-  veh=v176 len=4.5 entry=254.16627324921967 leave=-1.0 type=car
+  veh=v176 len=4.5 entry=254.15521760012447 leave=-1.0 type=car
 Step 254.8, tlsPhase 0 (North-South)
-  veh=v176 len=4.5 entry=254.16627324921967 leave=-1.0 type=car
+  veh=v176 len=4.5 entry=254.15521760012447 leave=254.78934303360631 type=car
 Step 254.9, tlsPhase 0 (North-South)
-  veh=v176 len=4.5 entry=254.16627324921967 leave=254.80172264983443 type=car
 Step 255.0, tlsPhase 0 (North-South)
 Step 255.1, tlsPhase 0 (North-South)
 Step 255.2, tlsPhase 0 (North-South)
@@ -3099,21 +3100,21 @@ Step 256.5, tlsPhase 0 (North-South)
 Step 256.6, tlsPhase 0 (North-South)
 Step 256.7, tlsPhase 0 (North-South)
 Step 256.8, tlsPhase 0 (North-South)
-  veh=v178 len=4.5 entry=256.7145929810379 leave=-1.0 type=car
+  veh=v178 len=4.5 entry=256.7031870357594 leave=-1.0 type=car
 Step 256.9, tlsPhase 0 (North-South)
-  veh=v178 len=4.5 entry=256.7145929810379 leave=-1.0 type=car
+  veh=v178 len=4.5 entry=256.7031870357594 leave=-1.0 type=car
 Step 257.0, tlsPhase 0 (North-South)
-  veh=v178 len=4.5 entry=256.7145929810379 leave=-1.0 type=car
+  veh=v178 len=4.5 entry=256.7031870357594 leave=-1.0 type=car
 Step 257.1, tlsPhase 0 (North-South)
-  veh=v178 len=4.5 entry=256.7145929810379 leave=-1.0 type=car
+  veh=v178 len=4.5 entry=256.7031870357594 leave=-1.0 type=car
 Step 257.2, tlsPhase 0 (North-South)
-  veh=v178 len=4.5 entry=256.7145929810379 leave=-1.0 type=car
+  veh=v178 len=4.5 entry=256.7031870357594 leave=-1.0 type=car
 Step 257.3, tlsPhase 0 (North-South)
-  veh=v178 len=4.5 entry=256.7145929810379 leave=-1.0 type=car
+  veh=v178 len=4.5 entry=256.7031870357594 leave=-1.0 type=car
 Step 257.4, tlsPhase 0 (North-South)
-  veh=v178 len=4.5 entry=256.7145929810379 leave=-1.0 type=car
+  veh=v178 len=4.5 entry=256.7031870357594 leave=-1.0 type=car
 Step 257.5, tlsPhase 0 (North-South)
-  veh=v178 len=4.5 entry=256.7145929810379 leave=257.4804599234244 type=car
+  veh=v178 len=4.5 entry=256.7031870357594 leave=257.46799641972717 type=car
 Step 257.6, tlsPhase 0 (North-South)
 Step 257.7, tlsPhase 0 (North-South)
 Step 257.8, tlsPhase 0 (North-South)
@@ -3136,27 +3137,27 @@ Step 259.4, tlsPhase 0 (North-South)
 Step 259.5, tlsPhase 0 (North-South)
 Step 259.6, tlsPhase 0 (North-South)
 Step 259.7, tlsPhase 0 (North-South)
-  veh=v180 len=4.5 entry=259.65575844801987 leave=-1.0 type=car
+  veh=v180 len=4.5 entry=259.64579739842765 leave=-1.0 type=car
 Step 259.8, tlsPhase 0 (North-South)
-  veh=v180 len=4.5 entry=259.65575844801987 leave=-1.0 type=car
+  veh=v180 len=4.5 entry=259.64579739842765 leave=-1.0 type=car
 Step 259.9, tlsPhase 0 (North-South)
-  veh=v180 len=4.5 entry=259.65575844801987 leave=-1.0 type=car
+  veh=v180 len=4.5 entry=259.64579739842765 leave=-1.0 type=car
 Step 260.0, tlsPhase 0 (North-South)
-  veh=v180 len=4.5 entry=259.65575844801987 leave=-1.0 type=car
+  veh=v180 len=4.5 entry=259.64579739842765 leave=-1.0 type=car
 Step 260.1, tlsPhase 0 (North-South)
-  veh=v180 len=4.5 entry=259.65575844801987 leave=-1.0 type=car
+  veh=v180 len=4.5 entry=259.64579739842765 leave=-1.0 type=car
 Step 260.2, tlsPhase 0 (North-South)
-  veh=v180 len=4.5 entry=259.65575844801987 leave=-1.0 type=car
+  veh=v180 len=4.5 entry=259.64579739842765 leave=-1.0 type=car
 Step 260.3, tlsPhase 0 (North-South)
-  veh=v180 len=4.5 entry=259.65575844801987 leave=-1.0 type=car
+  veh=v180 len=4.5 entry=259.64579739842765 leave=-1.0 type=car
 Step 260.4, tlsPhase 0 (North-South)
-  veh=v180 len=4.5 entry=259.65575844801987 leave=-1.0 type=car
+  veh=v180 len=4.5 entry=259.64579739842765 leave=-1.0 type=car
 Step 260.5, tlsPhase 0 (North-South)
-  veh=v180 len=4.5 entry=259.65575844801987 leave=-1.0 type=car
+  veh=v180 len=4.5 entry=259.64579739842765 leave=-1.0 type=car
 Step 260.6, tlsPhase 0 (North-South)
-  veh=v180 len=4.5 entry=259.65575844801987 leave=-1.0 type=car
+  veh=v180 len=4.5 entry=259.64579739842765 leave=-1.0 type=car
 Step 260.7, tlsPhase 0 (North-South)
-  veh=v180 len=4.5 entry=259.65575844801987 leave=260.6139271218403 type=car
+  veh=v180 len=4.5 entry=259.64579739842765 leave=260.6024324315624 type=car
 Step 260.8, tlsPhase 0 (North-South)
 Step 260.9, tlsPhase 0 (North-South)
 Step 261.0, tlsPhase 0 (North-South)
@@ -3183,37 +3184,36 @@ Step 263.0, tlsPhase 1 (Transition to East-West)
 Step 263.1, tlsPhase 1 (Transition to East-West)
 Step 263.2, tlsPhase 1 (Transition to East-West)
 Step 263.3, tlsPhase 1 (Transition to East-West)
-  veh=v182 len=4.5 entry=263.2973086043086 leave=-1.0 type=car
+  veh=v182 len=4.5 entry=263.29009906068495 leave=-1.0 type=car
 Step 263.4, tlsPhase 1 (Transition to East-West)
-  veh=v182 len=4.5 entry=263.2973086043086 leave=-1.0 type=car
+  veh=v182 len=4.5 entry=263.29009906068495 leave=-1.0 type=car
 Step 263.5, tlsPhase 1 (Transition to East-West)
-  veh=v182 len=4.5 entry=263.2973086043086 leave=-1.0 type=car
+  veh=v182 len=4.5 entry=263.29009906068495 leave=-1.0 type=car
 Step 263.6, tlsPhase 1 (Transition to East-West)
-  veh=v182 len=4.5 entry=263.2973086043086 leave=-1.0 type=car
+  veh=v182 len=4.5 entry=263.29009906068495 leave=-1.0 type=car
 Step 263.7, tlsPhase 1 (Transition to East-West)
-  veh=v182 len=4.5 entry=263.2973086043086 leave=-1.0 type=car
+  veh=v182 len=4.5 entry=263.29009906068495 leave=-1.0 type=car
 Step 263.8, tlsPhase 1 (Transition to East-West)
-  veh=v182 len=4.5 entry=263.2973086043086 leave=-1.0 type=car
+  veh=v182 len=4.5 entry=263.29009906068495 leave=-1.0 type=car
 Step 263.9, tlsPhase 1 (Transition to East-West)
-  veh=v182 len=4.5 entry=263.2973086043086 leave=-1.0 type=car
+  veh=v182 len=4.5 entry=263.29009906068495 leave=-1.0 type=car
 Step 264.0, tlsPhase 1 (Transition to East-West)
-  veh=v182 len=4.5 entry=263.2973086043086 leave=-1.0 type=car
+  veh=v182 len=4.5 entry=263.29009906068495 leave=-1.0 type=car
 Step 264.1, tlsPhase 1 (Transition to East-West)
-  veh=v182 len=4.5 entry=263.2973086043086 leave=-1.0 type=car
+  veh=v182 len=4.5 entry=263.29009906068495 leave=-1.0 type=car
 Step 264.2, tlsPhase 1 (Transition to East-West)
-  veh=v182 len=4.5 entry=263.2973086043086 leave=-1.0 type=car
+  veh=v182 len=4.5 entry=263.29009906068495 leave=-1.0 type=car
 Step 264.3, tlsPhase 1 (Transition to East-West)
-  veh=v182 len=4.5 entry=263.2973086043086 leave=-1.0 type=car
+  veh=v182 len=4.5 entry=263.29009906068495 leave=-1.0 type=car
 Step 264.4, tlsPhase 1 (Transition to East-West)
-  veh=v182 len=4.5 entry=263.2973086043086 leave=-1.0 type=car
+  veh=v182 len=4.5 entry=263.29009906068495 leave=-1.0 type=car
 Step 264.5, tlsPhase 1 (Transition to East-West)
-  veh=v182 len=4.5 entry=263.2973086043086 leave=-1.0 type=car
+  veh=v182 len=4.5 entry=263.29009906068495 leave=-1.0 type=car
 Step 264.6, tlsPhase 1 (Transition to East-West)
-  veh=v182 len=4.5 entry=263.2973086043086 leave=-1.0 type=car
+  veh=v182 len=4.5 entry=263.29009906068495 leave=-1.0 type=car
 Step 264.7, tlsPhase 1 (Transition to East-West)
-  veh=v182 len=4.5 entry=263.2973086043086 leave=-1.0 type=car
+  veh=v182 len=4.5 entry=263.29009906068495 leave=264.69591382325774 type=car
 Step 264.8, tlsPhase 1 (Transition to East-West)
-  veh=v182 len=4.5 entry=263.2973086043086 leave=264.7052579392981 type=car
 Step 264.9, tlsPhase 1 (Transition to East-West)
 Step 265.0, tlsPhase 1 (Transition to East-West)
 Step 265.1, tlsPhase 2 (East-West)
@@ -3254,357 +3254,357 @@ Step 268.5, tlsPhase 2 (East-West)
 Step 268.6, tlsPhase 2 (East-West)
 Step 268.7, tlsPhase 2 (East-West)
 Step 268.8, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 268.9, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 269.0, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 269.1, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 269.2, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 269.3, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 269.4, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 269.5, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 269.6, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 269.7, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 269.8, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 269.9, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 270.0, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 270.1, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 270.2, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 270.3, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 270.4, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 270.5, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 270.6, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 270.7, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 270.8, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 270.9, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 271.0, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 271.1, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 271.2, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 271.3, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 271.4, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 271.5, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 271.6, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 271.7, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 271.8, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 271.9, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 272.0, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 272.1, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 272.2, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 272.3, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 272.4, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 272.5, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 272.6, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 272.7, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 272.8, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 272.9, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 273.0, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 273.1, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 273.2, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 273.3, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 273.4, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 273.5, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 273.6, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 273.7, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 273.8, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 273.9, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 274.0, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 274.1, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 274.2, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 274.3, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 274.4, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 274.5, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 274.6, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 274.7, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 274.8, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 274.9, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 275.0, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 275.1, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 275.2, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 275.3, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 275.4, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 275.5, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 275.6, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 275.7, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 275.8, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 275.9, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 276.0, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 276.1, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 276.2, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 276.3, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 276.4, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 276.5, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 276.6, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 276.7, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 276.8, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 276.9, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 277.0, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 277.1, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 277.2, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 277.3, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 277.4, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 277.5, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 277.6, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 277.7, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 277.8, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 277.9, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 278.0, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 278.1, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 278.2, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 278.3, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 278.4, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 278.5, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 278.6, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 278.7, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 278.8, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 278.9, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 279.0, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 279.1, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 279.2, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 279.3, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 279.4, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 279.5, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 279.6, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 279.7, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 279.8, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 279.9, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 280.0, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 280.1, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 280.2, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 280.3, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 280.4, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 280.5, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 280.6, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 280.7, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 280.8, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 280.9, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 281.0, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 281.1, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 281.2, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 281.3, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 281.4, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 281.5, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 281.6, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 281.7, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 281.8, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 281.9, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 282.0, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 282.1, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 282.2, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 282.3, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 282.4, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 282.5, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 282.6, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 282.7, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 282.8, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 282.9, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 283.0, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 283.1, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 283.2, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 283.3, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 283.4, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 283.5, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 283.6, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 283.7, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 283.8, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 283.9, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 284.0, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 284.1, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 284.2, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 284.3, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 284.4, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 284.5, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 284.6, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 284.7, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 284.8, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 284.9, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 285.0, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 285.1, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 285.2, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 285.3, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 285.4, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 285.5, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 285.6, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 285.7, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 285.8, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 285.9, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 286.0, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 286.1, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 286.2, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=-1.0 type=car
 Step 286.3, tlsPhase 2 (East-West)
-  veh=v186 len=4.5 entry=268.7721136841589 leave=286.295559917177 type=car
+  veh=v186 len=4.5 entry=268.7682499122705 leave=286.29555970420006 type=car
 Step 286.4, tlsPhase 2 (East-West)
 Step 286.5, tlsPhase 2 (East-West)
 Step 286.6, tlsPhase 2 (East-West)
@@ -3622,43 +3622,43 @@ Step 287.7, tlsPhase 2 (East-West)
 Step 287.8, tlsPhase 2 (East-West)
 Step 287.9, tlsPhase 2 (East-West)
 Step 288.0, tlsPhase 2 (East-West)
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v185 len=4.5 entry=287.94512433853055 leave=-1.0 type=car
 Step 288.1, tlsPhase 2 (East-West)
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v185 len=4.5 entry=287.94512433853055 leave=-1.0 type=car
 Step 288.2, tlsPhase 2 (East-West)
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v185 len=4.5 entry=287.94512433853055 leave=-1.0 type=car
 Step 288.3, tlsPhase 2 (East-West)
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v185 len=4.5 entry=287.94512433853055 leave=-1.0 type=car
 Step 288.4, tlsPhase 2 (East-West)
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v185 len=4.5 entry=287.94512433853055 leave=-1.0 type=car
 Step 288.5, tlsPhase 2 (East-West)
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v185 len=4.5 entry=287.94512433853055 leave=-1.0 type=car
 Step 288.6, tlsPhase 2 (East-West)
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v185 len=4.5 entry=287.94512433853055 leave=-1.0 type=car
 Step 288.7, tlsPhase 2 (East-West)
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v185 len=4.5 entry=287.94512433853055 leave=-1.0 type=car
 Step 288.8, tlsPhase 2 (East-West)
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v185 len=4.5 entry=287.94512433853055 leave=-1.0 type=car
 Step 288.9, tlsPhase 2 (East-West)
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v185 len=4.5 entry=287.94512433853055 leave=-1.0 type=car
 Step 289.0, tlsPhase 2 (East-West)
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v185 len=4.5 entry=287.94512433853055 leave=-1.0 type=car
 Step 289.1, tlsPhase 2 (East-West)
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v185 len=4.5 entry=287.94512433853055 leave=-1.0 type=car
 Step 289.2, tlsPhase 2 (East-West)
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v185 len=4.5 entry=287.94512433853055 leave=-1.0 type=car
 Step 289.3, tlsPhase 2 (East-West)
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v185 len=4.5 entry=287.94512433853055 leave=-1.0 type=car
 Step 289.4, tlsPhase 2 (East-West)
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v185 len=4.5 entry=287.94512433853055 leave=-1.0 type=car
 Step 289.5, tlsPhase 2 (East-West)
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v185 len=4.5 entry=287.94512433853055 leave=-1.0 type=car
 Step 289.6, tlsPhase 2 (East-West)
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v185 len=4.5 entry=287.94512433853055 leave=-1.0 type=car
 Step 289.7, tlsPhase 2 (East-West)
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v185 len=4.5 entry=287.94512433853055 leave=-1.0 type=car
 Step 289.8, tlsPhase 2 (East-West)
-  veh=v185 len=4.5 entry=287.9450860666413 leave=289.7160316932944 type=car
+  veh=v185 len=4.5 entry=287.94512433853055 leave=289.7184368644105 type=car
 Step 289.9, tlsPhase 2 (East-West)
 Step 290.0, tlsPhase 2 (East-West)
 Step 290.1, tlsPhase 2 (East-West)
@@ -3671,31 +3671,31 @@ Step 290.7, tlsPhase 2 (East-West)
 Step 290.8, tlsPhase 2 (East-West)
 Step 290.9, tlsPhase 2 (East-West)
 Step 291.0, tlsPhase 2 (East-West)
-  veh=v188 len=4.5 entry=290.93974430773255 leave=-1.0 type=car
+  veh=v188 len=4.5 entry=290.9451373320959 leave=-1.0 type=car
 Step 291.1, tlsPhase 2 (East-West)
-  veh=v188 len=4.5 entry=290.93974430773255 leave=-1.0 type=car
+  veh=v188 len=4.5 entry=290.9451373320959 leave=-1.0 type=car
 Step 291.2, tlsPhase 2 (East-West)
-  veh=v188 len=4.5 entry=290.93974430773255 leave=-1.0 type=car
+  veh=v188 len=4.5 entry=290.9451373320959 leave=-1.0 type=car
 Step 291.3, tlsPhase 2 (East-West)
-  veh=v188 len=4.5 entry=290.93974430773255 leave=-1.0 type=car
+  veh=v188 len=4.5 entry=290.9451373320959 leave=-1.0 type=car
 Step 291.4, tlsPhase 2 (East-West)
-  veh=v188 len=4.5 entry=290.93974430773255 leave=-1.0 type=car
+  veh=v188 len=4.5 entry=290.9451373320959 leave=-1.0 type=car
 Step 291.5, tlsPhase 2 (East-West)
-  veh=v188 len=4.5 entry=290.93974430773255 leave=-1.0 type=car
+  veh=v188 len=4.5 entry=290.9451373320959 leave=-1.0 type=car
 Step 291.6, tlsPhase 2 (East-West)
-  veh=v188 len=4.5 entry=290.93974430773255 leave=-1.0 type=car
+  veh=v188 len=4.5 entry=290.9451373320959 leave=-1.0 type=car
 Step 291.7, tlsPhase 2 (East-West)
-  veh=v188 len=4.5 entry=290.93974430773255 leave=-1.0 type=car
+  veh=v188 len=4.5 entry=290.9451373320959 leave=-1.0 type=car
 Step 291.8, tlsPhase 2 (East-West)
-  veh=v188 len=4.5 entry=290.93974430773255 leave=-1.0 type=car
+  veh=v188 len=4.5 entry=290.9451373320959 leave=-1.0 type=car
 Step 291.9, tlsPhase 2 (East-West)
-  veh=v188 len=4.5 entry=290.93974430773255 leave=-1.0 type=car
+  veh=v188 len=4.5 entry=290.9451373320959 leave=-1.0 type=car
 Step 292.0, tlsPhase 2 (East-West)
-  veh=v188 len=4.5 entry=290.93974430773255 leave=-1.0 type=car
+  veh=v188 len=4.5 entry=290.9451373320959 leave=-1.0 type=car
 Step 292.1, tlsPhase 2 (East-West)
-  veh=v188 len=4.5 entry=290.93974430773255 leave=-1.0 type=car
+  veh=v188 len=4.5 entry=290.9451373320959 leave=-1.0 type=car
 Step 292.2, tlsPhase 2 (East-West)
-  veh=v188 len=4.5 entry=290.93974430773255 leave=292.1174185585747 type=car
+  veh=v188 len=4.5 entry=290.9451373320959 leave=292.1286438122189 type=car
 Step 292.3, tlsPhase 2 (East-West)
 Step 292.4, tlsPhase 2 (East-West)
 Step 292.5, tlsPhase 2 (East-West)
@@ -3707,27 +3707,27 @@ Step 293.0, tlsPhase 2 (East-West)
 Step 293.1, tlsPhase 2 (East-West)
 Step 293.2, tlsPhase 2 (East-West)
 Step 293.3, tlsPhase 2 (East-West)
-  veh=v190 len=4.5 entry=293.2553667350063 leave=-1.0 type=car
+  veh=v190 len=4.5 entry=293.2716524429233 leave=-1.0 type=car
 Step 293.4, tlsPhase 2 (East-West)
-  veh=v190 len=4.5 entry=293.2553667350063 leave=-1.0 type=car
+  veh=v190 len=4.5 entry=293.2716524429233 leave=-1.0 type=car
 Step 293.5, tlsPhase 2 (East-West)
-  veh=v190 len=4.5 entry=293.2553667350063 leave=-1.0 type=car
+  veh=v190 len=4.5 entry=293.2716524429233 leave=-1.0 type=car
 Step 293.6, tlsPhase 2 (East-West)
-  veh=v190 len=4.5 entry=293.2553667350063 leave=-1.0 type=car
+  veh=v190 len=4.5 entry=293.2716524429233 leave=-1.0 type=car
 Step 293.7, tlsPhase 2 (East-West)
-  veh=v190 len=4.5 entry=293.2553667350063 leave=-1.0 type=car
+  veh=v190 len=4.5 entry=293.2716524429233 leave=-1.0 type=car
 Step 293.8, tlsPhase 2 (East-West)
-  veh=v190 len=4.5 entry=293.2553667350063 leave=-1.0 type=car
+  veh=v190 len=4.5 entry=293.2716524429233 leave=-1.0 type=car
 Step 293.9, tlsPhase 2 (East-West)
-  veh=v190 len=4.5 entry=293.2553667350063 leave=-1.0 type=car
+  veh=v190 len=4.5 entry=293.2716524429233 leave=-1.0 type=car
 Step 294.0, tlsPhase 2 (East-West)
-  veh=v190 len=4.5 entry=293.2553667350063 leave=-1.0 type=car
+  veh=v190 len=4.5 entry=293.2716524429233 leave=-1.0 type=car
 Step 294.1, tlsPhase 2 (East-West)
-  veh=v190 len=4.5 entry=293.2553667350063 leave=-1.0 type=car
+  veh=v190 len=4.5 entry=293.2716524429233 leave=-1.0 type=car
 Step 294.2, tlsPhase 2 (East-West)
-  veh=v190 len=4.5 entry=293.2553667350063 leave=-1.0 type=car
+  veh=v190 len=4.5 entry=293.2716524429233 leave=-1.0 type=car
 Step 294.3, tlsPhase 2 (East-West)
-  veh=v190 len=4.5 entry=293.2553667350063 leave=294.21593423955517 type=car
+  veh=v190 len=4.5 entry=293.2716524429233 leave=294.2411117588081 type=car
 Step 294.4, tlsPhase 2 (East-West)
 Step 294.5, tlsPhase 2 (East-West)
 Step 294.6, tlsPhase 2 (East-West)
@@ -3739,23 +3739,23 @@ Step 295.1, tlsPhase 2 (East-West)
 Step 295.2, tlsPhase 2 (East-West)
 Step 295.3, tlsPhase 2 (East-West)
 Step 295.4, tlsPhase 2 (East-West)
-  veh=v192 len=4.5 entry=295.31649849548376 leave=-1.0 type=car
+  veh=v192 len=4.5 entry=295.3497411881731 leave=-1.0 type=car
 Step 295.5, tlsPhase 2 (East-West)
-  veh=v192 len=4.5 entry=295.31649849548376 leave=-1.0 type=car
+  veh=v192 len=4.5 entry=295.3497411881731 leave=-1.0 type=car
 Step 295.6, tlsPhase 2 (East-West)
-  veh=v192 len=4.5 entry=295.31649849548376 leave=-1.0 type=car
+  veh=v192 len=4.5 entry=295.3497411881731 leave=-1.0 type=car
 Step 295.7, tlsPhase 2 (East-West)
-  veh=v192 len=4.5 entry=295.31649849548376 leave=-1.0 type=car
+  veh=v192 len=4.5 entry=295.3497411881731 leave=-1.0 type=car
 Step 295.8, tlsPhase 2 (East-West)
-  veh=v192 len=4.5 entry=295.31649849548376 leave=-1.0 type=car
+  veh=v192 len=4.5 entry=295.3497411881731 leave=-1.0 type=car
 Step 295.9, tlsPhase 2 (East-West)
-  veh=v192 len=4.5 entry=295.31649849548376 leave=-1.0 type=car
+  veh=v192 len=4.5 entry=295.3497411881731 leave=-1.0 type=car
 Step 296.0, tlsPhase 2 (East-West)
-  veh=v192 len=4.5 entry=295.31649849548376 leave=-1.0 type=car
+  veh=v192 len=4.5 entry=295.3497411881731 leave=-1.0 type=car
 Step 296.1, tlsPhase 2 (East-West)
-  veh=v192 len=4.5 entry=295.31649849548376 leave=-1.0 type=car
+  veh=v192 len=4.5 entry=295.3497411881731 leave=-1.0 type=car
 Step 296.2, tlsPhase 2 (East-West)
-  veh=v192 len=4.5 entry=295.31649849548376 leave=296.1562539073463 type=car
+  veh=v192 len=4.5 entry=295.3497411881731 leave=296.1994613060268 type=car
 Step 296.3, tlsPhase 2 (East-West)
 Step 296.4, tlsPhase 2 (East-West)
 Step 296.5, tlsPhase 2 (East-West)
@@ -3767,22 +3767,23 @@ Step 297.0, tlsPhase 2 (East-West)
 Step 297.1, tlsPhase 2 (East-West)
 Step 297.2, tlsPhase 2 (East-West)
 Step 297.3, tlsPhase 2 (East-West)
-  veh=v194 len=4.5 entry=297.23412984608143 leave=-1.0 type=car
+  veh=v194 len=4.5 entry=297.2869450613387 leave=-1.0 type=car
 Step 297.4, tlsPhase 2 (East-West)
-  veh=v194 len=4.5 entry=297.23412984608143 leave=-1.0 type=car
+  veh=v194 len=4.5 entry=297.2869450613387 leave=-1.0 type=car
 Step 297.5, tlsPhase 2 (East-West)
-  veh=v194 len=4.5 entry=297.23412984608143 leave=-1.0 type=car
+  veh=v194 len=4.5 entry=297.2869450613387 leave=-1.0 type=car
 Step 297.6, tlsPhase 2 (East-West)
-  veh=v194 len=4.5 entry=297.23412984608143 leave=-1.0 type=car
+  veh=v194 len=4.5 entry=297.2869450613387 leave=-1.0 type=car
 Step 297.7, tlsPhase 2 (East-West)
-  veh=v194 len=4.5 entry=297.23412984608143 leave=-1.0 type=car
+  veh=v194 len=4.5 entry=297.2869450613387 leave=-1.0 type=car
 Step 297.8, tlsPhase 2 (East-West)
-  veh=v194 len=4.5 entry=297.23412984608143 leave=-1.0 type=car
+  veh=v194 len=4.5 entry=297.2869450613387 leave=-1.0 type=car
 Step 297.9, tlsPhase 2 (East-West)
-  veh=v194 len=4.5 entry=297.23412984608143 leave=-1.0 type=car
+  veh=v194 len=4.5 entry=297.2869450613387 leave=-1.0 type=car
 Step 298.0, tlsPhase 2 (East-West)
-  veh=v194 len=4.5 entry=297.23412984608143 leave=297.9930937283613 type=car
+  veh=v194 len=4.5 entry=297.2869450613387 leave=-1.0 type=car
 Step 298.1, tlsPhase 2 (East-West)
+  veh=v194 len=4.5 entry=297.2869450613387 leave=298.0562104857032 type=car
 Step 298.2, tlsPhase 2 (East-West)
 Step 298.3, tlsPhase 2 (East-West)
 Step 298.4, tlsPhase 2 (East-West)
@@ -3793,22 +3794,22 @@ Step 298.8, tlsPhase 2 (East-West)
 Step 298.9, tlsPhase 2 (East-West)
 Step 299.0, tlsPhase 2 (East-West)
 Step 299.1, tlsPhase 2 (East-West)
-  veh=v196 len=4.5 entry=299.0601498663358 leave=-1.0 type=car
 Step 299.2, tlsPhase 2 (East-West)
-  veh=v196 len=4.5 entry=299.0601498663358 leave=-1.0 type=car
+  veh=v196 len=4.5 entry=299.1299660486698 leave=-1.0 type=car
 Step 299.3, tlsPhase 2 (East-West)
-  veh=v196 len=4.5 entry=299.0601498663358 leave=-1.0 type=car
+  veh=v196 len=4.5 entry=299.1299660486698 leave=-1.0 type=car
 Step 299.4, tlsPhase 2 (East-West)
-  veh=v196 len=4.5 entry=299.0601498663358 leave=-1.0 type=car
+  veh=v196 len=4.5 entry=299.1299660486698 leave=-1.0 type=car
 Step 299.5, tlsPhase 2 (East-West)
-  veh=v196 len=4.5 entry=299.0601498663358 leave=-1.0 type=car
+  veh=v196 len=4.5 entry=299.1299660486698 leave=-1.0 type=car
 Step 299.6, tlsPhase 2 (East-West)
-  veh=v196 len=4.5 entry=299.0601498663358 leave=-1.0 type=car
+  veh=v196 len=4.5 entry=299.1299660486698 leave=-1.0 type=car
 Step 299.7, tlsPhase 2 (East-West)
-  veh=v196 len=4.5 entry=299.0601498663358 leave=-1.0 type=car
+  veh=v196 len=4.5 entry=299.1299660486698 leave=-1.0 type=car
 Step 299.8, tlsPhase 2 (East-West)
-  veh=v196 len=4.5 entry=299.0601498663358 leave=299.76458065467966 type=car
+  veh=v196 len=4.5 entry=299.1299660486698 leave=-1.0 type=car
 Step 299.9, tlsPhase 2 (East-West)
+  veh=v196 len=4.5 entry=299.1299660486698 leave=299.84270247626677 type=car
 Step 300.0, tlsPhase 2 (East-West)
 Step 300.1, tlsPhase 2 (East-West)
 Step 300.2, tlsPhase 2 (East-West)
@@ -3819,20 +3820,20 @@ Step 300.6, tlsPhase 2 (East-West)
 Step 300.7, tlsPhase 2 (East-West)
 Step 300.8, tlsPhase 2 (East-West)
 Step 300.9, tlsPhase 2 (East-West)
-  veh=v198 len=4.5 entry=300.82688838259656 leave=-1.0 type=car
 Step 301.0, tlsPhase 2 (East-West)
-  veh=v198 len=4.5 entry=300.82688838259656 leave=-1.0 type=car
+  veh=v198 len=4.5 entry=300.9102826555475 leave=-1.0 type=car
 Step 301.1, tlsPhase 2 (East-West)
-  veh=v198 len=4.5 entry=300.82688838259656 leave=-1.0 type=car
+  veh=v198 len=4.5 entry=300.9102826555475 leave=-1.0 type=car
 Step 301.2, tlsPhase 2 (East-West)
-  veh=v198 len=4.5 entry=300.82688838259656 leave=-1.0 type=car
+  veh=v198 len=4.5 entry=300.9102826555475 leave=-1.0 type=car
 Step 301.3, tlsPhase 2 (East-West)
-  veh=v198 len=4.5 entry=300.82688838259656 leave=-1.0 type=car
+  veh=v198 len=4.5 entry=300.9102826555475 leave=-1.0 type=car
 Step 301.4, tlsPhase 2 (East-West)
-  veh=v198 len=4.5 entry=300.82688838259656 leave=-1.0 type=car
+  veh=v198 len=4.5 entry=300.9102826555475 leave=-1.0 type=car
 Step 301.5, tlsPhase 2 (East-West)
-  veh=v198 len=4.5 entry=300.82688838259656 leave=301.49134807322406 type=car
+  veh=v198 len=4.5 entry=300.9102826555475 leave=-1.0 type=car
 Step 301.6, tlsPhase 2 (East-West)
+  veh=v198 len=4.5 entry=300.9102826555475 leave=301.5816498261968 type=car
 Step 301.7, tlsPhase 2 (East-West)
 Step 301.8, tlsPhase 2 (East-West)
 Step 301.9, tlsPhase 2 (East-West)
@@ -3843,20 +3844,20 @@ Step 302.3, tlsPhase 2 (East-West)
 Step 302.4, tlsPhase 2 (East-West)
 Step 302.5, tlsPhase 2 (East-West)
 Step 302.6, tlsPhase 2 (East-West)
-  veh=v200 len=4.5 entry=302.55176056678937 leave=-1.0 type=car
 Step 302.7, tlsPhase 2 (East-West)
-  veh=v200 len=4.5 entry=302.55176056678937 leave=-1.0 type=car
+  veh=v200 len=4.5 entry=302.6462743940566 leave=-1.0 type=car
 Step 302.8, tlsPhase 2 (East-West)
-  veh=v200 len=4.5 entry=302.55176056678937 leave=-1.0 type=car
+  veh=v200 len=4.5 entry=302.6462743940566 leave=-1.0 type=car
 Step 302.9, tlsPhase 2 (East-West)
-  veh=v200 len=4.5 entry=302.55176056678937 leave=-1.0 type=car
+  veh=v200 len=4.5 entry=302.6462743940566 leave=-1.0 type=car
 Step 303.0, tlsPhase 2 (East-West)
-  veh=v200 len=4.5 entry=302.55176056678937 leave=-1.0 type=car
+  veh=v200 len=4.5 entry=302.6462743940566 leave=-1.0 type=car
 Step 303.1, tlsPhase 2 (East-West)
-  veh=v200 len=4.5 entry=302.55176056678937 leave=-1.0 type=car
+  veh=v200 len=4.5 entry=302.6462743940566 leave=-1.0 type=car
 Step 303.2, tlsPhase 2 (East-West)
-  veh=v200 len=4.5 entry=302.55176056678937 leave=303.18543539068 type=car
+  veh=v200 len=4.5 entry=302.6462743940566 leave=-1.0 type=car
 Step 303.3, tlsPhase 2 (East-West)
+  veh=v200 len=4.5 entry=302.6462743940566 leave=303.28586160511423 type=car
 Step 303.4, tlsPhase 2 (East-West)
 Step 303.5, tlsPhase 2 (East-West)
 Step 303.6, tlsPhase 2 (East-West)
@@ -3867,20 +3868,20 @@ Step 304.0, tlsPhase 2 (East-West)
 Step 304.1, tlsPhase 2 (East-West)
 Step 304.2, tlsPhase 2 (East-West)
 Step 304.3, tlsPhase 2 (East-West)
-  veh=v202 len=4.5 entry=304.24571409590396 leave=-1.0 type=car
 Step 304.4, tlsPhase 2 (East-West)
-  veh=v202 len=4.5 entry=304.24571409590396 leave=-1.0 type=car
+  veh=v202 len=4.5 entry=304.3495617905045 leave=-1.0 type=car
 Step 304.5, tlsPhase 2 (East-West)
-  veh=v202 len=4.5 entry=304.24571409590396 leave=-1.0 type=car
+  veh=v202 len=4.5 entry=304.3495617905045 leave=-1.0 type=car
 Step 304.6, tlsPhase 2 (East-West)
-  veh=v202 len=4.5 entry=304.24571409590396 leave=-1.0 type=car
+  veh=v202 len=4.5 entry=304.3495617905045 leave=-1.0 type=car
 Step 304.7, tlsPhase 2 (East-West)
-  veh=v202 len=4.5 entry=304.24571409590396 leave=-1.0 type=car
+  veh=v202 len=4.5 entry=304.3495617905045 leave=-1.0 type=car
 Step 304.8, tlsPhase 2 (East-West)
-  veh=v202 len=4.5 entry=304.24571409590396 leave=-1.0 type=car
+  veh=v202 len=4.5 entry=304.3495617905045 leave=-1.0 type=car
 Step 304.9, tlsPhase 2 (East-West)
-  veh=v202 len=4.5 entry=304.24571409590396 leave=304.8548088764892 type=car
+  veh=v202 len=4.5 entry=304.3495617905045 leave=-1.0 type=car
 Step 305.0, tlsPhase 2 (East-West)
+  veh=v202 len=4.5 entry=304.3495617905045 leave=304.9637532115705 type=car
 Step 305.1, tlsPhase 2 (East-West)
 Step 305.2, tlsPhase 2 (East-West)
 Step 305.3, tlsPhase 2 (East-West)
@@ -3891,20 +3892,20 @@ Step 305.7, tlsPhase 2 (East-West)
 Step 305.8, tlsPhase 2 (East-West)
 Step 305.9, tlsPhase 2 (East-West)
 Step 306.0, tlsPhase 2 (East-West)
-  veh=v204 len=4.5 entry=305.9155578079183 leave=-1.0 type=car
 Step 306.1, tlsPhase 2 (East-West)
-  veh=v204 len=4.5 entry=305.9155578079183 leave=-1.0 type=car
+  veh=v204 len=4.5 entry=306.0274769115789 leave=-1.0 type=car
 Step 306.2, tlsPhase 2 (East-West)
-  veh=v204 len=4.5 entry=305.9155578079183 leave=-1.0 type=car
+  veh=v204 len=4.5 entry=306.0274769115789 leave=-1.0 type=car
 Step 306.3, tlsPhase 2 (East-West)
-  veh=v204 len=4.5 entry=305.9155578079183 leave=-1.0 type=car
+  veh=v204 len=4.5 entry=306.0274769115789 leave=-1.0 type=car
 Step 306.4, tlsPhase 2 (East-West)
-  veh=v204 len=4.5 entry=305.9155578079183 leave=-1.0 type=car
+  veh=v204 len=4.5 entry=306.0274769115789 leave=-1.0 type=car
 Step 306.5, tlsPhase 2 (East-West)
-  veh=v204 len=4.5 entry=305.9155578079183 leave=-1.0 type=car
+  veh=v204 len=4.5 entry=306.0274769115789 leave=-1.0 type=car
 Step 306.6, tlsPhase 2 (East-West)
-  veh=v204 len=4.5 entry=305.9155578079183 leave=306.5024962592662 type=car
+  veh=v204 len=4.5 entry=306.0274769115789 leave=-1.0 type=car
 Step 306.7, tlsPhase 2 (East-West)
+  veh=v204 len=4.5 entry=306.0274769115789 leave=306.6190233544713 type=car
 Step 306.8, tlsPhase 2 (East-West)
 Step 306.9, tlsPhase 2 (East-West)
 Step 307.0, tlsPhase 2 (East-West)
@@ -3914,20 +3915,20 @@ Step 307.3, tlsPhase 2 (East-West)
 Step 307.4, tlsPhase 2 (East-West)
 Step 307.5, tlsPhase 2 (East-West)
 Step 307.6, tlsPhase 2 (East-West)
-  veh=v206 len=4.5 entry=307.5609386807262 leave=-1.0 type=car
 Step 307.7, tlsPhase 2 (East-West)
-  veh=v206 len=4.5 entry=307.5609386807262 leave=-1.0 type=car
+  veh=v206 len=4.5 entry=307.6798599189352 leave=-1.0 type=car
 Step 307.8, tlsPhase 2 (East-West)
-  veh=v206 len=4.5 entry=307.5609386807262 leave=-1.0 type=car
+  veh=v206 len=4.5 entry=307.6798599189352 leave=-1.0 type=car
 Step 307.9, tlsPhase 2 (East-West)
-  veh=v206 len=4.5 entry=307.5609386807262 leave=-1.0 type=car
+  veh=v206 len=4.5 entry=307.6798599189352 leave=-1.0 type=car
 Step 308.0, tlsPhase 2 (East-West)
-  veh=v206 len=4.5 entry=307.5609386807262 leave=-1.0 type=car
+  veh=v206 len=4.5 entry=307.6798599189352 leave=-1.0 type=car
 Step 308.1, tlsPhase 2 (East-West)
-  veh=v206 len=4.5 entry=307.5609386807262 leave=-1.0 type=car
+  veh=v206 len=4.5 entry=307.6798599189352 leave=-1.0 type=car
 Step 308.2, tlsPhase 2 (East-West)
-  veh=v206 len=4.5 entry=307.5609386807262 leave=308.1294298053559 type=car
+  veh=v206 len=4.5 entry=307.6798599189352 leave=-1.0 type=car
 Step 308.3, tlsPhase 2 (East-West)
+  veh=v206 len=4.5 entry=307.6798599189352 leave=308.25217088279146 type=car
 Step 308.4, tlsPhase 2 (East-West)
 Step 308.5, tlsPhase 2 (East-West)
 Step 308.6, tlsPhase 2 (East-West)
@@ -3937,20 +3938,19 @@ Step 308.9, tlsPhase 2 (East-West)
 Step 309.0, tlsPhase 2 (East-West)
 Step 309.1, tlsPhase 2 (East-West)
 Step 309.2, tlsPhase 2 (East-West)
-  veh=v208 len=4.5 entry=309.18911737657146 leave=-1.0 type=car
 Step 309.3, tlsPhase 2 (East-West)
-  veh=v208 len=4.5 entry=309.18911737657146 leave=-1.0 type=car
 Step 309.4, tlsPhase 2 (East-West)
-  veh=v208 len=4.5 entry=309.18911737657146 leave=-1.0 type=car
+  veh=v208 len=4.5 entry=309.31371786583514 leave=-1.0 type=car
 Step 309.5, tlsPhase 2 (East-West)
-  veh=v208 len=4.5 entry=309.18911737657146 leave=-1.0 type=car
+  veh=v208 len=4.5 entry=309.31371786583514 leave=-1.0 type=car
 Step 309.6, tlsPhase 2 (East-West)
-  veh=v208 len=4.5 entry=309.18911737657146 leave=-1.0 type=car
+  veh=v208 len=4.5 entry=309.31371786583514 leave=-1.0 type=car
 Step 309.7, tlsPhase 2 (East-West)
-  veh=v208 len=4.5 entry=309.18911737657146 leave=-1.0 type=car
+  veh=v208 len=4.5 entry=309.31371786583514 leave=-1.0 type=car
 Step 309.8, tlsPhase 2 (East-West)
-  veh=v208 len=4.5 entry=309.18911737657146 leave=309.7421502306123 type=car
+  veh=v208 len=4.5 entry=309.31371786583514 leave=-1.0 type=car
 Step 309.9, tlsPhase 2 (East-West)
+  veh=v208 len=4.5 entry=309.31371786583514 leave=309.8701278186249 type=car
 Step 310.0, tlsPhase 2 (East-West)
 Step 310.1, tlsPhase 2 (East-West)
 Step 310.2, tlsPhase 2 (East-West)
@@ -3961,18 +3961,18 @@ Step 310.6, tlsPhase 2 (East-West)
 Step 310.7, tlsPhase 2 (East-West)
 Step 310.8, tlsPhase 2 (East-West)
 Step 310.9, tlsPhase 2 (East-West)
-  veh=v210 len=4.5 entry=310.80387735131114 leave=-1.0 type=car
 Step 311.0, tlsPhase 2 (East-West)
-  veh=v210 len=4.5 entry=310.80387735131114 leave=-1.0 type=car
+  veh=v210 len=4.5 entry=310.9332661538948 leave=-1.0 type=car
 Step 311.1, tlsPhase 2 (East-West)
-  veh=v210 len=4.5 entry=310.80387735131114 leave=-1.0 type=car
+  veh=v210 len=4.5 entry=310.9332661538948 leave=-1.0 type=car
 Step 311.2, tlsPhase 2 (East-West)
-  veh=v210 len=4.5 entry=310.80387735131114 leave=-1.0 type=car
+  veh=v210 len=4.5 entry=310.9332661538948 leave=-1.0 type=car
 Step 311.3, tlsPhase 2 (East-West)
-  veh=v210 len=4.5 entry=310.80387735131114 leave=-1.0 type=car
+  veh=v210 len=4.5 entry=310.9332661538948 leave=-1.0 type=car
 Step 311.4, tlsPhase 2 (East-West)
-  veh=v210 len=4.5 entry=310.80387735131114 leave=311.3436239219688 type=car
+  veh=v210 len=4.5 entry=310.9332661538948 leave=-1.0 type=car
 Step 311.5, tlsPhase 2 (East-West)
+  veh=v210 len=4.5 entry=310.9332661538948 leave=311.4760358601657 type=car
 Step 311.6, tlsPhase 2 (East-West)
 Step 311.7, tlsPhase 2 (East-West)
 Step 311.8, tlsPhase 2 (East-West)
@@ -3983,18 +3983,18 @@ Step 312.2, tlsPhase 2 (East-West)
 Step 312.3, tlsPhase 2 (East-West)
 Step 312.4, tlsPhase 2 (East-West)
 Step 312.5, tlsPhase 2 (East-West)
-  veh=v212 len=4.5 entry=312.4087468466778 leave=-1.0 type=car
 Step 312.6, tlsPhase 2 (East-West)
-  veh=v212 len=4.5 entry=312.4087468466778 leave=-1.0 type=car
+  veh=v212 len=4.5 entry=312.54218835095816 leave=-1.0 type=car
 Step 312.7, tlsPhase 2 (East-West)
-  veh=v212 len=4.5 entry=312.4087468466778 leave=-1.0 type=car
+  veh=v212 len=4.5 entry=312.54218835095816 leave=-1.0 type=car
 Step 312.8, tlsPhase 2 (East-West)
-  veh=v212 len=4.5 entry=312.4087468466778 leave=-1.0 type=car
+  veh=v212 len=4.5 entry=312.54218835095816 leave=-1.0 type=car
 Step 312.9, tlsPhase 2 (East-West)
-  veh=v212 len=4.5 entry=312.4087468466778 leave=-1.0 type=car
+  veh=v212 len=4.5 entry=312.54218835095816 leave=-1.0 type=car
 Step 313.0, tlsPhase 2 (East-West)
-  veh=v212 len=4.5 entry=312.4087468466778 leave=312.93622232801283 type=car
+  veh=v212 len=4.5 entry=312.54218835095816 leave=-1.0 type=car
 Step 313.1, tlsPhase 2 (East-West)
+  veh=v212 len=4.5 entry=312.54218835095816 leave=313.07250485443063 type=car
 Step 313.2, tlsPhase 2 (East-West)
 Step 313.3, tlsPhase 2 (East-West)
 Step 313.4, tlsPhase 2 (East-West)
@@ -4005,18 +4005,18 @@ Step 313.8, tlsPhase 2 (East-West)
 Step 313.9, tlsPhase 2 (East-West)
 Step 314.0, tlsPhase 2 (East-West)
 Step 314.1, tlsPhase 2 (East-West)
-  veh=v214 len=4.5 entry=314.00955166506856 leave=-1.0 type=car
 Step 314.2, tlsPhase 2 (East-West)
-  veh=v214 len=4.5 entry=314.00955166506856 leave=-1.0 type=car
+  veh=v214 len=4.5 entry=314.14619816327144 leave=-1.0 type=car
 Step 314.3, tlsPhase 2 (East-West)
-  veh=v214 len=4.5 entry=314.00955166506856 leave=-1.0 type=car
+  veh=v214 len=4.5 entry=314.14619816327144 leave=-1.0 type=car
 Step 314.4, tlsPhase 2 (East-West)
-  veh=v214 len=4.5 entry=314.00955166506856 leave=-1.0 type=car
+  veh=v214 len=4.5 entry=314.14619816327144 leave=-1.0 type=car
 Step 314.5, tlsPhase 2 (East-West)
-  veh=v214 len=4.5 entry=314.00955166506856 leave=-1.0 type=car
+  veh=v214 len=4.5 entry=314.14619816327144 leave=-1.0 type=car
 Step 314.6, tlsPhase 2 (East-West)
-  veh=v214 len=4.5 entry=314.00955166506856 leave=314.52199980605394 type=car
+  veh=v214 len=4.5 entry=314.14619816327144 leave=-1.0 type=car
 Step 314.7, tlsPhase 2 (East-West)
+  veh=v214 len=4.5 entry=314.14619816327144 leave=314.661400530305 type=car
 Step 314.8, tlsPhase 2 (East-West)
 Step 314.9, tlsPhase 2 (East-West)
 Step 315.0, tlsPhase 2 (East-West)
@@ -4026,19 +4026,19 @@ Step 315.3, tlsPhase 3 (Transition to North-South)
 Step 315.4, tlsPhase 3 (Transition to North-South)
 Step 315.5, tlsPhase 3 (Transition to North-South)
 Step 315.6, tlsPhase 3 (Transition to North-South)
-  veh=v216 len=4.5 entry=315.5945908198827 leave=-1.0 type=car
 Step 315.7, tlsPhase 3 (Transition to North-South)
-  veh=v216 len=4.5 entry=315.5945908198827 leave=-1.0 type=car
 Step 315.8, tlsPhase 3 (Transition to North-South)
-  veh=v216 len=4.5 entry=315.5945908198827 leave=-1.0 type=car
+  veh=v216 len=4.5 entry=315.73401974233553 leave=-1.0 type=car
 Step 315.9, tlsPhase 3 (Transition to North-South)
-  veh=v216 len=4.5 entry=315.5945908198827 leave=-1.0 type=car
+  veh=v216 len=4.5 entry=315.73401974233553 leave=-1.0 type=car
 Step 316.0, tlsPhase 3 (Transition to North-South)
-  veh=v216 len=4.5 entry=315.5945908198827 leave=-1.0 type=car
+  veh=v216 len=4.5 entry=315.73401974233553 leave=-1.0 type=car
 Step 316.1, tlsPhase 3 (Transition to North-South)
-  veh=v216 len=4.5 entry=315.5945908198827 leave=316.0943849782788 type=car
+  veh=v216 len=4.5 entry=315.73401974233553 leave=-1.0 type=car
 Step 316.2, tlsPhase 3 (Transition to North-South)
+  veh=v216 len=4.5 entry=315.73401974233553 leave=-1.0 type=car
 Step 316.3, tlsPhase 3 (Transition to North-South)
+  veh=v216 len=4.5 entry=315.73401974233553 leave=316.2361252794616 type=car
 Step 316.4, tlsPhase 3 (Transition to North-South)
 Step 316.5, tlsPhase 3 (Transition to North-South)
 Step 316.6, tlsPhase 3 (Transition to North-South)
@@ -4048,19 +4048,19 @@ Step 316.9, tlsPhase 3 (Transition to North-South)
 Step 317.0, tlsPhase 3 (Transition to North-South)
 Step 317.1, tlsPhase 3 (Transition to North-South)
 Step 317.2, tlsPhase 3 (Transition to North-South)
-  veh=v218 len=4.5 entry=317.18224527401617 leave=-1.0 type=car
 Step 317.3, tlsPhase 3 (Transition to North-South)
-  veh=v218 len=4.5 entry=317.18224527401617 leave=-1.0 type=car
 Step 317.4, tlsPhase 3 (Transition to North-South)
-  veh=v218 len=4.5 entry=317.18224527401617 leave=-1.0 type=car
+  veh=v218 len=4.5 entry=317.32282779427936 leave=-1.0 type=car
 Step 317.5, tlsPhase 3 (Transition to North-South)
-  veh=v218 len=4.5 entry=317.18224527401617 leave=-1.0 type=car
+  veh=v218 len=4.5 entry=317.32282779427936 leave=-1.0 type=car
 Step 317.6, tlsPhase 3 (Transition to North-South)
-  veh=v218 len=4.5 entry=317.18224527401617 leave=-1.0 type=car
+  veh=v218 len=4.5 entry=317.32282779427936 leave=-1.0 type=car
 Step 317.7, tlsPhase 3 (Transition to North-South)
-  veh=v218 len=4.5 entry=317.18224527401617 leave=317.68833845523835 type=car
+  veh=v218 len=4.5 entry=317.32282779427936 leave=-1.0 type=car
 Step 317.8, tlsPhase 3 (Transition to North-South)
+  veh=v218 len=4.5 entry=317.32282779427936 leave=-1.0 type=car
 Step 317.9, tlsPhase 3 (Transition to North-South)
+  veh=v218 len=4.5 entry=317.32282779427936 leave=317.8305265207471 type=car
 Step 318.0, tlsPhase 3 (Transition to North-South)
 Step 318.1, tlsPhase 0 (North-South)
 Step 318.2, tlsPhase 0 (North-South)
@@ -4071,18 +4071,18 @@ Step 318.6, tlsPhase 0 (North-South)
 Step 318.7, tlsPhase 0 (North-South)
 Step 318.8, tlsPhase 0 (North-South)
 Step 318.9, tlsPhase 0 (North-South)
-  veh=v220 len=4.5 entry=318.8233005313703 leave=-1.0 type=car
 Step 319.0, tlsPhase 0 (North-South)
-  veh=v220 len=4.5 entry=318.8233005313703 leave=-1.0 type=car
+  veh=v220 len=4.5 entry=318.9635700536897 leave=-1.0 type=car
 Step 319.1, tlsPhase 0 (North-South)
-  veh=v220 len=4.5 entry=318.8233005313703 leave=-1.0 type=car
+  veh=v220 len=4.5 entry=318.9635700536897 leave=-1.0 type=car
 Step 319.2, tlsPhase 0 (North-South)
-  veh=v220 len=4.5 entry=318.8233005313703 leave=-1.0 type=car
+  veh=v220 len=4.5 entry=318.9635700536897 leave=-1.0 type=car
 Step 319.3, tlsPhase 0 (North-South)
-  veh=v220 len=4.5 entry=318.8233005313703 leave=-1.0 type=car
+  veh=v220 len=4.5 entry=318.9635700536897 leave=-1.0 type=car
 Step 319.4, tlsPhase 0 (North-South)
-  veh=v220 len=4.5 entry=318.8233005313703 leave=319.3403492601696 type=car
+  veh=v220 len=4.5 entry=318.9635700536897 leave=-1.0 type=car
 Step 319.5, tlsPhase 0 (North-South)
+  veh=v220 len=4.5 entry=318.9635700536897 leave=319.48221836480246 type=car
 Step 319.6, tlsPhase 0 (North-South)
 Step 319.7, tlsPhase 0 (North-South)
 Step 319.8, tlsPhase 0 (North-South)
@@ -4094,19 +4094,19 @@ Step 320.3, tlsPhase 0 (North-South)
 Step 320.4, tlsPhase 0 (North-South)
 Step 320.5, tlsPhase 0 (North-South)
 Step 320.6, tlsPhase 0 (North-South)
-  veh=v222 len=4.5 entry=320.5662101300507 leave=-1.0 type=car
 Step 320.7, tlsPhase 0 (North-South)
-  veh=v222 len=4.5 entry=320.5662101300507 leave=-1.0 type=car
 Step 320.8, tlsPhase 0 (North-South)
-  veh=v222 len=4.5 entry=320.5662101300507 leave=-1.0 type=car
+  veh=v222 len=4.5 entry=320.70202119789786 leave=-1.0 type=car
 Step 320.9, tlsPhase 0 (North-South)
-  veh=v222 len=4.5 entry=320.5662101300507 leave=-1.0 type=car
+  veh=v222 len=4.5 entry=320.70202119789786 leave=-1.0 type=car
 Step 321.0, tlsPhase 0 (North-South)
-  veh=v222 len=4.5 entry=320.5662101300507 leave=-1.0 type=car
+  veh=v222 len=4.5 entry=320.70202119789786 leave=-1.0 type=car
 Step 321.1, tlsPhase 0 (North-South)
-  veh=v222 len=4.5 entry=320.5662101300507 leave=321.0878167020515 type=car
+  veh=v222 len=4.5 entry=320.70202119789786 leave=-1.0 type=car
 Step 321.2, tlsPhase 0 (North-South)
+  veh=v222 len=4.5 entry=320.70202119789786 leave=-1.0 type=car
 Step 321.3, tlsPhase 0 (North-South)
+  veh=v222 len=4.5 entry=320.70202119789786 leave=321.2257186780792 type=car
 Step 321.4, tlsPhase 0 (North-South)
 Step 321.5, tlsPhase 0 (North-South)
 Step 321.6, tlsPhase 0 (North-South)
@@ -4118,18 +4118,18 @@ Step 322.1, tlsPhase 0 (North-South)
 Step 322.2, tlsPhase 0 (North-South)
 Step 322.3, tlsPhase 0 (North-South)
 Step 322.4, tlsPhase 0 (North-South)
-  veh=v224 len=4.5 entry=322.31210458982906 leave=-1.0 type=car
 Step 322.5, tlsPhase 0 (North-South)
-  veh=v224 len=4.5 entry=322.31210458982906 leave=-1.0 type=car
+  veh=v224 len=4.5 entry=322.4470153332639 leave=-1.0 type=car
 Step 322.6, tlsPhase 0 (North-South)
-  veh=v224 len=4.5 entry=322.31210458982906 leave=-1.0 type=car
+  veh=v224 len=4.5 entry=322.4470153332639 leave=-1.0 type=car
 Step 322.7, tlsPhase 0 (North-South)
-  veh=v224 len=4.5 entry=322.31210458982906 leave=-1.0 type=car
+  veh=v224 len=4.5 entry=322.4470153332639 leave=-1.0 type=car
 Step 322.8, tlsPhase 0 (North-South)
-  veh=v224 len=4.5 entry=322.31210458982906 leave=-1.0 type=car
+  veh=v224 len=4.5 entry=322.4470153332639 leave=-1.0 type=car
 Step 322.9, tlsPhase 0 (North-South)
-  veh=v224 len=4.5 entry=322.31210458982906 leave=322.84515924425654 type=car
+  veh=v224 len=4.5 entry=322.4470153332639 leave=-1.0 type=car
 Step 323.0, tlsPhase 0 (North-South)
+  veh=v224 len=4.5 entry=322.4470153332639 leave=322.9820797098709 type=car
 Step 323.1, tlsPhase 0 (North-South)
 Step 323.2, tlsPhase 0 (North-South)
 Step 323.3, tlsPhase 0 (North-South)
@@ -4141,20 +4141,19 @@ Step 323.8, tlsPhase 0 (North-South)
 Step 323.9, tlsPhase 0 (North-South)
 Step 324.0, tlsPhase 0 (North-South)
 Step 324.1, tlsPhase 0 (North-South)
-  veh=v226 len=4.5 entry=324.09839459797485 leave=-1.0 type=car
 Step 324.2, tlsPhase 0 (North-South)
-  veh=v226 len=4.5 entry=324.09839459797485 leave=-1.0 type=car
 Step 324.3, tlsPhase 0 (North-South)
-  veh=v226 len=4.5 entry=324.09839459797485 leave=-1.0 type=car
+  veh=v226 len=4.5 entry=324.2323912004321 leave=-1.0 type=car
 Step 324.4, tlsPhase 0 (North-South)
-  veh=v226 len=4.5 entry=324.09839459797485 leave=-1.0 type=car
+  veh=v226 len=4.5 entry=324.2323912004321 leave=-1.0 type=car
 Step 324.5, tlsPhase 0 (North-South)
-  veh=v226 len=4.5 entry=324.09839459797485 leave=-1.0 type=car
+  veh=v226 len=4.5 entry=324.2323912004321 leave=-1.0 type=car
 Step 324.6, tlsPhase 0 (North-South)
-  veh=v226 len=4.5 entry=324.09839459797485 leave=-1.0 type=car
+  veh=v226 len=4.5 entry=324.2323912004321 leave=-1.0 type=car
 Step 324.7, tlsPhase 0 (North-South)
-  veh=v226 len=4.5 entry=324.09839459797485 leave=324.64434712488236 type=car
+  veh=v226 len=4.5 entry=324.2323912004321 leave=-1.0 type=car
 Step 324.8, tlsPhase 0 (North-South)
+  veh=v226 len=4.5 entry=324.2323912004321 leave=324.7803684933155 type=car
 Step 324.9, tlsPhase 0 (North-South)
 Step 325.0, tlsPhase 0 (North-South)
 Step 325.1, tlsPhase 0 (North-South)
@@ -4167,19 +4166,20 @@ Step 325.7, tlsPhase 0 (North-South)
 Step 325.8, tlsPhase 0 (North-South)
 Step 325.9, tlsPhase 0 (North-South)
 Step 326.0, tlsPhase 0 (North-South)
-  veh=v228 len=4.5 entry=325.9392350163119 leave=-1.0 type=car
 Step 326.1, tlsPhase 0 (North-South)
-  veh=v228 len=4.5 entry=325.9392350163119 leave=-1.0 type=car
+  veh=v228 len=4.5 entry=326.07142612870194 leave=-1.0 type=car
 Step 326.2, tlsPhase 0 (North-South)
-  veh=v228 len=4.5 entry=325.9392350163119 leave=-1.0 type=car
+  veh=v228 len=4.5 entry=326.07142612870194 leave=-1.0 type=car
 Step 326.3, tlsPhase 0 (North-South)
-  veh=v228 len=4.5 entry=325.9392350163119 leave=-1.0 type=car
+  veh=v228 len=4.5 entry=326.07142612870194 leave=-1.0 type=car
 Step 326.4, tlsPhase 0 (North-South)
-  veh=v228 len=4.5 entry=325.9392350163119 leave=-1.0 type=car
+  veh=v228 len=4.5 entry=326.07142612870194 leave=-1.0 type=car
 Step 326.5, tlsPhase 0 (North-South)
-  veh=v228 len=4.5 entry=325.9392350163119 leave=326.4978926400683 type=car
+  veh=v228 len=4.5 entry=326.07142612870194 leave=-1.0 type=car
 Step 326.6, tlsPhase 0 (North-South)
+  veh=v228 len=4.5 entry=326.07142612870194 leave=-1.0 type=car
 Step 326.7, tlsPhase 0 (North-South)
+  veh=v228 len=4.5 entry=326.07142612870194 leave=326.6323498062092 type=car
 Step 326.8, tlsPhase 0 (North-South)
 Step 326.9, tlsPhase 0 (North-South)
 Step 327.0, tlsPhase 0 (North-South)
@@ -4192,20 +4192,20 @@ Step 327.6, tlsPhase 0 (North-South)
 Step 327.7, tlsPhase 0 (North-South)
 Step 327.8, tlsPhase 0 (North-South)
 Step 327.9, tlsPhase 0 (North-South)
-  veh=v230 len=4.5 entry=327.8651402914604 leave=-1.0 type=car
 Step 328.0, tlsPhase 0 (North-South)
-  veh=v230 len=4.5 entry=327.8651402914604 leave=-1.0 type=car
+  veh=v230 len=4.5 entry=327.99230419458155 leave=-1.0 type=car
 Step 328.1, tlsPhase 0 (North-South)
-  veh=v230 len=4.5 entry=327.8651402914604 leave=-1.0 type=car
+  veh=v230 len=4.5 entry=327.99230419458155 leave=-1.0 type=car
 Step 328.2, tlsPhase 0 (North-South)
-  veh=v230 len=4.5 entry=327.8651402914604 leave=-1.0 type=car
+  veh=v230 len=4.5 entry=327.99230419458155 leave=-1.0 type=car
 Step 328.3, tlsPhase 0 (North-South)
-  veh=v230 len=4.5 entry=327.8651402914604 leave=-1.0 type=car
+  veh=v230 len=4.5 entry=327.99230419458155 leave=-1.0 type=car
 Step 328.4, tlsPhase 0 (North-South)
-  veh=v230 len=4.5 entry=327.8651402914604 leave=-1.0 type=car
+  veh=v230 len=4.5 entry=327.99230419458155 leave=-1.0 type=car
 Step 328.5, tlsPhase 0 (North-South)
-  veh=v230 len=4.5 entry=327.8651402914604 leave=328.4333681803788 type=car
+  veh=v230 len=4.5 entry=327.99230419458155 leave=-1.0 type=car
 Step 328.6, tlsPhase 0 (North-South)
+  veh=v230 len=4.5 entry=327.99230419458155 leave=328.5632774055635 type=car
 Step 328.7, tlsPhase 0 (North-South)
 Step 328.8, tlsPhase 0 (North-South)
 Step 328.9, tlsPhase 0 (North-South)
@@ -4221,18 +4221,18 @@ Step 329.8, tlsPhase 0 (North-South)
 Step 329.9, tlsPhase 0 (North-South)
 Step 330.0, tlsPhase 0 (North-South)
 Step 330.1, tlsPhase 0 (North-South)
-  veh=v232 len=4.5 entry=330.0110037021667 leave=-1.0 type=car
 Step 330.2, tlsPhase 0 (North-South)
-  veh=v232 len=4.5 entry=330.0110037021667 leave=-1.0 type=car
+  veh=v232 len=4.5 entry=330.11748194364867 leave=-1.0 type=car
 Step 330.3, tlsPhase 0 (North-South)
-  veh=v232 len=4.5 entry=330.0110037021667 leave=-1.0 type=car
+  veh=v232 len=4.5 entry=330.11748194364867 leave=-1.0 type=car
 Step 330.4, tlsPhase 0 (North-South)
-  veh=v232 len=4.5 entry=330.0110037021667 leave=-1.0 type=car
+  veh=v232 len=4.5 entry=330.11748194364867 leave=-1.0 type=car
 Step 330.5, tlsPhase 0 (North-South)
-  veh=v232 len=4.5 entry=330.0110037021667 leave=-1.0 type=car
+  veh=v232 len=4.5 entry=330.11748194364867 leave=-1.0 type=car
 Step 330.6, tlsPhase 0 (North-South)
-  veh=v232 len=4.5 entry=330.0110037021667 leave=330.5707011224292 type=car
+  veh=v232 len=4.5 entry=330.11748194364867 leave=-1.0 type=car
 Step 330.7, tlsPhase 0 (North-South)
+  veh=v232 len=4.5 entry=330.11748194364867 leave=330.6818874142883 type=car
 Step 330.8, tlsPhase 0 (North-South)
 Step 330.9, tlsPhase 0 (North-South)
 Step 331.0, tlsPhase 0 (North-South)
@@ -4246,20 +4246,20 @@ Step 331.7, tlsPhase 0 (North-South)
 Step 331.8, tlsPhase 0 (North-South)
 Step 331.9, tlsPhase 0 (North-South)
 Step 332.0, tlsPhase 0 (North-South)
-  veh=v233 len=4.5 entry=331.90875252715483 leave=-1.0 type=car
 Step 332.1, tlsPhase 0 (North-South)
-  veh=v233 len=4.5 entry=331.90875252715483 leave=-1.0 type=car
+  veh=v233 len=4.5 entry=332.0190533509575 leave=-1.0 type=car
 Step 332.2, tlsPhase 0 (North-South)
-  veh=v233 len=4.5 entry=331.90875252715483 leave=-1.0 type=car
+  veh=v233 len=4.5 entry=332.0190533509575 leave=-1.0 type=car
 Step 332.3, tlsPhase 0 (North-South)
-  veh=v233 len=4.5 entry=331.90875252715483 leave=-1.0 type=car
+  veh=v233 len=4.5 entry=332.0190533509575 leave=-1.0 type=car
 Step 332.4, tlsPhase 0 (North-South)
-  veh=v233 len=4.5 entry=331.90875252715483 leave=-1.0 type=car
+  veh=v233 len=4.5 entry=332.0190533509575 leave=-1.0 type=car
 Step 332.5, tlsPhase 0 (North-South)
-  veh=v233 len=4.5 entry=331.90875252715483 leave=-1.0 type=car
+  veh=v233 len=4.5 entry=332.0190533509575 leave=-1.0 type=car
 Step 332.6, tlsPhase 0 (North-South)
-  veh=v233 len=4.5 entry=331.90875252715483 leave=332.5028850343767 type=car
+  veh=v233 len=4.5 entry=332.0190533509575 leave=-1.0 type=car
 Step 332.7, tlsPhase 0 (North-South)
+  veh=v233 len=4.5 entry=332.0190533509575 leave=332.61725176931196 type=car
 Step 332.8, tlsPhase 0 (North-South)
 Step 332.9, tlsPhase 0 (North-South)
 Step 333.0, tlsPhase 0 (North-South)
@@ -4273,22 +4273,22 @@ Step 333.7, tlsPhase 0 (North-South)
 Step 333.8, tlsPhase 0 (North-South)
 Step 333.9, tlsPhase 0 (North-South)
 Step 334.0, tlsPhase 0 (North-South)
-  veh=v234 len=4.5 entry=333.99289048621034 leave=-1.0 type=car
 Step 334.1, tlsPhase 0 (North-South)
-  veh=v234 len=4.5 entry=333.99289048621034 leave=-1.0 type=car
+  veh=v234 len=4.5 entry=334.0948387095068 leave=-1.0 type=car
 Step 334.2, tlsPhase 0 (North-South)
-  veh=v234 len=4.5 entry=333.99289048621034 leave=-1.0 type=car
+  veh=v234 len=4.5 entry=334.0948387095068 leave=-1.0 type=car
 Step 334.3, tlsPhase 0 (North-South)
-  veh=v234 len=4.5 entry=333.99289048621034 leave=-1.0 type=car
+  veh=v234 len=4.5 entry=334.0948387095068 leave=-1.0 type=car
 Step 334.4, tlsPhase 0 (North-South)
-  veh=v234 len=4.5 entry=333.99289048621034 leave=-1.0 type=car
+  veh=v234 len=4.5 entry=334.0948387095068 leave=-1.0 type=car
 Step 334.5, tlsPhase 0 (North-South)
-  veh=v234 len=4.5 entry=333.99289048621034 leave=-1.0 type=car
+  veh=v234 len=4.5 entry=334.0948387095068 leave=-1.0 type=car
 Step 334.6, tlsPhase 0 (North-South)
-  veh=v234 len=4.5 entry=333.99289048621034 leave=-1.0 type=car
+  veh=v234 len=4.5 entry=334.0948387095068 leave=-1.0 type=car
 Step 334.7, tlsPhase 0 (North-South)
-  veh=v234 len=4.5 entry=333.99289048621034 leave=334.6039547370674 type=car
+  veh=v234 len=4.5 entry=334.0948387095068 leave=-1.0 type=car
 Step 334.8, tlsPhase 0 (North-South)
+  veh=v234 len=4.5 entry=334.0948387095068 leave=334.71085374754745 type=car
 Step 334.9, tlsPhase 0 (North-South)
 Step 335.0, tlsPhase 0 (North-South)
 Step 335.1, tlsPhase 0 (North-South)
@@ -4302,20 +4302,20 @@ Step 335.8, tlsPhase 0 (North-South)
 Step 335.9, tlsPhase 0 (North-South)
 Step 336.0, tlsPhase 0 (North-South)
 Step 336.1, tlsPhase 0 (North-South)
-  veh=v236 len=4.5 entry=336.0371942723043 leave=-1.0 type=car
 Step 336.2, tlsPhase 0 (North-South)
-  veh=v236 len=4.5 entry=336.0371942723043 leave=-1.0 type=car
+  veh=v236 len=4.5 entry=336.1406539673847 leave=-1.0 type=car
 Step 336.3, tlsPhase 0 (North-South)
-  veh=v236 len=4.5 entry=336.0371942723043 leave=-1.0 type=car
+  veh=v236 len=4.5 entry=336.1406539673847 leave=-1.0 type=car
 Step 336.4, tlsPhase 0 (North-South)
-  veh=v236 len=4.5 entry=336.0371942723043 leave=-1.0 type=car
+  veh=v236 len=4.5 entry=336.1406539673847 leave=-1.0 type=car
 Step 336.5, tlsPhase 0 (North-South)
-  veh=v236 len=4.5 entry=336.0371942723043 leave=-1.0 type=car
+  veh=v236 len=4.5 entry=336.1406539673847 leave=-1.0 type=car
 Step 336.6, tlsPhase 0 (North-South)
-  veh=v236 len=4.5 entry=336.0371942723043 leave=-1.0 type=car
+  veh=v236 len=4.5 entry=336.1406539673847 leave=-1.0 type=car
 Step 336.7, tlsPhase 0 (North-South)
-  veh=v236 len=4.5 entry=336.0371942723043 leave=336.68364481136484 type=car
+  veh=v236 len=4.5 entry=336.1406539673847 leave=-1.0 type=car
 Step 336.8, tlsPhase 0 (North-South)
+  veh=v236 len=4.5 entry=336.1406539673847 leave=336.7917068367366 type=car
 Step 336.9, tlsPhase 0 (North-South)
 Step 337.0, tlsPhase 0 (North-South)
 Step 337.1, tlsPhase 0 (North-South)
@@ -4330,22 +4330,22 @@ Step 337.9, tlsPhase 0 (North-South)
 Step 338.0, tlsPhase 0 (North-South)
 Step 338.1, tlsPhase 0 (North-South)
 Step 338.2, tlsPhase 0 (North-South)
-  veh=v238 len=4.5 entry=338.1670243731199 leave=-1.0 type=car
 Step 338.3, tlsPhase 0 (North-South)
-  veh=v238 len=4.5 entry=338.1670243731199 leave=-1.0 type=car
+  veh=v238 len=4.5 entry=338.2707152426756 leave=-1.0 type=car
 Step 338.4, tlsPhase 0 (North-South)
-  veh=v238 len=4.5 entry=338.1670243731199 leave=-1.0 type=car
+  veh=v238 len=4.5 entry=338.2707152426756 leave=-1.0 type=car
 Step 338.5, tlsPhase 0 (North-South)
-  veh=v238 len=4.5 entry=338.1670243731199 leave=-1.0 type=car
+  veh=v238 len=4.5 entry=338.2707152426756 leave=-1.0 type=car
 Step 338.6, tlsPhase 0 (North-South)
-  veh=v238 len=4.5 entry=338.1670243731199 leave=-1.0 type=car
+  veh=v238 len=4.5 entry=338.2707152426756 leave=-1.0 type=car
 Step 338.7, tlsPhase 0 (North-South)
-  veh=v238 len=4.5 entry=338.1670243731199 leave=-1.0 type=car
+  veh=v238 len=4.5 entry=338.2707152426756 leave=-1.0 type=car
 Step 338.8, tlsPhase 0 (North-South)
-  veh=v238 len=4.5 entry=338.1670243731199 leave=-1.0 type=car
+  veh=v238 len=4.5 entry=338.2707152426756 leave=-1.0 type=car
 Step 338.9, tlsPhase 0 (North-South)
-  veh=v238 len=4.5 entry=338.1670243731199 leave=338.8501076895978 type=car
+  veh=v238 len=4.5 entry=338.2707152426756 leave=-1.0 type=car
 Step 339.0, tlsPhase 0 (North-South)
+  veh=v238 len=4.5 entry=338.2707152426756 leave=338.9584335459842 type=car
 Step 339.1, tlsPhase 0 (North-South)
 Step 339.2, tlsPhase 0 (North-South)
 Step 339.3, tlsPhase 0 (North-South)
@@ -4360,22 +4360,22 @@ Step 340.1, tlsPhase 0 (North-South)
 Step 340.2, tlsPhase 0 (North-South)
 Step 340.3, tlsPhase 0 (North-South)
 Step 340.4, tlsPhase 0 (North-South)
-  veh=v239 len=4.5 entry=340.32071397594086 leave=-1.0 type=car
 Step 340.5, tlsPhase 0 (North-South)
-  veh=v239 len=4.5 entry=340.32071397594086 leave=-1.0 type=car
+  veh=v239 len=4.5 entry=340.42639518675844 leave=-1.0 type=car
 Step 340.6, tlsPhase 0 (North-South)
-  veh=v239 len=4.5 entry=340.32071397594086 leave=-1.0 type=car
+  veh=v239 len=4.5 entry=340.42639518675844 leave=-1.0 type=car
 Step 340.7, tlsPhase 0 (North-South)
-  veh=v239 len=4.5 entry=340.32071397594086 leave=-1.0 type=car
+  veh=v239 len=4.5 entry=340.42639518675844 leave=-1.0 type=car
 Step 340.8, tlsPhase 0 (North-South)
-  veh=v239 len=4.5 entry=340.32071397594086 leave=-1.0 type=car
+  veh=v239 len=4.5 entry=340.42639518675844 leave=-1.0 type=car
 Step 340.9, tlsPhase 0 (North-South)
-  veh=v239 len=4.5 entry=340.32071397594086 leave=-1.0 type=car
+  veh=v239 len=4.5 entry=340.42639518675844 leave=-1.0 type=car
 Step 341.0, tlsPhase 0 (North-South)
-  veh=v239 len=4.5 entry=340.32071397594086 leave=-1.0 type=car
+  veh=v239 len=4.5 entry=340.42639518675844 leave=-1.0 type=car
 Step 341.1, tlsPhase 0 (North-South)
-  veh=v239 len=4.5 entry=340.32071397594086 leave=341.0565137782357 type=car
+  veh=v239 len=4.5 entry=340.42639518675844 leave=-1.0 type=car
 Step 341.2, tlsPhase 0 (North-South)
+  veh=v239 len=4.5 entry=340.42639518675844 leave=341.16676677883976 type=car
 Step 341.3, tlsPhase 0 (North-South)
 Step 341.4, tlsPhase 0 (North-South)
 Step 341.5, tlsPhase 0 (North-South)
@@ -4391,23 +4391,24 @@ Step 342.4, tlsPhase 0 (North-South)
 Step 342.5, tlsPhase 0 (North-South)
 Step 342.6, tlsPhase 0 (North-South)
 Step 342.7, tlsPhase 0 (North-South)
-  veh=v240 len=4.5 entry=342.6048104874902 leave=-1.0 type=car
 Step 342.8, tlsPhase 0 (North-South)
-  veh=v240 len=4.5 entry=342.6048104874902 leave=-1.0 type=car
+  veh=v240 len=4.5 entry=342.7073554086738 leave=-1.0 type=car
 Step 342.9, tlsPhase 0 (North-South)
-  veh=v240 len=4.5 entry=342.6048104874902 leave=-1.0 type=car
+  veh=v240 len=4.5 entry=342.7073554086738 leave=-1.0 type=car
 Step 343.0, tlsPhase 0 (North-South)
-  veh=v240 len=4.5 entry=342.6048104874902 leave=-1.0 type=car
+  veh=v240 len=4.5 entry=342.7073554086738 leave=-1.0 type=car
 Step 343.1, tlsPhase 0 (North-South)
-  veh=v240 len=4.5 entry=342.6048104874902 leave=-1.0 type=car
+  veh=v240 len=4.5 entry=342.7073554086738 leave=-1.0 type=car
 Step 343.2, tlsPhase 0 (North-South)
-  veh=v240 len=4.5 entry=342.6048104874902 leave=-1.0 type=car
+  veh=v240 len=4.5 entry=342.7073554086738 leave=-1.0 type=car
 Step 343.3, tlsPhase 0 (North-South)
-  veh=v240 len=4.5 entry=342.6048104874902 leave=-1.0 type=car
+  veh=v240 len=4.5 entry=342.7073554086738 leave=-1.0 type=car
 Step 343.4, tlsPhase 0 (North-South)
-  veh=v240 len=4.5 entry=342.6048104874902 leave=343.39615514974423 type=car
+  veh=v240 len=4.5 entry=342.7073554086738 leave=-1.0 type=car
 Step 343.5, tlsPhase 0 (North-South)
+  veh=v240 len=4.5 entry=342.7073554086738 leave=-1.0 type=car
 Step 343.6, tlsPhase 0 (North-South)
+  veh=v240 len=4.5 entry=342.7073554086738 leave=343.50424041005505 type=car
 Step 343.7, tlsPhase 0 (North-South)
 Step 343.8, tlsPhase 0 (North-South)
 Step 343.9, tlsPhase 0 (North-South)
@@ -4423,24 +4424,24 @@ Step 344.8, tlsPhase 0 (North-South)
 Step 344.9, tlsPhase 0 (North-South)
 Step 345.0, tlsPhase 0 (North-South)
 Step 345.1, tlsPhase 0 (North-South)
-  veh=v242 len=4.5 entry=345.0214987255729 leave=-1.0 type=car
 Step 345.2, tlsPhase 0 (North-South)
-  veh=v242 len=4.5 entry=345.0214987255729 leave=-1.0 type=car
+  veh=v242 len=4.5 entry=345.12069648296756 leave=-1.0 type=car
 Step 345.3, tlsPhase 0 (North-South)
-  veh=v242 len=4.5 entry=345.0214987255729 leave=-1.0 type=car
+  veh=v242 len=4.5 entry=345.12069648296756 leave=-1.0 type=car
 Step 345.4, tlsPhase 0 (North-South)
-  veh=v242 len=4.5 entry=345.0214987255729 leave=-1.0 type=car
+  veh=v242 len=4.5 entry=345.12069648296756 leave=-1.0 type=car
 Step 345.5, tlsPhase 0 (North-South)
-  veh=v242 len=4.5 entry=345.0214987255729 leave=-1.0 type=car
+  veh=v242 len=4.5 entry=345.12069648296756 leave=-1.0 type=car
 Step 345.6, tlsPhase 0 (North-South)
-  veh=v242 len=4.5 entry=345.0214987255729 leave=-1.0 type=car
+  veh=v242 len=4.5 entry=345.12069648296756 leave=-1.0 type=car
 Step 345.7, tlsPhase 0 (North-South)
-  veh=v242 len=4.5 entry=345.0214987255729 leave=-1.0 type=car
+  veh=v242 len=4.5 entry=345.12069648296756 leave=-1.0 type=car
 Step 345.8, tlsPhase 0 (North-South)
-  veh=v242 len=4.5 entry=345.0214987255729 leave=-1.0 type=car
+  veh=v242 len=4.5 entry=345.12069648296756 leave=-1.0 type=car
 Step 345.9, tlsPhase 0 (North-South)
-  veh=v242 len=4.5 entry=345.0214987255729 leave=345.8812624450781 type=car
+  veh=v242 len=4.5 entry=345.12069648296756 leave=-1.0 type=car
 Step 346.0, tlsPhase 0 (North-South)
+  veh=v242 len=4.5 entry=345.12069648296756 leave=345.98708381177585 type=car
 Step 346.1, tlsPhase 0 (North-South)
 Step 346.2, tlsPhase 0 (North-South)
 Step 346.3, tlsPhase 0 (North-South)
@@ -4457,27 +4458,28 @@ Step 347.3, tlsPhase 0 (North-South)
 Step 347.4, tlsPhase 0 (North-South)
 Step 347.5, tlsPhase 0 (North-South)
 Step 347.6, tlsPhase 0 (North-South)
-  veh=v244 len=4.5 entry=347.5230219722912 leave=-1.0 type=car
 Step 347.7, tlsPhase 0 (North-South)
-  veh=v244 len=4.5 entry=347.5230219722912 leave=-1.0 type=car
+  veh=v244 len=4.5 entry=347.6230273478284 leave=-1.0 type=car
 Step 347.8, tlsPhase 0 (North-South)
-  veh=v244 len=4.5 entry=347.5230219722912 leave=-1.0 type=car
+  veh=v244 len=4.5 entry=347.6230273478284 leave=-1.0 type=car
 Step 347.9, tlsPhase 0 (North-South)
-  veh=v244 len=4.5 entry=347.5230219722912 leave=-1.0 type=car
+  veh=v244 len=4.5 entry=347.6230273478284 leave=-1.0 type=car
 Step 348.0, tlsPhase 0 (North-South)
-  veh=v244 len=4.5 entry=347.5230219722912 leave=-1.0 type=car
+  veh=v244 len=4.5 entry=347.6230273478284 leave=-1.0 type=car
 Step 348.1, tlsPhase 0 (North-South)
-  veh=v244 len=4.5 entry=347.5230219722912 leave=-1.0 type=car
+  veh=v244 len=4.5 entry=347.6230273478284 leave=-1.0 type=car
 Step 348.2, tlsPhase 0 (North-South)
-  veh=v244 len=4.5 entry=347.5230219722912 leave=-1.0 type=car
+  veh=v244 len=4.5 entry=347.6230273478284 leave=-1.0 type=car
 Step 348.3, tlsPhase 0 (North-South)
-  veh=v244 len=4.5 entry=347.5230219722912 leave=-1.0 type=car
+  veh=v244 len=4.5 entry=347.6230273478284 leave=-1.0 type=car
 Step 348.4, tlsPhase 0 (North-South)
-  veh=v244 len=4.5 entry=347.5230219722912 leave=-1.0 type=car
+  veh=v244 len=4.5 entry=347.6230273478284 leave=-1.0 type=car
 Step 348.5, tlsPhase 0 (North-South)
-  veh=v244 len=4.5 entry=347.5230219722912 leave=348.49317064989833 type=car
+  veh=v244 len=4.5 entry=347.6230273478284 leave=-1.0 type=car
 Step 348.6, tlsPhase 0 (North-South)
+  veh=v244 len=4.5 entry=347.6230273478284 leave=-1.0 type=car
 Step 348.7, tlsPhase 0 (North-South)
+  veh=v244 len=4.5 entry=347.6230273478284 leave=348.60046278006433 type=car
 Step 348.8, tlsPhase 0 (North-South)
 Step 348.9, tlsPhase 0 (North-South)
 Step 349.0, tlsPhase 0 (North-South)
@@ -4495,30 +4497,30 @@ Step 350.1, tlsPhase 0 (North-South)
 Step 350.2, tlsPhase 0 (North-South)
 Step 350.3, tlsPhase 0 (North-South)
 Step 350.4, tlsPhase 0 (North-South)
-  veh=v246 len=4.5 entry=350.3440747577154 leave=-1.0 type=car
 Step 350.5, tlsPhase 0 (North-South)
-  veh=v246 len=4.5 entry=350.3440747577154 leave=-1.0 type=car
+  veh=v246 len=4.5 entry=350.4366570655068 leave=-1.0 type=car
 Step 350.6, tlsPhase 0 (North-South)
-  veh=v246 len=4.5 entry=350.3440747577154 leave=-1.0 type=car
+  veh=v246 len=4.5 entry=350.4366570655068 leave=-1.0 type=car
 Step 350.7, tlsPhase 0 (North-South)
-  veh=v246 len=4.5 entry=350.3440747577154 leave=-1.0 type=car
+  veh=v246 len=4.5 entry=350.4366570655068 leave=-1.0 type=car
 Step 350.8, tlsPhase 0 (North-South)
-  veh=v246 len=4.5 entry=350.3440747577154 leave=-1.0 type=car
+  veh=v246 len=4.5 entry=350.4366570655068 leave=-1.0 type=car
 Step 350.9, tlsPhase 0 (North-South)
-  veh=v246 len=4.5 entry=350.3440747577154 leave=-1.0 type=car
+  veh=v246 len=4.5 entry=350.4366570655068 leave=-1.0 type=car
 Step 351.0, tlsPhase 0 (North-South)
-  veh=v246 len=4.5 entry=350.3440747577154 leave=-1.0 type=car
+  veh=v246 len=4.5 entry=350.4366570655068 leave=-1.0 type=car
 Step 351.1, tlsPhase 0 (North-South)
-  veh=v246 len=4.5 entry=350.3440747577154 leave=-1.0 type=car
+  veh=v246 len=4.5 entry=350.4366570655068 leave=-1.0 type=car
 Step 351.2, tlsPhase 0 (North-South)
-  veh=v246 len=4.5 entry=350.3440747577154 leave=-1.0 type=car
+  veh=v246 len=4.5 entry=350.4366570655068 leave=-1.0 type=car
 Step 351.3, tlsPhase 0 (North-South)
-  veh=v246 len=4.5 entry=350.3440747577154 leave=-1.0 type=car
+  veh=v246 len=4.5 entry=350.4366570655068 leave=-1.0 type=car
 Step 351.4, tlsPhase 0 (North-South)
-  veh=v246 len=4.5 entry=350.3440747577154 leave=-1.0 type=car
+  veh=v246 len=4.5 entry=350.4366570655068 leave=-1.0 type=car
 Step 351.5, tlsPhase 0 (North-South)
-  veh=v246 len=4.5 entry=350.3440747577154 leave=351.4437591985995 type=car
+  veh=v246 len=4.5 entry=350.4366570655068 leave=-1.0 type=car
 Step 351.6, tlsPhase 0 (North-South)
+  veh=v246 len=4.5 entry=350.4366570655068 leave=351.54677264144976 type=car
 Step 351.7, tlsPhase 0 (North-South)
 Step 351.8, tlsPhase 0 (North-South)
 Step 351.9, tlsPhase 0 (North-South)
@@ -4536,36 +4538,36 @@ Step 353.0, tlsPhase 0 (North-South)
 Step 353.1, tlsPhase 0 (North-South)
 Step 353.2, tlsPhase 0 (North-South)
 Step 353.3, tlsPhase 0 (North-South)
-  veh=v248 len=4.5 entry=353.2341153677915 leave=-1.0 type=car
 Step 353.4, tlsPhase 0 (North-South)
-  veh=v248 len=4.5 entry=353.2341153677915 leave=-1.0 type=car
+  veh=v248 len=4.5 entry=353.3327719112569 leave=-1.0 type=car
 Step 353.5, tlsPhase 0 (North-South)
-  veh=v248 len=4.5 entry=353.2341153677915 leave=-1.0 type=car
+  veh=v248 len=4.5 entry=353.3327719112569 leave=-1.0 type=car
 Step 353.6, tlsPhase 0 (North-South)
-  veh=v248 len=4.5 entry=353.2341153677915 leave=-1.0 type=car
+  veh=v248 len=4.5 entry=353.3327719112569 leave=-1.0 type=car
 Step 353.7, tlsPhase 0 (North-South)
-  veh=v248 len=4.5 entry=353.2341153677915 leave=-1.0 type=car
+  veh=v248 len=4.5 entry=353.3327719112569 leave=-1.0 type=car
 Step 353.8, tlsPhase 0 (North-South)
-  veh=v248 len=4.5 entry=353.2341153677915 leave=-1.0 type=car
+  veh=v248 len=4.5 entry=353.3327719112569 leave=-1.0 type=car
 Step 353.9, tlsPhase 0 (North-South)
-  veh=v248 len=4.5 entry=353.2341153677915 leave=-1.0 type=car
+  veh=v248 len=4.5 entry=353.3327719112569 leave=-1.0 type=car
 Step 354.0, tlsPhase 0 (North-South)
-  veh=v248 len=4.5 entry=353.2341153677915 leave=-1.0 type=car
+  veh=v248 len=4.5 entry=353.3327719112569 leave=-1.0 type=car
 Step 354.1, tlsPhase 0 (North-South)
-  veh=v248 len=4.5 entry=353.2341153677915 leave=-1.0 type=car
+  veh=v248 len=4.5 entry=353.3327719112569 leave=-1.0 type=car
 Step 354.2, tlsPhase 0 (North-South)
-  veh=v248 len=4.5 entry=353.2341153677915 leave=-1.0 type=car
+  veh=v248 len=4.5 entry=353.3327719112569 leave=-1.0 type=car
 Step 354.3, tlsPhase 0 (North-South)
-  veh=v248 len=4.5 entry=353.2341153677915 leave=-1.0 type=car
+  veh=v248 len=4.5 entry=353.3327719112569 leave=-1.0 type=car
 Step 354.4, tlsPhase 0 (North-South)
-  veh=v248 len=4.5 entry=353.2341153677915 leave=-1.0 type=car
+  veh=v248 len=4.5 entry=353.3327719112569 leave=-1.0 type=car
 Step 354.5, tlsPhase 0 (North-South)
-  veh=v248 len=4.5 entry=353.2341153677915 leave=-1.0 type=car
+  veh=v248 len=4.5 entry=353.3327719112569 leave=-1.0 type=car
 Step 354.6, tlsPhase 0 (North-South)
-  veh=v248 len=4.5 entry=353.2341153677915 leave=-1.0 type=car
+  veh=v248 len=4.5 entry=353.3327719112569 leave=-1.0 type=car
 Step 354.7, tlsPhase 0 (North-South)
-  veh=v248 len=4.5 entry=353.2341153677915 leave=354.66330131033516 type=car
+  veh=v248 len=4.5 entry=353.3327719112569 leave=-1.0 type=car
 Step 354.8, tlsPhase 0 (North-South)
+  veh=v248 len=4.5 entry=353.3327719112569 leave=354.77401262889765 type=car
 Step 354.9, tlsPhase 0 (North-South)
 Step 355.0, tlsPhase 0 (North-South)
 Step 355.1, tlsPhase 0 (North-South)
@@ -4594,44 +4596,45 @@ Step 357.3, tlsPhase 0 (North-South)
 Step 357.4, tlsPhase 0 (North-South)
 Step 357.5, tlsPhase 0 (North-South)
 Step 357.6, tlsPhase 0 (North-South)
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
+  veh=v252 len=4.5 entry=357.5830470817171 leave=-1.0 type=car
 Step 357.7, tlsPhase 0 (North-South)
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
+  veh=v252 len=4.5 entry=357.5830470817171 leave=-1.0 type=car
 Step 357.8, tlsPhase 0 (North-South)
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
+  veh=v252 len=4.5 entry=357.5830470817171 leave=-1.0 type=car
 Step 357.9, tlsPhase 0 (North-South)
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
+  veh=v252 len=4.5 entry=357.5830470817171 leave=-1.0 type=car
 Step 358.0, tlsPhase 0 (North-South)
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
+  veh=v252 len=4.5 entry=357.5830470817171 leave=-1.0 type=car
 Step 358.1, tlsPhase 0 (North-South)
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
+  veh=v252 len=4.5 entry=357.5830470817171 leave=-1.0 type=car
 Step 358.2, tlsPhase 0 (North-South)
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
+  veh=v252 len=4.5 entry=357.5830470817171 leave=-1.0 type=car
 Step 358.3, tlsPhase 0 (North-South)
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
+  veh=v252 len=4.5 entry=357.5830470817171 leave=-1.0 type=car
 Step 358.4, tlsPhase 0 (North-South)
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
+  veh=v252 len=4.5 entry=357.5830470817171 leave=-1.0 type=car
 Step 358.5, tlsPhase 0 (North-South)
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
+  veh=v252 len=4.5 entry=357.5830470817171 leave=-1.0 type=car
 Step 358.6, tlsPhase 0 (North-South)
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
+  veh=v252 len=4.5 entry=357.5830470817171 leave=-1.0 type=car
 Step 358.7, tlsPhase 0 (North-South)
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
+  veh=v252 len=4.5 entry=357.5830470817171 leave=-1.0 type=car
 Step 358.8, tlsPhase 0 (North-South)
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
+  veh=v252 len=4.5 entry=357.5830470817171 leave=-1.0 type=car
 Step 358.9, tlsPhase 0 (North-South)
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
+  veh=v252 len=4.5 entry=357.5830470817171 leave=-1.0 type=car
 Step 359.0, tlsPhase 0 (North-South)
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
+  veh=v252 len=4.5 entry=357.5830470817171 leave=-1.0 type=car
 Step 359.1, tlsPhase 0 (North-South)
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
+  veh=v252 len=4.5 entry=357.5830470817171 leave=-1.0 type=car
 Step 359.2, tlsPhase 0 (North-South)
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
+  veh=v252 len=4.5 entry=357.5830470817171 leave=-1.0 type=car
 Step 359.3, tlsPhase 0 (North-South)
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
+  veh=v252 len=4.5 entry=357.5830470817171 leave=-1.0 type=car
 Step 359.4, tlsPhase 0 (North-South)
-  veh=v252 len=4.5 entry=357.516179766267 leave=359.38309637285914 type=car
+  veh=v252 len=4.5 entry=357.5830470817171 leave=-1.0 type=car
 Step 359.5, tlsPhase 0 (North-South)
+  veh=v252 len=4.5 entry=357.5830470817171 leave=359.47794511059243 type=car
 Step 359.6, tlsPhase 0 (North-South)
 Step 359.7, tlsPhase 0 (North-South)
 Step 359.8, tlsPhase 0 (North-South)
