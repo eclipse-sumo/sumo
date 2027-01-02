@@ -25,12 +25,15 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <functional>
+#include <set>
 #include <string>
 #include <mesosim/MELoop.h>
 #include <mesosim/METriggeredCalibrator.h>
 #include <microsim/MSEventControl.h>
 #include <microsim/MSJunctionControl.h>
 #include <microsim/MSLane.h>
+#include <microsim/MSLink.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSGlobals.h>
 #include <microsim/MSParkingArea.h>
@@ -498,29 +501,130 @@ NLTriggerBuilder::parseAndBuildStoppingPlace(MSNet& net, const SUMOSAXAttributes
     // default color, copy from GUIVisualizationStoppingPlaceSettings::busStopColor / containerStopColor
     RGBColor color = attrs.getOpt<RGBColor>(SUMO_ATTR_COLOR, id.c_str(), ok, RGBColor::INVISIBLE);
 
-    MSLane* lane = getLane(attrs, toString(element), id);
+    const bool laneGiven = attrs.hasAttribute(SUMO_ATTR_LANE);
+    const bool lanesGiven = attrs.hasAttribute(SUMO_ATTR_LANES);
+    if (laneGiven == lanesGiven) {
+        throw InvalidArgument("Exactly one of 'lane' or 'lanes' must be defined for " + toString(element) + " '" + id + "'.");
+    }
+    std::vector<MSLane*> normalLanes;
+    if (laneGiven) {
+        normalLanes.push_back(getLane(attrs, toString(element), id));
+    } else {
+        const std::vector<std::string> laneIDs = attrs.get<std::vector<std::string> >(SUMO_ATTR_LANES, id.c_str(), ok);
+        if (laneIDs.empty()) {
+            throw InvalidArgument("Attribute 'lanes' must contain at least one lane for " + toString(element) + " '" + id + "'.");
+        }
+        for (const std::string& laneID : laneIDs) {
+            MSLane* lane = MSLane::dictionary(laneID);
+            if (lane == nullptr || !lane->isNormal()) {
+                throw InvalidArgument("Unknown or non-normal lane '" + laneID + "' for " + toString(element) + " '" + id + "'.");
+            }
+            normalLanes.push_back(lane);
+        }
+    }
+    std::vector<MSLane*> lanes;
+    lanes.push_back(normalLanes.front());
+    for (size_t i = 0; i + 1 < normalLanes.size(); ++i) {
+        MSLane* const fromLane = normalLanes[i];
+        MSLane* const toLane = normalLanes[i + 1];
+        const MSLink* link = fromLane->getLinkTo(toLane);
+        if (link == nullptr) {
+            throw InvalidArgument("Lanes '" + fromLane->getID() + "' and '" + toLane->getID() + "' are not consecutive in " + toString(element) + " '" + id + "'.");
+        }
+        if (MSGlobals::gUsingInternalLanes) {
+            MSLane* const via = link->getViaLaneOrLane();
+            if (via != toLane) {
+                std::vector<MSLane*> internalPath;
+                std::set<MSLane*> visited;
+                std::function<bool(MSLane*)> findInternalPath = [&](MSLane* internal) {
+                    if (internal == nullptr || !internal->isInternal() || !visited.insert(internal).second) {
+                        return false;
+                    }
+                    for (MSLink* nextLink : internal->getLinkCont()) {
+                        MSLane* next = nextLink->getViaLaneOrLane();
+                        if (next == toLane || (next != nullptr && next->isInternal() && findInternalPath(next))) {
+                            internalPath.insert(internalPath.begin(), internal);
+                            return true;
+                        }
+                    }
+                    return false;
+                };
+                if (!findInternalPath(via)) {
+                    throw InvalidArgument("Lanes '" + fromLane->getID() + "' and '" + toLane->getID() + "' are not consecutively connected in " + toString(element) + " '" + id + "'.");
+                }
+                lanes.insert(lanes.end(), internalPath.begin(), internalPath.end());
+            }
+        }
+        lanes.push_back(toLane);
+    }
+    MSLane* lane = normalLanes.back();
+    MSLane* firstLane = normalLanes.front();
     // get the positions
     double frompos = attrs.getOpt<double>(SUMO_ATTR_STARTPOS, id.c_str(), ok, 0.);
     double topos = attrs.getOpt<double>(SUMO_ATTR_ENDPOS, id.c_str(), ok, lane->getLength());
     double angle = attrs.getOpt<double>(SUMO_ATTR_ANGLE, id.c_str(), ok, 90);
     const bool friendlyPos = attrs.getOpt<bool>(SUMO_ATTR_FRIENDLY_POS, id.c_str(), ok, false);
-    if (!ok || (myHandler->checkStopPos(frompos, topos, lane->getLength(), POSITION_EPS, friendlyPos) != SUMORouteHandler::StopPos::STOPPOS_VALID)) {
+    bool validPos = ok;
+    if (validPos && lanes.size() == 1) {
+        validPos = myHandler->checkStopPos(frompos, topos, lane->getLength(), POSITION_EPS, friendlyPos) == SUMORouteHandler::StopPos::STOPPOS_VALID;
+    } else if (validPos) {
+        if (frompos < 0) {
+            frompos += firstLane->getLength();
+        }
+        if (topos < 0) {
+            topos += lane->getLength();
+        }
+        if (frompos < 0 || frompos >= firstLane->getLength() || topos <= 0 || topos > lane->getLength()) {
+            if (!friendlyPos) {
+                validPos = false;
+            } else {
+                frompos = MAX2(0., MIN2(frompos, firstLane->getLength() - POSITION_EPS));
+                topos = MAX2(POSITION_EPS, MIN2(topos, lane->getLength()));
+            }
+        }
+        double stopLength = -frompos + topos;
+        for (size_t i = 0; i + 1 < lanes.size(); ++i) {
+            stopLength += lanes[i]->getLength();
+            if (!MSGlobals::gUsingInternalLanes && !lanes[i]->isInternal() && !lanes[i + 1]->isInternal()) {
+                const MSLink* connection = lanes[i]->getLinkTo(lanes[i + 1]);
+                if (connection != nullptr) {
+                    stopLength += connection->getLength();
+                }
+            }
+        }
+        validPos = validPos && stopLength >= POSITION_EPS;
+    }
+    if (!validPos) {
         throw InvalidArgument("Invalid position for " + toString(element) + " '" + id + "'.");
+    }
+    double stopLength = -frompos + topos;
+    double transportableLength = stopLength;
+    for (size_t i = 0; i + 1 < lanes.size(); ++i) {
+        stopLength += lanes[i]->getLength();
+        if (lanes[i]->isNormal()) {
+            transportableLength += lanes[i]->getLength();
+        }
+        if (!MSGlobals::gUsingInternalLanes && !lanes[i]->isInternal() && !lanes[i + 1]->isInternal()) {
+            const MSLink* connection = lanes[i]->getLinkTo(lanes[i + 1]);
+            if (connection != nullptr) {
+                stopLength += connection->getLength();
+            }
+        }
     }
     const std::vector<std::string>& lines = attrs.getOpt<std::vector<std::string> >(SUMO_ATTR_LINES, id.c_str(), ok);
     int defaultCapacity;
     SumoXMLAttr capacityAttr;
     if (element != SUMO_TAG_CONTAINER_STOP) {
-        defaultCapacity = MAX2(MSStoppingPlace::getDefaultTransportablesAbreast(topos - frompos, element) * 3, 6);
+        defaultCapacity = MAX2(MSStoppingPlace::getDefaultTransportablesAbreast(transportableLength, element) * 3, 6);
         capacityAttr = SUMO_ATTR_PERSON_CAPACITY;
     } else {
-        defaultCapacity = MSStoppingPlace::getDefaultTransportablesAbreast(topos - frompos, element);
+        defaultCapacity = MSStoppingPlace::getDefaultTransportablesAbreast(transportableLength, element);
         capacityAttr = SUMO_ATTR_CONTAINER_CAPACITY;
     }
     const int transportableCapacity = attrs.getOpt<int>(capacityAttr, id.c_str(), ok, defaultCapacity);
     const double parkingLength = attrs.getOpt<double>(SUMO_ATTR_PARKING_LENGTH, id.c_str(), ok, 0);
     // build the bus stop
-    buildStoppingPlace(net, id, lines, lane, frompos, topos, element, ptStopName, transportableCapacity, parkingLength, color, angle);
+    buildStoppingPlace(net, id, lines, lane, frompos, topos, element, ptStopName, transportableCapacity, parkingLength, color, angle, lanes);
 }
 
 
@@ -818,8 +922,9 @@ NLTriggerBuilder::buildRerouter(MSNet&, const std::string& id,
 void
 NLTriggerBuilder::buildStoppingPlace(MSNet& net, std::string id, std::vector<std::string> lines, MSLane* lane,
                                      double frompos, double topos, const SumoXMLTag element, std::string ptStopName,
-                                     int personCapacity, double parkingLength, RGBColor& color, double angle) {
-    myCurrentStop = new MSStoppingPlace(id, element, lines, *lane, frompos, topos, ptStopName, personCapacity, parkingLength, color, angle);
+                                     int personCapacity, double parkingLength, RGBColor& color, double angle,
+                                     const std::vector<MSLane*>& lanes) {
+    myCurrentStop = new MSStoppingPlace(id, element, lines, *lane, frompos, topos, ptStopName, personCapacity, parkingLength, color, angle, lanes);
     if (!net.addStoppingPlace(element, myCurrentStop)) {
         delete myCurrentStop;
         myCurrentStop = nullptr;

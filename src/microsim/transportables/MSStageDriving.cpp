@@ -274,7 +274,7 @@ MSStageDriving::proceed(MSNet* net, MSTransportable* transportable, SUMOTime now
     }
     if (myOriginStop != nullptr) {
         // the arrival stop may have an access point
-        myWaitingEdge = &myOriginStop->getLane().getEdge();
+        myWaitingEdge = &myOriginStop->getWaitingLane(transportable).getEdge();
         myStopWaitPos = myOriginStop->getWaitPosition(transportable);
         myWaitingPos = myOriginStop->getWaitingPositionOnLane(transportable);
     } else {
@@ -689,7 +689,7 @@ MSStageDriving::loadState(MSTransportable* transportable, std::istringstream& st
         state >> y;
         myStopWaitPos = Position(x, y);
         myOriginStop->addTransportable(transportable, waitingSpot);
-        myWaitingEdge = &myOriginStop->getLane().getEdge();
+        myWaitingEdge = &myOriginStop->getWaitingLane(transportable).getEdge();
     } else {
         myWaitingEdge = previous->getEdge();
         myStopWaitPos = Position::INVALID;

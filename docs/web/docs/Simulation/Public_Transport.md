@@ -14,17 +14,23 @@ It is possible to define positions of bus stops and let vehicles
 bus stop locations in SUMO have the following format:
 
 ```xml
-<busStop id="<BUS_STOP_ID>" lane="<LANE_ID>" startPos="<STARTING_POSITION>" endPos="<ENDING_POSITION>" [lines="<LINE_ID>[ <LINE_ID>]*"]/>
+<busStop id="<BUS_STOP_ID>" (lane="<LANE_ID>" | lanes="<LANE_ID>[ <LANE_ID>]*") startPos="<STARTING_POSITION>" endPos="<ENDING_POSITION>" [lines="<LINE_ID>[ <LINE_ID>]*"]/>
 ```
-That means that a bus
-stop is an area on a lane. The parameters have the following meanings:
+That means that a bus stop is an area on a lane or a sequential list of
+connected lanes. The lanes in a list must be normal lanes in travel order;
+internal lanes connecting them are included automatically. The last lane is
+the stop's main lane for routing, and `startPos` is measured on the first lane.
+Only one of `lane` and `lanes` may be specified, and `lanes` must not be empty.
+The stop extends from `startPos` on the first lane to `endPos` on the last lane.
+The parameters have the following meanings:
 
 | Attribute Name | Value Type  | Value Range                                                                                  | Default     | Description      |
 | -------------- | ----------- | ----------------------------------------------------- | ----------- | --------------------------------------------------------------- |
 | **id**         | string      | id                                                                                           |             | The ID of the bus stop; must be unique                                                                                     |
-| **lane**       | string      | valid lane id                                                                                |             | The name of the lane the bus stop shall be located at                                                                      |
-| startPos       | float       | \-lane.length < x < lane.length (negative values count backwards from the end of the lane) | 0           | The begin position on the lane (the lower position on the lane) in meters                                                  |
-| endPos         | float       | \-lane.length < x < lane.length (negative values count backwards from the end of the lane) | lane.length | The end position on the lane (the higher position on the lane) in meters, must be larger than *startPos* by more than 0.1m |
+| **lane**       | string      | valid lane id                                                                                |             | The lane the bus stop shall be located at (mutually exclusive with `lanes`)                                                 |
+| **lanes**      | string list | A list of connected lane IDs in travel order                                                  |             | The lanes covered by the stop; the last lane is the main lane for routing                                                   |
+| startPos       | float       | \-lane.length < x < lane.length (negative values count backwards from the end of the lane) | 0           | The begin position on `lane`, or on the first lane in `lanes`, in meters                                                    |
+| endPos         | float       | \-lane.length < x < lane.length (negative values count backwards from the end of the lane) | lane.length | The end position on `lane`, or on the last lane in `lanes`, in meters                                                       |
 | friendlyPos    | bool        | *true,false*                                                                                 | *false*     | whether invalid stop positions should be corrected automatically (default *false*)                                         |
 | name           | string      | simple String                                                                                |             | Bus stop name. This is only used for visualization purposes.                                                               |
 | color           | color      | see [color definition](../Definition_of_Vehicles,_Vehicle_Types,_and_Routes.md#colors)                                                                                | "76,170,50"            | Bus stop color. This is only used for visualization purposes.                                                               |

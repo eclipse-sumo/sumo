@@ -309,6 +309,7 @@ protected:
      * @param[in] id The id of the stop
      * @param[in] lines Names of the lines that halt on this bus stop
      * @param[in] lane The lane the stop is placed on
+     * @param[in] lanes The ordered lanes the stop covers
      * @param[in] frompos Begin position of the stop on the lane
      * @param[in] topos End position of the stop on the lane
      * @param[in] element which kind of stop is to be built
@@ -316,7 +317,8 @@ protected:
      */
     virtual void buildStoppingPlace(MSNet& net, std::string id, std::vector<std::string> lines, MSLane* lane,
                                     double frompos, double topos, const SumoXMLTag element, std::string string,
-                                    int personCapacity, double parkingLength, RGBColor& color, double angle);
+                                    int personCapacity, double parkingLength, RGBColor& color, double angle,
+                                    const std::vector<MSLane*>& lanes = {});
 
     /** @brief Builds a charging station
      *

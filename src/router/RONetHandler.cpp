@@ -432,20 +432,68 @@ RONetHandler::parseStoppingPlace(const SUMOSAXAttributes& attrs, const SumoXMLTa
     myCurrentStoppingPlace = new SUMOVehicleParameter::Stop();
     // get the id, throw if not given or empty...
     std::string id = attrs.get<std::string>(SUMO_ATTR_ID, toString(element).c_str(), ok);
-    // get the lane
-    myCurrentStoppingPlace->lane = attrs.get<std::string>(SUMO_ATTR_LANE, toString(element).c_str(), ok);
+    const bool laneGiven = attrs.hasAttribute(SUMO_ATTR_LANE);
+    const bool lanesGiven = attrs.hasAttribute(SUMO_ATTR_LANES);
+    if (laneGiven == lanesGiven) {
+        throw InvalidArgument("Exactly one of 'lane' or 'lanes' must be defined for " + toString(element) + " '" + id + "'.");
+    }
+    std::vector<std::string> laneIDs;
+    if (lanesGiven) {
+        laneIDs = attrs.get<std::vector<std::string> >(SUMO_ATTR_LANES, id.c_str(), ok);
+        if (laneIDs.empty()) {
+            throw InvalidArgument("Attribute 'lanes' must contain at least one lane for " + toString(element) + " '" + id + "'.");
+        }
+        myCurrentStoppingPlace->lane = laneIDs.back();
+    } else {
+        myCurrentStoppingPlace->lane = attrs.get<std::string>(SUMO_ATTR_LANE, toString(element).c_str(), ok);
+        laneIDs.push_back(myCurrentStoppingPlace->lane);
+    }
     if (!ok) {
         throw ProcessError();
     }
-    const ROEdge* edge = myNet.getEdgeForLaneID(myCurrentStoppingPlace->lane);
-    if (edge == nullptr) {
-        throw InvalidArgument("Unknown lane '" + myCurrentStoppingPlace->lane + "' for " + toString(element) + " '" + id + "'.");
+    std::vector<const ROEdge*> edges;
+    for (const std::string& laneID : laneIDs) {
+        const ROEdge* edge = myNet.getEdgeForLaneID(laneID);
+        if (edge == nullptr) {
+            throw InvalidArgument("Unknown lane '" + laneID + "' for " + toString(element) + " '" + id + "'.");
+        }
+        if (!edges.empty() && !edges.back()->isConnectedTo(*edge, SVC_IGNORING)) {
+            throw InvalidArgument("Lanes '" + laneIDs[edges.size() - 1] + "' and '" + laneID + "' are not consecutive in " + toString(element) + " '" + id + "'.");
+        }
+        edges.push_back(edge);
     }
+    const ROEdge* firstEdge = edges.front();
+    const ROEdge* edge = edges.back();
     // get the positions
     myCurrentStoppingPlace->startPos = attrs.getOpt<double>(SUMO_ATTR_STARTPOS, id.c_str(), ok, 0.);
     myCurrentStoppingPlace->endPos = attrs.getOpt<double>(SUMO_ATTR_ENDPOS, id.c_str(), ok, edge->getLength());
     const bool friendlyPos = attrs.getOpt<bool>(SUMO_ATTR_FRIENDLY_POS, id.c_str(), ok, false);
-    if (!ok || (SUMORouteHandler::checkStopPos(myCurrentStoppingPlace->startPos, myCurrentStoppingPlace->endPos, edge->getLength(), POSITION_EPS, friendlyPos) != SUMORouteHandler::StopPos::STOPPOS_VALID)) {
+    bool validPos = ok;
+    if (validPos && laneIDs.size() == 1) {
+        validPos = SUMORouteHandler::checkStopPos(myCurrentStoppingPlace->startPos, myCurrentStoppingPlace->endPos, edge->getLength(), POSITION_EPS, friendlyPos) == SUMORouteHandler::StopPos::STOPPOS_VALID;
+    } else if (validPos) {
+        if (myCurrentStoppingPlace->startPos < 0) {
+            myCurrentStoppingPlace->startPos += firstEdge->getLength();
+        }
+        if (myCurrentStoppingPlace->endPos < 0) {
+            myCurrentStoppingPlace->endPos += edge->getLength();
+        }
+        if (myCurrentStoppingPlace->startPos < 0 || myCurrentStoppingPlace->startPos >= firstEdge->getLength()
+                || myCurrentStoppingPlace->endPos <= 0 || myCurrentStoppingPlace->endPos > edge->getLength()) {
+            if (!friendlyPos) {
+                validPos = false;
+            } else {
+                myCurrentStoppingPlace->startPos = MAX2(0., MIN2(myCurrentStoppingPlace->startPos, firstEdge->getLength() - POSITION_EPS));
+                myCurrentStoppingPlace->endPos = MAX2(POSITION_EPS, MIN2(myCurrentStoppingPlace->endPos, edge->getLength()));
+            }
+        }
+        double stopLength = -myCurrentStoppingPlace->startPos + myCurrentStoppingPlace->endPos;
+        for (size_t i = 0; i + 1 < edges.size(); ++i) {
+            stopLength += edges[i]->getLength();
+        }
+        validPos = validPos && stopLength >= POSITION_EPS;
+    }
+    if (!validPos) {
         throw InvalidArgument("Invalid position for " + toString(element) + " '" + id + "'.");
     }
     // this is a hack: the busstop attribute is meant to hold the id within the simulation context but this is not used within the router context
