@@ -56,6 +56,7 @@
 #include <microsim/traffic_lights/MSRailSignal.h>
 #include <microsim/traffic_lights/MSRailSignalConstraint.h>
 #include <microsim/transportables/MSPerson.h>
+#include <microsim/transportables/MSStageWalking.h>
 #include <microsim/devices/MSDevice_Routing.h>
 #include <microsim/devices/MSRoutingEngine.h>
 #include "MSTriggeredRerouter.h"
@@ -328,6 +329,29 @@ MSTriggeredRerouter::myStartElement(int element,
         }
         myParsedRerouteInterval.stopAlternatives.push_back(std::make_pair(stop, true));
     }
+    if (element == SUMO_TAG_DETOUR_REROUTE) {
+        Detour detour;
+        bool ok = true;
+        for (const std::string& edgeID : attrs.get<std::vector<std::string> >(SUMO_ATTR_EDGES, getID().c_str(), ok)) {
+            MSEdge* const edge = MSEdge::dictionary(edgeID);
+            if (edge == nullptr) {
+                throw ProcessError(TLF("rerouter '%': Edge '%' in detourReroute is not known.", getID(), edgeID));
+            }
+            detour.edges.push_back(edge);
+            detour.cEdges.push_back(edge);
+        }
+        for (const std::string& edgeID : attrs.get<std::vector<std::string> >(SUMO_ATTR_REPLACE, getID().c_str(), ok)) {
+            MSEdge* const edge = MSEdge::dictionary(edgeID);
+            if (edge == nullptr) {
+                throw ProcessError(TLF("rerouter '%': Replacement edge '%' in detourReroute is not known.", getID(), edgeID));
+            }
+            detour.replace.push_back(edge);
+        }
+        if (!ok) {
+            throw ProcessError();
+        }
+        myParsedRerouteInterval.detours.push_back(detour);
+    }
 }
 
 
@@ -443,7 +467,7 @@ MSTriggeredRerouter::getCurrentReroute(SUMOTime time, SUMOTrafficObject& obj) co
                 ri.stopAlternatives.size() > 0) {
                 return &ri;
             }
-            if (!ri.closed.empty() || !ri.closedLanesAffected.empty() || !ri.overtakeLocations.empty()) {
+            if (!ri.closed.empty() || !ri.closedLanesAffected.empty() || !ri.overtakeLocations.empty() || !ri.detours.empty()) {
                 const std::set<SUMOTrafficObject::NumericalID>& edgeIndices = obj.getUpcomingEdgeIDs();
                 if (affected(edgeIndices, ri.getClosedEdges())
                         || affected(edgeIndices, ri.closedLanesAffected)) {
@@ -454,7 +478,11 @@ MSTriggeredRerouter::getCurrentReroute(SUMOTime time, SUMOTrafficObject& obj) co
                         return &ri;
                     }
                 }
-
+                for (const Detour& detour : ri.detours) {
+                    if (affectedAll(edgeIndices, detour.edges)) {
+                        return &ri;
+                    }
+                }
             }
         }
     }
@@ -467,7 +495,7 @@ MSTriggeredRerouter::getCurrentReroute(SUMOTime time) const {
     for (const RerouteInterval& ri : myIntervals) {
         if (ri.begin <= time && ri.end > time) {
             if (ri.edgeProbs.getOverallProb() != 0 || ri.routeProbs.getOverallProb() != 0 || ri.parkProbs.getOverallProb() != 0
-                    || !ri.closed.empty() || !ri.closedLanesAffected.empty() || !ri.overtakeLocations.empty()) {
+                    || !ri.closed.empty() || !ri.closedLanesAffected.empty() || !ri.overtakeLocations.empty() || !ri.detours.empty()) {
                 return &ri;
             }
         }
@@ -669,6 +697,25 @@ MSTriggeredRerouter::triggerRouting(SUMOTrafficObject& tObject, MSMoveReminder::
             return false;
         }
         checkStopSwitch(static_cast<MSBaseVehicle&>(tObject), rerouteDef);
+    }
+    if (!rerouteDef->detours.empty()) {
+        const bool detourApplied = applyDetour(tObject, rerouteDef, hasReroutingDevice, now);
+        if (detourApplied) {
+            if (rerouteDef->closed.empty() && rerouteDef->closedLanesAffected.empty()) {
+                return false;
+            }
+            const std::set<SUMOTrafficObject::NumericalID> upcoming = tObject.getUpcomingEdgeIDs();
+            if (!affected(upcoming, rerouteDef->getClosedEdges())
+                    && !affected(upcoming, rerouteDef->closedLanesAffected)) {
+                if (!rerouteDef->closed.empty() && tObject.ignoreTransientPermissions() && !myHaveClosingUntil) {
+                    tObject.setRoutingMode(tObject.getRoutingMode() & ~libsumo::ROUTING_MODE_IGNORE_TRANSIENT_PERMISSIONS);
+                }
+                return false;
+            }
+        } else if (rerouteDef->closed.empty() && rerouteDef->closedLanesAffected.empty()
+                   && rerouteDef->edgeProbs.getOverallProb() == 0 && rerouteDef->routeProbs.getOverallProb() == 0) {
+            return false;
+        }
     }
     // get rerouting params
     ConstMSRoutePtr newRoute = rerouteDef->routeProbs.getOverallProb() > 0 ? rerouteDef->routeProbs.get() : nullptr;
@@ -1336,6 +1383,116 @@ MSTriggeredRerouter::applies(const SUMOTrafficObject& obj) const {
 
 
 bool
+MSTriggeredRerouter::applyDetour(SUMOTrafficObject& tObject, const RerouteInterval* rerouteDef, bool hasReroutingDevice, SUMOTime now) {
+    if (tObject.isVehicle()) {
+        MSBaseVehicle& veh = static_cast<MSBaseVehicle&>(tObject);
+        const ConstMSEdgeVector& oldEdges = veh.getRoute().getEdges();
+        const ConstMSEdgeVector origRemaining(veh.getCurrentRouteEdge(), oldEdges.end());
+        ConstMSEdgeVector newEdges = origRemaining;
+        bool replaced = false;
+        std::string errorMsg;
+        for (const Detour& detour : rerouteDef->detours) {
+            if (replaceDetourEdges(newEdges, detour, &veh, errorMsg)) {
+                replaced = true;
+            }
+        }
+        if (!errorMsg.empty() && (!replaced || !MSGlobals::gCheckRoutes)) {
+            WRITE_WARNINGF(TL("Invalid route replacement for vehicle '%' at rerouter '%'. %"), veh.getID(), getID(), errorMsg);
+        }
+        if (!replaced || newEdges == origRemaining) {
+            return false;
+        }
+        SUMOAbstractRouter<MSEdge, SUMOVehicle>& router = hasReroutingDevice
+                ? MSRoutingEngine::getRouterTT(veh.getRNGIndex(), veh.getVClass())
+                : MSNet::getInstance()->getRouterTT(veh.getRNGIndex());
+        const double routeCost = router.recomputeCosts(newEdges, &veh, now);
+        const double previousCost = router.recomputeCosts(origRemaining, &veh, now);
+        const double savings = previousCost - routeCost;
+        const std::string info = getID() + ":" + toString(SUMO_TAG_DETOUR_REROUTE);
+        return veh.replaceRouteEdges(newEdges, routeCost, savings, info, false, false, true);
+    }
+    if (tObject.isPerson()) {
+        MSPerson& person = static_cast<MSPerson&>(tObject);
+        if (person.getCurrentStageType() != MSStageType::WALKING) {
+            return false;
+        }
+        MSStageWalking* const walk = static_cast<MSStageWalking*>(person.getCurrentStage());
+        const ConstMSEdgeVector& oldEdges = walk->getRoute();
+        const ConstMSEdgeVector::const_iterator routeStep = walk->getRouteStep();
+        if (routeStep == oldEdges.end()) {
+            return false;
+        }
+        const ConstMSEdgeVector origRemaining(routeStep, oldEdges.end());
+        ConstMSEdgeVector newEdges = origRemaining;
+        bool replaced = false;
+        std::string errorMsg;
+        for (const Detour& detour : rerouteDef->detours) {
+            if (replaceDetourEdges(newEdges, detour, nullptr, errorMsg)) {
+                replaced = true;
+            }
+        }
+        if (!replaced || newEdges == origRemaining) {
+            return false;
+        }
+        person.replaceWalk(newEdges, tObject.getPositionOnLane(), 0, 1);
+        return true;
+    }
+    return false;
+}
+
+
+bool
+MSTriggeredRerouter::replaceDetourEdges(ConstMSEdgeVector& edges, const Detour& detour, const MSBaseVehicle* veh, std::string& errorMsg) {
+    if (edges.empty()) {
+        return false;
+    }
+    const MSEdge* const currEdge = edges.front();
+    ConstMSEdgeVector updated;
+    std::vector<std::pair<int, int> > spliceRanges;
+    auto searchBegin = edges.begin();
+    bool matched = false;
+    while (searchBegin != edges.end()) {
+        auto match = std::search(searchBegin, edges.end(), detour.cEdges.begin(), detour.cEdges.end());
+        if (match == edges.end()) {
+            break;
+        }
+        if (match == edges.begin() && detour.replace.front() != currEdge) {
+            // cannot replace the current edge with a different edge
+            updated.push_back(*searchBegin);
+            searchBegin++;
+            continue;
+        }
+        updated.insert(updated.end(), searchBegin, match);
+        const int spliceStart = (int)updated.size();
+        updated.insert(updated.end(), detour.replace.begin(), detour.replace.end());
+        const int spliceEnd = (int)updated.size();
+        spliceRanges.emplace_back(spliceStart, spliceEnd);
+        searchBegin = match + detour.cEdges.size();
+        matched = true;
+    }
+    if (!matched) {
+        return false;
+    }
+    updated.insert(updated.end(), searchBegin, edges.end());
+    if (veh != nullptr) {
+        for (const auto& range : spliceRanges) {
+            const int checkStart = MAX2(0, range.first - 1);
+            const int checkEnd = MIN2((int)updated.size(), range.second + 1);
+            std::string msg;
+            if (!veh->hasValidRoute(msg, updated.begin() + checkStart, updated.begin() + checkEnd, false)) {
+                errorMsg = msg;
+                if (MSGlobals::gCheckRoutes) {
+                    return false;
+                }
+            }
+        }
+    }
+    edges.swap(updated);
+    return true;
+}
+
+
+bool
 MSTriggeredRerouter::affected(const std::set<SUMOTrafficObject::NumericalID>& edgeIndices, const MSEdgeVector& closed) {
     for (const MSEdge* const e : closed) {
         if (edgeIndices.count(e->getNumericalID()) > 0) {
@@ -1343,6 +1500,17 @@ MSTriggeredRerouter::affected(const std::set<SUMOTrafficObject::NumericalID>& ed
         }
     }
     return false;
+}
+
+
+bool
+MSTriggeredRerouter::affectedAll(const std::set<SUMOTrafficObject::NumericalID>& edgeIndices, const MSEdgeVector& edges) {
+    for (const MSEdge* const e : edges) {
+        if (edgeIndices.count(e->getNumericalID()) == 0) {
+            return false;
+        }
+    }
+    return !edges.empty();
 }
 
 

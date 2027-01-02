@@ -20,6 +20,9 @@ routeProb
 # test viaProbReroute
 viaProb
 
+# test detourReroute
+detour
+
 # circular route tests
 cyclic_route
 
