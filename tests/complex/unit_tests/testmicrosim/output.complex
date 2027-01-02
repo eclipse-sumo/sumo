@@ -1,5 +1,5 @@
 Running main() from ./googletest/src/gtest_main.cc
-[==========] Running 7 tests from 3 test suites.
+[==========] Running 10 tests from 4 test suites.
 [----------] Global test environment set-up.
 [----------] 1 test from MSEventControl
 [ RUN      ] MSEventControl.test_method_execute
@@ -24,6 +24,15 @@ Running main() from ./googletest/src/gtest_main.cc
 [       OK ] MSCFModel_IDMTest.test_method_getSecureGap (0 ms)
 [----------] 2 tests from MSCFModel_IDMTest (2 ms total)
 
+[----------] 3 tests from MSCFModel_W99Test
+[ RUN      ] MSCFModel_W99Test.test_method_getSecureGap_respects_sdxc
+[       OK ] MSCFModel_W99Test.test_method_getSecureGap_respects_sdxc (0 ms)
+[ RUN      ] MSCFModel_W99Test.test_method_getSecureGap_zero_cc1_fallback
+[       OK ] MSCFModel_W99Test.test_method_getSecureGap_zero_cc1_fallback (0 ms)
+[ RUN      ] MSCFModel_W99Test.test_followSpeed_minGapViolation_preservesCollisionGuard
+[       OK ] MSCFModel_W99Test.test_followSpeed_minGapViolation_preservesCollisionGuard (0 ms)
+[----------] 3 tests from MSCFModel_W99Test (0 ms total)
+
 [----------] Global test environment tear-down
-[==========] 7 tests from 3 test suites ran. (2 ms total)
-[  PASSED  ] 7 tests.
+[==========] 10 tests from 4 test suites ran. (2 ms total)
+[  PASSED  ] 10 tests.
