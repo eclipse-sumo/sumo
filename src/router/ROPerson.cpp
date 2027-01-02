@@ -264,8 +264,10 @@ void
 ROPerson::PersonTrip::saveAsXML(OutputDevice& os, const bool extended, const bool asTrip, OptionsCont& options) const {
     if ((asTrip || extended) && from != nullptr) {
         const bool writeGeoTrip = asTrip && options.getBool("write-trips.geo");
+        const bool writeGeoFrom = writeGeoTrip && !from->getLanes().empty();
+        const bool writeGeoTo = writeGeoTrip && !to->getLanes().empty();
         os.openTag(SUMO_TAG_PERSONTRIP);
-        if (writeGeoTrip) {
+        if (writeGeoFrom) {
             Position fromPos = from->getLanes()[0]->getShape().positionAtOffset2D(getDepartPos());
             if (GeoConvHelper::getFinal().usingGeoProjection()) {
                 os.setPrecision(gPrecisionGeo);
@@ -278,7 +280,7 @@ ROPerson::PersonTrip::saveAsXML(OutputDevice& os, const bool extended, const boo
         } else {
             os.writeAttr(SUMO_ATTR_FROM, from->getID());
         }
-        if (writeGeoTrip) {
+        if (writeGeoTo) {
             Position toPos = to->getLanes()[0]->getShape().positionAtOffset2D(MIN2(getArrivalPos(), to->getLanes()[0]->getShape().length2D()));
             if (GeoConvHelper::getFinal().usingGeoProjection()) {
                 os.setPrecision(gPrecisionGeo);
@@ -307,13 +309,11 @@ ROPerson::PersonTrip::saveAsXML(OutputDevice& os, const bool extended, const boo
         if (allowedModes.size() > 0) {
             os.writeAttr(SUMO_ATTR_MODES, toString(allowedModes));
         }
-        if (!writeGeoTrip) {
-            if (dep != 0 && dep != std::numeric_limits<double>::infinity()) {
-                os.writeAttr(SUMO_ATTR_DEPARTPOS, dep);
-            }
-            if (arr != 0 && arr != std::numeric_limits<double>::infinity()) {
-                os.writeAttr(SUMO_ATTR_ARRIVALPOS, arr);
-            }
+        if (!writeGeoFrom && dep != 0 && dep != std::numeric_limits<double>::infinity()) {
+            os.writeAttr(SUMO_ATTR_DEPARTPOS, dep);
+        }
+        if (!writeGeoTo && arr != 0 && arr != std::numeric_limits<double>::infinity()) {
+            os.writeAttr(SUMO_ATTR_ARRIVALPOS, arr);
         }
         if (getStopDest() != "") {
             os.writeAttr(SUMO_ATTR_BUS_STOP, getStopDest());
