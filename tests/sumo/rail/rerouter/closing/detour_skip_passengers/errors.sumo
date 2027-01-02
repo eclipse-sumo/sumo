@@ -1,0 +1,2 @@
+Warning: Vehicle 'f.0' skips unreachable stop on edge 'E2' with priority 1.00 at time 0.00.
+Warning: Vehicle 'f.0' loads persons on edge 'E0', time=1.00 without starting the stop.

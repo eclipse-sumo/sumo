@@ -9,3 +9,9 @@ grid5x10_close23
 
 # use 9 stops, start an end at junction taz
 grid5x10_taz
+
+# reroute passengers when stops are skipped (#16421)
+reroute_passengers_skip
+
+# reroute passengers when stops are replaced by same-name alternatives (#16421)
+reroute_passengers_replace

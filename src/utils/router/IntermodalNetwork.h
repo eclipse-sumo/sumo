@@ -670,7 +670,11 @@ public:
         return myHavePTSchedules;
     }
 
-    void addSchedule(const SUMOVehicleParameter& pars, const StopParVector* addStops = nullptr) {
+    void setDisabledVehicles(const std::set<std::string>& disabledVehicles) {
+        myDisabledVehicles = disabledVehicles;
+    }
+
+    void addSchedule(const SUMOVehicleParameter& pars, const StopParVector* addStops = nullptr, const bool dynamicUpdate = false) {
         SUMOTime lastUntil = 0;
         StopParVector validStops;
         if (addStops != nullptr) {
@@ -701,11 +705,13 @@ public:
             }
         }
         if (validStops.size() < 2 && pars.line != "taxi") {
-            WRITE_WARNINGF(TL("Not using public transport line '%' for routing persons. It has less than two usable stops."), pars.line);
+            if (!dynamicUpdate) {
+                WRITE_WARNINGF(TL("Not using public transport line '%' for routing persons. It has less than two usable stops."), pars.line);
+            }
             return;
         }
 
-        const bool restricted = std::any_of(validStops.begin(), validStops.end(), [](const SUMOVehicleParameter::Stop& stop) {
+        const bool restricted = dynamicUpdate || std::any_of(validStops.begin(), validStops.end(), [](const SUMOVehicleParameter::Stop& stop) {
             return stop.boardingClasses != SVCAll || stop.unboardingClasses != SVCAll;
         });
         PassengerStopPattern stopPattern;
@@ -731,9 +737,9 @@ public:
                 Position stopPos = E::getStopPosition(s);
                 if (lastStop != nullptr) {
                     const std::string id = pattern < 0 ? s.busstop : s.busstop + ":" + toString(pattern);
-                    _PTEdge* const newEdge = new _PTEdge(id, myNumericalID++, lastStop, currStop, pars.line, lastPos.distanceTo(stopPos), pattern);
+                    _PTEdge* const newEdge = new _PTEdge(id, myNumericalID++, lastStop, currStop, pars.line, lastPos.distanceTo(stopPos), pattern, &myDisabledVehicles);
                     addEdge(newEdge);
-                    newEdge->addSchedule(pars.id, lastTime, pars.repetitionNumber, pars.repetitionOffset, s.until - lastTime);
+                    newEdge->addSchedule(pars.id, lastTime, pars.repetitionNumber, pars.repetitionOffset, s.until - lastTime, dynamicUpdate);
                     myHavePTSchedules = true;
                     connectPassengerAccess(lastStop, newEdge, previousBoarding);
                     connectPassengerAccess(newEdge, currStop, s.unboardingClasses);
@@ -774,7 +780,7 @@ public:
                 WRITE_WARNINGF("Duplicate schedule for '%' at time=%.", pars.line, time2string(lastTime));
             }
             for (lineEdge = lineEdges.begin(), s = validStops.begin() + 1; lineEdge != lineEdges.end(); ++lineEdge, ++s) {
-                (*lineEdge)->addSchedule(pars.id, lastTime, pars.repetitionNumber, pars.repetitionOffset, s->until - lastTime);
+                (*lineEdge)->addSchedule(pars.id, lastTime, pars.repetitionNumber, pars.repetitionOffset, s->until - lastTime, dynamicUpdate);
                 myHavePTSchedules = true;
                 lastTime = s->until;
             }
@@ -966,6 +972,9 @@ private:
 
     /// @brief looped lines need extra checking when building itineraries
     std::set<std::string > myLoopedLines;
+
+    /// @brief vehicle IDs whose static/flow schedules were superseded by dynamic rerouting
+    std::set<std::string> myDisabledVehicles;
 
     int myNumericalID;
     const int myCarWalkTransfer;

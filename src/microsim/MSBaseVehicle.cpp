@@ -45,6 +45,8 @@
 #include <microsim/lcmodels/MSAbstractLaneChangeModel.h>
 #include <microsim/transportables/MSPerson.h>
 #include <microsim/transportables/MSStageDriving.h>
+#include <microsim/transportables/MSStageTrip.h>
+#include <microsim/transportables/MSTransportableControl.h>
 #include <microsim/trigger/MSChargingStation.h>
 #include <microsim/trigger/MSStoppingPlaceRerouter.h>
 #include <microsim/trigger/MSTriggeredRerouter.h>
@@ -727,6 +729,8 @@ MSBaseVehicle::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info, b
             // relative to that edge must be adapted
             lastPos += (*myCurrEdge)->getLength();
         }
+        std::vector<std::pair<MSStoppingPlace*, MSStoppingPlace*> > replacedStops;
+        std::vector<std::pair<const MSEdge*, MSStoppingPlace*> > droppedStops;
         int stopIndex = 0;
         for (std::list<MSStop>::iterator iter = myStops.begin(); iter != myStops.end();) {
             int lastToSkip = 0;
@@ -767,14 +771,20 @@ MSBaseVehicle::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info, b
             if (iter->edge == edges.end() && iter->pars.priority >= 0) {
                 const std::string oldEdge = iter->pars.edge;
                 const std::string oldName = iter->getStoppingPlaceName().first;
+                MSStoppingPlace* const oldPlace = iter->busstop;
                 if (replaceWithAlternative(iter, searchStart, edges.end())) {
                     WRITE_WARNINGF(TL("Vehicle '%' replaced stop on edge '%' (named '%') and now stops at '%' instead; after rerouting (%) at time=%."),
                                    getID(), oldEdge, oldName, iter->getDescription(true), info, time2string(SIMSTEP));
+                    if (oldPlace != nullptr && iter->busstop != nullptr) {
+                        replacedStops.emplace_back(oldPlace, iter->busstop);
+                    }
                 }
             }
             if (iter->edge == edges.end()) {
                 if (!removeStops) {
                     WRITE_ERRORF(TL("Vehicle '%' could not assign stop '%' after rerouting (%) at time=%."), getID(), iter->getDescription(), info, time2string(SIMSTEP));
+                } else if (!onInit) {
+                    droppedStops.emplace_back(&iter->lane->getEdge(), iter->busstop);
                 }
                 iter = myStops.erase(iter);
                 continue;
@@ -793,6 +803,15 @@ MSBaseVehicle::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info, b
                 if (error != "") {
                     WRITE_WARNING(error);
                 }
+            }
+        }
+        if (!onInit && (!replacedStops.empty() || !droppedStops.empty())) {
+            if (!myParameter->line.empty()) {
+                MSNet::getInstance()->getVehicleControl().registerModifiedPTVehicle(this);
+                MSNet::getInstance()->resetIntermodalRouter();
+            }
+            if (MSNet::getInstance()->hasPersons()) {
+                reroutePassengers(replacedStops, droppedStops, info);
             }
         }
     }
@@ -819,6 +838,272 @@ MSBaseVehicle::replaceWithAlternative(std::list<MSStop>::iterator iter, const MS
         }
     }
     return false;
+}
+
+
+void
+MSBaseVehicle::reroutePassengers(const std::vector<std::pair<MSStoppingPlace*, MSStoppingPlace*> >& replacedStops,
+                                 const std::vector<std::pair<const MSEdge*, MSStoppingPlace*> >& droppedStops,
+                                 const std::string& info) const {
+    auto findReplacement = [&](const MSEdge* edge, const MSStoppingPlace* stop) -> std::pair<MSStoppingPlace*, MSStoppingPlace*> {
+        for (const auto& rp : replacedStops) {
+            if ((stop != nullptr && rp.first == stop)
+                    || (stop == nullptr && &rp.first->getLane().getEdge() == edge)) {
+                return rp;
+            }
+        }
+        return {nullptr, nullptr};
+    };
+    auto isDropped = [&](const MSEdge* edge, const MSStoppingPlace* stop) -> bool {
+        for (const auto& dp : droppedStops) {
+            if (stop != nullptr && dp.second != nullptr) {
+                if (dp.second == stop) {
+                    return true;
+                }
+            } else if (dp.first == edge) {
+                return true;
+            }
+        }
+        return false;
+    };
+    std::string flowID;
+    if (myParameter->repetitionNumber >= 0) {
+        const std::size_t dotPos = getID().rfind('.');
+        if (dotPos != std::string::npos) {
+            flowID = getID().substr(0, dotPos);
+        }
+    }
+    auto targetsVehicle = [&](const MSStageDriving* stage, SUMOVehicleClass vClass) -> bool {
+        if (stage->getVehicle() == this) {
+            return true;
+        }
+        if (!stage->getIntendedVehicleID().empty()) {
+            return stage->getIntendedVehicleID() == getID();
+        }
+        const std::set<std::string>& lines = stage->getLines();
+        if (lines.count(getID()) > 0
+                || (!flowID.empty() && lines.count(flowID) > 0)
+                || (!myParameter->line.empty() && lines.count(myParameter->line) > 0)) {
+            return true;
+        }
+        if (lines.count(LINE_ANY) > 0) {
+            const MSEdge* const destEdge = stage->getDestination();
+            MSStoppingPlace* const destStop = stage->getDestinationStop();
+            return isDropped(destEdge, destStop)
+                   || findReplacement(destEdge, destStop).second != nullptr
+                   || (destStop != nullptr ? stopsAt(destStop, vClass) : stopsAtEdge(destEdge, vClass));
+        }
+        return false;
+    };
+
+    // build candidate alighting points along the updated remaining route
+    std::vector<MSTransportable::StopCandidate> candidates;
+    SUMOTime estTime = SIMSTEP;
+    MSRouteIterator prevIt = myCurrEdge;
+    for (const MSStop& s : myStops) {
+        for (auto it = prevIt; it != s.edge && it != myRoute->end(); ++it) {
+            estTime += TIME2STEPS((*it)->getMinimumTravelTime(this));
+        }
+        if (s.getArrival() >= 0) {
+            estTime = MAX2(estTime, s.getArrival());
+        } else if (s.pars.until >= 0) {
+            estTime = MAX2(estTime, s.pars.until - MAX2<SUMOTime>(0, s.pars.duration));
+        }
+        if ((s.pars.unboardingClasses & SVC_PEDESTRIAN) != 0) {
+            const double pos = s.busstop != nullptr
+                               ? (s.busstop->getBeginLanePosition() + s.busstop->getEndLanePosition()) / 2.
+                               : s.getEndPos(*this);
+            candidates.push_back({&s.lane->getEdge(), s.busstop, pos, estTime});
+        }
+        estTime = MAX2(estTime + MAX2<SUMOTime>(0, s.pars.duration), s.pars.until);
+        prevIt = s.edge;
+    }
+    const MSEdge* const lastEdge = myRoute->getLastEdge();
+    if (candidates.empty() || candidates.back().edge != lastEdge) {
+        for (auto it = prevIt; it != myRoute->end(); ++it) {
+            estTime += TIME2STEPS((*it)->getMinimumTravelTime(this));
+        }
+        candidates.push_back({lastEdge, nullptr, myArrivalPos, estTime});
+    }
+
+    // snapshot active/loaded persons before modifying any plans
+    MSTransportableControl& pc = MSNet::getInstance()->getPersonControl();
+    std::vector<MSTransportable*> persons;
+    for (auto it = pc.loadedBegin(); it != pc.loadedEnd(); ++it) {
+        persons.push_back(it->second);
+    }
+
+    bool updatedOnBoard = false;
+    for (MSTransportable* const p : persons) {
+        if (p->hasArrived()) {
+            continue;
+        }
+        // Case 1: person currently on board this vehicle
+        if (p->hasDeparted() && p->getCurrentStageType() == MSStageType::DRIVING) {
+            MSStageDriving* const stage = dynamic_cast<MSStageDriving*>(p->getCurrentStage());
+            if (stage != nullptr && stage->getVehicle() == this) {
+                const auto rep = findReplacement(stage->getDestination(), stage->getDestinationStop());
+                if (rep.second != nullptr) {
+                    p->adaptToReplacedStop(0, rep.first, rep.second);
+                    updatedOnBoard = true;
+                } else {
+                    const bool stillStops = stage->getDestinationStop() != nullptr
+                                            ? stopsAt(stage->getDestinationStop(), p->getVClass())
+                                            : stopsAtEdge(stage->getDestination(), p->getVClass());
+                    if (!stillStops && isDropped(stage->getDestination(), stage->getDestinationStop())) {
+                        MSTransportableRouter& router = MSNet::getInstance()->getIntermodalRouter(p->getRNGIndex());
+                        if (p->rerouteDroppedExitStop(SIMSTEP, router, 0, candidates)) {
+                            updatedOnBoard = true;
+                        }
+                    }
+                }
+                continue;
+            }
+        }
+        // Case 2: triggered departure about to board this vehicle
+        if (!p->hasDeparted() && p->getCurrentStageType() == MSStageType::WAITING_FOR_DEPART
+                && p->getParameter().departProcedure == DepartDefinition::TRIGGERED
+                && p->getNumRemainingStages() > 1) {
+            MSStageDriving* const nextRide = dynamic_cast<MSStageDriving*>(p->getNextStage(1));
+            if (nextRide != nullptr && targetsVehicle(nextRide, p->getVClass())) {
+                const auto rep = findReplacement(nextRide->getDestination(), nextRide->getDestinationStop());
+                if (rep.second != nullptr) {
+                    p->adaptToReplacedStop(1, rep.first, rep.second);
+                } else {
+                    const bool stillStops = nextRide->getDestinationStop() != nullptr
+                                            ? stopsAt(nextRide->getDestinationStop(), p->getVClass())
+                                            : stopsAtEdge(nextRide->getDestination(), p->getVClass());
+                    if (!stillStops && isDropped(nextRide->getDestination(), nextRide->getDestinationStop())) {
+                        MSTransportableRouter& router = MSNet::getInstance()->getIntermodalRouter(p->getRNGIndex());
+                        p->rerouteDroppedExitStop(SIMSTEP, router, 1, candidates);
+                    }
+                }
+            }
+            continue;
+        }
+        if (!p->hasDeparted()) {
+            continue;
+        }
+        // Case 3: person currently waiting to board a vehicle
+        if (p->getCurrentStageType() == MSStageType::DRIVING) {
+            MSStageDriving* const stage = dynamic_cast<MSStageDriving*>(p->getCurrentStage());
+            if (stage != nullptr && stage->isWaiting4Vehicle() && targetsVehicle(stage, p->getVClass())) {
+                const MSEdge* const origEdge = stage->getFromEdge();
+                const MSStoppingPlace* const origStop = stage->getOriginStop();
+                const auto origRep = findReplacement(origEdge, origStop);
+                const bool origAffected = origRep.second != nullptr || isDropped(origEdge, origStop);
+                const auto destRep = findReplacement(stage->getDestination(), stage->getDestinationStop());
+                const bool stillStopsDest = stage->getDestinationStop() != nullptr
+                                            ? stopsAt(stage->getDestinationStop(), p->getVClass())
+                                            : stopsAtEdge(stage->getDestination(), p->getVClass());
+                const bool destDropped = !stillStopsDest && isDropped(stage->getDestination(), stage->getDestinationStop());
+                if (origAffected || destRep.second != nullptr || destDropped) {
+                    MSTransportableRouter& router = MSNet::getInstance()->getIntermodalRouter(p->getRNGIndex());
+                    if (stage->getTrip() != nullptr) {
+                        if (!p->reroute(SIMSTEP, info, router, false, false, true) && !origAffected && destRep.second != nullptr) {
+                            p->adaptToReplacedStop(0, destRep.first, destRep.second);
+                        }
+                    } else if (!origAffected && destRep.second != nullptr) {
+                        p->adaptToReplacedStop(0, destRep.first, destRep.second);
+                    } else {
+                        const MSEdge* targetEdge = destRep.second != nullptr ? &destRep.second->getLane().getEdge() : stage->getDestination();
+                        MSStoppingPlace* targetStop = destRep.second != nullptr ? destRep.second : stage->getDestinationStop();
+                        double targetPos = destRep.second != nullptr
+                                           ? (destRep.second->getBeginLanePosition() + destRep.second->getEndLanePosition()) / 2.
+                                           : stage->getArrivalPos();
+                        int endOffset = 0;
+                        if (destDropped && p->getNumRemainingStages() > 1
+                                && p->getNextStage(1)->isWalk()) {
+                            MSStage* const nextWalk = p->getNextStage(1);
+                            targetEdge = nextWalk->getDestination();
+                            targetStop = nextWalk->getDestinationStop();
+                            targetPos = nextWalk->getArrivalPos();
+                            endOffset = 1;
+                        }
+                        p->rerouteExplicitStages(SIMSTEP, router, targetEdge, targetStop, targetPos, endOffset);
+                    }
+                }
+                continue;
+            }
+        }
+        // Case 4: person in an earlier stage (walking, access, waiting, or another ride) with an affected future ride
+        const int numRem = p->getNumRemainingStages();
+        for (int k = 1; k < numRem; k++) {
+            MSStageDriving* const futRide = dynamic_cast<MSStageDriving*>(p->getNextStage(k));
+            if (futRide == nullptr || !targetsVehicle(futRide, p->getVClass())) {
+                continue;
+            }
+            const MSStage* const prevStage = p->getNextStage(k - 1);
+            const MSEdge* const origEdge = futRide->getFromEdge() != nullptr ? futRide->getFromEdge() : prevStage->getDestination();
+            const MSStoppingPlace* const origStop = futRide->getOriginStop() != nullptr ? futRide->getOriginStop() : prevStage->getDestinationStop();
+            const auto origRep = findReplacement(origEdge, origStop);
+            const bool origAffected = origRep.second != nullptr || isDropped(origEdge, origStop);
+            const auto destRep = findReplacement(futRide->getDestination(), futRide->getDestinationStop());
+            const bool stillStopsDest = futRide->getDestinationStop() != nullptr
+                                        ? stopsAt(futRide->getDestinationStop(), p->getVClass())
+                                        : stopsAtEdge(futRide->getDestination(), p->getVClass());
+            const bool destDropped = !stillStopsDest && isDropped(futRide->getDestination(), futRide->getDestinationStop());
+            if (!origAffected && destRep.second == nullptr && !destDropped) {
+                continue;
+            }
+            MSTransportableRouter& router = MSNet::getInstance()->getIntermodalRouter(p->getRNGIndex());
+            MSStageTrip* const curTrip = p->getCurrentStage()->getTrip();
+            if (p->getCurrentStageType() == MSStageType::WALKING) {
+                if (curTrip != nullptr) {
+                    p->reroute(SIMSTEP, info, router, false, false, true);
+                } else {
+                    const MSEdge* targetEdge = destRep.second != nullptr ? &destRep.second->getLane().getEdge() : futRide->getDestination();
+                    MSStoppingPlace* targetStop = destRep.second != nullptr ? destRep.second : futRide->getDestinationStop();
+                    double targetPos = destRep.second != nullptr
+                                       ? (destRep.second->getBeginLanePosition() + destRep.second->getEndLanePosition()) / 2.
+                                       : futRide->getArrivalPos();
+                    int endOffset = k;
+                    if (destDropped && k + 1 < numRem
+                            && p->getNextStage(k + 1)->isWalk()) {
+                        MSStage* const nextWalk = p->getNextStage(k + 1);
+                        targetEdge = nextWalk->getDestination();
+                        targetStop = nextWalk->getDestinationStop();
+                        targetPos = nextWalk->getArrivalPos();
+                        endOffset = k + 1;
+                    }
+                    p->rerouteExplicitStages(SIMSTEP, router, targetEdge, targetStop, targetPos, endOffset);
+                }
+            } else if (!origAffected && destRep.second != nullptr) {
+                p->adaptToReplacedStop(k, destRep.first, destRep.second);
+            } else {
+                MSStageTrip* const futTrip = futRide->getTrip();
+                int endOffset = k;
+                const MSEdge* targetEdge = futRide->getDestination();
+                MSStoppingPlace* targetStop = futRide->getDestinationStop();
+                double targetPos = futRide->getArrivalPos();
+                if (futTrip != nullptr) {
+                    for (int j = numRem - 1; j >= k; j--) {
+                        if (p->getNextStage(j)->getTrip() == futTrip) {
+                            endOffset = j;
+                            break;
+                        }
+                    }
+                    targetEdge = futTrip->getDestination();
+                    targetStop = futTrip->getDestinationStop();
+                    targetPos = futTrip->getArrivalPos();
+                } else if (destDropped && k + 1 < numRem
+                           && p->getNextStage(k + 1)->isWalk()) {
+                    MSStage* const nextWalk = p->getNextStage(k + 1);
+                    targetEdge = nextWalk->getDestination();
+                    targetStop = nextWalk->getDestinationStop();
+                    targetPos = nextWalk->getArrivalPos();
+                    endOffset = k + 1;
+                }
+                MSStage* const curStage = p->getCurrentStage();
+                p->deferFutureReroute(1, endOffset, curStage->getDestination(), curStage->getDestinationStop(),
+                                      curStage->getArrivalPos(), targetEdge, targetStop, targetPos, futTrip);
+            }
+            break;
+        }
+    }
+    if (updatedOnBoard && myPersonDevice != nullptr && isStopped()) {
+        myPersonDevice->notifyReroute();
+    }
 }
 
 

@@ -388,7 +388,7 @@ MSTransportable::replaceRoute(ConstMSRoutePtr newRoute, const std::string& /* in
 
 
 bool
-MSTransportable::reroute(SUMOTime t, const std::string& /* info */, MSTransportableRouter& router, const bool /* onInit */, const bool /* withTaz */, const bool /* silent */, const MSEdge* /* sink */) {
+MSTransportable::reroute(SUMOTime t, const std::string& /* info */, MSTransportableRouter& router, const bool /* onInit */, const bool /* withTaz */, const bool silent, const MSEdge* /* sink */) {
     MSStageTrip* trip = getCurrentStage()->getTrip();
     if (trip == nullptr) {
         // TODO this should be possible after factoring out MSStageTrip::reroute
@@ -407,8 +407,10 @@ MSTransportable::reroute(SUMOTime t, const std::string& /* info */, MSTransporta
         }
     }
     std::vector<MSStage*> stages;
-    MSStageWaiting start(getEdge(), getCurrentStage()->getOriginStop(), -1, t, getEdgePos(), "start", true);
-    if (trip->reroute(t, router, this, &start, getEdge(), getRerouteDestination(), stages) == "") {
+    MSStoppingPlace* const startStop = (getCurrentStageType() == MSStageType::DRIVING || getEdge() == getFromEdge())
+                                       ? getCurrentStage()->getOriginStop() : nullptr;
+    MSStageWaiting start(getEdge(), startStop, -1, t, getEdgePos(), "start", true);
+    if (trip->reroute(t, router, this, &start, getEdge(), trip->getDestination(), stages, silent) == "") {
         // check whether the new plan actually differs
         while (tripEndOffset >= 0 && !stages.empty() && stages.back()->equals(*getNextStage(tripEndOffset))) {
             delete stages.back();
@@ -418,7 +420,6 @@ MSTransportable::reroute(SUMOTime t, const std::string& /* info */, MSTransporta
         bool abortCurrent = true;
         // check whether the future route of the current stage is identical to the route
         if (!stages.empty() && stages.front()->isWalk() && getCurrentStage()->isWalk()) {
-            // TODO this check should be done for rides as well
             MSStageMoving* s = static_cast<MSStageMoving*>(getCurrentStage());
             int routeIndex = (int)(s->getRouteStep() - s->getRoute().begin());
             ConstMSEdgeVector oldEdges = s->getEdges();
@@ -429,6 +430,12 @@ MSTransportable::reroute(SUMOTime t, const std::string& /* info */, MSTransporta
                 stages.erase(stages.begin());
                 abortCurrent = false;
             }
+        } else if (!stages.empty() && stages.front()->getStageType() == MSStageType::DRIVING
+                   && getCurrentStageType() == MSStageType::DRIVING
+                   && stages.front()->equals(*getCurrentStage())) {
+            delete stages.front();
+            stages.erase(stages.begin());
+            abortCurrent = false;
         }
         if (stages.empty()) {
             return false;
@@ -611,6 +618,245 @@ MSTransportable::rerouteParkingArea(MSStoppingPlace* orig, MSStoppingPlace* repl
             }
         }
     }
+}
+
+
+void
+MSTransportable::adaptToReplacedStop(int rideOffset, MSStoppingPlace* origStop, MSStoppingPlace* replacement) {
+    if (!myAmPerson || rideOffset >= getNumRemainingStages()) {
+        return;
+    }
+    MSStageDriving* const stage = dynamic_cast<MSStageDriving*>(getNextStage(rideOffset));
+    if (stage == nullptr || replacement == nullptr) {
+        return;
+    }
+    const double newArrivalPos = (replacement->getBeginLanePosition() + replacement->getEndLanePosition()) / 2.;
+    const MSEdge* const newEdge = &replacement->getLane().getEdge();
+    stage->setDestination(newEdge, replacement);
+    stage->setArrivalPos(newArrivalPos);
+
+    MSStageTrip* const trip = stage->getTrip();
+    if (trip != nullptr) {
+        int tripEndOffset = rideOffset;
+        for (int i = getNumRemainingStages() - 1; i > rideOffset; i--) {
+            if (getNextStage(i)->getTrip() == trip) {
+                tripEndOffset = i;
+                break;
+            }
+        }
+        if (tripEndOffset > rideOffset) {
+            for (int i = tripEndOffset; i > rideOffset; i--) {
+                removeStage(i);
+            }
+            appendStage(trip->cloneFromOrigin(newEdge, replacement, newArrivalPos), rideOffset + 1);
+            return;
+        }
+    }
+    if (rideOffset + 1 >= getNumRemainingStages()) {
+        return;
+    }
+    MSStage* const nextStage = getNextStage(rideOffset + 1);
+    if (nextStage->getStageType() == MSStageType::TRIP) {
+        dynamic_cast<MSStageTrip*>(nextStage)->setOrigin(newEdge, replacement, newArrivalPos);
+    } else if (nextStage->getStageType() == MSStageType::WALKING) {
+        MSStageTrip* newStage = new MSStageTrip(newEdge, replacement, nextStage->getDestination(),
+                                                nextStage->getDestinationStop(), -1, 0, "", -1, 1,
+                                                nextStage->getGroup(), 0, true, nextStage->getArrivalPos());
+        removeStage(rideOffset + 1);
+        appendStage(newStage, rideOffset + 1);
+    } else if (nextStage->getStageType() == MSStageType::WAITING) {
+        if (nextStage->getDestination() != newEdge) {
+            MSStageTrip* newStage = new MSStageTrip(newEdge, replacement, nextStage->getDestination(),
+                                                    nextStage->getDestinationStop(), -1, 0, "", -1, 1,
+                                                    nextStage->getGroup(), 0, true, nextStage->getArrivalPos());
+            appendStage(newStage, rideOffset + 1);
+        }
+    } else if (nextStage->getStageType() == MSStageType::DRIVING && origStop != nullptr && origStop != replacement) {
+        const MSEdge* const origEdge = &origStop->getLane().getEdge();
+        const double origPos = (origStop->getBeginLanePosition() + origStop->getEndLanePosition()) / 2.;
+        std::vector<MSTransportableRouter::TripItem> result;
+        MSTransportableRouter& router = MSNet::getInstance()->getIntermodalRouter(getRNGIndex());
+        if (router.compute(newEdge, origEdge, newArrivalPos, replacement->getID(), origPos, origStop->getID(),
+                           getMaxSpeed(), nullptr, getVTypeParameter(), 0, SIMSTEP, result, 0., true)) {
+            MSStageTrip* newStage = new MSStageTrip(newEdge, replacement, origEdge, origStop, -1, 0, "", -1, 1,
+                                                    nextStage->getGroup(), 0, true, origPos);
+            appendStage(newStage, rideOffset + 1);
+        }
+    }
+}
+
+
+bool
+MSTransportable::rerouteDroppedExitStop(SUMOTime t, MSTransportableRouter& router, int rideOffset,
+                                        const std::vector<StopCandidate>& candidates) {
+    if (!myAmPerson || rideOffset >= getNumRemainingStages() || candidates.empty()) {
+        return false;
+    }
+    MSStageDriving* const stage = dynamic_cast<MSStageDriving*>(getNextStage(rideOffset));
+    if (stage == nullptr) {
+        return false;
+    }
+    MSStageTrip* const trip = stage->getTrip();
+    const MSEdge* targetEdge = stage->getDestination();
+    MSStoppingPlace* targetStop = stage->getDestinationStop();
+    double targetPos = stage->getArrivalPos();
+    SVCPermissions modeSet = SVC_BUS;
+    double walkFactor = 1.0;
+    int replaceEndOffset = rideOffset;
+    if (trip != nullptr) {
+        for (int i = getNumRemainingStages() - 1; i >= rideOffset; i--) {
+            if (getNextStage(i)->getTrip() == trip) {
+                replaceEndOffset = i;
+                break;
+            }
+        }
+        targetEdge = trip->getDestination();
+        targetStop = trip->getDestinationStop();
+        targetPos = trip->getArrivalPos();
+        modeSet = trip->getModes();
+        walkFactor = trip->getWalkFactor();
+    } else if (rideOffset + 1 < getNumRemainingStages()
+               && getNextStage(rideOffset + 1)->isWalk()) {
+        MSStage* const nextWalk = getNextStage(rideOffset + 1);
+        targetEdge = nextWalk->getDestination();
+        targetStop = nextWalk->getDestinationStop();
+        targetPos = nextWalk->getArrivalPos();
+        replaceEndOffset = rideOffset + 1;
+    }
+
+    const StopCandidate* bestCand = nullptr;
+    double bestArrival = std::numeric_limits<double>::max();
+    bool bestAtTarget = false;
+    for (const StopCandidate& cand : candidates) {
+        const SUMOTime candTime = MAX2(t, cand.arrivalTime);
+        const bool atTarget = (cand.edge == targetEdge && (targetStop == nullptr || cand.stop == targetStop));
+        if (atTarget) {
+            const double arr = STEPS2TIME(candTime);
+            if (arr < bestArrival) {
+                bestArrival = arr;
+                bestCand = &cand;
+                bestAtTarget = true;
+            }
+            continue;
+        }
+        std::vector<MSTransportableRouter::TripItem> result;
+        if (router.compute(cand.edge, targetEdge, cand.pos,
+                           cand.stop == nullptr ? "" : cand.stop->getID(),
+                           targetPos,
+                           targetStop == nullptr ? "" : targetStop->getID(),
+                           getMaxSpeed() * walkFactor, nullptr, getVTypeParameter(), modeSet, candTime, result, 0., true)) {
+            double routeCost = 0.;
+            for (const MSTransportableRouter::TripItem& item : result) {
+                routeCost += item.cost;
+            }
+            const double arr = STEPS2TIME(candTime) + routeCost;
+            if (arr < bestArrival) {
+                bestArrival = arr;
+                bestCand = &cand;
+                bestAtTarget = false;
+            }
+        }
+    }
+    if (bestCand == nullptr) {
+        return false;
+    }
+    stage->setDestination(bestCand->edge, bestCand->stop);
+    stage->setArrivalPos(bestCand->pos);
+    for (int i = replaceEndOffset; i > rideOffset; i--) {
+        removeStage(i);
+    }
+    if (!bestAtTarget) {
+        MSStageTrip* newStage = (trip != nullptr)
+                                ? trip->cloneFromOrigin(bestCand->edge, bestCand->stop, bestCand->pos)
+                                : new MSStageTrip(bestCand->edge, bestCand->stop, targetEdge, targetStop,
+                                                  -1, modeSet, "", -1, walkFactor, stage->getGroup(),
+                                                  0, true, targetPos);
+        appendStage(newStage, rideOffset + 1);
+    }
+    return true;
+}
+
+
+bool
+MSTransportable::rerouteExplicitStages(SUMOTime t, MSTransportableRouter& router,
+                                       const MSEdge* targetEdge, MSStoppingPlace* targetStop,
+                                       double targetPos, int endOffset) {
+    if (!myAmPerson || getCurrentStage()->getVehicle() != nullptr || endOffset >= getNumRemainingStages()) {
+        return false;
+    }
+    MSStoppingPlace* const startStop = (getCurrentStageType() == MSStageType::DRIVING || getEdge() == getFromEdge())
+                                       ? getCurrentStage()->getOriginStop() : nullptr;
+    MSStageWaiting start(getEdge(), startStop, -1, t, getEdgePos(), "start", true);
+    MSStageTrip tempTrip(getEdge(), startStop, targetEdge, targetStop, -1, SVC_BUS, "", -1, 1.0,
+                         getCurrentStage()->getGroup(), 0, true, targetPos);
+    std::vector<MSStage*> stages;
+    if (tempTrip.reroute(t, router, this, &start, getEdge(), targetEdge, stages, true) != "" || stages.empty()) {
+        for (MSStage* s : stages) {
+            delete s;
+        }
+        return false;
+    }
+    for (MSStage* s : stages) {
+        s->setTrip(nullptr);
+    }
+    while (endOffset >= 0 && !stages.empty() && stages.back()->equals(*getNextStage(endOffset))) {
+        delete stages.back();
+        stages.pop_back();
+        endOffset--;
+    }
+    bool abortCurrent = true;
+    if (!stages.empty() && stages.front()->isWalk() && getCurrentStage()->isWalk()) {
+        MSStageMoving* s = static_cast<MSStageMoving*>(getCurrentStage());
+        int routeIndex = (int)(s->getRouteStep() - s->getRoute().begin());
+        ConstMSEdgeVector oldEdges = s->getEdges();
+        oldEdges.erase(oldEdges.begin(), oldEdges.begin() + routeIndex);
+        ConstMSEdgeVector newEdges = stages.front()->getEdges();
+        if (newEdges == oldEdges) {
+            delete stages.front();
+            stages.erase(stages.begin());
+            abortCurrent = false;
+        }
+    } else if (!stages.empty() && stages.front()->getStageType() == MSStageType::DRIVING
+               && getCurrentStageType() == MSStageType::DRIVING
+               && stages.front()->equals(*getCurrentStage())) {
+        delete stages.front();
+        stages.erase(stages.begin());
+        abortCurrent = false;
+    }
+    if (stages.empty()) {
+        return false;
+    }
+    for (int i = endOffset; i >= 1; i--) {
+        removeStage(i);
+    }
+    int idx = 1;
+    for (MSStage* stage : stages) {
+        appendStage(stage, idx++);
+    }
+    if (abortCurrent) {
+        removeStage(0);
+    }
+    return true;
+}
+
+
+void
+MSTransportable::deferFutureReroute(int startOffset, int endOffset,
+                                    const MSEdge* originEdge, MSStoppingPlace* originStop, double originPos,
+                                    const MSEdge* targetEdge, MSStoppingPlace* targetStop, double targetPos,
+                                    MSStageTrip* trip) {
+    if (!myAmPerson || startOffset < 1 || endOffset < startOffset || endOffset >= getNumRemainingStages()) {
+        return;
+    }
+    const std::string group = getNextStage(startOffset)->getGroup();
+    for (int i = endOffset; i >= startOffset; i--) {
+        removeStage(i);
+    }
+    MSStageTrip* newStage = (trip != nullptr)
+                            ? trip->cloneFromOrigin(originEdge, originStop, originPos)
+                            : new MSStageTrip(originEdge, originStop, targetEdge, targetStop,
+                                              -1, SVC_BUS, "", -1, 1.0, group, 0, true, targetPos);
+    appendStage(newStage, startOffset);
 }
 
 

@@ -306,6 +306,17 @@ MSDevice_Transportable::addTransportable(MSTransportable* transportable) {
 
 
 void
+MSDevice_Transportable::notifyReroute() {
+    if (myStopped && myHolder.isStopped()) {
+        myStopped = false;
+        if (MSGlobals::gUseMesoSim) {
+            notifyMove(myHolder, -1., -1., -1.);
+        }
+    }
+}
+
+
+void
 MSDevice_Transportable::removeTransportable(MSTransportable* transportable) {
     auto it = std::find(myTransportables.begin(), myTransportables.end(), transportable);
     if (it != myTransportables.end()) {

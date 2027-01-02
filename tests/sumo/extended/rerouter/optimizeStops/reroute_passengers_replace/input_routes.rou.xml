@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="bus" vClass="bus"/>
+    <trip id="b_0" type="bus" line="L1" depart="0.00" from="left0A0" to="J0right0">
+        <stop busStop="paA0B0" until="50.00" duration="10.00" priority="2"/>
+        <stop busStop="paB0C0" until="90.00" duration="10.00" priority="2"/>
+        <stop busStop="paC0D0" until="155.00" duration="10.00" priority="1"/>
+        <stop busStop="paI0J0" until="350.00" duration="10.00" priority="2"/>
+    </trip>
+    <!-- on-board passenger (personTrip) expecting to exit at replaced paC0D0 -->
+    <person id="p_exit_trip" depart="0.00">
+        <personTrip from="A0B0" to="C0D0" modes="public"/>
+    </person>
+    <!-- on-board passenger (explicit ride + walk) expecting to exit at replaced paC0D0 -->
+    <person id="p_exit_ride" depart="0.00">
+        <walk from="A0B0" busStop="paA0B0"/>
+        <ride busStop="paC0D0" lines="L1"/>
+        <walk to="C0D0"/>
+    </person>
+    <!-- waiting passenger (personTrip) at replaced paC0D0 walks to paC1D1 to board b_0 -->
+    <person id="p_enter_wait" depart="0.00">
+        <personTrip from="C0D0" to="I0J0" modes="public"/>
+    </person>
+    <!-- waiting passenger (explicit ride) at replaced paC0D0 walks to paC1D1 to board b_0 -->
+    <person id="p_enter_ride" depart="0.00">
+        <walk from="C0D0" busStop="paC0D0"/>
+        <ride busStop="paI0J0" lines="L1"/>
+    </person>
+    <!-- waiting passenger at paB0C0 whose destination paC0D0 is replaced by paC1D1 -->
+    <person id="p_wait_b_to_c" depart="0.00">
+        <walk from="B0C0" busStop="paB0C0"/>
+        <ride busStop="paC0D0" lines="L1"/>
+        <walk to="C0D0"/>
+    </person>
+    <!-- walking passenger (personTrip) heading toward replaced paC0D0 redirects to paC1D1 -->
+    <person id="p_enter_walk" depart="30.00">
+        <personTrip from="C0C1" to="I0J0" modes="public"/>
+    </person>
+</routes>
