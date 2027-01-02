@@ -24,6 +24,7 @@
 #include <iostream>
 #include <fstream>
 #include <ctime>
+#include <cmath>
 #include <utils/options/OptionsCont.h>
 #include <utils/options/Option.h>
 #include <utils/common/MsgHandler.h>
@@ -65,6 +66,9 @@ ROJTRFrame::fillOptions() {
     oc.addDescription("max-edges-factor", "Processing",
                       "Routes are cut off when the route edges to net edges ratio is larger than FLOAT");
 
+    oc.doRegister("max-route-length", new Option_Float(0.0));
+    oc.addDescription("max-route-length", "Processing", TL("End routes on the first edge reaching FLOAT meters (0 disables the limit)"));
+
     oc.doRegister("turn-defaults", 'T', new Option_StringVector(StringVector({ "30", "50", "20" })));
     oc.addDescription("turn-defaults", "Processing", TL("Use STR[] as default turn definition"));
 
@@ -98,6 +102,11 @@ ROJTRFrame::checkOptions() {
     bool ok = ROFrame::checkOptions(oc);
     if (oc.isDefault("no-internal-links")) {
         oc.setDefault("no-internal-links", "true");
+    }
+    const double maxRouteLength = oc.getFloat("max-route-length");
+    if (!std::isfinite(maxRouteLength) || maxRouteLength < 0) {
+        WRITE_ERROR(TL("The maximum route length must be a finite non-negative number."));
+        ok = false;
     }
 
     SUMOVehicleParameter p;

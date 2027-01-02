@@ -121,6 +121,8 @@ Processing Options:
                                        reversal
   --max-edges-factor FLOAT            Routes are cut off when the route edges
                                        to net edges ratio is larger than FLOAT
+  --max-route-length FLOAT            End routes on the first edge reaching
+                                       FLOAT meters (0 disables the limit)
   -T, --turn-defaults STR[]           Use STR[] as default turn definition
   --sink-edges STR[]                  Use STR[] as list of sink edges
   -A, --accept-all-destinations       Whether all edges are allowed as sink
