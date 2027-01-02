@@ -1,0 +1,8 @@
+<meandata>
+    <interval begin="0" end="60">
+        <edge id="A" count="12"/>
+    </interval>
+    <interval begin="60" end="120">
+        <edge id="A" count="1"/>
+    </interval>
+</meandata>

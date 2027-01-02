@@ -1,0 +1,7 @@
+0: Wrote 22 routes (2 distinct) achieving total count 22 (100.00%) at 2 locations. GEH<5 for 100.00%
+60: Wrote 1 routes (1 distinct) achieving total count 1 (100.00%) at 2 locations. GEH<5 for 100.00%
+avg interval input count: count 2, min 1.00 (60.0), max 22.00 (0.0), mean 11.50, Q1 1.00, median 22.00, Q3 22.00
+avg interval written vehs: count 2, min 1.00 (60.0), max 22.00 (0.0), mean 11.50, Q1 1.00, median 22.00, Q3 22.00
+avg interval underflow: count 2, min 0.00 (0.0), max 0.00 (0.0), mean 0.00, Q1 0.00, median 0.00, Q3 0.00
+avg interval overflow: count 2, min 0.00 (0.0), max 0.00 (0.0), mean 0.00, Q1 0.00, median 0.00, Q3 0.00
+avg interval GEH%: count 2, min 100.00 (0.0), max 100.00 (0.0), mean 100.00, Q1 100.00, median 100.00, Q3 100.00

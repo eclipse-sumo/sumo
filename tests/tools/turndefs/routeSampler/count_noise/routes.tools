@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-02 15:54:35.386323 by Eclipse SUMO routeSampler.py v1.28.0
+<configuration>
+    <route-files value="input_routes2.rou.xml"/>
+    <turn-files value="input_turns.xml"/>
+    <edgedata-files value="input_edgedata.xml"/>
+    <edgedata-attribute value="count"/>
+    <mismatch-output value="edgedata.xml"/>
+    <write-flows value="number"/>
+    <count-noise value="2"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+<!-- begin="0.0" end="60.0" -->
+    <flow id="0_0" begin="0.64" end="60.00" number="13">
+        <route edges="A B"/>
+    </flow>
+    <flow id="0_1" begin="1.95" end="60.00" number="9">
+        <route edges="C D"/>
+    </flow>
+<!-- begin="60.0" end="120.0" -->
+    <flow id="60_1" begin="81.98" end="120.00" number="1">
+        <route edges="C D"/>
+    </flow>
+</routes>

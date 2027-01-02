@@ -1,0 +1,8 @@
+<data>
+    <interval begin="0" end="60">
+        <edgeRelation from="C" to="D" count="7"/>
+    </interval>
+    <interval begin="60" end="120">
+        <edgeRelation from="C" to="D" count="1"/>
+    </interval>
+</data>

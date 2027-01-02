@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-02 15:54:35.385952 by Eclipse SUMO routeSampler.py v1.28.0
+<configuration>
+    <route-files value="input_routes2.rou.xml"/>
+    <turn-files value="input_turns.xml"/>
+    <edgedata-files value="input_edgedata.xml"/>
+    <edgedata-attribute value="count"/>
+    <mismatch-output value="edgedata.xml"/>
+    <write-flows value="number"/>
+    <count-noise value="2"/>
+</configuration>
+-->
+
+<data>
+    <interval id="deficit" begin="0.0" end="60.0">
+        <edgeRelation from="C" to="D" measuredCount="9" deficit="0" GEH="0.00"/>
+        <edge id="A" measuredCount="13" deficit="0" GEH="0.00"/>
+    </interval>
+    <interval id="deficit" begin="60.0" end="120.0">
+        <edgeRelation from="C" to="D" measuredCount="1" deficit="0" GEH="0.00"/>
+        <edge id="A" measuredCount="0" deficit="0" GEH="0.00"/>
+    </interval>
+</data>
