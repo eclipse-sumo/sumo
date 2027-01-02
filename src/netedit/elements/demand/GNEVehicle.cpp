@@ -657,7 +657,7 @@ GNEVehicle::isDemandElementValid() const {
             return Problem::OK;
         } else {
             // check if exist a valid path using route parent edges
-            if (myNet->getDemandPathManager()->getPathCalculator()->calculateDijkstraPath(getTypeParent()->getVClass(), getRouteParent()->getParentEdges()).size() > 0) {
+            if (myNet->getDemandPathManager()->getPathCalculator()->calculateDijkstraPath(getTypeParent()->getVClass(), getRouteParent()->getParentEdges()).size() > 0 && getRouteIndexProblem().empty()) {
                 return Problem::OK;
             } else {
                 return Problem::INVALID_PATH;
@@ -665,7 +665,7 @@ GNEVehicle::isDemandElementValid() const {
         }
     } else if (myTagProperty->vehicleRouteEmbedded()) {
         // check if exist a valid path using route child edges
-        if (myNet->getDemandPathManager()->getPathCalculator()->calculateDijkstraPath(getTypeParent()->getVClass(), getChildDemandElements().at(0)->getParentEdges()).size() > 0) {
+        if (myNet->getDemandPathManager()->getPathCalculator()->calculateDijkstraPath(getTypeParent()->getVClass(), getChildDemandElements().at(0)->getParentEdges()).size() > 0 && getRouteIndexProblem().empty()) {
             return Problem::OK;
         } else {
             return Problem::INVALID_PATH;
@@ -699,8 +699,8 @@ GNEVehicle::getDemandElementProblem() const {
                 return ("There is no valid path between route edges '" + routeEdges.at((int)i - 1)->getID() + "' and '" + routeEdges.at(i)->getID() + "'");
             }
         }
-        // if there are connections between all edges, then all is ok
-        return "";
+        // if there are connections between all edges, then check departEdge and arrivalEdge
+        return getRouteIndexProblem();
     } else if (myTagProperty->vehicleRouteEmbedded()) {
         // get route parent edges
         const std::vector<GNEEdge*>& routeEdges = getChildDemandElements().at(0)->getParentEdges();
@@ -710,8 +710,8 @@ GNEVehicle::getDemandElementProblem() const {
                 return ("There is no valid path between embedded route edges '" + routeEdges.at((int)i - 1)->getID() + "' and '" + routeEdges.at(i)->getID() + "'");
             }
         }
-        // if there are connections between all edges, then all is ok
-        return "";
+        // if there are connections between all edges, then check departEdge and arrivalEdge
+        return getRouteIndexProblem();
     } else {
         return "";
     }
@@ -2271,6 +2271,21 @@ void
 GNEVehicle::toggleAttribute(SumoXMLAttr key, const bool value) {
     // toggle flow attributes
     toggleFlowAttribute(key, value);
+}
+
+
+std::string
+GNEVehicle::getRouteIndexProblem() const {
+    const GNEDemandElement* const route = myTagProperty->vehicleRoute() ? getRouteParent() : getChildDemandElements().at(0);
+    // sumo appends the route edges once per repetition
+    const int numEdges = (int)route->getParentEdges().size() * (parse<int>(route->getAttribute(SUMO_ATTR_REPEAT)) + 1);
+    if ((departEdgeProcedure == RouteIndexDefinition::GIVEN) && (departEdge >= numEdges)) {
+        return TLF("Invalid % %. The route has % edges", toString(SUMO_ATTR_DEPARTEDGE), departEdge, numEdges);
+    } else if ((arrivalEdgeProcedure == RouteIndexDefinition::GIVEN) && (arrivalEdge >= numEdges)) {
+        return TLF("Invalid % %. The route has % edges", toString(SUMO_ATTR_ARRIVALEDGE), arrivalEdge, numEdges);
+    } else {
+        return "";
+    }
 }
 
 /****************************************************************************/
