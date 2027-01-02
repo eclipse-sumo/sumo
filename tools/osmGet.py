@@ -85,7 +85,17 @@ NORTH_AMERICA = [
     (-140.0, 71.0)]
 
 
-def readCompressed(options, urls, context, query, roadTypesJSON, getShapes, filename):
+def readShapeTypes():
+    shapeTypes = collections.defaultdict(set)
+    for typemap in ["osmPolyconvert.typ.xml", "osmPolyconvertRail.typ.xml"]:
+        with open(os.path.join(TYPEMAP_DIR, typemap), 'r') as osmPolyconvert:
+            for polygon in sumolib.xml.parse(osmPolyconvert, 'polygonType'):
+                keyValue = polygon.id.split('.') + ["."]
+                shapeTypes[keyValue[0]].add(keyValue[1])
+    return shapeTypes
+
+
+def readCompressed(options, urls, context, query, roadTypesJSON, getShapes, filename, shapeTypes=None, xmlHeader=None):
     # generate query string for each road-type category
     queryStringNode = []
 
@@ -102,14 +112,9 @@ def readCompressed(options, urls, context, query, roadTypesJSON, getShapes, file
             queryStringNode.append(commonQueryStringNode % (regvQueryString, query))
 
     if getShapes and roadTypesJSON:
-        keyValueDict = collections.defaultdict(set)
-        for typemap in ["osmPolyconvert.typ.xml", "osmPolyconvertRail.typ.xml"]:
-            with open(os.path.join(TYPEMAP_DIR, typemap), 'r') as osmPolyconvert:
-                for polygon in sumolib.xml.parse(osmPolyconvert, 'polygonType'):
-                    keyValue = polygon.id.split('.') + ["."]
-                    keyValueDict[keyValue[0]].add(keyValue[1])
-
-        for category, value in keyValueDict.items():
+        if shapeTypes is None:
+            shapeTypes = readShapeTypes()
+        for category, value in shapeTypes.items():
             if category in roadTypesJSON:
                 continue
             if '.' in value:
@@ -217,11 +222,10 @@ def readCompressed(options, urls, context, query, roadTypesJSON, getShapes, file
                 # validate before injecting SUMO header
                 if b"<osm" not in lines[:1000]:
                     raise ValueError("Server %s returned non-OSM content" % url)
+                if xmlHeader is None:
+                    xmlHeader = sumolib.xml.buildHeader(options=options).encode()
                 declClose = lines.find(b'>') + 1
-                lines = (lines[:declClose]
-                         + b"\n"
-                         + sumolib.xml.buildHeader(options=options).encode()
-                         + lines[declClose:])
+                lines = lines[:declClose] + b"\n" + xmlHeader + lines[declClose:]
                 with open(filename, "wb") as out:
                     if filename.endswith(".gz"):
                         out.write(gzip.compress(lines))
@@ -337,17 +341,26 @@ def get(args=None):
 
     roadTypesJSON = json.loads(options.roadTypes.replace("\'", "\"").lower()) if options.roadTypes else {}
 
+    shapeTypes = None
+    xmlHeader = None
+    if options.area or options.tiles > 0:
+        xmlHeader = sumolib.xml.buildHeader(options=options).encode()
+        if options.shapes and roadTypesJSON:
+            shapeTypes = readShapeTypes()
+
     suffix = ".osm.xml.gz" if options.gzip else ".osm.xml"
     if options.area:
         if options.area < 3600000000:
             options.area += 3600000000
         readCompressed(options, urls, context, '<area-query ref="%s"/>' %
-                       options.area, roadTypesJSON, options.shapes, options.prefix + "_city" + suffix)
+                       options.area, roadTypesJSON, options.shapes, options.prefix + "_city" + suffix,
+                       shapeTypes=shapeTypes, xmlHeader=xmlHeader)
     if options.bbox or options.polygon:
         if options.tiles == 1:
             readCompressed(options, urls, context,
                            '<bbox-query n="%s" s="%s" w="%s" e="%s"/>' % (north, south, west, east),
-                           roadTypesJSON, options.shapes, options.prefix + "_bbox" + suffix)
+                           roadTypesJSON, options.shapes, options.prefix + "_bbox" + suffix,
+                           shapeTypes=shapeTypes, xmlHeader=xmlHeader)
         else:
             num = options.tiles
             b = west
@@ -357,7 +370,8 @@ def get(args=None):
                 e = b + (east - west) / float(num)
                 readCompressed(options, urls, context,
                                '<bbox-query n="%s" s="%s" w="%s" e="%s"/>' % (north, south, b, e),
-                               roadTypesJSON, options.shapes, "%s%s_%s%s" % (options.prefix, i, num, suffix))
+                               roadTypesJSON, options.shapes, "%s%s_%s%s" % (options.prefix, i, num, suffix),
+                               shapeTypes=shapeTypes, xmlHeader=xmlHeader)
                 b = e
 
     # extract the wiki data according to the wikidata-value in the extracted osm file
