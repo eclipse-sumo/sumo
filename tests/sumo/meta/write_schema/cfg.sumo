@@ -207,6 +207,7 @@
             <xsd:element name="eager-insert" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="emergency-insert" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="insertion-checks" type="strOptionType" minOccurs="0"/>
+            <xsd:element name="insertion-safety-factor" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="lower-departspeed" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="random-depart-offset" type="timeOptionType" minOccurs="0"/>
             <xsd:element name="lanechange.duration" type="timeOptionType" minOccurs="0"/>

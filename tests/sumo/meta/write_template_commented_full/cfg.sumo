@@ -498,6 +498,9 @@
         <!-- Override default value for vehicle attribute insertionChecks -->
         <insertion-checks value="all" type="STR"/>
 
+        <!-- Scale the required gap when checking car-following constraints at vehicle insertion -->
+        <insertion-safety-factor value="1" type="FLOAT"/>
+
         <!-- Allow lowering numerical departSpeed when it clashes with unavoidable conditions (upcoming stops, speed limits, minor links) -->
         <lower-departspeed value="false" type="BOOL"/>
 

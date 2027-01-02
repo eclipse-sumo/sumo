@@ -488,7 +488,8 @@ MSLane::lastInsertion(MSVehicle& veh, double mspeed, double posLat, bool patchSp
         /// look for a leaders on consecutive lanes
         veh.setTentativeLaneAndPosition(this, pos, posLat);
         veh.updateBestLanes(false, this);
-        std::pair<MSVehicle* const, double> leaderInfo = getLeader(&veh, pos, veh.getBestLanesContinuation(), veh.getCarFollowModel().brakeGap(mspeed));
+        std::pair<MSVehicle* const, double> leaderInfo = getLeader(&veh, pos, veh.getBestLanesContinuation(),
+                veh.getCarFollowModel().brakeGap(mspeed) * MAX2(1.0, MSGlobals::gInsertionSafetyFactor));
         leader = leaderInfo.first;
         leaderBack = pos + leaderInfo.second + veh.getVehicleType().getMinGap();
     } else {
@@ -500,7 +501,8 @@ MSLane::lastInsertion(MSVehicle& veh, double mspeed, double posLat, bool patchSp
         return isInsertionSuccess(&veh, mspeed, pos, posLat, patchSpeed, MSMoveReminder::NOTIFICATION_DEPARTED);
     } else {
         // try to insert behind the leader
-        const double frontGapNeeded = veh.getCarFollowModel().getSecureGap(&veh, leader, mspeed, leader->getSpeed(), leader->getCarFollowModel().getMaxDecel()) + veh.getVehicleType().getMinGap() + POSITION_EPS;
+        const double eps = MSGlobals::gInsertionSafetyFactor > 1. ? MAX2(POSITION_EPS, 2 * NUMERICAL_EPS * MSGlobals::gInsertionSafetyFactor) : POSITION_EPS;
+        const double frontGapNeeded = veh.getCarFollowModel().getSecureGap(&veh, leader, mspeed, leader->getSpeed(), leader->getCarFollowModel().getMaxDecel()) * MSGlobals::gInsertionSafetyFactor + veh.getVehicleType().getMinGap() + eps;
         if (leaderBack >= frontGapNeeded) {
             pos = MIN2(pos, leaderBack - frontGapNeeded);
             bool result = isInsertionSuccess(&veh, mspeed, pos, posLat, patchSpeed, MSMoveReminder::NOTIFICATION_DEPARTED);
@@ -548,9 +550,11 @@ MSLane::freeInsertion(MSVehicle& veh, double mspeed, double posLat,
         const MSVehicle* const leader = myVehicles.back(); // @todo reproduction of bogus old behavior. see #1961
         const double leaderPos = leader->getBackPositionOnLane(this);
         const double speed = leader->getSpeed();
-        const double frontGapNeeded = veh.getCarFollowModel().getSecureGap(&veh, leader, speed, leader->getSpeed(), leader->getCarFollowModel().getMaxDecel()) + veh.getVehicleType().getMinGap();
+        const double frontGapNeeded = veh.getCarFollowModel().getSecureGap(&veh, leader, speed, leader->getSpeed(), leader->getCarFollowModel().getMaxDecel()) * MSGlobals::gInsertionSafetyFactor + veh.getVehicleType().getMinGap();
         if (leaderPos >= frontGapNeeded) {
-            const double tspeed = MIN2(veh.getCarFollowModel().insertionFollowSpeed(&veh, mspeed, frontGapNeeded, leader->getSpeed(), leader->getCarFollowModel().getMaxDecel(), leader), mspeed);
+            const double tspeed = (MSGlobals::gInsertionSafetyFactor > 0
+                                   ? MIN2(veh.getCarFollowModel().insertionFollowSpeed(&veh, mspeed, frontGapNeeded / MSGlobals::gInsertionSafetyFactor, leader->getSpeed(), leader->getCarFollowModel().getMaxDecel(), leader), mspeed)
+                                   : mspeed);
             // check whether we can insert our vehicle behind the last vehicle on the lane
             if (isInsertionSuccess(&veh, tspeed, minPos, posLat, true, notification)) {
                 //std::cout << SIMTIME << " freeInsertion lane=" << getID() << " veh=" << veh.getID() << " pos=" << minPos<< " speed=" << speed  << " tspeed=" << tspeed << " frontGapNeeded=" << frontGapNeeded << " lead=" << leader->getID() << " lPos=" << leaderPos << "\n   vehsOnLane=" << toString(myVehicles) << " @(358)\n";
@@ -579,12 +583,12 @@ MSLane::freeInsertion(MSVehicle& veh, double mspeed, double posLat,
         double frontMax = maxPos;
         if (leader != nullptr) {
             double leaderRearPos = leader->getBackPositionOnLane(this);
-            double frontGapNeeded = veh.getCarFollowModel().getSecureGap(&veh, leader, speed, leader->getSpeed(), leader->getCarFollowModel().getMaxDecel()) + veh.getVehicleType().getMinGap();
+            double frontGapNeeded = veh.getCarFollowModel().getSecureGap(&veh, leader, speed, leader->getSpeed(), leader->getCarFollowModel().getMaxDecel()) * MSGlobals::gInsertionSafetyFactor + veh.getVehicleType().getMinGap();
             frontMax = MIN2(maxPos, leaderRearPos - frontGapNeeded);
         }
         // compute the space needed to not let the follower collide
         const double followPos = follower->getPositionOnLane() + follower->getVehicleType().getMinGap();
-        const double backGapNeeded = follower->getCarFollowModel().getSecureGap(follower, &veh, follower->getSpeed(), veh.getSpeed(), veh.getCarFollowModel().getMaxDecel());
+        const double backGapNeeded = follower->getCarFollowModel().getSecureGap(follower, &veh, follower->getSpeed(), veh.getSpeed(), veh.getCarFollowModel().getMaxDecel()) * MSGlobals::gInsertionSafetyFactor;
         const double backMin = followPos + backGapNeeded + veh.getVehicleType().getLength();
 
         // check whether there is enough room (given some extra space for rounding errors)
@@ -803,11 +807,12 @@ MSLane::insertVehicle(MSVehicle& veh) {
         // try to compensate sub-step depart delay by moving the vehicle forward
         speed = veh.getSpeed(); // may have been adapted in isInsertionSuccess
         double dist = speed * STEPS2TIME(relevantDelay);
-        std::pair<MSVehicle* const, double> leaderInfo = getLeader(&veh, pos, veh.getBestLanesContinuation());
+        const double searchDist = MSGlobals::gInsertionSafetyFactor > 1. ? veh.getCarFollowModel().brakeGap(speed) * MSGlobals::gInsertionSafetyFactor + veh.getVehicleType().getMinGap() : -1;
+        std::pair<MSVehicle* const, double> leaderInfo = getLeader(&veh, pos, veh.getBestLanesContinuation(), searchDist);
         if (leaderInfo.first != nullptr) {
             MSVehicle* leader = leaderInfo.first;
             const double frontGapNeeded = veh.getCarFollowModel().getSecureGap(&veh, leader, speed, leader->getSpeed(),
-                                          leader->getCarFollowModel().getMaxDecel());
+                                          leader->getCarFollowModel().getMaxDecel()) * MSGlobals::gInsertionSafetyFactor;
             dist = MIN2(dist, leaderInfo.second - frontGapNeeded);
         }
         if (dist > 0) {
@@ -1008,7 +1013,7 @@ MSLane::isInsertionSuccess(MSVehicle* aVehicle,
     MSLane* currentLane = this;
     MSLane* nextLane = this;
     SUMOTime arrivalTime = MSNet::getInstance()->getCurrentTimeStep() + TIME2STEPS(seen / MAX2(speed, SUMO_const_haltingSpeed));
-    while ((seen < dist || (isRail && firstRailSignal == nullptr)) && ri != bestLaneConts.end()) {
+    while ((seen < dist * MAX2(1.0, MSGlobals::gInsertionSafetyFactor) || (isRail && firstRailSignal == nullptr)) && ri != bestLaneConts.end()) {
         // get the next link used...
         std::vector<MSLink*>::const_iterator link = succLinkSec(*aVehicle, nRouteSuccs, *currentLane, bestLaneConts);
         // get the next used lane (including internal)
@@ -1244,11 +1249,12 @@ MSLane::isInsertionSuccess(MSVehicle* aVehicle,
         }
     }
 
-    const MSLeaderDistanceInfo& followers = getFollowersOnConsecutive(aVehicle, aVehicle->getBackPositionOnLane(), false);
+    const double followerSearchDist = MSGlobals::gInsertionSafetyFactor > 1. ? getMaximumBrakeDist() * MSGlobals::gInsertionSafetyFactor - aVehicle->getBackPositionOnLane() : -1;
+    const MSLeaderDistanceInfo& followers = getFollowersOnConsecutive(aVehicle, aVehicle->getBackPositionOnLane(), false, followerSearchDist, MinorLinkMode::FOLLOW_ALWAYS, MSGlobals::gInsertionSafetyFactor > 1.);
     for (int i = 0; i < followers.numSublanes(); ++i) {
         const MSVehicle* follower = followers[i].first;
         if (follower != nullptr) {
-            const double backGapNeeded = follower->getCarFollowModel().getSecureGap(follower, aVehicle, follower->getSpeed(), speed, cfModel.getMaxDecel());
+            const double backGapNeeded = follower->getCarFollowModel().getSecureGap(follower, aVehicle, follower->getSpeed(), speed, cfModel.getMaxDecel()) * MSGlobals::gInsertionSafetyFactor;
             if (followers[i].second < backGapNeeded
                     && ((insertionChecks & (int)InsertionCheck::FOLLOWER_GAP) != 0
                         || (followers[i].second < 0 && (insertionChecks & (int)InsertionCheck::COLLISION) != 0))) {
@@ -1283,11 +1289,12 @@ MSLane::isInsertionSuccess(MSVehicle* aVehicle,
     }
 #endif
     if (shadowLane != nullptr) {
-        const MSLeaderDistanceInfo& shadowFollowers = shadowLane->getFollowersOnConsecutive(aVehicle, aVehicle->getBackPositionOnLane(), false);
+        const double shadowFollowerSearchDist = MSGlobals::gInsertionSafetyFactor > 1. ? shadowLane->getMaximumBrakeDist() * MSGlobals::gInsertionSafetyFactor - aVehicle->getBackPositionOnLane() : -1;
+        const MSLeaderDistanceInfo& shadowFollowers = shadowLane->getFollowersOnConsecutive(aVehicle, aVehicle->getBackPositionOnLane(), false, shadowFollowerSearchDist, MinorLinkMode::FOLLOW_ALWAYS, MSGlobals::gInsertionSafetyFactor > 1.);
         for (int i = 0; i < shadowFollowers.numSublanes(); ++i) {
             const MSVehicle* follower = shadowFollowers[i].first;
             if (follower != nullptr) {
-                const double backGapNeeded = follower->getCarFollowModel().getSecureGap(follower, aVehicle, follower->getSpeed(), speed, cfModel.getMaxDecel());
+                const double backGapNeeded = follower->getCarFollowModel().getSecureGap(follower, aVehicle, follower->getSpeed(), speed, cfModel.getMaxDecel()) * MSGlobals::gInsertionSafetyFactor;
                 if (shadowFollowers[i].second < backGapNeeded
                         && ((insertionChecks & (int)InsertionCheck::FOLLOWER_GAP) != 0
                             || (shadowFollowers[i].second < 0 && (insertionChecks & (int)InsertionCheck::COLLISION) != 0))) {
@@ -1316,7 +1323,7 @@ MSLane::isInsertionSuccess(MSVehicle* aVehicle,
             const MSVehicle* veh = ahead[i];
             if (veh != nullptr) {
                 const double gap = veh->getBackPositionOnLane(shadowLane) - aVehicle->getPositionOnLane() - aVehicle->getVehicleType().getMinGap();
-                const double gapNeeded = aVehicle->getCarFollowModel().getSecureGap(aVehicle, veh, speed, veh->getSpeed(), veh->getCarFollowModel().getMaxDecel());
+                const double gapNeeded = aVehicle->getCarFollowModel().getSecureGap(aVehicle, veh, speed, veh->getSpeed(), veh->getCarFollowModel().getMaxDecel()) * MSGlobals::gInsertionSafetyFactor;
                 if (gap <  gapNeeded
                         && ((insertionChecks & (int)InsertionCheck::LEADER_GAP) != 0
                             || (gap < 0 && (insertionChecks & (int)InsertionCheck::COLLISION) != 0))) {
@@ -1478,8 +1485,11 @@ MSLane::safeInsertionSpeed(const MSVehicle* veh, double seen, const MSLeaderInfo
                     return 0;
                 }
             }
-            nspeed = MIN2(nspeed,
-                          veh->getCarFollowModel().insertionFollowSpeed(veh, speed, gap, leader->getSpeed(), leader->getCarFollowModel().getMaxDecel(), leader));
+            if (MSGlobals::gInsertionSafetyFactor > 0) {
+                const double scaledGap = MSGlobals::gInsertionSafetyFactor == 1. ? gap : gap / MSGlobals::gInsertionSafetyFactor;
+                nspeed = MIN2(nspeed,
+                              veh->getCarFollowModel().insertionFollowSpeed(veh, speed, scaledGap, leader->getSpeed(), leader->getCarFollowModel().getMaxDecel(), leader));
+            }
 #ifdef DEBUG_INSERTION
             if (DEBUG_COND2(veh)) {
                 std::cout << "    leader=" << leader->getID() << " bPos=" << leader->getBackPositionOnLane(this) << " gap=" << gap << " nspeed=" << nspeed << "\n";
@@ -2971,10 +2981,11 @@ double MSLane::getMissingRearGap(const MSVehicle* leader, double backOffset, dou
     // relevant range
     double result = 0;
     const double leaderDecel = leader->getCarFollowModel().getMaxDecel();
-    CLeaderDist followerInfo = getFollowersOnConsecutive(leader, backOffset, false)[0];
+    const double followerSearchDist = MSGlobals::gInsertionSafetyFactor > 1. ? getMaximumBrakeDist() * MSGlobals::gInsertionSafetyFactor - backOffset : -1;
+    CLeaderDist followerInfo = getFollowersOnConsecutive(leader, backOffset, false, followerSearchDist, MinorLinkMode::FOLLOW_ALWAYS, MSGlobals::gInsertionSafetyFactor > 1.)[0];
     const MSVehicle* v = followerInfo.first;
     if (v != nullptr) {
-        result = v->getCarFollowModel().getSecureGap(v, leader, v->getSpeed(), leaderSpeed, leaderDecel) - followerInfo.second;
+        result = v->getCarFollowModel().getSecureGap(v, leader, v->getSpeed(), leaderSpeed, leaderDecel) * MSGlobals::gInsertionSafetyFactor - followerInfo.second;
     }
     return result;
 }

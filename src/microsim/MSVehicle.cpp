@@ -3429,7 +3429,12 @@ MSVehicle::adaptToJunctionLeader(const std::pair<const MSVehicle*, double> leade
                 vsafeLeader = cfModel.followSpeed(this, getSpeed(), leaderInfo.second, leaderInfo.first->getSpeed(), leaderInfo.first->getCurrentApparentDecel(), leaderInfo.first);
             } else {
                 // called in the context of MSLane::isInsertionSuccess
-                vsafeLeader = cfModel.insertionFollowSpeed(this, getSpeed(), leaderInfo.second, leaderInfo.first->getSpeed(), leaderInfo.first->getCurrentApparentDecel(), leaderInfo.first);
+                if (MSGlobals::gInsertionSafetyFactor > 0) {
+                    const double scaledGap = MSGlobals::gInsertionSafetyFactor == 1. ? leaderInfo.second : leaderInfo.second / MSGlobals::gInsertionSafetyFactor;
+                    vsafeLeader = cfModel.insertionFollowSpeed(this, getSpeed(), scaledGap, leaderInfo.first->getSpeed(), leaderInfo.first->getCurrentApparentDecel(), leaderInfo.first);
+                } else {
+                    vsafeLeader = std::numeric_limits<double>::max();
+                }
             }
         } else if (leaderInfo.first != this) {
             // the leading, in-lapping vehicle is occupying the complete next lane

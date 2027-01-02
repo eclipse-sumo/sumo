@@ -36,3 +36,6 @@ errors
 
 # tests selective removal of safety checks during insertion
 insertionChecks
+
+# tests scaling of required car-following gaps during insertion
+insertionSafetyFactor

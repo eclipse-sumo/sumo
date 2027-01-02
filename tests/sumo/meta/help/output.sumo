@@ -333,6 +333,9 @@ Processing Options:
                                         which requires emergency braking
   --insertion-checks STR               Override default value for vehicle
                                         attribute insertionChecks
+  --insertion-safety-factor FLOAT      Scale the required gap when checking
+                                        car-following constraints at vehicle
+                                        insertion
   --lower-departspeed                  Allow lowering numerical departSpeed
                                         when it clashes with unavoidable
                                         conditions (upcoming stops, speed
