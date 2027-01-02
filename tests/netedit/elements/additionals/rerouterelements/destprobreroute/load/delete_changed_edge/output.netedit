@@ -1,0 +1,11 @@
+TestFunctions: Netedit opened successfully
+Finding reference
+TestFunctions: 'reference.png' found. Position: 304 - 168
+TestFunctions: Clicked over position 799 - 304
+TestFunctions: Clicked over position 849 - 304
+TestFunctions: Clicked over position 916 - 304
+Edge2
+TestFunctions: Clicked over position 798 - 194
+TestFunctions: Clicked over position 304 - 168
+TestFunctions: Clicked over position 304 - 168
+TestFunctions: Netedit closed successfully

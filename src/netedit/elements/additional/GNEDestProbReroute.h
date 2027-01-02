@@ -171,8 +171,11 @@ public:
     /// @}
 
 protected:
-    /// @brief id of new edge destination
-    std::string myNewEdgeDestination;
+    /// @brief new edge destination (nullptr for the special values)
+    GNEEdge* myNewEdgeDestination = nullptr;
+
+    /// @brief special destination (keepDestination or terminateRoute), empty if the destination is an edge
+    std::string mySpecialDestination;
 
     /// @brief probability with which a vehicle will use the given edge as destination
     double myProbability;

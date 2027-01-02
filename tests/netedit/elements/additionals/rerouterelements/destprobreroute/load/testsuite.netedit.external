@@ -3,3 +3,7 @@ default
 edge
 
 probability
+
+rename_edge
+
+delete_changed_edge

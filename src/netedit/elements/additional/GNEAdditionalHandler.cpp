@@ -1060,7 +1060,11 @@ GNEAdditionalHandler::buildDestProbReroute(const CommonXMLStructure::SumoBaseObj
             myNet->getUndoList()->add(new GNEChange_Additional(destProbReroute, true), true);
             myNet->getUndoList()->end();
         } else {
+            myNet->getAttributeCarriers()->insertAdditional(destProbReroute);
             rerouterInterval->addChildElement(destProbReroute);
+            if (edge) {
+                edge->addChildElement(destProbReroute);
+            }
             destProbReroute->incRef("builDestProbReroute");
         }
         // update centering boundary of rerouter parent
