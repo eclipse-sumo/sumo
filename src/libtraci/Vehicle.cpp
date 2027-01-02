@@ -957,6 +957,11 @@ Vehicle::setSpeed(const std::string& vehID, double speed) {
 }
 
 void
+Vehicle::setAngle(const std::string& vehID, double angle) {
+    Dom::setDouble(libsumo::VAR_ANGLE, vehID, angle);
+}
+
+void
 Vehicle::setAcceleration(const std::string& vehID, double acceleration, double duration) {
     tcpip::Storage content;
     StoHelp::writeCompound(content, 2);

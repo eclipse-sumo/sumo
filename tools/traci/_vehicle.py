@@ -1363,6 +1363,14 @@ class VehicleDomain(VTypeDomain):
         """
         self._setCmd(tc.VAR_SPEED, vehID, "d", speed)
 
+    def setAngle(self, vehID, angle):
+        """setAngle(string, double) -> None
+
+        Sets the heading for the current simulation step in degrees clockwise from north.
+        The vehicle continues following its route and speed.
+        """
+        self._setCmd(tc.VAR_ANGLE, vehID, "d", angle)
+
     def setAcceleration(self, vehID, acceleration, duration):
         """setAcceleration(string, double, double) -> None
 

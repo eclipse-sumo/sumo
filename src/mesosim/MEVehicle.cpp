@@ -89,6 +89,10 @@ MEVehicle::getPositionOnLane() const {
 
 double
 MEVehicle::getAngle() const {
+    double angle;
+    if (myInfluencer != nullptr && myInfluencer->getAngleOverride(angle)) {
+        return angle;
+    }
     const MSLane* const lane = getEdge()->getLanes()[MAX2(0, getQueIndex())];
     return lane->getShape().rotationAtOffset(lane->interpolateLanePosToGeometryPos(getPositionOnLane()));
 }

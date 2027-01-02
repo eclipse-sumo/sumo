@@ -9,6 +9,9 @@ moveToXY
 moveTo
 changeLane
 
+# Override the vehicle angle for the current simulation step
+setAngle
+
 # same tests as in changeLane suite but with sublane model
 changeLane_subLane
 

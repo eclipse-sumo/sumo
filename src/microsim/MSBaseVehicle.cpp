@@ -89,6 +89,21 @@ SUMOTrafficObject::NumericalID MSBaseVehicle::myCurrentNumericalIndex = 0;
 MSBaseVehicle::BaseInfluencer::BaseInfluencer()
 {}
 
+void
+MSBaseVehicle::BaseInfluencer::setAngleOverride(double angle) {
+    myAngleOverride = angle;
+    myAngleOverrideTime = SIMSTEP;
+}
+
+bool
+MSBaseVehicle::BaseInfluencer::getAngleOverride(double& angle) const {
+    if (myAngleOverrideTime == SIMSTEP) {
+        angle = myAngleOverride;
+        return true;
+    }
+    return false;
+}
+
 // ===========================================================================
 // method definitions
 // ===========================================================================

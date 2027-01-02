@@ -1,0 +1,6 @@
+angle 270.0
+angle 90.0
+invalid angle rejected 90.0
+trajectory preserved True
+vehicle moved True
+FCD angle changes [90.0]
