@@ -164,6 +164,7 @@ class ArgumentParser(argparse.ArgumentParser):
 
     File options in an XML configuration are relative to that file by default.
     Pass fix_path=False when registering a file option to keep its value as given.
+    Pass literal_file_first=True for file lists that may contain an existing file with commas.
     Inspired by https://github.com/bw2/ConfigArgParse
     """
 
@@ -242,6 +243,7 @@ class ArgumentParser(argparse.ArgumentParser):
         type_name = getattr(kwargs.get("type"), "__name__", "")
         is_file_option = type_name in ("file", "file_list") or type_name.endswith(("_file", "_file_list"))
         fix_path = kwargs.pop("fix_path", is_file_option)
+        literal_file_first = kwargs.pop("literal_file_first", False)
         category = kwargs.pop("category", None)
         catch_all = kwargs.pop("catch_all", False)
         # get action
@@ -255,6 +257,7 @@ class ArgumentParser(argparse.ArgumentParser):
                     self._fix_path_args.add(s[2:])
         # set category
         a.category = category
+        a.literal_file_first = literal_file_first
         # set if a is a boolean
         a.boolean = ((action == "store_true") or (action == "store_false"))
         # the value of a.required is lost during parsing
@@ -394,7 +397,7 @@ class ArgumentParser(argparse.ArgumentParser):
             act_map = {}
             pos_map = {}
             multi_value = set()
-            file_lists = set()
+            file_lists = {}
             pos_idx = 0
             for a in self._actions:
                 for s in a.option_strings:
@@ -403,7 +406,7 @@ class ArgumentParser(argparse.ArgumentParser):
                         if a.nargs:
                             multi_value.add(s[2:])
                         if getattr(a.type, '__name__', '').endswith('file_list'):
-                            file_lists.add(s[2:])
+                            file_lists[s[2:]] = getattr(a, "literal_file_first", False)
                 if len(a.option_strings) == 0:
                     pos_map[a.dest] = pos_idx
                     pos_args.append(None)
@@ -417,9 +420,13 @@ class ArgumentParser(argparse.ArgumentParser):
                             break
                     value = option.value
                     if option.name in self._fix_path_args:
+                        directory = os.path.dirname(cfg_file)
                         paths = value.split(",") if option.name in file_lists else [value]
+                        if len(paths) > 1 and file_lists[option.name] and os.path.isfile(
+                                os.path.join(directory, value)):
+                            paths = [value]
                         value = ",".join(path if not path or path.startswith("http") else os.path.join(
-                            os.path.dirname(cfg_file), path) for path in paths)
+                            directory, path) for path in paths)
                     if option.name in pos_map and option.name != 'remaining_args':
                         if ',' in value:
                             value = value.split(',')
@@ -493,12 +500,14 @@ def handleCategoryWrapper(parser, func):
         # remove category from arguments and set in result
         category = kwargs.pop("category", None)
         fix_path = kwargs.pop("fix_path", True)
+        literal_file_first = kwargs.pop("literal_file_first", False)
         result = func(*args, **kwargs)
         if fix_path:
             for s in result.option_strings:
                 if s.startswith("--"):
                     parser._fix_path_args.add(s[2:])
         result.category = category
+        result.literal_file_first = literal_file_first
         # set if is a boolean
         action = kwargs.get("action")
         result.boolean = ((action == "store_true") or (action == "store_false"))
