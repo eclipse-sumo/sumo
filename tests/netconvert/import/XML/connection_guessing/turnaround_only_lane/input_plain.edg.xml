@@ -1,0 +1,62 @@
+<edges>
+    <edge id="WC" from="W" to="C" numLanes="3"/>
+    <edge id="CW" from="C" to="W" numLanes="2"/>
+    <edge id="CE" from="C" to="E" numLanes="2"/>
+    <edge id="CS" from="C" to="S" numLanes="2"/>
+
+    <edge id="AF" from="A" to="F" numLanes="3"/>
+    <edge id="FA" from="F" to="A" numLanes="2"/>
+    <edge id="FB" from="F" to="B" numLanes="2"/>
+    <edge id="BF" from="B" to="F" numLanes="2"/>
+    <edge id="NF" from="N" to="F"/>
+
+    <edge id="GH" from="G" to="H" numLanes="3"/>
+    <edge id="HG" from="H" to="G" numLanes="3"/>
+    <edge id="HI" from="H" to="I"/>
+    <edge id="IH" from="I" to="H"/>
+    <edge id="HJ" from="H" to="J" numLanes="2"/>
+    <edge id="JH" from="J" to="H" numLanes="2"/>
+
+    <edge id="KL" from="K" to="L" numLanes="4"/>
+    <edge id="LK" from="L" to="K" numLanes="4"/>
+    <edge id="LM" from="L" to="M"/>
+    <edge id="ML" from="M" to="L"/>
+    <edge id="LO" from="L" to="O" numLanes="2"/>
+    <edge id="OL" from="O" to="L" numLanes="2"/>
+
+    <edge id="PQ" from="P" to="Q" numLanes="4"/>
+    <edge id="QP" from="Q" to="P" numLanes="4"/>
+    <edge id="QR" from="Q" to="R" numLanes="3"/>
+    <edge id="RQ" from="R" to="Q" numLanes="3"/>
+    <edge id="QT" from="Q" to="T"/>
+    <edge id="TQ" from="T" to="Q"/>
+
+    <edge id="UV" from="U" to="V" numLanes="3">
+        <lane index="0" allow="bicycle"/>
+    </edge>
+    <edge id="VU" from="V" to="U" numLanes="3">
+        <lane index="0" allow="bicycle"/>
+    </edge>
+    <edge id="VX" from="V" to="X"/>
+    <edge id="XV" from="X" to="V"/>
+    <edge id="VY" from="V" to="Y" numLanes="2">
+        <lane index="0" allow="bicycle"/>
+    </edge>
+    <edge id="YV" from="Y" to="V"/>
+
+    <edge id="ab" from="a" to="b" numLanes="2"/>
+    <edge id="ba" from="b" to="a" numLanes="2"/>
+    <edge id="bc" from="b" to="c" numLanes="2"/>
+    <edge id="cb" from="c" to="b" numLanes="2"/>
+    <edge id="bd" from="b" to="d"/>
+    <edge id="db" from="d" to="b"/>
+
+    <edge id="ef" from="e" to="f" numLanes="4" shape="-100,-1796 0,-1796"/>
+    <edge id="fe" from="f" to="e"/>
+    <edge id="fg" from="f" to="g"/>
+    <edge id="gf" from="g" to="f"/>
+    <edge id="fh" from="f" to="h"/>
+    <edge id="hf" from="h" to="f"/>
+    <edge id="fi" from="f" to="i"/>
+    <edge id="if" from="i" to="f"/>
+</edges>

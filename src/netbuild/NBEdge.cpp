@@ -1725,7 +1725,8 @@ NBEdge::moveConnectionToLeft(int lane) {
     std::vector<Connection>::iterator i = myConnections.begin() + index;
     Connection c = *i;
     myConnections.erase(i);
-    setConnection(lane + 1, c.toEdge, c.toLane, Lane2LaneInfoType::VALIDATED, false);
+    // another lane (i.e. a bus lane) may use the same target
+    setConnection(lane + 1, c.toEdge, c.toLane, Lane2LaneInfoType::VALIDATED, true);
 }
 
 
@@ -1735,10 +1736,12 @@ NBEdge::moveConnectionToRight(int lane) {
     std::cout << " moveConnectionToRight " << getID() << " lane=" << lane << "\n";
 #endif
     for (std::vector<Connection>::iterator i = myConnections.begin(); i != myConnections.end(); ++i) {
-        if ((*i).fromLane == (int)lane && canMoveConnection(*i, lane - 1)) {
+        // the turnaround always starts at the left-most lane
+        if ((*i).fromLane == (int)lane && (*i).toEdge != myTurnDestination && canMoveConnection(*i, lane - 1)) {
             Connection c = *i;
             i = myConnections.erase(i);
-            setConnection(lane - 1, c.toEdge, c.toLane, Lane2LaneInfoType::VALIDATED, false);
+            // another lane (i.e. a bus lane) may use the same target
+            setConnection(lane - 1, c.toEdge, c.toLane, Lane2LaneInfoType::VALIDATED, true);
             return;
         }
     }
@@ -2984,6 +2987,72 @@ NBEdge::applyTurnSigns() {
 
 
 bool
+NBEdge::isTurnaroundOnly(int lane) const {
+    // do not modify edges for which the connections of single lanes were defined or deleted by the user
+    for (const Lane& l : myLanes) {
+        if (l.connectionsDone) {
+            return false;
+        }
+    }
+    for (const Connection& c : myConnectionsToDelete) {
+        if (c.fromLane >= 0 || c.toLane >= 0) {
+            return false;
+        }
+    }
+    const std::vector<Connection> cons = getConnectionsFromLane(lane);
+    return cons.size() == 1 && cons.front().toEdge == myTurnDestination;
+}
+
+
+bool
+NBEdge::shiftConnectionsToLane(int lane) {
+    auto isUsable = [this](int fromLane, const NBEdge* to, int toLane) {
+        if (toLane < 0 || toLane >= to->getNumLanes()) {
+            return false;
+        }
+        const SVCPermissions permissions = getPermissions(fromLane);
+        const SVCPermissions common = permissions & to->getPermissions(toLane);
+        // a connection for passenger cars must not end on a lane for other modes
+        return (permissions & SVC_PASSENGER) != 0 ? (common & SVC_PASSENGER) != 0 : (common & ~SVC_PEDESTRIAN) != 0;
+    };
+    for (int i = lane - 1; i >= 0; i--) {
+        const std::vector<Connection> cons = getConnectionsFromLane(i);
+        if (!cons.empty()) {
+            NBEdge* const to = cons.back().toEdge;
+            const int toLane = cons.back().toLane;
+            if (to == myTurnDestination) {
+                break;
+            }
+            const bool unusedLeft = isUsable(lane, to, toLane + 1) && !hasConnectionTo(to, toLane + 1);
+            // no vehicle class may lose its connection by using the target lane to the right
+            const bool unusedRight = isUsable(i, to, toLane - 1) && !hasConnectionTo(to, toLane - 1) && isUsable(lane, to, toLane)
+                                     && (getPermissions(i) & to->getPermissions(toLane) & ~to->getPermissions(toLane - 1) & ~SVC_PEDESTRIAN) == 0;
+            if (unusedLeft || unusedRight) {
+                // free lane i + 1 by shifting the connections in between
+                for (int i2 = lane - 1; i2 > i; i2--) {
+                    if (!getConnectionsFromLane(i2).empty()) {
+                        moveConnectionToLeft(i2);
+                    }
+                }
+                if (!unusedLeft) {
+                    getConnectionRef(i, to, toLane).toLane = toLane - 1;
+                }
+                setConnection(i + 1, to, unusedLeft ? toLane + 1 : toLane, Lane2LaneInfoType::COMPUTED, true);
+                sortOutgoingConnectionsByAngle();
+                sortOutgoingConnectionsByIndex();
+                return true;
+            }
+        }
+        if (getPermissions(i) != getPermissions(lane)) {
+            // connections cannot be shifted across this lane
+            break;
+        }
+    }
+    return false;
+}
+
+
+bool
 NBEdge::recheckLanes() {
 #ifdef DEBUG_CONNECTION_GUESSING
     if (DEBUGCOND) {
@@ -3026,9 +3095,12 @@ NBEdge::recheckLanes() {
             //  more than one connections, try to move one of them.
             // This check is only done for edges which connections were assigned
             //  using the standard algorithm.
+            // with except-turnlane, a lane without other connections is kept as turn lane
+            const bool keepTurnLane = OptionsCont::getOptions().getBool("no-turnarounds.except-turnlane");
             for (int i = 0; i < (int)myLanes.size(); i++) {
-                if (connNumbersPerLane[i] == 0 && !isForbidden(getPermissions(i) & ~SVC_PEDESTRIAN)) {
-                    // dead-end lane found
+                const bool turnaroundOnly = !keepTurnLane && isTurnaroundOnly(i);
+                if ((connNumbersPerLane[i] == 0 || turnaroundOnly) && !isForbidden(getPermissions(i) & ~SVC_PEDESTRIAN)) {
+                    // dead-end lane found (a lane which only permits turning around is handled as well)
                     bool hasDeadEnd = true;
                     // find lane with two connections or more to the right of the current lane
                     for (int i2 = i - 1; hasDeadEnd && i2 >= 0; i2--) {
@@ -3062,7 +3134,16 @@ NBEdge::recheckLanes() {
                             }
                         }
                     }
-                    if (hasDeadEnd && myTo->getOutgoingEdges().size() > 1) {
+                    if (hasDeadEnd && !keepTurnLane) {
+                        // do not leave a turnaround lane while there are unused target lanes
+                        for (int i2 = i; i2 < getNumLanes(); i2++) {
+                            if (isTurnaroundOnly(i2)) {
+                                hasDeadEnd = !shiftConnectionsToLane(i);
+                                break;
+                            }
+                        }
+                    }
+                    if (hasDeadEnd && !turnaroundOnly && myTo->getOutgoingEdges().size() > 1) {
                         int passengerLanes = 0;
                         int passengerTargetLanes = 0;
                         for (const Lane& lane : myLanes) {

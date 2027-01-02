@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-22T20:27:24.321199+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
+<!-- generated on 2026-12-25T13:45:56.936589+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -69,8 +69,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":5132952919_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="10.86" length="4.35" shape="31.16,26.08 30.13,26.66 29.38,27.28 28.73,28.03 28.00,28.98"/>
     </edge>
     <edge id=":5132952919_1" function="internal">
-        <lane id=":5132952919_1_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="5.79" shape="31.16,26.08 29.66,26.24 28.43,25.62 27.19,25.00 25.69,25.17"/>
-        <lane id=":5132952919_1_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="5.79" shape="29.80,23.18 28.30,23.35 27.06,22.73 25.82,22.11 24.31,22.28"/>
+        <lane id=":5132952919_1_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="4.57" shape="29.80,23.18 25.69,25.17"/>
+        <lane id=":5132952919_1_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="4.57" shape="28.44,20.29 24.31,22.28"/>
     </edge>
     <edge id=":5132952919_3" function="internal">
         <lane id=":5132952919_3_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="3.65" length="1.44" shape="28.44,20.29 27.01,20.08"/>
@@ -145,14 +145,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </junction>
 
     <junction id=":5132952919_6_0" type="internal" x="27.01" y="20.08" incLanes=":5132952919_3_0 172063131#1_0" intLanes=":5132952919_4_0"/>
-    <junction id=":5132952919_7_0" type="internal" x="24.37" y="19.60" incLanes=":5132952919_5_0 -672153089#1_0 -672153089#1_1" intLanes=":5132952919_1_0 :5132952919_1_1"/>
+    <junction id=":5132952919_7_0" type="internal" x="24.37" y="19.60" incLanes=":5132952919_5_0 -672153089#1_1 -672153089#1_2" intLanes=":5132952919_1_0 :5132952919_1_1"/>
 
     <connection from="-172063131#0" to="172063131#0" fromLane="1" toLane="0" via=":453805_0_0" dir="t" state="M"/>
     <connection from="-172063131#1" to="-172063131#0" fromLane="0" toLane="0" via=":3780703398_0_0" tl="3780703398" linkIndex="0" dir="s" state="O"/>
     <connection from="-172063131#1" to="-172063131#0" fromLane="1" toLane="1" via=":3780703398_0_1" tl="3780703398" linkIndex="1" dir="s" state="O"/>
     <connection from="-672153089#1" to="188467285" fromLane="0" toLane="0" via=":5132952919_0_0" dir="R" state="M"/>
-    <connection from="-672153089#1" to="-172063131#1" fromLane="0" toLane="0" via=":5132952919_1_0" dir="s" state="M"/>
-    <connection from="-672153089#1" to="-172063131#1" fromLane="1" toLane="1" via=":5132952919_1_1" dir="s" state="M"/>
+    <connection from="-672153089#1" to="-172063131#1" fromLane="1" toLane="0" via=":5132952919_1_0" dir="s" state="M"/>
+    <connection from="-672153089#1" to="-172063131#1" fromLane="2" toLane="1" via=":5132952919_1_1" dir="s" state="M"/>
     <connection from="-672153089#1" to="672153089#0" fromLane="2" toLane="0" via=":5132952919_3_0" dir="t" state="m"/>
     <connection from="172063131#0" to="172063131#1" fromLane="0" toLane="0" via=":3780703398_2_0" tl="3780703398" linkIndex="2" dir="s" state="O"/>
     <connection from="172063131#1" to="672153089#0" fromLane="0" toLane="0" via=":5132952919_4_0" dir="s" state="M"/>

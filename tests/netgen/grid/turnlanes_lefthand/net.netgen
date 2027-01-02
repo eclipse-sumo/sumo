@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-02-29 13:36:51 by Eclipse SUMO netgenerate Version v1_19_0+1092-a49a04372af
+<!-- generated on 2026-12-25T13:46:00.288003+00:00 by Eclipse SUMO netgenerate v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netgenerateConfiguration.xsd">
+<netgenerateConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netgenerateConfiguration.xsd">
 
     <grid_network>
         <grid value="true"/>
@@ -37,7 +37,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <xml-validation value="never"/>
     </report>
 
-</configuration>
+</netgenerateConfiguration>
 -->
 
 <net version="1.20" junctionCornerDetail="5" lefthand="true" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
@@ -54,7 +54,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <edge id="A0B0" from="A0" to="A0B0.80.00" priority="-1" shape="1.60,3.20 81.60,3.20">
         <lane id="A0B0_0" index="0" speed="13.89" length="81.86" shape="6.40,4.80 77.60,4.80"/>
     </edge>
-    <edge id="A0B0.80.00" from="A0B0.80.00" to="B0" priority="-1" shape="81.60,-0.00 101.60,-0.00">
+    <edge id="A0B0.80.00" from="A0B0.80.00" to="B0" priority="-1" shape="81.60,0.00 101.60,0.00">
         <lane id="A0B0.80.00_0" index="0" speed="13.89" length="20.45" shape="85.60,4.80 92.80,4.80"/>
         <lane id="A0B0.80.00_1" index="1" speed="13.89" length="20.45" shape="85.60,1.60 92.80,1.60"/>
     </edge>
@@ -85,7 +85,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="A2B2.80.00_0" index="0" speed="13.89" length="23.20" shape="85.60,204.80 92.80,204.80"/>
         <lane id="A2B2.80.00_1" index="1" speed="13.89" length="23.20" shape="85.60,201.60 92.80,201.60"/>
     </edge>
-    <edge id="B0A0" from="B0" to="A0" priority="-1" shape="101.60,-0.00 1.60,-0.00">
+    <edge id="B0A0" from="B0" to="A0" priority="-1" shape="101.60,0.00 1.60,0.00">
         <lane id="B0A0_0" index="0" speed="13.89" length="100.40" shape="92.80,-1.60 6.40,-1.60"/>
     </edge>
     <edge id="B0B1" from="B0" to="B0B1.80.00" priority="-1" shape="100.00,1.60 100.00,81.60">
@@ -139,7 +139,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <edge id="B2C2" from="B2" to="C2" priority="-1" shape="101.60,203.20 201.60,203.20">
         <lane id="B2C2_0" index="0" speed="13.89" length="103.20" shape="110.40,204.80 196.80,204.80"/>
     </edge>
-    <edge id="C0B0" from="C0" to="C0B0.80.00" priority="-1" shape="201.60,-0.00 121.60,-0.00">
+    <edge id="C0B0" from="C0" to="C0B0.80.00" priority="-1" shape="201.60,0.00 121.60,0.00">
         <lane id="C0B0_0" index="0" speed="13.89" length="80.57" shape="196.80,-1.60 125.60,-1.60"/>
     </edge>
     <edge id="C0B0.80.00" from="C0B0.80.00" to="B0" priority="-1" shape="121.60,3.20 101.60,3.20">
@@ -189,7 +189,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="A0B0.80.00" type="priority" x="81.60" y="1.60" incLanes="A0B0_0" intLanes="" shape="85.60,-0.00 85.60,6.40 77.60,6.40 77.60,3.20 80.63,2.37 82.57,0.83 83.81,0.24">
+    <junction id="A0B0.80.00" type="priority" x="81.60" y="1.60" incLanes="A0B0_0" intLanes="" shape="85.60,0.00 85.60,6.40 77.60,6.40 77.60,3.20 80.63,2.37 82.57,0.83 83.81,0.24">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
@@ -288,7 +288,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="C0B0.80.00" type="priority" x="121.60" y="1.60" incLanes="C0B0_0" intLanes="" shape="125.60,-3.20 125.60,-0.00 122.57,0.83 120.63,2.37 119.39,2.96 117.60,3.20 117.60,-3.20">
+    <junction id="C0B0.80.00" type="priority" x="121.60" y="1.60" incLanes="C0B0_0" intLanes="" shape="125.60,-3.20 125.60,0.00 122.57,0.83 120.63,2.37 119.39,2.96 117.60,3.20 117.60,-3.20">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
@@ -332,7 +332,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="A0B0" to="A0B0.80.00" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="A0B0" to="A0B0.80.00" fromLane="0" toLane="1" dir="s" state="M"/>
     <connection from="A0B0.80.00" to="B0B1" fromLane="0" toLane="0" dir="l" state="M"/>
-    <connection from="A0B0.80.00" to="B0C0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="A0B0.80.00" to="B0C0" fromLane="1" toLane="0" dir="s" state="M"/>
     <connection from="A0B0.80.00" to="B0A0" fromLane="1" toLane="0" dir="T" state="m"/>
     <connection from="A1A0" to="A0B0" fromLane="0" toLane="0" dir="l" state="M"/>
     <connection from="A1A2" to="A2B2" fromLane="0" toLane="0" dir="r" state="M"/>
@@ -345,7 +345,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="A2A1" to="A2A1.80.00" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="A2A1" to="A2A1.80.00" fromLane="0" toLane="1" dir="s" state="M"/>
     <connection from="A2A1.80.00" to="A1B1" fromLane="0" toLane="0" dir="l" state="M"/>
-    <connection from="A2A1.80.00" to="A1A0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="A2A1.80.00" to="A1A0" fromLane="1" toLane="0" dir="s" state="M"/>
     <connection from="A2A1.80.00" to="A1A2" fromLane="1" toLane="0" dir="T" state="m"/>
     <connection from="A2B2" to="A2B2.80.00" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="A2B2" to="A2B2.80.00" fromLane="0" toLane="1" dir="s" state="M"/>
@@ -396,7 +396,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="C0C1" to="C0C1.80.00" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="C0C1" to="C0C1.80.00" fromLane="0" toLane="1" dir="s" state="M"/>
     <connection from="C0C1.80.00" to="C1B1" fromLane="0" toLane="0" dir="l" state="M"/>
-    <connection from="C0C1.80.00" to="C1C2" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="C0C1.80.00" to="C1C2" fromLane="1" toLane="0" dir="s" state="M"/>
     <connection from="C0C1.80.00" to="C1C0" fromLane="1" toLane="0" dir="T" state="m"/>
     <connection from="C1B1" to="C1B1.80.00" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="C1B1" to="C1B1.80.00" fromLane="0" toLane="1" dir="s" state="M"/>
@@ -409,7 +409,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="C2B2" to="C2B2.80.00" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="C2B2" to="C2B2.80.00" fromLane="0" toLane="1" dir="s" state="M"/>
     <connection from="C2B2.80.00" to="B2B1" fromLane="0" toLane="0" dir="l" state="M"/>
-    <connection from="C2B2.80.00" to="B2A2" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="C2B2.80.00" to="B2A2" fromLane="1" toLane="0" dir="s" state="M"/>
     <connection from="C2B2.80.00" to="B2C2" fromLane="1" toLane="0" dir="T" state="m"/>
     <connection from="C2C1" to="C2C1.80.00" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="C2C1" to="C2C1.80.00" fromLane="0" toLane="1" dir="s" state="M"/>

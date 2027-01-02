@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-02-29 13:36:51 by Eclipse SUMO netgenerate Version v1_19_0+1092-a49a04372af
+<!-- generated on 2026-12-25T13:46:00.251345+00:00 by Eclipse SUMO netgenerate v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netgenerateConfiguration.xsd">
+<netgenerateConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netgenerateConfiguration.xsd">
 
     <grid_network>
         <grid value="true"/>
@@ -36,7 +36,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <xml-validation value="never"/>
     </report>
 
-</configuration>
+</netgenerateConfiguration>
 -->
 
 <net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
@@ -326,7 +326,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="A0A1" to="A0A1.80.00" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="A0A1" to="A0A1.80.00" fromLane="0" toLane="1" dir="s" state="M"/>
     <connection from="A0A1.80.00" to="A1B1" fromLane="0" toLane="0" dir="r" state="M"/>
-    <connection from="A0A1.80.00" to="A1A2" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="A0A1.80.00" to="A1A2" fromLane="1" toLane="0" dir="s" state="M"/>
     <connection from="A0A1.80.00" to="A1A0" fromLane="1" toLane="0" dir="t" state="m"/>
     <connection from="A0B0" to="A0B0.80.00" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="A0B0" to="A0B0.80.00" fromLane="0" toLane="1" dir="s" state="M"/>
@@ -349,7 +349,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="A2B2" to="A2B2.80.00" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="A2B2" to="A2B2.80.00" fromLane="0" toLane="1" dir="s" state="M"/>
     <connection from="A2B2.80.00" to="B2B1" fromLane="0" toLane="0" dir="r" state="M"/>
-    <connection from="A2B2.80.00" to="B2C2" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="A2B2.80.00" to="B2C2" fromLane="1" toLane="0" dir="s" state="M"/>
     <connection from="A2B2.80.00" to="B2A2" fromLane="1" toLane="0" dir="t" state="m"/>
     <connection from="B0A0" to="A0A1" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from="B0B1" to="B0B1.80.00" fromLane="0" toLane="0" dir="s" state="M"/>
@@ -390,7 +390,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="C0B0" to="C0B0.80.00" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="C0B0" to="C0B0.80.00" fromLane="0" toLane="1" dir="s" state="M"/>
     <connection from="C0B0.80.00" to="B0B1" fromLane="0" toLane="0" dir="r" state="M"/>
-    <connection from="C0B0.80.00" to="B0A0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="C0B0.80.00" to="B0A0" fromLane="1" toLane="0" dir="s" state="M"/>
     <connection from="C0B0.80.00" to="B0C0" fromLane="1" toLane="0" dir="t" state="m"/>
     <connection from="C0C1" to="C0C1.80.00" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="C0C1" to="C0C1.80.00" fromLane="0" toLane="1" dir="s" state="M"/>
@@ -413,7 +413,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="C2C1" to="C2C1.80.00" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="C2C1" to="C2C1.80.00" fromLane="0" toLane="1" dir="s" state="M"/>
     <connection from="C2C1.80.00" to="C1B1" fromLane="0" toLane="0" dir="r" state="M"/>
-    <connection from="C2C1.80.00" to="C1C0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="C2C1.80.00" to="C1C0" fromLane="1" toLane="0" dir="s" state="M"/>
     <connection from="C2C1.80.00" to="C1C2" fromLane="1" toLane="0" dir="t" state="m"/>
 
 </net>

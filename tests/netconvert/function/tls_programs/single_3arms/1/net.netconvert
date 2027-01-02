@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-22T20:27:26.796925+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
+<!-- generated on 2026-12-25T13:45:58.154150+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -54,7 +54,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":n1_3_0" index="0" speed="7.13" length="9.14" shape="98.25,70.48 96.17,71.92 94.97,73.56 94.60,75.57 94.99,78.07"/>
     </edge>
     <edge id=":n1_4" function="internal">
-        <lane id=":n1_4_0" index="0" speed="13.89" length="14.21" shape="98.25,70.48 94.65,71.79 91.44,72.06 88.17,72.18 84.38,73.02"/>
+        <lane id=":n1_4_0" index="0" speed="13.89" length="13.48" shape="96.74,67.67 93.46,69.36 90.69,70.63 87.85,71.76 84.38,73.02"/>
     </edge>
     <edge id=":n1_5" function="internal">
         <lane id=":n1_5_0" index="0" speed="3.65" length="1.44" shape="96.74,67.67 95.30,67.53"/>
@@ -66,13 +66,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":n1_6_0" index="0" speed="13.89" length="13.29" shape="82.23,66.99 85.77,66.24 88.84,66.21 91.85,66.04 95.23,64.85"/>
     </edge>
     <edge id=":n1_7" function="internal">
-        <lane id=":n1_7_0" index="0" speed="8.36" length="4.99" shape="83.31,70.01 87.53,69.31 88.20,69.56"/>
+        <lane id=":n1_7_0" index="0" speed="8.36" length="3.87" shape="83.31,70.01 87.12,69.38"/>
     </edge>
     <edge id=":n1_8" function="internal">
         <lane id=":n1_8_0" index="0" speed="3.65" length="1.44" shape="83.31,70.01 84.71,70.36"/>
     </edge>
     <edge id=":n1_11" function="internal">
-        <lane id=":n1_11_0" index="0" speed="8.36" length="11.51" shape="88.20,69.56 90.80,70.52 93.24,73.49 94.99,78.07"/>
+        <lane id=":n1_11_0" index="0" speed="8.36" length="12.64" shape="87.12,69.38 87.53,69.31 90.80,70.52 93.24,73.49 94.99,78.07"/>
     </edge>
     <edge id=":n1_12" function="internal">
         <lane id=":n1_12_0" index="0" speed="3.65" length="3.23" shape="84.71,70.36 85.35,70.97 85.24,71.86 84.38,73.02"/>
@@ -140,15 +140,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <junction id=":n1_9_0" type="internal" x="92.36" y="77.54" incLanes=":n1_2_0 e14_0 e2_1" intLanes=":n1_3_0 :n1_7_0"/>
     <junction id=":n1_10_0" type="internal" x="95.30" y="67.53" incLanes=":n1_5_0 e13_0 e2_0" intLanes=":n1_1_0 :n1_6_0"/>
-    <junction id=":n1_11_0" type="internal" x="88.20" y="69.56" incLanes=":n1_7_0 e14_0" intLanes=":n1_1_0 :n1_2_0 :n1_3_0 :n1_4_0"/>
-    <junction id=":n1_12_0" type="internal" x="84.71" y="70.36" incLanes=":n1_8_0 e13_0 e14_0" intLanes=":n1_0_0 :n1_4_0"/>
+    <junction id=":n1_11_0" type="internal" x="87.12" y="69.38" incLanes=":n1_7_0 e14_0 e14_1" intLanes=":n1_1_0 :n1_2_0 :n1_3_0 :n1_4_0"/>
+    <junction id=":n1_12_0" type="internal" x="84.71" y="70.36" incLanes=":n1_8_0 e13_0 e14_1" intLanes=":n1_0_0 :n1_4_0"/>
 
     <connection from="e1" to="e2" fromLane="0" toLane="1" via=":n8_0_0" dir="t" state="M"/>
     <connection from="e13" to="e1" fromLane="0" toLane="0" via=":n1_0_0" tl="n1" linkIndex="0" dir="r" state="o"/>
     <connection from="e13" to="e15" fromLane="0" toLane="0" via=":n1_1_0" tl="n1" linkIndex="1" dir="l" state="o"/>
     <connection from="e13" to="e16" fromLane="0" toLane="0" via=":n1_2_0" tl="n1" linkIndex="2" dir="t" state="o"/>
     <connection from="e14" to="e16" fromLane="0" toLane="0" via=":n1_3_0" tl="n1" linkIndex="3" dir="r" state="O"/>
-    <connection from="e14" to="e1" fromLane="0" toLane="0" via=":n1_4_0" tl="n1" linkIndex="4" dir="s" state="O"/>
+    <connection from="e14" to="e1" fromLane="1" toLane="0" via=":n1_4_0" tl="n1" linkIndex="4" dir="s" state="O"/>
     <connection from="e14" to="e15" fromLane="1" toLane="0" via=":n1_5_0" tl="n1" linkIndex="5" dir="t" state="o"/>
     <connection from="e15" to="e14" fromLane="0" toLane="1" via=":n6_0_0" dir="t" state="M"/>
     <connection from="e16" to="e13" fromLane="0" toLane="0" via=":n5_0_0" dir="t" state="M"/>

@@ -58,6 +58,9 @@ case_a_with_sidewalk
 # consider permissions when computing turn-around
 tram_turnaround
 
+# guessing must not leave a lane which only permits turning around (#12099)
+turnaround_only_lane
+
 # complete 4-arm intersection, real world example (Berlin)
 4arm_rw1
 

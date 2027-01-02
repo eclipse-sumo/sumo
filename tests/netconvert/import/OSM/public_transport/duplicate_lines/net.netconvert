@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-23T07:42:19.876341+01:00 by Eclipse SUMO netconvert v1_29_0+0819-a43b644d62ef
+<!-- generated on 2026-12-25T13:45:56.850149+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -483,23 +483,23 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":29018805_7_0" index="0" allow="bicycle" speed="13.89" length="15.87" width="1.00" shape="705.25,1156.14 700.95,1155.72 697.48,1154.70 694.01,1153.68 689.71,1153.28"/>
     </edge>
     <edge id=":29018805_8" function="internal">
-        <lane id=":29018805_8_0" index="0" allow="bicycle" speed="9.76" length="16.64" width="1.00" shape="705.25,1156.14 699.94,1155.03 697.01,1151.65 695.73,1146.30 695.67,1145.06"/>
+        <lane id=":29018805_8_0" index="0" allow="bicycle" speed="9.76" length="14.76" width="1.00" shape="705.25,1156.14 699.94,1155.03 697.01,1151.65 695.88,1146.92"/>
     </edge>
     <edge id=":29018805_9" function="internal">
         <lane id=":29018805_9_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric ship" speed="13.89" length="15.89" shape="705.21,1154.04 700.91,1153.62 697.44,1152.60 693.96,1151.58 689.66,1151.18"/>
         <lane id=":29018805_9_1" index="1" disallow="pedestrian bicycle tram rail_urban rail rail_electric ship" speed="13.89" length="15.89" shape="705.15,1150.84 700.84,1150.42 697.37,1149.40 693.89,1148.38 689.59,1147.98"/>
     </edge>
     <edge id=":29018805_11" function="internal">
-        <lane id=":29018805_11_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric ship" speed="7.25" length="3.21" shape="705.09,1147.64 702.31,1147.10 702.04,1146.83"/>
+        <lane id=":29018805_11_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric ship" speed="7.25" length="2.83" shape="705.09,1147.64 702.31,1147.10"/>
     </edge>
     <edge id=":29018805_12" function="internal">
         <lane id=":29018805_12_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric ship" speed="3.65" length="1.44" shape="705.09,1147.64 703.85,1146.90"/>
     </edge>
     <edge id=":29018805_19" function="internal">
-        <lane id=":29018805_19_0" index="0" allow="bicycle" speed="9.76" length="5.81" width="1.00" shape="695.67,1145.06 695.40,1139.26"/>
+        <lane id=":29018805_19_0" index="0" allow="bicycle" speed="9.76" length="7.69" width="1.00" shape="695.88,1146.92 695.73,1146.30 695.40,1139.26"/>
     </edge>
     <edge id=":29018805_20" function="internal">
-        <lane id=":29018805_20_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric ship" speed="7.25" length="8.29" shape="702.04,1146.83 700.69,1145.43 699.92,1142.76 699.70,1139.21"/>
+        <lane id=":29018805_20_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric ship" speed="7.25" length="8.67" shape="702.31,1147.10 700.69,1145.43 699.92,1142.76 699.70,1139.21"/>
     </edge>
     <edge id=":29018805_21" function="internal">
         <lane id=":29018805_21_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric ship" speed="3.65" length="3.23" shape="703.85,1146.90 703.41,1146.12 703.77,1145.31 704.92,1144.45"/>
@@ -514,8 +514,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":29018805_15_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric ship" speed="5.91" length="5.71" shape="689.36,1138.39 695.02,1139.07"/>
     </edge>
     <edge id=":29018805_16" function="internal">
-        <lane id=":29018805_16_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric ship" speed="13.89" length="15.83" shape="689.36,1138.39 693.65,1138.78 697.11,1139.80 700.58,1140.82 704.87,1141.25"/>
-        <lane id=":29018805_16_1" index="1" disallow="pedestrian bicycle tram rail_urban rail rail_electric ship" speed="13.89" length="15.83" shape="689.43,1141.59 693.72,1141.98 697.18,1143.00 700.64,1144.02 704.92,1144.45"/>
+        <lane id=":29018805_16_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric ship" speed="13.89" length="15.43" shape="689.43,1141.59 704.87,1141.25"/>
+        <lane id=":29018805_16_1" index="1" disallow="pedestrian bicycle tram rail_urban rail rail_electric ship" speed="13.89" length="15.43" shape="689.51,1144.79 704.92,1144.45"/>
     </edge>
     <edge id=":29018805_18" function="internal">
         <lane id=":29018805_18_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric ship" speed="3.65" length="1.44" shape="689.51,1144.79 690.73,1145.56"/>
@@ -635,13 +635,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":29325979_0_2" index="2" disallow="pedestrian bicycle tram rail_urban rail rail_electric ship" speed="13.89" length="11.71" shape="403.72,1159.13 400.60,1158.77 398.14,1157.79 395.67,1156.80 392.56,1156.45"/>
     </edge>
     <edge id=":29325979_3" function="internal">
-        <lane id=":29325979_3_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric ship" speed="8.31" length="3.42" shape="403.57,1155.93 400.23,1155.16"/>
+        <lane id=":29325979_3_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric ship" speed="8.31" length="2.72" shape="403.57,1155.93 400.92,1155.32"/>
     </edge>
     <edge id=":29325979_4" function="internal">
         <lane id=":29325979_4_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric ship" speed="3.65" length="1.44" shape="403.57,1155.93 402.33,1155.19"/>
     </edge>
     <edge id=":29325979_9" function="internal">
-        <lane id=":29325979_9_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric ship" speed="8.31" length="12.22" shape="400.23,1155.16 398.47,1152.65 397.74,1148.69 397.51,1143.57"/>
+        <lane id=":29325979_9_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric ship" speed="8.31" length="12.92" shape="400.92,1155.32 400.23,1155.16 398.47,1152.65 397.74,1148.69 397.51,1143.57"/>
     </edge>
     <edge id=":29325979_10" function="internal">
         <lane id=":29325979_10_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric ship" speed="3.65" length="3.23" shape="402.33,1155.19 401.89,1154.41 402.26,1153.59 403.42,1152.73"/>
@@ -650,8 +650,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":29325979_5_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="5.94" length="7.23" shape="392.11,1146.86 394.37,1146.69 396.09,1146.24 397.17,1145.29 397.51,1143.57"/>
     </edge>
     <edge id=":29325979_6" function="internal">
-        <lane id=":29325979_6_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric ship" speed="13.89" length="11.58" shape="392.11,1146.86 395.22,1147.21 397.69,1148.20 400.15,1149.18 403.26,1149.54"/>
-        <lane id=":29325979_6_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric ship" speed="13.89" length="11.58" shape="392.26,1150.05 395.37,1150.41 397.84,1151.39 400.30,1152.38 403.42,1152.73"/>
+        <lane id=":29325979_6_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric ship" speed="13.89" length="11.02" shape="392.26,1150.05 403.26,1149.54"/>
+        <lane id=":29325979_6_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric ship" speed="13.89" length="11.02" shape="392.41,1153.25 403.42,1152.73"/>
     </edge>
     <edge id=":29325979_8" function="internal">
         <lane id=":29325979_8_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="3.65" length="1.44" shape="392.41,1153.25 393.64,1153.99"/>
@@ -2496,9 +2496,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id=":27787691_15_0" type="internal" x="546.62" y="1150.08" incLanes=":27787691_3_0 -155073133#0_0 338412122_1 338412122_2" intLanes=":27787691_4_0 :27787691_4_1 :27787691_10_0 :27787691_12_0"/>
     <junction id=":27787691_16_0" type="internal" x="539.34" y="1147.81" incLanes=":27787691_11_0 338412122_1" intLanes=":27787691_2_0 :27787691_8_0 :27787691_9_0 :27787691_10_0"/>
     <junction id=":27787691_17_0" type="internal" x="539.76" y="1148.81" incLanes=":27787691_13_0 -155073133#0_0 -391493949_1 -391493949_2" intLanes=":27787691_0_0 :27787691_0_1 :27787691_6_0 :27787691_6_1"/>
-    <junction id=":29018805_19_0" type="internal" x="695.67" y="1145.06" incLanes=":29018805_8_0 391493952#2_1 391493952#2_2 391493952#2_3" intLanes=":29018805_1_0 :29018805_2_0 :29018805_4_0 :29018805_4_1 :29018805_6_0 :29018805_9_0 :29018805_9_1 :29018805_13_0 :29018805_14_0 :29018805_15_0 :29018805_16_0 :29018805_16_1"/>
-    <junction id=":29018805_20_0" type="internal" x="702.04" y="1146.83" incLanes=":29018805_11_0 391493952#2_1 391493952#2_2 391493952#2_3" intLanes=":29018805_1_0 :29018805_2_0 :29018805_4_0 :29018805_4_1 :29018805_6_0 :29018805_13_0 :29018805_14_0 :29018805_15_0 :29018805_16_0 :29018805_16_1"/>
-    <junction id=":29018805_21_0" type="internal" x="703.85" y="1146.90" incLanes=":29018805_12_0 391493952#2_1 391493952#2_2 391493952#2_3 4710636#2_1 4710636#2_4" intLanes=":29018805_2_0 :29018805_6_0 :29018805_14_0 :29018805_16_0 :29018805_16_1"/>
+    <junction id=":29018805_19_0" type="internal" x="695.88" y="1146.92" incLanes=":29018805_8_0 391493952#2_1 391493952#2_2 391493952#2_3 391493952#2_4" intLanes=":29018805_1_0 :29018805_2_0 :29018805_4_0 :29018805_4_1 :29018805_6_0 :29018805_9_0 :29018805_9_1 :29018805_13_0 :29018805_14_0 :29018805_15_0 :29018805_16_0 :29018805_16_1"/>
+    <junction id=":29018805_20_0" type="internal" x="702.31" y="1147.10" incLanes=":29018805_11_0 391493952#2_1 391493952#2_2 391493952#2_3 391493952#2_4" intLanes=":29018805_1_0 :29018805_2_0 :29018805_4_0 :29018805_4_1 :29018805_6_0 :29018805_13_0 :29018805_14_0 :29018805_15_0 :29018805_16_0 :29018805_16_1"/>
+    <junction id=":29018805_21_0" type="internal" x="703.85" y="1146.90" incLanes=":29018805_12_0 391493952#2_1 391493952#2_3 391493952#2_4 4710636#2_1 4710636#2_4" intLanes=":29018805_2_0 :29018805_6_0 :29018805_14_0 :29018805_16_0 :29018805_16_1"/>
     <junction id=":29018805_22_0" type="internal" x="695.02" y="1139.07" incLanes=":29018805_15_0 391493952#2_1" intLanes=":29018805_1_0 :29018805_4_0 :29018805_4_1 :29018805_8_0 :29018805_11_0 :29018805_13_0 :29018805_14_0"/>
     <junction id=":29018805_23_0" type="internal" x="690.73" y="1145.56" incLanes=":29018805_18_0 -391493954#0_1 -391493954#0_2 -391493954#0_3 4710636#2_1 4710636#2_2" intLanes=":29018805_0_0 :29018805_3_0 :29018805_7_0 :29018805_9_0 :29018805_9_1"/>
     <junction id=":29325968_21_0" type="internal" x="715.97" y="1153.93" incLanes=":29325968_2_0 -391493954#1_1" intLanes=":29325968_1_0 :29325968_9_0 :29325968_9_1 :29325968_9_2 :29325968_16_0 :29325968_19_0"/>
@@ -2508,8 +2508,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id=":29325968_25_0" type="internal" x="706.51" y="1145.25" incLanes=":29325968_20_0 -391493954#1_1 -391493954#1_2 -391493954#1_3 -391493954#1_4 391493945#3_1" intLanes=":29325968_1_0 :29325968_3_0 :29325968_3_1 :29325968_3_2 :29325968_12_0 :29325968_12_1 :29325968_12_2"/>
     <junction id=":29325978_15_0" type="internal" x="417.50" y="1154.63" incLanes=":29325978_4_0 245193868_1 245193868_2 28362836#1_0 28362836#1_1" intLanes=":29325978_5_0 :29325978_5_1 :29325978_5_2 :29325978_11_0 :29325978_11_1 :29325978_11_2"/>
     <junction id=":29325978_16_0" type="internal" x="407.59" y="1153.34" incLanes=":29325978_14_0 -110450334#0_1 -110450334#0_2 -110450334#0_3 -110450334#0_4 28362836#1_2" intLanes=":29325978_0_0 :29325978_0_1 :29325978_0_2 :29325978_0_3 :29325978_8_0 :29325978_8_1 :29325978_8_2"/>
-    <junction id=":29325979_9_0" type="internal" x="400.23" y="1155.16" incLanes=":29325979_3_0 4619354_0 4619354_1" intLanes=":29325979_5_0 :29325979_6_0 :29325979_6_1"/>
-    <junction id=":29325979_10_0" type="internal" x="402.33" y="1155.19" incLanes=":29325979_4_0 4619354_0 4619354_1" intLanes=":29325979_6_0 :29325979_6_1"/>
+    <junction id=":29325979_9_0" type="internal" x="400.92" y="1155.32" incLanes=":29325979_3_0 4619354_0 4619354_1 4619354_2" intLanes=":29325979_5_0 :29325979_6_0 :29325979_6_1"/>
+    <junction id=":29325979_10_0" type="internal" x="402.33" y="1155.19" incLanes=":29325979_4_0 4619354_1 4619354_2" intLanes=":29325979_6_0 :29325979_6_1"/>
     <junction id=":29325979_11_0" type="internal" x="393.64" y="1153.99" incLanes=":29325979_8_0 -245193868_1 -245193868_2 -245193868_3" intLanes=":29325979_0_0 :29325979_0_1 :29325979_0_2"/>
     <junction id=":29325980_14_0" type="internal" x="591.56" y="1149.89" incLanes=":29325980_7_0 -391493950#0_1" intLanes=":29325980_4_0 :29325980_5_0 :29325980_6_0 :29325980_12_0"/>
     <junction id=":29325980_15_0" type="internal" x="591.33" y="1148.86" incLanes=":29325980_9_0 -155071540_0 391493947_1 391493947_2" intLanes=":29325980_2_0 :29325980_2_1 :29325980_10_0 :29325980_10_1"/>
@@ -2821,8 +2821,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="391493952#2" to="111325187#0" fromLane="1" toLane="0" via=":29018805_13_0" dir="r" state="M"/>
     <connection from="391493952#2" to="391493954#0" fromLane="1" toLane="1" via=":29018805_14_0" dir="s" state="M"/>
     <connection from="391493952#2" to="111325187#0" fromLane="2" toLane="0" via=":29018805_15_0" dir="r" state="m"/>
-    <connection from="391493952#2" to="391493954#0" fromLane="2" toLane="2" via=":29018805_16_0" dir="s" state="M"/>
-    <connection from="391493952#2" to="391493954#0" fromLane="3" toLane="3" via=":29018805_16_1" dir="s" state="M"/>
+    <connection from="391493952#2" to="391493954#0" fromLane="3" toLane="2" via=":29018805_16_0" dir="s" state="M"/>
+    <connection from="391493952#2" to="391493954#0" fromLane="4" toLane="3" via=":29018805_16_1" dir="s" state="M"/>
     <connection from="391493952#2" to="-391493952#2" fromLane="4" toLane="3" via=":29018805_18_0" dir="t" state="m"/>
     <connection from="391493953#0" to="391493953#1" fromLane="1" toLane="1" via=":241490607_2_0" dir="s" state="M"/>
     <connection from="391493953#0" to="391493953#1" fromLane="2" toLane="2" via=":241490607_2_1" dir="s" state="M"/>
@@ -2868,8 +2868,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="456455657#1" to="186519599" fromLane="2" toLane="0" via=":730887355_10_0" dir="r" state="m"/>
     <connection from="456455657#1" to="391493953#0" fromLane="2" toLane="2" via=":730887355_11_0" dir="s" state="M"/>
     <connection from="4619354" to="4704507#0" fromLane="0" toLane="0" via=":29325979_5_0" tl="29325979" linkIndex="5" dir="r" state="O"/>
-    <connection from="4619354" to="245193868" fromLane="0" toLane="1" via=":29325979_6_0" tl="29325979" linkIndex="6" dir="s" state="O"/>
-    <connection from="4619354" to="245193868" fromLane="1" toLane="2" via=":29325979_6_1" tl="29325979" linkIndex="7" dir="s" state="O"/>
+    <connection from="4619354" to="245193868" fromLane="1" toLane="1" via=":29325979_6_0" tl="29325979" linkIndex="6" dir="s" state="O"/>
+    <connection from="4619354" to="245193868" fromLane="2" toLane="2" via=":29325979_6_1" tl="29325979" linkIndex="7" dir="s" state="O"/>
     <connection from="4619354" to="-4619354" fromLane="2" toLane="1" via=":29325979_8_0" tl="29325979" linkIndex="8" dir="t" state="o"/>
     <connection from="4704507#0" to="4704507#1" fromLane="0" toLane="0" via=":2029039203_0_0" tl="2029039203" linkIndex="0" dir="s" state="O"/>
     <connection from="4704507#1" to="28362838#1" fromLane="0" toLane="0" via=":27787572_6_0" dir="r" state="m"/>

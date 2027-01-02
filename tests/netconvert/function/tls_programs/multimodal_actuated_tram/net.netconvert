@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-22T20:27:27.302528+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
+<!-- generated on 2026-12-25T13:45:58.369452+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -57,13 +57,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":Gueldenstr_1_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="11.11" length="33.72" shape="85.58,146.33 78.73,140.22 73.61,134.62 69.20,128.42 64.47,120.53"/>
     </edge>
     <edge id=":Gueldenstr_3" function="internal">
-        <lane id=":Gueldenstr_3_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="11.11" length="25.65" shape="85.58,146.33 80.30,138.36 81.80,129.91 86.56,124.11"/>
+        <lane id=":Gueldenstr_3_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="11.11" length="23.90" shape="85.58,146.33 80.30,138.36 81.80,129.91 85.46,125.46"/>
     </edge>
     <edge id=":Gueldenstr_4" function="internal">
         <lane id=":Gueldenstr_4_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="8.33" length="19.40" shape="85.58,146.33 102.62,137.05"/>
     </edge>
-    <edge id=":Gueldenstr_21" function="internal">
-        <lane id=":Gueldenstr_21_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="11.11" length="17.35" shape="86.56,124.11 88.79,121.40 99.96,113.23"/>
+    <edge id=":Gueldenstr_22" function="internal">
+        <lane id=":Gueldenstr_22_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="11.11" length="19.09" shape="85.46,125.46 88.79,121.40 99.96,113.23"/>
     </edge>
     <edge id=":Gueldenstr_5" function="internal">
         <lane id=":Gueldenstr_5_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="9.02" length="8.90" shape="109.97,132.65 107.44,133.37 105.37,134.17 103.76,135.31 102.62,137.05"/>
@@ -78,53 +78,54 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <edge id=":Gueldenstr_9" function="internal">
         <lane id=":Gueldenstr_9_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="6.45" length="14.10" shape="105.47,123.94 100.08,123.33 97.36,121.34 97.32,117.98 98.26,116.28"/>
     </edge>
-    <edge id=":Gueldenstr_22" function="internal">
-        <lane id=":Gueldenstr_22_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="19.73" shape="83.58,124.69 82.65,124.67 70.67,123.14 64.47,120.53"/>
-    </edge>
     <edge id=":Gueldenstr_23" function="internal">
-        <lane id=":Gueldenstr_23_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="6.45" length="3.49" shape="98.26,116.28 99.96,113.23"/>
+        <lane id=":Gueldenstr_23_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="19.73" shape="83.58,124.69 82.65,124.67 70.67,123.14 64.47,120.53"/>
+    </edge>
+    <edge id=":Gueldenstr_24" function="internal">
+        <lane id=":Gueldenstr_24_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="6.45" length="3.49" shape="98.26,116.28 99.96,113.23"/>
     </edge>
     <edge id=":Gueldenstr_10" function="internal">
         <lane id=":Gueldenstr_10_0" index="0" allow="tram" speed="13.89" length="36.90" shape="104.04,121.16 94.79,126.77 87.79,132.38 83.35,139.09 81.80,148.02"/>
     </edge>
     <edge id=":Gueldenstr_11" function="internal">
         <lane id=":Gueldenstr_11_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="9.35" length="21.42" shape="80.26,108.34 83.47,112.64 87.61,114.17 92.63,113.30 98.48,110.38"/>
-    </edge>
-    <edge id=":Gueldenstr_12" function="internal">
-        <lane id=":Gueldenstr_12_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="11.11" length="36.55" shape="77.67,110.34 102.62,137.05"/>
+        <lane id=":Gueldenstr_11_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="10.30" length="26.26" shape="77.67,110.34 81.60,115.69 86.68,117.69 92.82,116.74 99.96,113.23"/>
     </edge>
     <edge id=":Gueldenstr_13" function="internal">
-        <lane id=":Gueldenstr_13_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="23.45" shape="75.07,112.34 78.48,122.32 78.66,130.95 77.45,135.05"/>
-        <lane id=":Gueldenstr_13_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="18.44" shape="72.48,114.35 75.48,123.40 75.44,131.21 75.11,132.25"/>
+        <lane id=":Gueldenstr_13_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="11.11" length="37.01" shape="75.07,112.34 102.62,137.05"/>
     </edge>
-    <edge id=":Gueldenstr_15" function="internal">
-        <lane id=":Gueldenstr_15_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="4.90" length="6.72" shape="69.88,116.35 70.09,119.43 69.26,121.15 67.57,121.48"/>
-    </edge>
-    <edge id=":Gueldenstr_24" function="internal">
-        <lane id=":Gueldenstr_24_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="15.65" shape="77.45,135.05 76.12,139.55 71.39,149.44"/>
-        <lane id=":Gueldenstr_24_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="17.08" shape="75.11,132.25 72.94,139.00 68.55,147.98"/>
-    </edge>
-    <edge id=":Gueldenstr_25" function="internal">
-        <lane id=":Gueldenstr_25_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="4.90" length="3.27" shape="67.57,121.48 67.39,121.52 64.47,120.53"/>
+    <edge id=":Gueldenstr_14" function="internal">
+        <lane id=":Gueldenstr_14_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="20.56" shape="72.48,114.35 76.06,123.79 77.03,131.98 76.62,134.15"/>
+        <lane id=":Gueldenstr_14_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="14.58" shape="69.88,116.35 73.05,124.86 73.62,130.33"/>
     </edge>
     <edge id=":Gueldenstr_16" function="internal">
-        <lane id=":Gueldenstr_16_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="6.84" length="9.04" shape="60.73,130.47 62.45,128.72 63.17,126.88 62.96,124.84 61.91,122.50"/>
+        <lane id=":Gueldenstr_16_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="4.90" length="6.72" shape="69.88,116.35 70.09,119.43 69.26,121.15 67.57,121.48"/>
     </edge>
-    <edge id=":Gueldenstr_17" function="internal">
-        <lane id=":Gueldenstr_17_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="42.10" shape="62.68,133.00 72.07,126.22 80.19,121.11 88.51,116.29 98.48,110.38"/>
-        <lane id=":Gueldenstr_17_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="42.10" shape="64.63,135.54 73.89,128.85 81.90,123.81 90.11,119.06 99.96,113.23"/>
-    </edge>
-    <edge id=":Gueldenstr_19" function="internal">
-        <lane id=":Gueldenstr_19_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="9.73" length="15.39" shape="66.59,138.07 75.68,134.48 81.22,133.61"/>
-    </edge>
-    <edge id=":Gueldenstr_20" function="internal">
-        <lane id=":Gueldenstr_20_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="6.13" length="5.91" shape="66.59,138.07 70.79,139.81 71.62,140.89"/>
+    <edge id=":Gueldenstr_25" function="internal">
+        <lane id=":Gueldenstr_25_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="16.25" shape="76.62,134.15 75.46,140.13 71.39,149.44"/>
+        <lane id=":Gueldenstr_25_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="18.61" shape="73.62,130.33 73.81,132.24 72.27,139.58 68.55,147.98"/>
     </edge>
     <edge id=":Gueldenstr_26" function="internal">
-        <lane id=":Gueldenstr_26_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="9.73" length="23.47" shape="81.22,133.61 88.55,132.46 99.45,133.00 102.62,137.05"/>
+        <lane id=":Gueldenstr_26_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="4.90" length="3.27" shape="67.57,121.48 67.39,121.52 64.47,120.53"/>
+    </edge>
+    <edge id=":Gueldenstr_17" function="internal">
+        <lane id=":Gueldenstr_17_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="6.84" length="9.04" shape="60.73,130.47 62.45,128.72 63.17,126.88 62.96,124.84 61.91,122.50"/>
+    </edge>
+    <edge id=":Gueldenstr_18" function="internal">
+        <lane id=":Gueldenstr_18_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="42.10" shape="62.68,133.00 72.07,126.22 80.19,121.11 88.51,116.29 98.48,110.38"/>
+        <lane id=":Gueldenstr_18_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="42.10" shape="64.63,135.54 73.89,128.85 81.90,123.81 90.11,119.06 99.96,113.23"/>
+    </edge>
+    <edge id=":Gueldenstr_20" function="internal">
+        <lane id=":Gueldenstr_20_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="9.73" length="15.39" shape="66.59,138.07 75.68,134.48 81.22,133.61"/>
+    </edge>
+    <edge id=":Gueldenstr_21" function="internal">
+        <lane id=":Gueldenstr_21_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="6.13" length="5.91" shape="66.59,138.07 70.79,139.81 71.62,140.89"/>
     </edge>
     <edge id=":Gueldenstr_27" function="internal">
-        <lane id=":Gueldenstr_27_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="6.13" length="8.84" shape="71.62,140.89 72.52,142.05 71.77,144.77 68.55,147.98"/>
+        <lane id=":Gueldenstr_27_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="9.73" length="23.47" shape="81.22,133.61 88.55,132.46 99.45,133.00 102.62,137.05"/>
+    </edge>
+    <edge id=":Gueldenstr_28" function="internal">
+        <lane id=":Gueldenstr_28_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="6.13" length="8.84" shape="71.62,140.89 72.52,142.05 71.77,144.77 68.55,147.98"/>
     </edge>
 
     <edge id="-39140174#4" from="5689801350" to="468444799" name="Neuer Weg" priority="3" type="highway.residential" shape="318.30,364.45 288.41,336.51 255.46,305.08 195.78,248.24 158.02,213.06 149.26,204.91 121.78,178.72">
@@ -184,18 +185,18 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </edge>
 
     <tlLogic id="Gueldenstr" type="actuated" programID="0" offset="0">
-        <phase duration="19" state="GGGggrrrrrrGGgggrrrrr" minDur="5" maxDur="50"/>
-        <phase duration="3"  state="yyyggrrrrrryygggrrrrr"/>
-        <phase duration="6"  state="rrrGGrrrrrrrrGGGrrrrr" minDur="5" maxDur="50"/>
-        <phase duration="3"  state="rrryyrrrrrrrryyyrrrrr"/>
-        <phase duration="1"  state="rrrrrrrrrrrrrrrrrrrrr"/>
-        <phase duration="21" state="rrrrrGGGggrrrrrrGGGgg" minDur="5" maxDur="50"/>
-        <phase duration="3"  state="rrrrryyyggrrrrrryyygg"/>
-        <phase duration="6"  state="rrrrrrrrGGrrrrrrrrrGG" minDur="5" maxDur="50"/>
-        <phase duration="3"  state="rrrrrrrryyrrrrrrrrryy"/>
-        <phase duration="1"  state="rrrrrrrrrrrrrrrrrrrrr"/>
-        <phase duration="21" state="rrrrGrrrrrGGrGGgGrrrr" minDur="5" maxDur="50"/>
-        <phase duration="3"  state="rrrryrrrrryGryygyrrrr"/>
+        <phase duration="19" state="GGGggrrrrrrGGGgggrrrrr" minDur="5" maxDur="50"/>
+        <phase duration="3"  state="yyyggrrrrrryyygggrrrrr"/>
+        <phase duration="6"  state="rrrGGrrrrrrrrrGGGrrrrr" minDur="5" maxDur="50"/>
+        <phase duration="3"  state="rrryyrrrrrrrrryyyrrrrr"/>
+        <phase duration="1"  state="rrrrrrrrrrrrrrrrrrrrrr"/>
+        <phase duration="21" state="rrrrrGGGggrrrrrrrGGGgg" minDur="5" maxDur="50"/>
+        <phase duration="3"  state="rrrrryyyggrrrrrrryyygg"/>
+        <phase duration="6"  state="rrrrrrrrGGrrrrrrrrrrGG" minDur="5" maxDur="50"/>
+        <phase duration="3"  state="rrrrrrrryyrrrrrrrrrryy"/>
+        <phase duration="1"  state="rrrrrrrrrrrrrrrrrrrrrr"/>
+        <phase duration="21" state="rrrrGrrrrrGGGrGGgGrrrr" minDur="5" maxDur="50"/>
+        <phase duration="3"  state="rrrryrrrrryGGryygyrrrr"/>
     </tlLogic>
 
     <junction id="26154024" type="dead_end" x="191.91" y="107.24" incLanes="" intLanes="" shape="190.72,100.95 193.10,113.53"/>
@@ -213,39 +214,40 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="5689801350" type="right_before_left" x="318.30" y="364.45" incLanes="39140174#0_0" intLanes=":5689801350_0_0" shape="318.30,364.45 320.49,362.11 318.30,364.45">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="Gueldenstr" type="traffic_light" x="86.88" y="131.94" incLanes="5134789#0_0 320399276_0 320399276_1 320399276_2 320399276_3 292614141#5_0 376743572#0_0 376743572#0_1 376743572#0_2 376743572#0_3 376743572#0_4 60922609#0_0 60922609#0_1 60922609#0_2 60922609#0_3" intLanes=":Gueldenstr_0_0 :Gueldenstr_1_0 :Gueldenstr_1_1 :Gueldenstr_21_0 :Gueldenstr_4_0 :Gueldenstr_5_0 :Gueldenstr_6_0 :Gueldenstr_6_1 :Gueldenstr_22_0 :Gueldenstr_23_0 :Gueldenstr_10_0 :Gueldenstr_11_0 :Gueldenstr_12_0 :Gueldenstr_24_0 :Gueldenstr_24_1 :Gueldenstr_25_0 :Gueldenstr_16_0 :Gueldenstr_17_0 :Gueldenstr_17_1 :Gueldenstr_26_0 :Gueldenstr_27_0" shape="84.56,147.56 86.61,145.10 101.24,136.20 103.99,137.91 105.16,136.51 106.14,135.86 107.40,135.24 108.92,134.66 110.72,134.11 97.75,108.95 93.97,110.95 90.62,112.04 87.71,112.22 85.22,111.50 83.18,109.87 81.56,107.34 60.63,123.49 61.43,125.68 61.41,126.66 61.13,127.58 60.58,128.42 59.75,129.20 67.56,139.34 70.19,138.16 70.46,139.00 70.04,140.80 68.93,143.54 67.12,147.25 72.82,150.17 80.20,147.94 83.40,148.10 83.53,147.37 83.69,147.21 83.91,147.19 84.20,147.31">
-        <request index="0"  response="000000000000000000000" foes="000000110010011000000" cont="0"/>
-        <request index="1"  response="010000000000000000000" foes="011111110010111000000" cont="0"/>
-        <request index="2"  response="010000000000100000000" foes="011111110010111000000" cont="0"/>
-        <request index="3"  response="010000001000100000000" foes="011100001011111000000" cont="1"/>
-        <request index="4"  response="010000001000000000000" foes="010000001000000100000" cont="0"/>
-        <request index="5"  response="000000001000000010000" foes="010000001000000010000" cont="0"/>
-        <request index="6"  response="000000111000000001111" foes="110000111010000001111" cont="0"/>
-        <request index="7"  response="000000111000000001111" foes="110000111010000001111" cont="0"/>
-        <request index="8"  response="001100111000000001110" foes="001101111010000001110" cont="1"/>
-        <request index="9"  response="001100000010000001000" foes="001100000010000001000" cont="1"/>
-        <request index="10" response="010000001000111001111" foes="010000001001111001111" cont="0"/>
-        <request index="11" response="000000000000000000000" foes="001100000000000000000" cont="0"/>
-        <request index="12" response="010000000000100000000" foes="011100000010111111000" cont="0"/>
-        <request index="13" response="010000000000100000111" foes="111100000000111000111" cont="1"/>
-        <request index="14" response="010000000000100000111" foes="111100000000111000111" cont="1"/>
-        <request index="15" response="000000000000100000110" foes="000000000000100000110" cont="1"/>
-        <request index="16" response="000000000000000000110" foes="000000000000000000110" cont="0"/>
-        <request index="17" response="000000111100000001110" foes="000000111101100001110" cont="0"/>
-        <request index="18" response="000000111100000001110" foes="000000111101100001110" cont="0"/>
-        <request index="19" response="000000111010011111110" foes="000000111010011111110" cont="1"/>
-        <request index="20" response="000000110000011000000" foes="000000110000011000000" cont="1"/>
+    <junction id="Gueldenstr" type="traffic_light" x="86.88" y="131.94" incLanes="5134789#0_0 320399276_0 320399276_1 320399276_2 320399276_3 292614141#5_0 376743572#0_0 376743572#0_1 376743572#0_2 376743572#0_3 376743572#0_4 60922609#0_0 60922609#0_1 60922609#0_2 60922609#0_3" intLanes=":Gueldenstr_0_0 :Gueldenstr_1_0 :Gueldenstr_1_1 :Gueldenstr_22_0 :Gueldenstr_4_0 :Gueldenstr_5_0 :Gueldenstr_6_0 :Gueldenstr_6_1 :Gueldenstr_23_0 :Gueldenstr_24_0 :Gueldenstr_10_0 :Gueldenstr_11_0 :Gueldenstr_11_1 :Gueldenstr_13_0 :Gueldenstr_25_0 :Gueldenstr_25_1 :Gueldenstr_26_0 :Gueldenstr_17_0 :Gueldenstr_18_0 :Gueldenstr_18_1 :Gueldenstr_27_0 :Gueldenstr_28_0" shape="84.56,147.56 86.61,145.10 101.24,136.20 103.99,137.91 105.16,136.51 106.14,135.86 107.40,135.24 108.92,134.66 110.72,134.11 97.75,108.95 93.97,110.95 90.62,112.04 87.71,112.22 85.22,111.50 83.18,109.87 81.56,107.34 60.63,123.49 61.43,125.68 61.41,126.66 61.13,127.58 60.58,128.42 59.75,129.20 67.56,139.34 70.19,138.16 70.46,139.00 70.04,140.80 68.93,143.54 67.12,147.25 72.82,150.17 80.20,147.94 83.40,148.10 83.53,147.37 83.69,147.21 83.91,147.19 84.20,147.31">
+        <request index="0"  response="0000000000000000000000" foes="0000001100010011000000" cont="0"/>
+        <request index="1"  response="0100000000000000000000" foes="0111111100010111000000" cont="0"/>
+        <request index="2"  response="0100000000000100000000" foes="0111111100010111000000" cont="0"/>
+        <request index="3"  response="0100000011100100000000" foes="0111000011111111000000" cont="1"/>
+        <request index="4"  response="0100000010000000000000" foes="0100000010000000100000" cont="0"/>
+        <request index="5"  response="0000000010000000010000" foes="0100000010000000010000" cont="0"/>
+        <request index="6"  response="0000001110000000001111" foes="1100001110010000001111" cont="0"/>
+        <request index="7"  response="0000001110000000001111" foes="1100001110010000001111" cont="0"/>
+        <request index="8"  response="0011001110000000001110" foes="0011011110010000001110" cont="1"/>
+        <request index="9"  response="0011000001110000001000" foes="0011000001110000001000" cont="1"/>
+        <request index="10" response="0100000010000111001111" foes="0100000010001111001111" cont="0"/>
+        <request index="11" response="0000000000000000000000" foes="0011000000001000001000" cont="0"/>
+        <request index="12" response="0000000000000000000000" foes="0011000000001000001000" cont="0"/>
+        <request index="13" response="0100000000000100000000" foes="0111000000010111111000" cont="0"/>
+        <request index="14" response="0100000000000100000111" foes="1111000000000111000111" cont="1"/>
+        <request index="15" response="0100000000000100000111" foes="1111000000000111000111" cont="1"/>
+        <request index="16" response="0000000000000100000110" foes="0000000000000100000110" cont="1"/>
+        <request index="17" response="0000000000000000000110" foes="0000000000000000000110" cont="0"/>
+        <request index="18" response="0000001111100000001110" foes="0000001111101100001110" cont="0"/>
+        <request index="19" response="0000001111100000001110" foes="0000001111101100001110" cont="0"/>
+        <request index="20" response="0000001110010011111110" foes="0000001110010011111110" cont="1"/>
+        <request index="21" response="0000001100000011000000" foes="0000001100000011000000" cont="1"/>
     </junction>
     <junction id="cluster_28201752_3801334753" type="dead_end" x="40.64" y="0.13" incLanes="" intLanes="" shape="40.49,0.10 56.26,2.82"/>
 
-    <junction id=":Gueldenstr_21_0" type="internal" x="86.56" y="124.11" incLanes=":Gueldenstr_3_0 376743572#0_0 376743572#0_1" intLanes=":Gueldenstr_6_0 :Gueldenstr_6_1 :Gueldenstr_8_0 :Gueldenstr_9_0 :Gueldenstr_10_0 :Gueldenstr_11_0 :Gueldenstr_12_0 :Gueldenstr_17_0 :Gueldenstr_17_1 :Gueldenstr_19_0"/>
-    <junction id=":Gueldenstr_22_0" type="internal" x="83.58" y="124.69" incLanes=":Gueldenstr_8_0 60922609#0_0 60922609#0_1 60922609#0_2" intLanes=":Gueldenstr_1_0 :Gueldenstr_1_1 :Gueldenstr_3_0 :Gueldenstr_10_0 :Gueldenstr_12_0 :Gueldenstr_13_0 :Gueldenstr_13_1 :Gueldenstr_15_0 :Gueldenstr_16_0 :Gueldenstr_17_0 :Gueldenstr_17_1"/>
-    <junction id=":Gueldenstr_23_0" type="internal" x="98.26" y="116.28" incLanes=":Gueldenstr_9_0 292614141#5_0 376743572#0_0 5134789#0_0 60922609#0_1 60922609#0_2" intLanes=":Gueldenstr_3_0 :Gueldenstr_10_0 :Gueldenstr_11_0 :Gueldenstr_17_0 :Gueldenstr_17_1"/>
-    <junction id=":Gueldenstr_24_0" type="internal" x="77.45" y="135.05" incLanes=":Gueldenstr_13_0 5134789#0_0" intLanes=":Gueldenstr_0_0 :Gueldenstr_1_0 :Gueldenstr_1_1 :Gueldenstr_6_0 :Gueldenstr_6_1 :Gueldenstr_8_0 :Gueldenstr_17_0 :Gueldenstr_17_1 :Gueldenstr_19_0 :Gueldenstr_20_0"/>
-    <junction id=":Gueldenstr_24_1" type="internal" x="75.11" y="132.25" incLanes=":Gueldenstr_13_1 5134789#0_0" intLanes=":Gueldenstr_0_0 :Gueldenstr_1_0 :Gueldenstr_1_1 :Gueldenstr_6_0 :Gueldenstr_6_1 :Gueldenstr_8_0 :Gueldenstr_17_0 :Gueldenstr_17_1 :Gueldenstr_19_0 :Gueldenstr_20_0"/>
-    <junction id=":Gueldenstr_25_0" type="internal" x="67.57" y="121.48" incLanes=":Gueldenstr_15_0 320399276_3 5134789#0_0 60922609#0_0" intLanes=":Gueldenstr_1_0 :Gueldenstr_1_1 :Gueldenstr_8_0 :Gueldenstr_16_0"/>
-    <junction id=":Gueldenstr_26_0" type="internal" x="81.22" y="133.61" incLanes=":Gueldenstr_19_0 320399276_0 320399276_1 320399276_2" intLanes=":Gueldenstr_1_0 :Gueldenstr_1_1 :Gueldenstr_3_0 :Gueldenstr_4_0 :Gueldenstr_5_0 :Gueldenstr_6_0 :Gueldenstr_6_1 :Gueldenstr_10_0 :Gueldenstr_12_0 :Gueldenstr_13_0 :Gueldenstr_13_1"/>
-    <junction id=":Gueldenstr_27_0" type="internal" x="71.62" y="140.89" incLanes=":Gueldenstr_20_0 320399276_1 320399276_2 376743572#0_2 376743572#0_3 5134789#0_0" intLanes=":Gueldenstr_0_0 :Gueldenstr_6_0 :Gueldenstr_6_1 :Gueldenstr_13_0 :Gueldenstr_13_1"/>
+    <junction id=":Gueldenstr_22_0" type="internal" x="85.46" y="125.46" incLanes=":Gueldenstr_3_0 376743572#0_0 376743572#0_1 376743572#0_2" intLanes=":Gueldenstr_6_0 :Gueldenstr_6_1 :Gueldenstr_8_0 :Gueldenstr_9_0 :Gueldenstr_10_0 :Gueldenstr_11_0 :Gueldenstr_11_1 :Gueldenstr_13_0 :Gueldenstr_18_0 :Gueldenstr_18_1 :Gueldenstr_20_0"/>
+    <junction id=":Gueldenstr_23_0" type="internal" x="83.58" y="124.69" incLanes=":Gueldenstr_8_0 60922609#0_0 60922609#0_1 60922609#0_2" intLanes=":Gueldenstr_1_0 :Gueldenstr_1_1 :Gueldenstr_3_0 :Gueldenstr_10_0 :Gueldenstr_13_0 :Gueldenstr_14_0 :Gueldenstr_14_1 :Gueldenstr_16_0 :Gueldenstr_17_0 :Gueldenstr_18_0 :Gueldenstr_18_1"/>
+    <junction id=":Gueldenstr_24_0" type="internal" x="98.26" y="116.28" incLanes=":Gueldenstr_9_0 292614141#5_0 376743572#0_0 376743572#0_1 5134789#0_0 60922609#0_1 60922609#0_2" intLanes=":Gueldenstr_3_0 :Gueldenstr_10_0 :Gueldenstr_11_0 :Gueldenstr_11_1 :Gueldenstr_18_0 :Gueldenstr_18_1"/>
+    <junction id=":Gueldenstr_25_0" type="internal" x="76.62" y="134.15" incLanes=":Gueldenstr_14_0 5134789#0_0" intLanes=":Gueldenstr_0_0 :Gueldenstr_1_0 :Gueldenstr_1_1 :Gueldenstr_6_0 :Gueldenstr_6_1 :Gueldenstr_8_0 :Gueldenstr_18_0 :Gueldenstr_18_1 :Gueldenstr_20_0 :Gueldenstr_21_0"/>
+    <junction id=":Gueldenstr_25_1" type="internal" x="73.62" y="130.33" incLanes=":Gueldenstr_14_1 5134789#0_0" intLanes=":Gueldenstr_0_0 :Gueldenstr_1_0 :Gueldenstr_1_1 :Gueldenstr_6_0 :Gueldenstr_6_1 :Gueldenstr_8_0 :Gueldenstr_18_0 :Gueldenstr_18_1 :Gueldenstr_20_0 :Gueldenstr_21_0"/>
+    <junction id=":Gueldenstr_26_0" type="internal" x="67.57" y="121.48" incLanes=":Gueldenstr_16_0 320399276_3 5134789#0_0 60922609#0_0" intLanes=":Gueldenstr_1_0 :Gueldenstr_1_1 :Gueldenstr_8_0 :Gueldenstr_17_0"/>
+    <junction id=":Gueldenstr_27_0" type="internal" x="81.22" y="133.61" incLanes=":Gueldenstr_20_0 320399276_0 320399276_1 320399276_2" intLanes=":Gueldenstr_1_0 :Gueldenstr_1_1 :Gueldenstr_3_0 :Gueldenstr_4_0 :Gueldenstr_5_0 :Gueldenstr_6_0 :Gueldenstr_6_1 :Gueldenstr_10_0 :Gueldenstr_13_0 :Gueldenstr_14_0 :Gueldenstr_14_1"/>
+    <junction id=":Gueldenstr_28_0" type="internal" x="71.62" y="140.89" incLanes=":Gueldenstr_21_0 320399276_1 320399276_2 376743572#0_3 376743572#0_4 5134789#0_0" intLanes=":Gueldenstr_0_0 :Gueldenstr_6_0 :Gueldenstr_6_1 :Gueldenstr_14_0 :Gueldenstr_14_1"/>
 
     <connection from="-39140174#4" to="5134789#0" fromLane="0" toLane="0" via=":468444799_0_0" dir="s" state="M"/>
     <connection from="292614141#5" to="292614141#12" fromLane="0" toLane="0" via=":Gueldenstr_10_0" tl="Gueldenstr" linkIndex="10" dir="r" state="o"/>
@@ -255,10 +257,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="320399276" to="320399275#0" fromLane="3" toLane="1" via=":Gueldenstr_8_0" tl="Gueldenstr" linkIndex="8" dir="l" state="o"/>
     <connection from="320399276" to="31414016#0" fromLane="3" toLane="1" via=":Gueldenstr_9_0" tl="Gueldenstr" linkIndex="9" dir="t" state="o"/>
     <connection from="376743572#0" to="31414016#0" fromLane="0" toLane="0" via=":Gueldenstr_11_0" tl="Gueldenstr" linkIndex="11" dir="r" state="O"/>
-    <connection from="376743572#0" to="515351950#0" fromLane="1" toLane="0" via=":Gueldenstr_12_0" tl="Gueldenstr" linkIndex="12" dir="L" state="O"/>
-    <connection from="376743572#0" to="30424335#0" fromLane="2" toLane="0" via=":Gueldenstr_13_0" tl="Gueldenstr" linkIndex="13" dir="l" state="o"/>
-    <connection from="376743572#0" to="30424335#0" fromLane="3" toLane="1" via=":Gueldenstr_13_1" tl="Gueldenstr" linkIndex="14" dir="l" state="o"/>
-    <connection from="376743572#0" to="320399275#0" fromLane="4" toLane="1" via=":Gueldenstr_15_0" tl="Gueldenstr" linkIndex="15" dir="t" state="o"/>
+    <connection from="376743572#0" to="31414016#0" fromLane="1" toLane="1" via=":Gueldenstr_11_1" tl="Gueldenstr" linkIndex="12" dir="r" state="O"/>
+    <connection from="376743572#0" to="515351950#0" fromLane="2" toLane="0" via=":Gueldenstr_13_0" tl="Gueldenstr" linkIndex="13" dir="L" state="O"/>
+    <connection from="376743572#0" to="30424335#0" fromLane="3" toLane="0" via=":Gueldenstr_14_0" tl="Gueldenstr" linkIndex="14" dir="l" state="o"/>
+    <connection from="376743572#0" to="30424335#0" fromLane="4" toLane="1" via=":Gueldenstr_14_1" tl="Gueldenstr" linkIndex="15" dir="l" state="o"/>
+    <connection from="376743572#0" to="320399275#0" fromLane="4" toLane="1" via=":Gueldenstr_16_0" tl="Gueldenstr" linkIndex="16" dir="t" state="o"/>
     <connection from="39140174#0" to="-39140174#4" fromLane="0" toLane="0" via=":5689801350_0_0" dir="t" state="M"/>
     <connection from="5134789#0" to="30424335#0" fromLane="0" toLane="0" via=":Gueldenstr_0_0" tl="Gueldenstr" linkIndex="0" dir="r" state="O"/>
     <connection from="5134789#0" to="320399275#0" fromLane="0" toLane="0" via=":Gueldenstr_1_0" tl="Gueldenstr" linkIndex="1" dir="s" state="O"/>
@@ -266,11 +269,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="5134789#0" to="31414016#0" fromLane="0" toLane="1" via=":Gueldenstr_3_0" tl="Gueldenstr" linkIndex="3" dir="l" state="o"/>
     <connection from="5134789#0" to="515351950#0" fromLane="0" toLane="0" via=":Gueldenstr_4_0" tl="Gueldenstr" linkIndex="4" dir="r" state="o"/>
     <connection from="515351950#0" to="39140174#0" fromLane="0" toLane="0" via=":468444799_1_0" dir="s" state="M"/>
-    <connection from="60922609#0" to="320399275#0" fromLane="0" toLane="0" via=":Gueldenstr_16_0" tl="Gueldenstr" linkIndex="16" dir="r" state="o"/>
-    <connection from="60922609#0" to="31414016#0" fromLane="1" toLane="0" via=":Gueldenstr_17_0" tl="Gueldenstr" linkIndex="17" dir="s" state="o"/>
-    <connection from="60922609#0" to="31414016#0" fromLane="2" toLane="1" via=":Gueldenstr_17_1" tl="Gueldenstr" linkIndex="18" dir="s" state="o"/>
-    <connection from="60922609#0" to="515351950#0" fromLane="3" toLane="0" via=":Gueldenstr_19_0" tl="Gueldenstr" linkIndex="19" dir="l" state="o"/>
-    <connection from="60922609#0" to="30424335#0" fromLane="3" toLane="1" via=":Gueldenstr_20_0" tl="Gueldenstr" linkIndex="20" dir="t" state="o"/>
+    <connection from="60922609#0" to="320399275#0" fromLane="0" toLane="0" via=":Gueldenstr_17_0" tl="Gueldenstr" linkIndex="17" dir="r" state="o"/>
+    <connection from="60922609#0" to="31414016#0" fromLane="1" toLane="0" via=":Gueldenstr_18_0" tl="Gueldenstr" linkIndex="18" dir="s" state="o"/>
+    <connection from="60922609#0" to="31414016#0" fromLane="2" toLane="1" via=":Gueldenstr_18_1" tl="Gueldenstr" linkIndex="19" dir="s" state="o"/>
+    <connection from="60922609#0" to="515351950#0" fromLane="3" toLane="0" via=":Gueldenstr_20_0" tl="Gueldenstr" linkIndex="20" dir="l" state="o"/>
+    <connection from="60922609#0" to="30424335#0" fromLane="3" toLane="1" via=":Gueldenstr_21_0" tl="Gueldenstr" linkIndex="21" dir="t" state="o"/>
 
     <connection from=":468444799_0" to="5134789#0" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":468444799_1" to="39140174#0" fromLane="0" toLane="0" dir="s" state="M"/>
@@ -278,31 +281,32 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from=":Gueldenstr_0" to="30424335#0" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from=":Gueldenstr_1" to="320399275#0" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":Gueldenstr_1" to="320399275#0" fromLane="1" toLane="1" dir="s" state="M"/>
-    <connection from=":Gueldenstr_3" to="31414016#0" fromLane="0" toLane="1" via=":Gueldenstr_21_0" dir="l" state="m"/>
-    <connection from=":Gueldenstr_21" to="31414016#0" fromLane="0" toLane="1" dir="l" state="M"/>
+    <connection from=":Gueldenstr_3" to="31414016#0" fromLane="0" toLane="1" via=":Gueldenstr_22_0" dir="l" state="m"/>
+    <connection from=":Gueldenstr_22" to="31414016#0" fromLane="0" toLane="1" dir="l" state="M"/>
     <connection from=":Gueldenstr_4" to="515351950#0" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from=":Gueldenstr_5" to="515351950#0" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":Gueldenstr_6" to="30424335#0" fromLane="0" toLane="0" dir="R" state="M"/>
     <connection from=":Gueldenstr_6" to="30424335#0" fromLane="1" toLane="1" dir="R" state="M"/>
-    <connection from=":Gueldenstr_8" to="320399275#0" fromLane="0" toLane="1" via=":Gueldenstr_22_0" dir="l" state="m"/>
-    <connection from=":Gueldenstr_22" to="320399275#0" fromLane="0" toLane="1" dir="l" state="M"/>
-    <connection from=":Gueldenstr_9" to="31414016#0" fromLane="0" toLane="1" via=":Gueldenstr_23_0" dir="t" state="m"/>
-    <connection from=":Gueldenstr_23" to="31414016#0" fromLane="0" toLane="1" dir="t" state="M"/>
+    <connection from=":Gueldenstr_8" to="320399275#0" fromLane="0" toLane="1" via=":Gueldenstr_23_0" dir="l" state="m"/>
+    <connection from=":Gueldenstr_23" to="320399275#0" fromLane="0" toLane="1" dir="l" state="M"/>
+    <connection from=":Gueldenstr_9" to="31414016#0" fromLane="0" toLane="1" via=":Gueldenstr_24_0" dir="t" state="m"/>
+    <connection from=":Gueldenstr_24" to="31414016#0" fromLane="0" toLane="1" dir="t" state="M"/>
     <connection from=":Gueldenstr_10" to="292614141#12" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from=":Gueldenstr_11" to="31414016#0" fromLane="0" toLane="0" dir="r" state="M"/>
-    <connection from=":Gueldenstr_12" to="515351950#0" fromLane="0" toLane="0" dir="L" state="M"/>
-    <connection from=":Gueldenstr_13" to="30424335#0" fromLane="0" toLane="0" via=":Gueldenstr_24_0" dir="l" state="m"/>
-    <connection from=":Gueldenstr_24" to="30424335#0" fromLane="0" toLane="0" dir="l" state="M"/>
-    <connection from=":Gueldenstr_13" to="30424335#0" fromLane="1" toLane="1" via=":Gueldenstr_24_1" dir="l" state="m"/>
-    <connection from=":Gueldenstr_24" to="30424335#0" fromLane="1" toLane="1" dir="l" state="M"/>
-    <connection from=":Gueldenstr_15" to="320399275#0" fromLane="0" toLane="1" via=":Gueldenstr_25_0" dir="t" state="m"/>
-    <connection from=":Gueldenstr_25" to="320399275#0" fromLane="0" toLane="1" dir="t" state="M"/>
-    <connection from=":Gueldenstr_16" to="320399275#0" fromLane="0" toLane="0" dir="r" state="M"/>
-    <connection from=":Gueldenstr_17" to="31414016#0" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from=":Gueldenstr_17" to="31414016#0" fromLane="1" toLane="1" dir="s" state="M"/>
-    <connection from=":Gueldenstr_19" to="515351950#0" fromLane="0" toLane="0" via=":Gueldenstr_26_0" dir="l" state="m"/>
-    <connection from=":Gueldenstr_26" to="515351950#0" fromLane="0" toLane="0" dir="l" state="M"/>
-    <connection from=":Gueldenstr_20" to="30424335#0" fromLane="0" toLane="1" via=":Gueldenstr_27_0" dir="t" state="m"/>
-    <connection from=":Gueldenstr_27" to="30424335#0" fromLane="0" toLane="1" dir="t" state="M"/>
+    <connection from=":Gueldenstr_11" to="31414016#0" fromLane="1" toLane="1" dir="r" state="M"/>
+    <connection from=":Gueldenstr_13" to="515351950#0" fromLane="0" toLane="0" dir="L" state="M"/>
+    <connection from=":Gueldenstr_14" to="30424335#0" fromLane="0" toLane="0" via=":Gueldenstr_25_0" dir="l" state="m"/>
+    <connection from=":Gueldenstr_25" to="30424335#0" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":Gueldenstr_14" to="30424335#0" fromLane="1" toLane="1" via=":Gueldenstr_25_1" dir="l" state="m"/>
+    <connection from=":Gueldenstr_25" to="30424335#0" fromLane="1" toLane="1" dir="l" state="M"/>
+    <connection from=":Gueldenstr_16" to="320399275#0" fromLane="0" toLane="1" via=":Gueldenstr_26_0" dir="t" state="m"/>
+    <connection from=":Gueldenstr_26" to="320399275#0" fromLane="0" toLane="1" dir="t" state="M"/>
+    <connection from=":Gueldenstr_17" to="320399275#0" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":Gueldenstr_18" to="31414016#0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":Gueldenstr_18" to="31414016#0" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":Gueldenstr_20" to="515351950#0" fromLane="0" toLane="0" via=":Gueldenstr_27_0" dir="l" state="m"/>
+    <connection from=":Gueldenstr_27" to="515351950#0" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":Gueldenstr_21" to="30424335#0" fromLane="0" toLane="1" via=":Gueldenstr_28_0" dir="t" state="m"/>
+    <connection from=":Gueldenstr_28" to="30424335#0" fromLane="0" toLane="1" dir="t" state="M"/>
 
 </net>

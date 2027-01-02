@@ -1,0 +1,44 @@
+<nodes>
+    <!-- lane 2 of WC has no own target and must be used for going straight as well -->
+    <node id="W" x="-100" y="0"/>
+    <node id="C" x="0" y="0"/>
+    <node id="E" x="100" y="0"/>
+    <node id="S" x="0" y="-100"/>
+    <!-- AF has no left or right target and more lanes than FB: lane 2 of AF may remain a turnaround lane -->
+    <node id="A" x="-100" y="200"/>
+    <node id="F" x="0" y="200"/>
+    <node id="B" x="100" y="200"/>
+    <!-- the oneway NF prevents F from being geometry-like (which would not get turnarounds) -->
+    <node id="N" x="0" y="300"/>
+    <!-- each other lane of GH has a single connection which must be shifted to serve lane 1 of HJ -->
+    <node id="G" x="-100" y="-300"/>
+    <node id="H" x="0" y="-300"/>
+    <node id="I" x="100" y="-300"/>
+    <node id="J" x="0" y="-400"/>
+    <!-- KL has more lanes than there are target lanes: lane 0 of LO must be used, lane 3 of KL remains a turnaround lane -->
+    <node id="K" x="-100" y="-600"/>
+    <node id="L" x="0" y="-600"/>
+    <node id="M" x="0" y="-700"/>
+    <node id="O" x="0" y="-500"/>
+    <!-- lanes 2 and 3 of PQ have no own target while two lanes of QR are unused -->
+    <node id="P" x="-100" y="-900"/>
+    <node id="Q" x="0" y="-900"/>
+    <node id="R" x="0" y="-1000"/>
+    <node id="T" x="100" y="-900"/>
+    <!-- lane 0 of UV is a bicycle lane which shares lane 0 of VX with the shifted connection of lane 1 -->
+    <node id="U" x="-100" y="-1200"/>
+    <node id="V" x="0" y="-1200"/>
+    <node id="X" x="100" y="-1200"/>
+    <node id="Y" x="0" y="-1300"/>
+    <!-- the user deleted the connection of lane 1 of ab: it remains a turnaround lane -->
+    <node id="a" x="-100" y="-1500"/>
+    <node id="b" x="0" y="-1500"/>
+    <node id="c" x="100" y="-1500"/>
+    <node id="d" x="0" y="-1600"/>
+    <!-- the direction of fe is slightly to the right of the reverse direction of ef: the turnaround remains on the left-most lane -->
+    <node id="e" x="-100" y="-1800"/>
+    <node id="f" x="0" y="-1800"/>
+    <node id="g" x="100" y="-1800"/>
+    <node id="h" x="0" y="-1900"/>
+    <node id="i" x="0" y="-1700"/>
+</nodes>

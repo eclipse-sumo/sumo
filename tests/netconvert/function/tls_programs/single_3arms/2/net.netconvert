@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-22T20:27:26.852014+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
+<!-- generated on 2026-12-25T13:45:58.099348+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -51,13 +51,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":n5_0_0" index="0" speed="13.89" length="18.62" shape="141.95,205.13 136.94,205.87 132.72,205.74 128.48,205.52 123.42,205.97"/>
     </edge>
     <edge id=":n5_1" function="internal">
-        <lane id=":n5_1_0" index="0" speed="9.41" length="7.14" shape="141.17,202.03 135.76,202.64 134.14,202.15"/>
+        <lane id=":n5_1_0" index="0" speed="9.41" length="5.56" shape="141.17,202.03 135.76,202.64 135.65,202.60"/>
     </edge>
     <edge id=":n5_2" function="internal">
         <lane id=":n5_2_0" index="0" speed="3.65" length="1.44" shape="141.17,202.03 139.81,201.54"/>
     </edge>
     <edge id=":n5_9" function="internal">
-        <lane id=":n5_9_0" index="0" speed="9.41" length="12.61" shape="134.14,202.15 131.58,201.38 128.50,198.22 126.40,193.10"/>
+        <lane id=":n5_9_0" index="0" speed="9.41" length="14.19" shape="135.65,202.60 131.58,201.38 128.50,198.22 126.40,193.10"/>
     </edge>
     <edge id=":n5_10" function="internal">
         <lane id=":n5_10_0" index="0" speed="3.65" length="3.23" shape="139.81,201.54 139.23,200.86 139.42,199.99 140.39,198.92"/>
@@ -78,7 +78,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":n5_6_0" index="0" speed="6.34" length="9.05" shape="122.26,199.68 124.65,198.88 126.13,197.52 126.71,195.60 126.40,193.10"/>
     </edge>
     <edge id=":n5_7" function="internal">
-        <lane id=":n5_7_0" index="0" speed="13.89" length="18.21" shape="122.26,199.68 127.21,199.24 131.36,199.48 135.49,199.63 140.39,198.92"/>
+        <lane id=":n5_7_0" index="0" speed="13.89" length="17.98" shape="122.84,202.83 140.39,198.92"/>
     </edge>
     <edge id=":n5_8" function="internal">
         <lane id=":n5_8_0" index="0" speed="3.65" length="1.44" shape="122.84,202.83 124.17,203.40"/>
@@ -139,14 +139,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="8" response="000010001" foes="000010001" cont="1"/>
     </junction>
 
-    <junction id=":n5_9_0" type="internal" x="134.14" y="202.15" incLanes=":n5_1_0 e11_0" intLanes=":n5_4_0 :n5_5_0 :n5_6_0 :n5_7_0"/>
-    <junction id=":n5_10_0" type="internal" x="139.81" y="201.54" incLanes=":n5_2_0 e11_0 e16_0" intLanes=":n5_3_0 :n5_7_0"/>
+    <junction id=":n5_9_0" type="internal" x="135.65" y="202.60" incLanes=":n5_1_0 e11_0 e11_1" intLanes=":n5_4_0 :n5_5_0 :n5_6_0 :n5_7_0"/>
+    <junction id=":n5_10_0" type="internal" x="139.81" y="201.54" incLanes=":n5_2_0 e11_1 e16_0" intLanes=":n5_3_0 :n5_7_0"/>
     <junction id=":n5_11_0" type="internal" x="129.03" y="193.63" incLanes=":n5_5_0 e11_0 e21_1" intLanes=":n5_1_0 :n5_6_0"/>
     <junction id=":n5_12_0" type="internal" x="124.17" y="203.40" incLanes=":n5_8_0 e16_1 e21_0" intLanes=":n5_0_0 :n5_4_0"/>
 
     <connection from="e10" to="e11" fromLane="0" toLane="1" via=":n3_0_0" dir="t" state="M"/>
     <connection from="e11" to="e13" fromLane="0" toLane="0" via=":n5_6_0" tl="n5" linkIndex="6" dir="r" state="O"/>
-    <connection from="e11" to="e22" fromLane="0" toLane="0" via=":n5_7_0" tl="n5" linkIndex="7" dir="s" state="O"/>
+    <connection from="e11" to="e22" fromLane="1" toLane="0" via=":n5_7_0" tl="n5" linkIndex="7" dir="s" state="O"/>
     <connection from="e11" to="e10" fromLane="1" toLane="0" via=":n5_8_0" tl="n5" linkIndex="8" dir="t" state="o"/>
     <connection from="e13" to="e16" fromLane="0" toLane="1" via=":n1_0_0" dir="t" state="M"/>
     <connection from="e16" to="e22" fromLane="0" toLane="0" via=":n5_3_0" tl="n5" linkIndex="3" dir="r" state="o"/>

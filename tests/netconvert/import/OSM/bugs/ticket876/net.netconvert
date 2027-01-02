@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-22T20:27:25.509767+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
+<!-- generated on 2026-12-25T13:45:57.320906+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -91,9 +91,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":354916004_1_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="23.75" shape="86.86,111.37 89.95,117.09 92.41,121.89 95.13,126.52 98.96,131.74"/>
     </edge>
     <edge id=":354916004_2" function="internal">
-        <lane id=":354916004_2_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="20.91" shape="86.86,111.37 89.21,116.57 90.45,121.17 91.67,125.79 93.95,131.03"/>
-        <lane id=":354916004_2_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="20.91" shape="84.08,112.96 86.43,118.15 87.66,122.74 88.87,127.35 91.15,132.57"/>
-        <lane id=":354916004_2_2" index="2" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="20.91" shape="81.30,114.55 83.64,119.73 84.87,124.31 86.08,128.91 88.35,134.12"/>
+        <lane id=":354916004_2_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="20.54" shape="84.08,112.96 93.95,131.03"/>
+        <lane id=":354916004_2_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="20.54" shape="81.30,114.55 91.15,132.57"/>
+        <lane id=":354916004_2_2" index="2" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="20.54" shape="78.53,116.14 88.35,134.12"/>
     </edge>
     <edge id=":354916004_5" function="internal">
         <lane id=":354916004_5_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="3.65" length="1.44" shape="78.53,116.14 78.43,117.58"/>
@@ -428,9 +428,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="-142766510#3" to="142766510#0" fromLane="0" toLane="0" via=":1562373096_0_0" dir="t" state="M"/>
     <connection from="-150222604#5" to="150222604#0" fromLane="0" toLane="0" via=":5270718858_0_0" dir="t" state="M"/>
     <connection from="-188330281" to="31721334#0" fromLane="0" toLane="0" via=":354916004_1_0" dir="R" state="M"/>
-    <connection from="-188330281" to="-26409859#1" fromLane="0" toLane="0" via=":354916004_2_0" dir="s" state="M"/>
-    <connection from="-188330281" to="-26409859#1" fromLane="1" toLane="1" via=":354916004_2_1" dir="s" state="M"/>
-    <connection from="-188330281" to="-26409859#1" fromLane="2" toLane="2" via=":354916004_2_2" dir="s" state="M"/>
+    <connection from="-188330281" to="-26409859#1" fromLane="1" toLane="0" via=":354916004_2_0" dir="s" state="M"/>
+    <connection from="-188330281" to="-26409859#1" fromLane="2" toLane="1" via=":354916004_2_1" dir="s" state="M"/>
+    <connection from="-188330281" to="-26409859#1" fromLane="3" toLane="2" via=":354916004_2_2" dir="s" state="M"/>
     <connection from="-188330281" to="188330281" fromLane="3" toLane="1" via=":354916004_5_0" dir="t" state="m"/>
     <connection from="-198357402#1" to="-150222604#5" fromLane="0" toLane="0" via=":354915999_4_0" dir="s" state="M"/>
     <connection from="-26409859#1" to="-198357402#1" fromLane="0" toLane="0" via=":cluster_241859130_241859132_4_0" tl="cluster_241859130_241859132" linkIndex="4" dir="s" state="o"/>

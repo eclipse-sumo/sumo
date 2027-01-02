@@ -128,6 +128,7 @@ All abstract network types share some command line options.
   - 3: Add a turn-around-only lane as the new left-most lane, a left-turn-only lane as the new left-most-but-one lane, and a right-turn-only lane as the new right-most lane;
   - 4: Add a turn-around-only lane as the new left-most lane, a left-turn-only lane as the new left-most-but-one lane, a left-turn-only lane as the new left-most-but-two lane, and a right-turn-only lane as the new right-most lane;
   - 5: Add a turn-around-only lane as the new left-most lane, a left-turn-only lane as the new left-most-but-one lane, a left-turn-only lane as the new left-most-but-two lane, a left-turn only lane as the new left-most-but-three lane, and a right-turn-only lane as the new right-most lane.
+  - A left-most lane which is listed as turn-around-only receives another connection as well, as long as a lane of the other target edges is unused.
 - **--perturb.x**: disturb node positions in x direction by a random amount between 0 and FLOAT
 - **--perturb.y**: disturb node positions in y direction by a random amount between 0 and FLOAT
 - **--perturb.z**: disturb node positions in z direction by a random amount between 0 and FLOAT
