@@ -11,8 +11,8 @@
   </xsd:element>
   <xsd:element name="interval">
     <xsd:complexType>
-      <xsd:attribute name="begin" use="required" type="nonNegativeFloatType"/>
-      <xsd:attribute name="end" use="required" type="nonNegativeFloatType"/>
+      <xsd:attribute name="begin" use="required" type="timeType"/>
+      <xsd:attribute name="end" use="required" type="timeType"/>
       <xsd:attribute name="id" use="required" type="xsd:string"/>
       <xsd:attribute name="sampledSeconds" use="optional" type="nonNegativeFloatType"/>
       <xsd:attribute name="departed" use="required" type="xsd:integer"/>
