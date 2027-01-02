@@ -172,8 +172,57 @@ GNEPathManager::PathCalculator::calculateDijkstraPath(const SUMOVehicleClass vCl
 
 
 std::vector<GNEEdge*>
-GNEPathManager::PathCalculator::calculateDijkstraPath(const SUMOVehicleClass vClass, GNEJunction* fromJunction, GNEJunction* toJunction) const {
+GNEPathManager::PathCalculator::calculateDijkstraPath(const SUMOVehicleClass vClass, GNEJunction* fromJunction, GNEJunction* toJunction,
+        const std::vector<std::string>& viaJunctionIDs) const {
     std::vector<GNEEdge*> edges;
+    if (!viaJunctionIDs.empty()) {
+        std::vector<GNEJunction*> targets;
+        for (const auto& junctionID : viaJunctionIDs) {
+            const auto viaJunction = fromJunction->getNet()->getAttributeCarriers()->retrieveJunction(junctionID, false);
+            if (viaJunction) {
+                targets.push_back(viaJunction);
+            }
+        }
+        targets.push_back(toJunction);
+        const auto travelTime = [](const std::vector<GNEEdge*>& path) {
+            double result = 0;
+            for (const auto& edge : path) {
+                result += edge->getNBEdge()->getFinalLength() / edge->getNBEdge()->getSpeed();
+            }
+            return result;
+        };
+        // keep for every edge entering the current target the fastest path which passes all previous targets
+        std::vector<std::vector<GNEEdge*> > paths;
+        for (const auto& fromEdge : fromJunction->getGNEOutgoingEdges()) {
+            paths.push_back({fromEdge});
+        }
+        for (const auto& target : targets) {
+            std::vector<std::vector<GNEEdge*> > nextPaths;
+            for (const auto& toEdge : target->getGNEIncomingEdges()) {
+                std::vector<GNEEdge*> best;
+                for (const auto& path : paths) {
+                    const auto subPath = calculateDijkstraPath(vClass, path.back(), toEdge);
+                    if (subPath.size() > 0) {
+                        auto candidate = path;
+                        candidate.insert(candidate.end(), subPath.begin() + 1, subPath.end());
+                        if (best.empty() || travelTime(candidate) < travelTime(best)) {
+                            best = candidate;
+                        }
+                    }
+                }
+                if (best.size() > 0) {
+                    nextPaths.push_back(best);
+                }
+            }
+            paths = nextPaths;
+        }
+        for (const auto& path : paths) {
+            if (edges.empty() || travelTime(path) < travelTime(edges)) {
+                edges = path;
+            }
+        }
+        return edges;
+    }
     // get from and to edges
     const auto fromEdges = fromJunction->getGNEOutgoingEdges();
     const auto toEdges = toJunction->getGNEIncomingEdges();
@@ -538,9 +587,10 @@ GNEPathManager::calculatePath(GNEPathElement* pathElement, SUMOVehicleClass vCla
 
 
 void
-GNEPathManager::calculatePath(GNEPathElement* pathElement, SUMOVehicleClass vClass, GNEJunction* fromJunction, GNEJunction* toJunction) {
+GNEPathManager::calculatePath(GNEPathElement* pathElement, SUMOVehicleClass vClass, GNEJunction* fromJunction, GNEJunction* toJunction,
+                              const std::vector<std::string>& viaJunctionIDs) {
     // build path
-    buildPath(pathElement, vClass, myPathCalculator->calculateDijkstraPath(vClass, fromJunction, toJunction), nullptr, fromJunction, nullptr, toJunction);
+    buildPath(pathElement, vClass, myPathCalculator->calculateDijkstraPath(vClass, fromJunction, toJunction, viaJunctionIDs), nullptr, fromJunction, nullptr, toJunction);
 }
 
 

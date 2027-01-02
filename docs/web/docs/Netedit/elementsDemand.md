@@ -20,6 +20,8 @@ A trip is defined clicking over a start and a end edge. NETEDIT automatically ca
 
 ![](../images/GNETrip.png)
 
+Trips and flows can also be defined by clicking on a start and an end junction (see [routing between junctions](../Definition_of_Vehicles,_Vehicle_Types,_and_Routes.md#routing_between_junctions)). Intermediate junctions are set in the attribute `viaJunctions` while inspecting the trip or flow. NETEDIT draws the path through these junctions.
+
 ### Vehicle over route
 
 A vehicle defined over a route follow the path defined by the give route. To create it, just click over the route.

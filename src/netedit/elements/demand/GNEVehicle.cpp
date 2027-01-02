@@ -602,6 +602,10 @@ GNEVehicle::writeDemandElement(OutputDevice& device) const {
         // write manually from/to junctions (it correspond to front and back parent junctions)
         device.writeAttr(SUMO_ATTR_FROM_JUNCTION, getParentJunctions().front()->getID());
         device.writeAttr(SUMO_ATTR_TO_JUNCTION, getParentJunctions().back()->getID());
+        // only write via junctions if there isn't empty
+        if (via.size() > 0) {
+            device.writeAttr(SUMO_ATTR_VIAJUNCTIONS, via);
+        }
     }
     // write parameters
     XMLHelpers::writeParams(device, *this);
@@ -644,7 +648,7 @@ GNEVehicle::isDemandElementValid() const {
         }
     } else if (myTagProperty->vehicleJunctions()) {
         // check vehicles and flows paths
-        if (getParentJunctions().front() == getParentJunctions().back()) {
+        if ((getParentJunctions().front() == getParentJunctions().back()) && via.empty()) {
             return Problem::OK;
         } else if (myNet->getDemandPathManager()->isPathValid(this)) {
             return Problem::OK;
@@ -689,7 +693,8 @@ GNEVehicle::getDemandElementProblem() const {
         // if there are connections between all edges, then all is ok
         return "";
     } else if (myTagProperty->vehicleJunctions()) {
-        return ("No path between junction '" + getParentJunctions().front()->getID() + "' and '" + getParentJunctions().back()->getID() + "'");
+        const std::string viaProblem = via.empty() ? "" : " via junctions '" + toString(via) + "'";
+        return ("No path between junction '" + getParentJunctions().front()->getID() + "' and '" + getParentJunctions().back()->getID() + "'" + viaProblem);
     } else if (myTagProperty->vehicleRoute()) {
         // get route parent edges
         const std::vector<GNEEdge*>& routeEdges = getRouteParent()->getParentEdges();
@@ -987,7 +992,7 @@ GNEVehicle::computePathElement() {
     // calculate path (only for flows and trips)
     if (myTagProperty->vehicleJunctions()) {
         // calculate path
-        myNet->getDemandPathManager()->calculatePath(this, getVClass(), getParentJunctions().front(), getParentJunctions().back());
+        myNet->getDemandPathManager()->calculatePath(this, getVClass(), getParentJunctions().front(), getParentJunctions().back(), via);
     } else if (myTagProperty->vehicleEdges()) {
         // save edges in which this vehicle has to stop
         std::vector<GNEEdge*> edgeStops;
@@ -1462,6 +1467,7 @@ GNEVehicle::getAttribute(SumoXMLAttr key) const {
         case SUMO_ATTR_TO:
             return getParentEdges().back()->getID();
         case SUMO_ATTR_VIA:
+        case SUMO_ATTR_VIAJUNCTIONS:
             return toString(via);
         case SUMO_ATTR_DEPARTEDGE:
             return getDepartEdge();
@@ -1609,6 +1615,7 @@ GNEVehicle::setAttribute(SumoXMLAttr key, const std::string& value, GNEUndoList*
         // Specific of from-to junctions
         case SUMO_ATTR_FROM_JUNCTION:
         case SUMO_ATTR_TO_JUNCTION:
+        case SUMO_ATTR_VIAJUNCTIONS:
         // Specific of from-to taz
         case SUMO_ATTR_FROM_TAZ:
         case SUMO_ATTR_TO_TAZ:
@@ -1782,6 +1789,13 @@ GNEVehicle::isValid(SumoXMLAttr key, const std::string& value) {
         case SUMO_ATTR_FROM_JUNCTION:
         case SUMO_ATTR_TO_JUNCTION:
             return (ACs->retrieveJunction(value, false) != nullptr);
+        case SUMO_ATTR_VIAJUNCTIONS:
+            for (const auto& junctionID : parse<std::vector<std::string> >(value)) {
+                if (ACs->retrieveJunction(junctionID, false) == nullptr) {
+                    return false;
+                }
+            }
+            return true;
         // Specific of from-to taz
         case SUMO_ATTR_FROM_TAZ:
         case SUMO_ATTR_TO_TAZ:
@@ -2154,7 +2168,8 @@ GNEVehicle::setAttribute(SumoXMLAttr key, const std::string& value) {
             updateSpreadStackGeometry = true;
             break;
         }
-        case SUMO_ATTR_VIA: {
+        case SUMO_ATTR_VIA:
+        case SUMO_ATTR_VIAJUNCTIONS: {
             if (!value.empty()) {
                 // set new via edges
                 via = parse< std::vector<std::string> >(value);

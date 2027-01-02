@@ -541,7 +541,7 @@ GNERouteHandler::buildTrip(const CommonXMLStructure::SumoBaseObject* sumoBaseObj
 
 
 bool
-GNERouteHandler::buildTripJunctions(const CommonXMLStructure::SumoBaseObject* /*sumoBaseObject*/, const SUMOVehicleParameter& vehicleParameters,
+GNERouteHandler::buildTripJunctions(const CommonXMLStructure::SumoBaseObject* sumoBaseObject, const SUMOVehicleParameter& vehicleParameters,
                                     const std::string& fromJunctionID, const std::string& toJunctionID) {
     // check conditions
     const auto element = retrieveDemandElement(NamespaceIDs::vehicles, vehicleParameters.id);
@@ -553,6 +553,15 @@ GNERouteHandler::buildTripJunctions(const CommonXMLStructure::SumoBaseObject* /*
         // parse junctions
         const auto fromJunction = parseJunction(GNE_TAG_TRIP_JUNCTIONS, vehicleParameters.id, fromJunctionID);
         const auto toJunction = parseJunction(GNE_TAG_TRIP_JUNCTIONS, vehicleParameters.id, toJunctionID);
+        // set via junctions (stored in 'via', which vehicles over junctions don't use otherwise)
+        if (sumoBaseObject && sumoBaseObject->hasStringListAttribute(SUMO_ATTR_VIAJUNCTIONS)) {
+            vehicleParameters.via = sumoBaseObject->getStringListAttribute(SUMO_ATTR_VIAJUNCTIONS);
+        }
+        for (const auto& viaJunctionID : vehicleParameters.via) {
+            if (!parseJunction(GNE_TAG_TRIP_JUNCTIONS, vehicleParameters.id, viaJunctionID)) {
+                return false;
+            }
+        }
         if (!fromJunction || !toJunction) {
             return false;
         } else {
@@ -688,7 +697,7 @@ GNERouteHandler::buildFlow(const CommonXMLStructure::SumoBaseObject* sumoBaseObj
 
 
 bool
-GNERouteHandler::buildFlowJunctions(const CommonXMLStructure::SumoBaseObject* /*sumoBaseObject*/, const SUMOVehicleParameter& vehicleParameters,
+GNERouteHandler::buildFlowJunctions(const CommonXMLStructure::SumoBaseObject* sumoBaseObject, const SUMOVehicleParameter& vehicleParameters,
                                     const std::string& fromJunctionID, const std::string& toJunctionID) {
     // check conditions
     const auto element = retrieveDemandElement(NamespaceIDs::vehicles, vehicleParameters.id);
@@ -700,6 +709,15 @@ GNERouteHandler::buildFlowJunctions(const CommonXMLStructure::SumoBaseObject* /*
         // parse junctions
         const auto fromJunction = parseJunction(GNE_TAG_FLOW_JUNCTIONS, vehicleParameters.id, fromJunctionID);
         const auto toJunction = parseJunction(GNE_TAG_FLOW_JUNCTIONS, vehicleParameters.id, toJunctionID);
+        // set via junctions (stored in 'via', which vehicles over junctions don't use otherwise)
+        if (sumoBaseObject && sumoBaseObject->hasStringListAttribute(SUMO_ATTR_VIAJUNCTIONS)) {
+            vehicleParameters.via = sumoBaseObject->getStringListAttribute(SUMO_ATTR_VIAJUNCTIONS);
+        }
+        for (const auto& viaJunctionID : vehicleParameters.via) {
+            if (!parseJunction(GNE_TAG_FLOW_JUNCTIONS, vehicleParameters.id, viaJunctionID)) {
+                return false;
+            }
+        }
         if (!fromJunction || !toJunction) {
             return false;
         } else {
@@ -2344,8 +2362,10 @@ GNERouteHandler::canReverse(const GNEDemandElement* element) {
     } else if (element->getTagProperty()->vehicleEdges()) {
         return canReverse(element->getNet(), element->getVClass(), element->getParentEdges());
     } else if (element->getTagProperty()->vehicleJunctions()) {
+        auto viaJunctions = GNEAttributeCarrier::parse<std::vector<std::string> >(element->getAttribute(SUMO_ATTR_VIAJUNCTIONS));
+        std::reverse(viaJunctions.begin(), viaJunctions.end());
         return (element->getNet()->getDemandPathManager()->getPathCalculator()->calculateDijkstraPath(element->getVClass(),
-                element->getParentJunctions().back(), element->getParentJunctions().front()).size() > 0);
+                element->getParentJunctions().back(), element->getParentJunctions().front(), viaJunctions).size() > 0);
     } else if (element->getTagProperty()->vehicleTAZs()) {
         return true;
     } else {
@@ -2396,6 +2416,12 @@ GNERouteHandler::reverse(GNEDemandElement* element) {
         // swap both attributes
         element->setAttribute(SUMO_ATTR_FROM_JUNCTION, toJunction, undoList);
         element->setAttribute(SUMO_ATTR_TO_JUNCTION, fromJunction, undoList);
+        // reverse via junctions
+        auto viaJunctions = GNEAttributeCarrier::parse<std::vector<std::string> >(element->getAttribute(SUMO_ATTR_VIAJUNCTIONS));
+        if (viaJunctions.size() > 1) {
+            std::reverse(viaJunctions.begin(), viaJunctions.end());
+            element->setAttribute(SUMO_ATTR_VIAJUNCTIONS, toString(viaJunctions), undoList);
+        }
     } else if (element->getTagProperty()->vehicleTAZs()) {
         // get from to TAZs
         const auto fromTAZ = element->getAttribute(SUMO_ATTR_FROM_TAZ);
