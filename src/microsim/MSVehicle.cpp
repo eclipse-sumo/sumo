@@ -134,6 +134,16 @@
 std::vector<MSLane*> MSVehicle::myEmptyLaneVector;
 
 
+static MSLane*
+getOppositeLaneAtOffset(const MSLane* lane, int offset) {
+    const MSEdge* oppositeEdge = lane->getEdge().getOppositeEdge();
+    if (oppositeEdge == nullptr || offset > oppositeEdge->getNumLanes()) {
+        return nullptr;
+    }
+    return oppositeEdge->getLanes()[oppositeEdge->getNumLanes() - offset];
+}
+
+
 // ===========================================================================
 // method definitions
 // ===========================================================================
@@ -2284,6 +2294,7 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
     const double maxV = cfModel.maxNextSpeed(myState.mySpeed, this);
     const double maxVD = MAX2(getMaxSpeed(), MIN2(maxV, getDesiredMaxSpeed()));
     const bool opposite = myLaneChangeModel->isOpposite();
+    const int oppositeLaneOffset = opposite ? myLane->getEdge().getNumLanes() - myLane->getIndex() : 0;
     // maxVD is possibly higher than vType-maxSpeed and in this case laneMaxV may be higher as well
     double laneMaxV = myLane->getVehicleMaxSpeed(this, maxVD);
     const double vMinComfortable = cfModel.minNextSpeed(getSpeed(), this);
@@ -2775,15 +2786,17 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
             break;
         }
         // check whether the lane or the shadowLane is a dead end (allow some leeway on intersections)
-        if (lane->isLinkEnd(link)
+        const bool linkEnd = lane->isLinkEnd(link);
+        const MSLane* nextOpposite = opposite && !linkEnd ? getOppositeLaneAtOffset((*link)->getViaLaneOrLane(), oppositeLaneOffset) : nullptr;
+        const bool oppositeForbidden = nextOpposite != nullptr && !nextOpposite->allowsVehicleClass(getVClass());
+        if (linkEnd || oppositeForbidden
                 || (MSGlobals::gSublane && brakeForOverlap(*link, lane))
-                || (opposite && (*link)->getViaLaneOrLane()->getParallelOpposite() == nullptr
-                    && !myLaneChangeModel->hasBlueLight())) {
+                || (opposite && nextOpposite == nullptr && !myLaneChangeModel->hasBlueLight())) {
             double va = cfModel.stopSpeed(this, getSpeed(), seen);
             if (lastLink != nullptr) {
                 lastLink->adaptLeaveSpeed(va);
             }
-            if (myLaneChangeModel->getCommittedSpeed() > 0) {
+            if (!oppositeForbidden && myLaneChangeModel->getCommittedSpeed() > 0) {
                 v = MIN2(myLaneChangeModel->getCommittedSpeed(), v);
             } else {
                 v = MIN2(va, v);
@@ -2795,8 +2808,13 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
 
             }
 #endif
-            if (lane->isLinkEnd(link)) {
+            if (linkEnd) {
                 lfLinks.emplace_back(v, seen);
+                break;
+            }
+            if (oppositeForbidden) {
+                // Keep the link available for the permission check during lane advance.
+                lfLinks.emplace_back(*link, v, v, false, 0, 0, 0, seen, -1);
                 break;
             }
         }
@@ -4494,7 +4512,7 @@ MSVehicle::checkReversal(bool& canReverse, double speedThreshold, double seen) c
 
 
 void
-MSVehicle::processLaneAdvances(std::vector<MSLane*>& passedLanes, std::string& emergencyReason) {
+MSVehicle::processLaneAdvances(std::vector<MSLane*>& passedLanes, std::string& emergencyReason, int oppositeLaneOffset) {
     for (std::vector<MSLane*>::reverse_iterator i = myFurtherLanes.rbegin(); i != myFurtherLanes.rend(); ++i) {
         passedLanes.push_back(*i);
     }
@@ -4524,9 +4542,17 @@ MSVehicle::processLaneAdvances(std::vector<MSLane*>& passedLanes, std::string& e
             // move the vehicle forward
             myNextDriveItem = 0;
             while (myNextDriveItem < myLFLinkLanes.size() && approachedLane != nullptr && myState.myPos > approachedLane->getLength()) {
-                const auto& next = myLFLinkLanes[myNextDriveItem++];
+                const auto& next = myLFLinkLanes[myNextDriveItem];
                 const MSLink* link = next.myLink;
                 const double linkDist = next.myDistance;
+                if (oppositeLaneOffset > 0 && link != nullptr) {
+                    const MSLane* nextOpposite = getOppositeLaneAtOffset(link->getViaLaneOrLane(), oppositeLaneOffset);
+                    if (nextOpposite != nullptr && !nextOpposite->allowsVehicleClass(getVClass())) {
+                        emergencyReason = TL(" because the next opposite lane does not permit this vehicle class");
+                        break;
+                    }
+                }
+                ++myNextDriveItem;
                 // check whether the vehicle was allowed to enter lane
                 //  otherwise it is decelerated and we do not need to test for it's
                 //  approach on the following lanes when a lane changing is performed
@@ -4803,7 +4829,7 @@ MSVehicle::executeMove() {
     const MSLane* oldLane = myLane;
     // Reason for a possible emergency stop
     std::string emergencyReason;
-    processLaneAdvances(passedLanes, emergencyReason);
+    processLaneAdvances(passedLanes, emergencyReason, myLaneChangeModel->isOpposite() ? oldLaneOffset : 0);
 
     updateTimeLoss(vNext);
     myCollisionImmunity = MAX2((SUMOTime) - 1, myCollisionImmunity - DELTA_T);
@@ -4883,16 +4909,12 @@ MSVehicle::executeMove() {
 #endif
     if (myLaneChangeModel->isOpposite()) {
         // transform back to the opposite-direction lane
-        MSLane* newOpposite = nullptr;
-        const MSEdge* newOppositeEdge = myLane->getEdge().getOppositeEdge();
-        if (newOppositeEdge != nullptr) {
-            newOpposite = newOppositeEdge->getLanes()[newOppositeEdge->getNumLanes() - MAX2(1, oldLaneOffset)];
+        MSLane* newOpposite = getOppositeLaneAtOffset(myLane, oldLaneOffset);
 #ifdef DEBUG_EXEC_MOVE
-            if (DEBUG_COND) {
-                std::cout << SIMTIME << "   newOppositeEdge=" << newOppositeEdge->getID() << " oldLaneOffset=" << oldLaneOffset << " leftMost=" << newOppositeEdge->getNumLanes() - 1 << " newOpposite=" << Named::getIDSecure(newOpposite) << "\n";
-            }
-#endif
+        if (DEBUG_COND) {
+            std::cout << SIMTIME << "   oldLaneOffset=" << oldLaneOffset << " newOpposite=" << Named::getIDSecure(newOpposite) << "\n";
         }
+#endif
         if (newOpposite == nullptr) {
             if (!myLaneChangeModel->hasBlueLight()) {
                 // unusual overtaking at junctions is ok for emergency vehicles

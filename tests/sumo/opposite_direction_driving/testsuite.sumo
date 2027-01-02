@@ -52,6 +52,9 @@ forklifter_demo
 # a stopped vehicle is overtaken ahead of a geometry node
 overtaking_noconflict_2edges
 
+# Close the next opposite lane while a vehicle is overtaking.
+overtaking_opposite_lane_closure
+
 # a stopped vehicle is overtaken ahead of a geometry node with subsecond resolution
 overtaking_noconflict_2edges_subsec
 
