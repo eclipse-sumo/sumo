@@ -1,0 +1,6 @@
+<routes>
+    <person id="midpoint_to_adjacent" depart="0">
+        <personTrip from="beg" to="middle"/>
+        <personTrip from="end" to="beg"/>
+    </person>
+</routes>

@@ -207,3 +207,7 @@ carNoRoute
 pt_looped_need_transfer
 car_between_stops
 errors
+
+# explicit gap between person trips and transfer at a junction
+2persontrips_explicit_gap
+2persontrips_adjacent_midpoint

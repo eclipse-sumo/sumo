@@ -203,9 +203,16 @@ Stops define a delay until the next element of a plan is started. They
 can be used to model activities such as working or shopping. Stops for
 persons follow the specification at
 [Specification\#Stops](index.md#stops). However, the attributes `index`, `triggered`, `containerTriggered` and `parking` are not evaluated.
-With a `<stop>` it is possible to model activities with a fixed duration as well as those with
-a fixed end time. If a person needs to be transferred between two
-positions without delay, it is possible to use two stops at different locations in sequence and set attribute `jump` for the first stop.
+A `<stop>` can model an activity with a fixed duration or end time. To transfer a person between disconnected locations, add two consecutive stops. Set `jump` on the first stop to specify the transfer time in seconds. The second stop defines the position for the next stage.
+
+```xml
+<person id="p0" depart="0">
+    <personTrip from="a" to="b"/>
+    <stop lane="b_0" duration="0" jump="10"/>
+    <stop lane="c_0" duration="0" endPos="5"/>
+    <personTrip from="c" to="d"/>
+</person>
+```
 
 ## Parameters
 
