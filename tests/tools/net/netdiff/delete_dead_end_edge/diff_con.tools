@@ -11,6 +11,17 @@
 
 <connections version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/connections_file.xsd">
     <!-- Copied Elements -->
+    <connection from="EC" fromLane="0" to="CN" toLane="0" linkIndex="4"/>
+    <connection from="EC" fromLane="1" to="CS" toLane="1" linkIndex="6"/>
+    <connection from="EC" fromLane="1" to="CE" toLane="1" linkIndex="7"/>
+    <connection from="NC" fromLane="0" to="CS" toLane="0" linkIndex="0"/>
+    <connection from="NC" fromLane="1" to="CS" toLane="1" linkIndex="1"/>
+    <connection from="NC" fromLane="1" to="CE" toLane="1" linkIndex="2"/>
+    <connection from="NC" fromLane="1" to="CN" toLane="1" linkIndex="3"/>
+    <connection from="SC" fromLane="0" to="CE" toLane="0" linkIndex="8"/>
+    <connection from="SC" fromLane="0" to="CN" toLane="0" linkIndex="9"/>
+    <connection from="SC" fromLane="1" to="CN" toLane="1" linkIndex="10"/>
+    <connection from="SC" fromLane="1" to="CS" toLane="1" linkIndex="11"/>
     <!-- Deleted Elements -->
     <delete from="CW" fromLane="1" to="WC" toLane="1"/>
     <delete from="EC" fromLane="0" to="CW" toLane="0"/>
@@ -19,6 +30,17 @@
     <delete from="SC" fromLane="1" to="CW" toLane="1"/>
     <!-- disconnected edge implicitly loses connections when deleted: <delete from="WC"/> -->
     <!-- Created Elements -->
-    <connection from="EC" fromLane="1" to="CN" toLane="1" />
+    <connection from="EC" fromLane="1" to="CN" toLane="1" linkIndex="5"/>
     <!-- Changed Elements -->
+    <connection from="EC" fromLane="0" to="CN" toLane="0" linkIndex="4"/>
+    <connection from="EC" fromLane="1" to="CS" toLane="1" linkIndex="6"/>
+    <connection from="EC" fromLane="1" to="CE" toLane="1" linkIndex="7"/>
+    <connection from="NC" fromLane="0" to="CS" toLane="0" linkIndex="0"/>
+    <connection from="NC" fromLane="1" to="CS" toLane="1" linkIndex="1"/>
+    <connection from="NC" fromLane="1" to="CE" toLane="1" linkIndex="2"/>
+    <connection from="NC" fromLane="1" to="CN" toLane="1" linkIndex="3"/>
+    <connection from="SC" fromLane="0" to="CE" toLane="0" linkIndex="8"/>
+    <connection from="SC" fromLane="0" to="CN" toLane="0" linkIndex="9"/>
+    <connection from="SC" fromLane="1" to="CN" toLane="1" linkIndex="10"/>
+    <connection from="SC" fromLane="1" to="CS" toLane="1" linkIndex="11"/>
 </connections>
