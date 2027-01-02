@@ -332,6 +332,12 @@ NIImporter_SUMO::_loadNetwork(OptionsCont& oc) {
     if (oc.isWriteable("junctions.limit-turn-speed") && oc.isDefault("junctions.limit-turn-speed") && oc.getFloat("junctions.limit-turn-speed") != myLimitTurnSpeed) {
         oc.set("junctions.limit-turn-speed", toString(myLimitTurnSpeed));
     }
+    for (const auto& [option, value] : {std::pair{"junctions.limit-turn-speed.min-angle", myLimitTurnSpeedMinAngle},
+                                        std::pair{"junctions.limit-turn-speed.min-angle.railway", myLimitTurnSpeedMinAngleRailway}}) {
+        if (!value.empty() && oc.isWriteable(option) && oc.isDefault(option)) {
+            oc.set(option, value);
+        }
+    }
     if (oc.isWriteable("check-lane-foes.all") && oc.isDefault("check-lane-foes.all") && oc.getBool("check-lane-foes.all") != myCheckLaneFoesAll) {
         oc.set("check-lane-foes.all", toString(myCheckLaneFoesAll));
     }
@@ -457,6 +463,8 @@ NIImporter_SUMO::myStartElement(int element,
             myRectLaneCut = attrs.getOpt<bool>(SUMO_ATTR_RECTANGULAR_LANE_CUT, nullptr, ok, false);
             myWalkingAreas = attrs.getOpt<bool>(SUMO_ATTR_WALKINGAREAS, nullptr, ok, false);
             myLimitTurnSpeed = attrs.getOpt<double>(SUMO_ATTR_LIMIT_TURN_SPEED, nullptr, ok, -1);
+            myLimitTurnSpeedMinAngle = attrs.getOpt<std::string>(SUMO_ATTR_LIMIT_TURN_SPEED_MIN_ANGLE, nullptr, ok, "");
+            myLimitTurnSpeedMinAngleRailway = attrs.getOpt<std::string>(SUMO_ATTR_LIMIT_TURN_SPEED_MIN_ANGLE_RAILWAY, nullptr, ok, "");
             myCheckLaneFoesAll = attrs.getOpt<bool>(SUMO_ATTR_CHECKLANEFOES_ALL, nullptr, ok, false);
             myCheckLaneFoesRoundabout = attrs.getOpt<bool>(SUMO_ATTR_CHECKLANEFOES_ROUNDABOUT, nullptr, ok, true);
             myTlsIgnoreInternalJunctionJam = attrs.getOpt<bool>(SUMO_ATTR_TLS_IGNORE_INTERNAL_JUNCTION_JAM, nullptr, ok, false);

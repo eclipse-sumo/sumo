@@ -418,6 +418,10 @@ private:
     /// @brief whether turning speed was limited in the network
     double myLimitTurnSpeed;
 
+    /// @brief Minimum angles used for road and rail turn limits in the loaded network.
+    std::string myLimitTurnSpeedMinAngle;
+    std::string myLimitTurnSpeedMinAngleRailway;
+
     /// @brief whether foe-relationships where checked at lane-level
     bool myCheckLaneFoesAll;
     bool myCheckLaneFoesRoundabout;
