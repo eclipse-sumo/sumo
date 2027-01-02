@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6">
+    <!-- Synthetic four-way junctions. Convert with the options in options.netconvert. -->
+    <node id="1" lat="45.00000000" lon="8.99936548" />
+    <node id="2" lat="45.00000000" lon="9.00000000" />
+    <node id="3" lat="45.00000000" lon="9.00076142" />
+    <node id="4" lat="45.00053991" lon="9.00000000" />
+    <node id="5" lat="44.99946009" lon="9.00000000" />
+    <node id="101" lat="45.00400000" lon="8.99936548" />
+    <node id="102" lat="45.00400000" lon="9.00000000" />
+    <node id="103" lat="45.00400000" lon="9.00076142" />
+    <node id="104" lat="45.00453991" lon="9.00000000" />
+    <node id="105" lat="45.00346009" lon="9.00000000" />
+    <way id="10">
+        <nd ref="1" />
+        <nd ref="2" />
+        <tag k="highway" v="primary" />
+        <tag k="oneway" v="yes" />
+        <tag k="lanes" v="2" />
+        <tag k="turn:lanes" v="left|through" />
+    </way>
+    <way id="20">
+        <nd ref="2" />
+        <nd ref="3" />
+        <tag k="highway" v="primary" />
+        <tag k="oneway" v="yes" />
+        <tag k="lanes" v="1" />
+    </way>
+    <way id="30">
+        <nd ref="2" />
+        <nd ref="4" />
+        <tag k="highway" v="primary" />
+        <tag k="oneway" v="yes" />
+        <tag k="lanes" v="1" />
+    </way>
+    <way id="40">
+        <nd ref="2" />
+        <nd ref="5" />
+        <tag k="highway" v="primary" />
+        <tag k="oneway" v="yes" />
+        <tag k="lanes" v="1" />
+    </way>
+    <way id="110">
+        <nd ref="101" />
+        <nd ref="102" />
+        <tag k="highway" v="primary" />
+        <tag k="oneway" v="yes" />
+        <tag k="lanes" v="4" />
+        <tag k="turn:lanes" v="left|left|through|through" />
+    </way>
+    <way id="120">
+        <nd ref="102" />
+        <nd ref="103" />
+        <tag k="highway" v="primary" />
+        <tag k="oneway" v="yes" />
+        <tag k="lanes" v="2" />
+    </way>
+    <way id="130">
+        <nd ref="102" />
+        <nd ref="104" />
+        <tag k="highway" v="primary" />
+        <tag k="oneway" v="yes" />
+        <tag k="lanes" v="2" />
+    </way>
+    <way id="140">
+        <nd ref="102" />
+        <nd ref="105" />
+        <tag k="highway" v="primary" />
+        <tag k="oneway" v="yes" />
+        <tag k="lanes" v="2" />
+    </way>
+    <relation id="80">
+        <member type="way" ref="10" role="from" />
+        <member type="node" ref="2" role="via" />
+        <member type="way" ref="20" role="to" />
+        <tag k="type" v="restriction" />
+        <tag k="restriction" v="only_straight_on" />
+        <tag k="except" v="psv" />
+    </relation>
+    <relation id="180">
+        <member type="way" ref="110" role="from" />
+        <member type="node" ref="102" role="via" />
+        <member type="way" ref="120" role="to" />
+        <tag k="type" v="restriction" />
+        <tag k="restriction" v="only_straight_on" />
+        <tag k="except" v="psv" />
+    </relation>
+</osm>
