@@ -259,6 +259,9 @@ private:
     /// @brief Whether the edge shape shall be kept generally
     const bool myKeepEdgeShape;
 
+    /// @brief Whether edge types in the current edges file can add sidewalks or bicycle lanes
+    bool myInferTypeLanes = true;
+
     /// @brief element to receive parameters
     std::vector<Parameterised*> myLastParameterised;
 

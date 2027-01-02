@@ -1,0 +1,14 @@
+Original
+-100 pedestrian, bicycle, passenger
+-200 pedestrian, bicycle, passenger
+100 bicycle/passenger
+200 bicycle/passenger
+Connected 100_0 200_0 passenger: True
+Exported type widths 2.00 1.25
+Reloaded
+-100 pedestrian, bicycle, passenger
+-200 pedestrian, bicycle, passenger
+100 bicycle/passenger
+200 bicycle/passenger
+Connected 100_0 200_0 passenger: True
+authored pedestrian, bicycle, passenger
