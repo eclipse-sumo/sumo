@@ -75,8 +75,10 @@ public:
     bool replaceTo(NBEdge* which, int whichLane, NBEdge* by, int byLane);
 
     /** @brief  patches lane indices refering to the given edge and above the
-     * threshold by the given offset */
-    void shiftLaneIndex(NBEdge* edge, int offset, int threshold = -1);
+     * threshold by the given offset
+     * @param[in] incoming Whether the affected lane is on the incoming edge
+     */
+    void shiftLaneIndex(NBEdge* edge, int offset, int threshold, bool incoming);
 
     /// @brief checks whether the edges are still valid
     bool check(const NBEdgeCont& ec);

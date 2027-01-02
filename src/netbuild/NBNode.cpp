@@ -498,9 +498,9 @@ NBNode::invalidateTLS(NBTrafficLightLogicCont& tlCont, bool addedConnections, bo
 
 
 void
-NBNode::shiftTLConnectionLaneIndex(NBEdge* edge, int offset, int threshold) {
+NBNode::shiftTLConnectionLaneIndex(NBEdge* edge, int offset, int threshold, bool incoming) {
     for (std::set<NBTrafficLightDefinition*>::iterator it = myTrafficLights.begin(); it != myTrafficLights.end(); ++it) {
-        (*it)->shiftTLConnectionLaneIndex(edge, offset, threshold);
+        (*it)->shiftTLConnectionLaneIndex(edge, offset, threshold, incoming);
     }
 }
 

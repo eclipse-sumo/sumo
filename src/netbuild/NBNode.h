@@ -353,7 +353,8 @@ public:
     void invalidateTLS(NBTrafficLightLogicCont& tlCont, bool addedConnections, bool removedConnections);
 
     /// @brief patches loaded signal plans by modifying lane indices above threshold by the given offset
-    void shiftTLConnectionLaneIndex(NBEdge* edge, int offset, int threshold = -1);
+    /// @param[in] incoming Whether the edge is incoming to this node
+    void shiftTLConnectionLaneIndex(NBEdge* edge, int offset, int threshold, bool incoming);
     /// @}
 
 
