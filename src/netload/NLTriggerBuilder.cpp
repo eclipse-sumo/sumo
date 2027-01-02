@@ -575,6 +575,7 @@ NLTriggerBuilder::parseAndBeginParkingArea(MSNet& net, const SUMOSAXAttributes& 
     const bool friendlyPos = attrs.getOpt<bool>(SUMO_ATTR_FRIENDLY_POS, id.c_str(), ok, false);
     unsigned int capacity = attrs.getOpt<int>(SUMO_ATTR_ROADSIDE_CAPACITY, id.c_str(), ok, 0);
     myParkingAreaCapacitySet = attrs.hasAttribute(SUMO_ATTR_ROADSIDE_CAPACITY);
+    const int roadsideRows = attrs.getOpt<int>(SUMO_ATTR_ROADSIDE_ROWS, id.c_str(), ok, 1);
     bool onRoad = attrs.getOpt<bool>(SUMO_ATTR_ONROAD, id.c_str(), ok, false);
     double width = attrs.getOpt<double>(SUMO_ATTR_WIDTH, id.c_str(), ok, 0);
     double length = attrs.getOpt<double>(SUMO_ATTR_LENGTH, id.c_str(), ok, 0);
@@ -589,8 +590,14 @@ NLTriggerBuilder::parseAndBeginParkingArea(MSNet& net, const SUMOSAXAttributes& 
         throw InvalidArgument("Invalid position for parking area '" + id + "'.");
     }
     const std::vector<std::string>& lines = attrs.getOpt<std::vector<std::string> >(SUMO_ATTR_LINES, id.c_str(), ok);
+    if (roadsideRows < 1) {
+        throw InvalidArgument(TLF("roadsideRows must be positive for parking area '%'.", id));
+    }
+    if (onRoad && roadsideRows > 1) {
+        throw InvalidArgument(TLF("Parking area '%' cannot have multiple roadside rows with onRoad enabled.", id));
+    }
     // build the parking area
-    beginParkingArea(net, id, lines, acceptedBadges, lane, frompos, topos, capacity, width, length, angle, name, onRoad, departPos, lefthand, reservable);
+    beginParkingArea(net, id, lines, acceptedBadges, lane, frompos, topos, capacity, roadsideRows, width, length, angle, name, onRoad, departPos, lefthand, reservable);
 }
 
 
@@ -833,13 +840,13 @@ NLTriggerBuilder::beginParkingArea(MSNet& net, const std::string& id,
                                    const std::vector<std::string>& lines,
                                    const std::vector<std::string>& badges,
                                    MSLane* lane, double frompos, double topos,
-                                   unsigned int capacity,
+                                   unsigned int capacity, int roadsideRows,
                                    double width, double length, double angle, const std::string& name,
                                    bool onRoad,
                                    const std::string& departPos,
                                    bool lefthand, bool reservable) {
     // Close previous parking area if there are no lots inside
-    MSParkingArea* stop = new MSParkingArea(id, lines, badges, *lane, frompos, topos, capacity, width, length, angle, name, onRoad, departPos, lefthand, reservable);
+    MSParkingArea* stop = new MSParkingArea(id, lines, badges, *lane, frompos, topos, capacity, roadsideRows, width, length, angle, name, onRoad, departPos, lefthand, reservable);
     if (!net.addStoppingPlace(SUMO_TAG_PARKING_AREA, stop)) {
         delete stop;
         throw InvalidArgument("Could not build parking area '" + id + "'; probably declared twice.");

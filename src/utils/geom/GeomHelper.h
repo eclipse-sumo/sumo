@@ -155,9 +155,15 @@ public:
      */
     static PositionVector makeRing(const double radius1, const double radius2, const Position& center, unsigned int nPoints);
 
-    /// @brief calculate lotSpace position
+    /// @brief Number of columns required for the generated parking spaces.
+    static int calculateParkingColumns(int capacity, int rows);
+
+    /// @brief Compute a parking space position. Positive row indices offset the space to the right of the lane.
     static const Position calculateLotSpacePosition(const PositionVector& shape, const int index,
-            const double spaceDim, const double angle, const double width, const double length);
+            const double spaceDim, const double angle, const double width, const double length, const int row = 0);
+
+    /// @brief Outline of a parking space extending backward from the vehicle position.
+    static PositionVector calculateLotSpaceShape(const Position& pos, double rotation, double width, double length);
 
     /// @brief calculate lotSpace angle
     static double calculateLotSpaceAngle(const PositionVector& shape, const int index, const double spaceDim, const double angle);

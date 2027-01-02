@@ -55,11 +55,11 @@
 // ===========================================================================
 GUIParkingArea::GUIParkingArea(const std::string& id, const std::vector<std::string>& lines,
                                const std::vector<std::string>& badges, MSLane& lane, double frompos, double topos,
-                               unsigned int capacity, double width, double length, double angle, const std::string& name,
+                               unsigned int capacity, int roadsideRows, double width, double length, double angle, const std::string& name,
                                bool onRoad,
                                const std::string& departPos,
                                bool lefthand, bool reservable) :
-    MSParkingArea(id, lines, badges, lane, frompos, topos, capacity, width, length, angle, name, onRoad, departPos, lefthand, reservable),
+    MSParkingArea(id, lines, badges, lane, frompos, topos, capacity, roadsideRows, width, length, angle, name, onRoad, departPos, lefthand, reservable),
     GUIGlObject_AbstractAdd(GLO_PARKING_AREA, id, GUIIconSubSys::getIcon(GUIIcon::PARKINGAREA)) {
     const double offsetSign = (MSGlobals::gLefthand || lefthand) ? -1 : 1;
     myShapeRotations.reserve(myShape.size() - 1);
@@ -81,6 +81,11 @@ GUIParkingArea::GUIParkingArea(const std::string& id, const std::vector<std::str
         mySignRot -= 90 * rotSign;
     }
     myBoundary = myShape.getBoxBoundary();
+    if (roadsideRows > 1) {
+        for (const auto& lot : getSpaceOccupancies()) {
+            myBoundary.add(GeomHelper::calculateLotSpaceShape(lot.position, lot.rotation, lot.width, lot.length).getBoxBoundary());
+        }
+    }
     myBoundary.grow(20);
 }
 
@@ -149,7 +154,7 @@ GUIParkingArea::drawGL(const GUIVisualizationSettings& s) const {
         // calculate index Updater
         int indexUpdater = (int)((double)mySpaceOccupancies.size() / ShapeLength);
         // check if indexUpdater is 0
-        if (indexUpdater == 0 || (myCapacity != myRoadSideCapacity)) {
+        if (indexUpdater == 0 || myRoadsideRows > 1 || (myCapacity != myRoadSideCapacity)) {
             indexUpdater = 1;
         }
         // draw spaceOccupancies

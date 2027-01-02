@@ -1,0 +1,3 @@
+Error: Parking area 'grid' cannot have multiple roadside rows with onRoad enabled.
+Error: Could not end a parking area that is not opened.
+Quitting (on error).

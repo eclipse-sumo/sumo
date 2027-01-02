@@ -111,6 +111,7 @@ public:
      * @param[in] begPos Begin position of the stop on the lane
      * @param[in] endPos End position of the stop on the lane
      * @param[in] capacity Capacity of the stop
+     * @param[in] roadsideRows Number of rows for generated parking spaces
      * @param[in] width Width of the default lot rectangle
      * @param[in] length Length of the default lot rectangle
      * @param[in] angle Angle of the default lot rectangle
@@ -118,7 +119,7 @@ public:
     MSParkingArea(const std::string& id,
                   const std::vector<std::string>& lines,
                   const std::vector<std::string>& badges, MSLane& lane,
-                  double begPos, double endPos, int capacity,
+                  double begPos, double endPos, int capacity, int roadsideRows,
                   double width, double length, double angle, const std::string& name,
                   bool onRoad,
                   const std::string& departPos,
@@ -332,6 +333,12 @@ protected:
 
     /// @brief Stop area capacity configured via roadsideCapacity
     int myRoadSideCapacity;
+
+    /// @brief Number of rows of generated parking spaces.
+    const int myRoadsideRows;
+
+    /// @brief Side of the lane on which to place roadside lots (+1 right, -1 left).
+    const int myRoadsideSide;
 
     /// @brief Stop area total capacity
     int myCapacity;

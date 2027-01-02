@@ -1,0 +1,3 @@
+--net-file net2.net.xml --additional-files input_additional.add.xml
+--route-files input_routes.rou.xml --xml-validation local --no-step-log --duration-log.disable
+--fcd-output fcd.xml --fcd-output.attributes x,y,angle --device.fcd.begin 60 --end 61
