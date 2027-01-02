@@ -4,7 +4,7 @@
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <personFlow id="pf_1" type="typeB" color="blue" departPos="11.00" begin="12.00" end="3800.00" personsPerHour="11500.00">
+    <personFlow id="pf_1" type="typeB" color="blue" departPos="11.00" begin="12.00" end="13.00" number="1">
         <personTrip from="Edge1" to="Edge2"/>
     </personFlow>
 </routes>
