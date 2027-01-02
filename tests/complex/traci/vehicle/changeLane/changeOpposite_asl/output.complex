@@ -1,0 +1,10 @@
+ Retrying in 1 seconds
+0.1 a_0:v1 a_0:v0
+1.3 command v0 1
+1.4 a_0:v1 -a_1:v0
+1.8 command v0 -1
+2.1 a_0:v1 a_0:v0
+2.9 command v1 1
+3.2 a_0:v0 -a_1:v1
+3.9 command v1 -1
+4.2 a_0:v1 a_0:v0
