@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<edges>
+    <edge id="AB" from="A" to="B" priority="2" numLanes="2" speed="13.89" spreadType="roadCenter">
+        <lane index="0" width="3.2" />
+        <lane index="1" width="3.4" allow="bus taxi" />
+    </edge>
+    <edge id="BA" from="B" to="A" priority="2" numLanes="2" speed="13.89" spreadType="roadCenter">
+        <lane index="0" width="3.5" />
+        <lane index="1" width="3.0" allow="taxi" />
+    </edge>
+    <edge id="BC" from="B" to="C" priority="2" numLanes="4" speed="13.89" spreadType="roadCenter">
+        <lane index="0" width="2.0" allow="pedestrian" />
+        <lane index="1" width="1.5" allow="bicycle" />
+        <lane index="2" width="3.2" />
+        <lane index="3" width="3.4" allow="bus taxi" />
+    </edge>
+    <edge id="CB" from="C" to="B" priority="2" numLanes="3" speed="13.89" spreadType="roadCenter">
+        <lane index="0" width="2.1" allow="pedestrian bicycle" />
+        <lane index="1" width="3.5" />
+        <lane index="2" width="3.0" allow="taxi" />
+    </edge>
+</edges>
