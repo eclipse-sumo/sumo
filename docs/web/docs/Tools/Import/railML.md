@@ -71,6 +71,12 @@ Tunnel polygons preserve `crossSection` and resistance factor attributes as para
 
 When multiple infrastructure visualizations are available, the importer warns and uses the first one for the abstract layout. Use `--visualization ID` to select a different visualization. This option is also available in the combined importer.
 
+### Macroscopic stations
+
+Track terminals that reference the same `macroscopicNode` OCP connect through short synthetic rail edges. The importer respects the terminal's `flowDirection` even when you use `--bidi` for the physical tracks. At a scheduled station without a connected through platform, the importer places a stop on the synthetic station edge. It uses the configured stop length for a station track whose recorded length is zero.
+
+The saved `.netccfg` describes the first conversion pass. The importer applies the plain connection file in the second pass to write the final network, including the macroscopic connections.
+
 ## Build train demand
 
 Use `railml_importTimetable.py` to generate trips. Pass `--write-routes` to run [duarouter](../../duarouter.md) and write complete routes. This option requires the network and the stops file.
