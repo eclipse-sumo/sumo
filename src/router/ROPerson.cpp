@@ -22,6 +22,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <cmath>
 #include <string>
 #include <iostream>
 #include <utils/common/StringTokenizer.h>
@@ -223,11 +224,14 @@ ROPerson::Walk::saveAsXML(OutputDevice& os, const bool extended, OptionsCont& op
         }
     }
     if (options.getBool("route-length")) {
-        double length = 0;
-        for (const ROEdge* roe : edges) {
-            length += roe->getLength();
+        double routeLength = length;
+        if (routeLength < 0) {
+            routeLength = 0;
+            for (const ROEdge* roe : edges) {
+                routeLength += roe->getLength();
+            }
         }
-        os.writeAttr("routeLength", length);
+        os.writeAttr("routeLength", routeLength);
     }
     if (destStop != "") {
         const std::string element = RONet::getInstance()->getStoppingPlaceElement(destStop);
@@ -382,10 +386,20 @@ ROPerson::computeIntermodal(SUMOTime time, const RORouterProvider& provider,
                         arrPos = 0;
                     }
                 }
+                double length = item.length - item.connectorLength;
+                const ROEdge* const origin = trip->getOrigin();
+                if (result.size() == 1 && item.edges.size() == 1 && item.edges.front() == origin
+                        && origin == trip->getDestination() && trip->getStopOrigin().empty() && trip->getStopDest().empty()) {
+                    // A direct walk on one edge covers the interval between its endpoints.
+                    const double edgeLength = origin->getLength();
+                    const double depart = SUMOVehicleParameter::interpretEdgePos(trip->getDepartPos(), edgeLength, SUMO_ATTR_DEPARTPOS, getID(), true);
+                    const double arrival = SUMOVehicleParameter::interpretEdgePos(trip->getArrivalPos(), edgeLength, SUMO_ATTR_ARRIVALPOS, getID(), true);
+                    length = std::fabs(arrival - depart);
+                }
                 if (&item == &result.back() && trip->getStopDest() == "") {
-                    resultItems.push_back(new Walk(start, item.edges, item.cost, item.exitTimes, depPos, arrPos));
+                    resultItems.push_back(new Walk(start, item.edges, item.cost, item.exitTimes, length, depPos, arrPos));
                 } else {
-                    resultItems.push_back(new Walk(start, item.edges, item.cost, item.exitTimes, depPos, arrPos, item.destStop));
+                    resultItems.push_back(new Walk(start, item.edges, item.cost, item.exitTimes, length, depPos, arrPos, item.destStop));
                 }
             } else if (veh != nullptr && item.line == veh->getID()) {
                 double cost = item.cost;

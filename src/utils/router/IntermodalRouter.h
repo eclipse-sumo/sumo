@@ -77,6 +77,7 @@ public:
         double traveltime = 0.;
         double cost = 0.;
         double length = 0.;
+        double connectorLength = 0.;
         double departPos = INVALID_DOUBLE;
         double arrivalPos = INVALID_DOUBLE;
         std::string description = "";
@@ -136,7 +137,8 @@ public:
             const _IntermodalEdge* prev = nullptr;
             for (const _IntermodalEdge* iEdge : intoEdges) {
                 bool addedEdge = false;
-                if (iEdge->includeInRoute(false)) {
+                const bool includeInRoute = iEdge->includeInRoute(false);
+                if (includeInRoute) {
                     if (iEdge->getLine() == "!stop") {
                         if (into.size() > 0) {
                             // previous stage ends at stop
@@ -181,12 +183,17 @@ public:
                 const double prevLength = length;
                 myInternalRouter->updateViaCost(prev, iEdge, &trip, time, effort, length);
                 // correct intermodal length:
-                length += iEdge->getPartialLength(&trip) - iEdge->getLength();
+                const double partialLength = iEdge->getPartialLength(&trip);
+                length += partialLength - iEdge->getLength();
                 prev = iEdge;
                 if (!into.empty()) {
                     into.back().traveltime += time - prevTime;
                     into.back().cost += effort - prevEffort;
                     into.back().length += length - prevLength;
+                    if (!includeInRoute && iEdge->getLine() == "!connector") {
+                        // Connector lengths locate positions on split edges.
+                        into.back().connectorLength += partialLength;
+                    }
                     if (into.back().depart < 0) {
                         into.back().depart = prevTime;
                     }
