@@ -112,6 +112,11 @@ class Connection(StepManager):
                     return None
                 result.extend(t)
             length = struct.unpack("!i", result)[0] - 4
+            if length <= 0:
+                # a message holds at least one command, as in tcpip::Socket::receiveExact
+                self._socket.close()
+                self._socket = None
+                raise FatalTraCIError("Invalid message length %s." % (length + 4))
             result = bytearray()
             while len(result) < length:
                 t = self._socket.recv(length - len(result))
