@@ -99,6 +99,10 @@ The format of the column names can be changed by setting the option **--output.c
 There will be no warnings emitted if there are multiple columns with the same name (a name clash).
 Please be aware that "auto" became the default (with changed semantics) for SUMO 1.28.0.
 
+# Parquet file metadata
+
+The Parquet footer records the application and version in `created_by` and the creation time with a UTC offset in `created_at`. Use **--write-metadata** to include the generating XML configuration in `configuration`. Use **--write-license** to include the SPDX license expression in `license`. In Python, `pyarrow.parquet.read_metadata(path).metadata` reads these fields without loading the table.
+
 # Parquet data types
 
 For Parquet every column needs to have a data type. The current mapping is as follows:
