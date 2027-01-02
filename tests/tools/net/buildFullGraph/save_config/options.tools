@@ -1,0 +1,1 @@
+input_net.net.xml -o out.net.xml --vclass aircraft --speed 30 --numlanes 2 --width 3.5 -C out.toolcfg tools/net/buildFullGraph.py
