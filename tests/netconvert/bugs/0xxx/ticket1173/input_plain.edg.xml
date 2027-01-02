@@ -1,0 +1,4 @@
+<edges>
+    <edge id="in" from="west" to="center" spreadType="center"/>
+    <edge id="out" from="center" to="east" spreadType="center"/>
+</edges>

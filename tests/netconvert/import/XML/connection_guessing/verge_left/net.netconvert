@@ -40,9 +40,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="0.00,0.00" convBoundary="0.00,0.00,200.00,0.00" origBoundary="-10000000000.00,-10000000000.00,10000000000.00,10000000000.00" projParameter="!"/>
 
     <edge id="E0" from="J0" to="J1" priority="-1">
-        <lane id="E0_0" index="0" speed="13.89" length="111.00" shape="0.00,-8.00 96.00,-8.00"/>
-        <lane id="E0_1" index="1" speed="13.89" length="111.00" shape="0.00,-4.80 96.00,-4.80"/>
-        <lane id="E0_2" index="2" disallow="all" speed="13.89" length="111.00" shape="0.00,-1.60 96.00,-1.60"/>
+        <lane id="E0_0" index="0" speed="13.89" length="104.60" shape="0.00,-8.00 96.00,-8.00"/>
+        <lane id="E0_1" index="1" speed="13.89" length="104.60" shape="0.00,-4.80 96.00,-4.80"/>
+        <lane id="E0_2" index="2" disallow="all" speed="13.89" length="104.60" shape="0.00,-1.60 96.00,-1.60"/>
     </edge>
     <edge id="E1" from="J1" to="J2" priority="-1">
         <lane id="E1_0" index="0" speed="13.89" length="104.44" shape="104.00,-14.40 200.00,-14.40"/>
