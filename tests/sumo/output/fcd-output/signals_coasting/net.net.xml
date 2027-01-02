@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-14T18:07:21.456791+00:00 by Eclipse SUMO netconvert v1_29_0+0375-7ac04d8c1429
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="/dev/shm/agy/worktrees/w-15805/tests/sumo/output/fcd-output/signals_coasting/net.nod.xml"/>
+        <edge-files value="/dev/shm/agy/worktrees/w-15805/tests/sumo/output/fcd-output/signals_coasting/net.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="/dev/shm/agy/worktrees/w-15805/tests/sumo/output/fcd-output/signals_coasting/net.net.xml"/>
+    </output>
+
+    <report>
+        <no-warnings value="true"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,300.00,80.00" origBoundary="0.00,0.00,300.00,80.00" projParameter="!"/>
+
+    <edge id="downhill_b" from="db0" to="db1" priority="-1">
+        <lane id="downhill_b_0" index="0" speed="30.00" length="300.37" shape="0.00,58.40,15.00 300.00,58.40"/>
+    </edge>
+    <edge id="downhill_p" from="dp0" to="dp1" priority="-1">
+        <lane id="downhill_p_0" index="0" speed="30.00" length="300.37" shape="0.00,78.40,15.00 300.00,78.40"/>
+    </edge>
+    <edge id="level_b" from="lb0" to="lb1" priority="-1">
+        <lane id="level_b_0" index="0" speed="30.00" length="300.00" shape="0.00,38.40 300.00,38.40"/>
+    </edge>
+    <edge id="level_c" from="lc0" to="lc1" priority="-1">
+        <lane id="level_c_0" index="0" speed="30.00" length="300.00" shape="0.00,18.40 300.00,18.40"/>
+    </edge>
+    <edge id="uphill" from="up0" to="up1" priority="-1">
+        <lane id="uphill_0" index="0" speed="30.00" length="300.37" shape="0.00,-1.60 300.00,-1.60,15.00"/>
+    </edge>
+
+    <junction id="db0" type="dead_end" x="0.00" y="60.00" z="15.00" incLanes="" intLanes="" shape="0.00,60.00,15.00 0.00,56.80,15.00"/>
+    <junction id="db1" type="dead_end" x="300.00" y="60.00" incLanes="downhill_b_0" intLanes="" shape="300.00,56.80 300.00,60.00"/>
+    <junction id="dp0" type="dead_end" x="0.00" y="80.00" z="15.00" incLanes="" intLanes="" shape="0.00,80.00,15.00 0.00,76.80,15.00"/>
+    <junction id="dp1" type="dead_end" x="300.00" y="80.00" incLanes="downhill_p_0" intLanes="" shape="300.00,76.80 300.00,80.00"/>
+    <junction id="lb0" type="dead_end" x="0.00" y="40.00" incLanes="" intLanes="" shape="0.00,40.00 0.00,36.80"/>
+    <junction id="lb1" type="dead_end" x="300.00" y="40.00" incLanes="level_b_0" intLanes="" shape="300.00,36.80 300.00,40.00"/>
+    <junction id="lc0" type="dead_end" x="0.00" y="20.00" incLanes="" intLanes="" shape="0.00,20.00 0.00,16.80"/>
+    <junction id="lc1" type="dead_end" x="300.00" y="20.00" incLanes="level_c_0" intLanes="" shape="300.00,16.80 300.00,20.00"/>
+    <junction id="up0" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-3.20"/>
+    <junction id="up1" type="dead_end" x="300.00" y="0.00" z="15.00" incLanes="uphill_0" intLanes="" shape="300.00,-3.20,15.00 300.00,0.00,15.00"/>
+
+</net>

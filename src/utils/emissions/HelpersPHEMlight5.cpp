@@ -196,6 +196,9 @@ HelpersPHEMlight5::getCoastingDecel(const SUMOEmissionClass c, const double v, c
     if (v < PHEMlightdllV5::Constants::SPEED_DCEL_MIN) {
         return v / PHEMlightdllV5::Constants::SPEED_DCEL_MIN * getCoastingDecel(c, PHEMlightdllV5::Constants::SPEED_DCEL_MIN, a, slope, param);
     }
+    if (param == nullptr) {
+        param = EnergyParams::getDefault();
+    }
     const double rotFactor = currCep->GetRotationalCoeffecient(v);
     const double mass = param->getDoubleOptional(SUMO_ATTR_MASS, currCep->getVehicleMass());
     const double load = param->getDoubleOptional(SUMO_ATTR_LOADING, currCep->getVehicleLoading()) + param->getTransportableMass();

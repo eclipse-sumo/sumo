@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,300.00,60.00" origBoundary="0.00,0.00,300.00,60.00" projParameter="!"/>
+
+    <edge id="downhill" from="downhill_start" to="downhill_end" priority="-1" grade="-2.00">
+        <lane id="downhill_0" index="0" allow="rail" speed="30.00" length="300.00" shape="0.00,38.40 300.00,38.40"/>
+    </edge>
+    <edge id="level" from="level_start" to="level_end" priority="-1" grade="0.00">
+        <lane id="level_0" index="0" allow="rail" speed="30.00" length="300.00" shape="0.00,18.40 300.00,18.40"/>
+    </edge>
+    <edge id="ungraded" from="ungraded_start" to="ungraded_end" priority="-1">
+        <lane id="ungraded_0" index="0" allow="rail" speed="30.00" length="300.00" shape="0.00,58.40 300.00,58.40"/>
+    </edge>
+    <edge id="uphill" from="uphill_start" to="uphill_end" priority="-1" grade="2.00">
+        <lane id="uphill_0" index="0" allow="rail" speed="30.00" length="300.00" shape="0.00,-1.60 300.00,-1.60"/>
+    </edge>
+
+    <junction id="downhill_end" type="dead_end" x="300.00" y="40.00" incLanes="downhill_0" intLanes="" shape="300.00,36.80 300.00,40.00"/>
+    <junction id="downhill_start" type="dead_end" x="0.00" y="40.00" incLanes="" intLanes="" shape="0.00,40.00 0.00,36.80"/>
+    <junction id="level_end" type="dead_end" x="300.00" y="20.00" incLanes="level_0" intLanes="" shape="300.00,16.80 300.00,20.00"/>
+    <junction id="level_start" type="dead_end" x="0.00" y="20.00" incLanes="" intLanes="" shape="0.00,20.00 0.00,16.80"/>
+    <junction id="ungraded_end" type="dead_end" x="300.00" y="60.00" incLanes="ungraded_0" intLanes="" shape="300.00,56.80 300.00,60.00"/>
+    <junction id="ungraded_start" type="dead_end" x="0.00" y="60.00" incLanes="" intLanes="" shape="0.00,60.00 0.00,56.80"/>
+    <junction id="uphill_end" type="dead_end" x="300.00" y="0.00" incLanes="uphill_0" intLanes="" shape="300.00,-3.20 300.00,0.00"/>
+    <junction id="uphill_start" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-3.20"/>
+
+</net>

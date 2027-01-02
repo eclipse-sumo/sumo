@@ -54,23 +54,23 @@ SPDX-License-Identifier: EPL-2.0
         <vehicle id="merge" x="10.56" y="-8.00" angle="90.00" type="t0" speed="27.78" pos="10.56" lane="beg_0" slope="0.00" signals="0"/>
     </timestep>
     <timestep time="0.40">
-        <vehicle id="blocker1" x="11.02" y="-4.68" angle="89.28" type="t1" speed="26.88" pos="11.02" lane="beg_1" slope="0.00" signals="2"/>
+        <vehicle id="blocker1" x="11.02" y="-4.68" angle="89.28" type="t1" speed="26.88" pos="11.02" lane="beg_1" slope="0.00" signals="10"/>
         <vehicle id="merge" x="16.11" y="-8.00" angle="90.00" type="t0" speed="27.78" pos="16.11" lane="beg_0" slope="0.00" signals="2"/>
     </timestep>
     <timestep time="0.60">
-        <vehicle id="blocker1" x="16.32" y="-4.56" angle="88.89" type="t1" speed="26.10" pos="16.32" lane="beg_1" slope="0.00" signals="2"/>
+        <vehicle id="blocker1" x="16.32" y="-4.56" angle="88.89" type="t1" speed="26.10" pos="16.32" lane="beg_1" slope="0.00" signals="10"/>
         <vehicle id="merge" x="21.67" y="-8.00" angle="90.00" type="t0" speed="27.78" pos="21.67" lane="beg_0" slope="0.00" signals="2"/>
     </timestep>
     <timestep time="0.80">
-        <vehicle id="blocker1" x="21.48" y="-4.40" angle="88.50" type="t1" speed="25.51" pos="21.48" lane="beg_1" slope="0.00" signals="2"/>
+        <vehicle id="blocker1" x="21.48" y="-4.40" angle="88.50" type="t1" speed="25.51" pos="21.48" lane="beg_1" slope="0.00" signals="10"/>
         <vehicle id="merge" x="27.22" y="-8.00" angle="90.00" type="t0" speed="27.78" pos="27.22" lane="beg_0" slope="0.00" signals="2"/>
     </timestep>
     <timestep time="1.00">
-        <vehicle id="blocker1" x="26.54" y="-4.20" angle="88.09" type="t1" speed="25.06" pos="26.54" lane="beg_1" slope="0.00" signals="2"/>
+        <vehicle id="blocker1" x="26.54" y="-4.20" angle="88.09" type="t1" speed="25.06" pos="26.54" lane="beg_1" slope="0.00" signals="10"/>
         <vehicle id="merge" x="32.78" y="-8.00" angle="90.00" type="t0" speed="27.78" pos="32.78" lane="beg_0" slope="0.00" signals="2"/>
     </timestep>
     <timestep time="1.20">
-        <vehicle id="blocker1" x="31.52" y="-4.00" angle="88.07" type="t1" speed="24.72" pos="31.52" lane="beg_1" slope="0.00" signals="2"/>
+        <vehicle id="blocker1" x="31.52" y="-4.00" angle="88.07" type="t1" speed="24.72" pos="31.52" lane="beg_1" slope="0.00" signals="10"/>
         <vehicle id="merge" x="38.34" y="-8.00" angle="90.00" type="t0" speed="27.78" pos="38.34" lane="beg_0" slope="0.00" signals="2"/>
     </timestep>
     <timestep time="1.40">
@@ -78,7 +78,7 @@ SPDX-License-Identifier: EPL-2.0
         <vehicle id="merge" x="43.89" y="-8.00" angle="90.00" type="t0" speed="27.78" pos="43.89" lane="beg_0" slope="0.00" signals="2"/>
     </timestep>
     <timestep time="1.60">
-        <vehicle id="blocker1" x="41.46" y="-3.60" angle="88.07" type="t1" speed="24.72" pos="41.46" lane="beg_1" slope="0.00" signals="2"/>
+        <vehicle id="blocker1" x="41.46" y="-3.60" angle="88.07" type="t1" speed="24.72" pos="41.46" lane="beg_1" slope="0.00" signals="10"/>
         <vehicle id="merge" x="49.45" y="-8.00" angle="90.00" type="t0" speed="27.78" pos="49.45" lane="beg_0" slope="0.00" signals="2"/>
     </timestep>
     <timestep time="1.80">
@@ -86,7 +86,7 @@ SPDX-License-Identifier: EPL-2.0
         <vehicle id="merge" x="55.00" y="-8.00" angle="90.00" type="t0" speed="27.78" pos="55.00" lane="beg_0" slope="0.00" signals="2"/>
     </timestep>
     <timestep time="2.00">
-        <vehicle id="blocker1" x="51.41" y="-3.20" angle="88.08" type="t1" speed="24.76" pos="51.41" lane="beg_1" slope="0.00" signals="2"/>
+        <vehicle id="blocker1" x="51.41" y="-3.20" angle="88.08" type="t1" speed="24.76" pos="51.41" lane="beg_1" slope="0.00" signals="10"/>
         <vehicle id="merge" x="60.56" y="-7.96" angle="89.65" type="t0" speed="27.78" pos="60.56" lane="beg_0" slope="0.00" signals="2"/>
     </timestep>
     <timestep time="2.20">
@@ -131,15 +131,15 @@ SPDX-License-Identifier: EPL-2.0
     </timestep>
     <timestep time="4.20">
         <vehicle id="blocker1" x="110.77" y="-1.60" angle="90.00" type="t1" speed="27.78" pos="110.77" lane="beg_2" slope="0.00" signals="0"/>
-        <vehicle id="merge" x="121.60" y="-6.00" angle="88.21" type="t0" speed="27.07" pos="121.60" lane="beg_1" slope="0.00" signals="2"/>
+        <vehicle id="merge" x="121.60" y="-6.00" angle="88.21" type="t0" speed="27.07" pos="121.60" lane="beg_1" slope="0.00" signals="10"/>
     </timestep>
     <timestep time="4.40">
         <vehicle id="blocker1" x="116.32" y="-1.60" angle="90.00" type="t1" speed="27.78" pos="116.32" lane="beg_2" slope="0.00" signals="0"/>
-        <vehicle id="merge" x="126.96" y="-5.84" angle="88.54" type="t0" speed="26.46" pos="126.96" lane="beg_1" slope="0.00" signals="2"/>
+        <vehicle id="merge" x="126.96" y="-5.84" angle="88.54" type="t0" speed="26.46" pos="126.96" lane="beg_1" slope="0.00" signals="10"/>
     </timestep>
     <timestep time="4.60">
         <vehicle id="blocker1" x="121.88" y="-1.60" angle="90.00" type="t1" speed="27.78" pos="121.88" lane="beg_2" slope="0.00" signals="0"/>
-        <vehicle id="merge" x="132.20" y="-5.72" angle="88.89" type="t0" speed="26.00" pos="132.20" lane="beg_1" slope="0.00" signals="2"/>
+        <vehicle id="merge" x="132.20" y="-5.72" angle="88.89" type="t0" speed="26.00" pos="132.20" lane="beg_1" slope="0.00" signals="10"/>
     </timestep>
     <timestep time="4.80">
         <vehicle id="blocker1" x="127.44" y="-1.60" angle="90.00" type="t1" speed="27.78" pos="127.44" lane="beg_2" slope="0.00" signals="0"/>

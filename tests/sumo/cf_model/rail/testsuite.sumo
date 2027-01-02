@@ -9,3 +9,6 @@ curves
 
 # test Rail acceleration with explicit grades on level geometry
 grade
+
+# test brake light signals using Rail coasting deceleration
+coasting_signals

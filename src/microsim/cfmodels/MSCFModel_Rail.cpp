@@ -285,7 +285,7 @@ MSCFModel_Rail::getRotWeight(const MSVehicle* const veh) const {
 double
 MSCFModel_Rail::getWeight(const MSVehicle* const veh) const {
     // kg to tons
-    return veh->getVehicleType().getMass() / 1000;
+    return (veh == nullptr ? myType->getMass() : veh->getVehicleType().getMass()) / 1000;
 }
 
 double
@@ -310,36 +310,29 @@ MSCFModel_Rail::getCurveResistance(const MSVehicle* veh) const {
 }
 
 
+double
+MSCFModel_Rail::getCoastingDecel(double speed, const MSVehicle* const veh) const {
+    const double res = myTrainParams.getResistance(speed); // kN
+    const double slope = veh == nullptr ? 0. : veh->getSlope();
+    const double gr = getWeight(veh) * GRAVITY * sin(DEG2RAD(slope)); // kN
+    const double cr = veh == nullptr ? 0. : getWeight(veh) * getCurveResistance(veh); // kN
+    const double totalRes = res + gr + cr; // kN
+    return -totalRes / getRotWeight(veh); // kN/t == N/kg
+}
+
+
 double MSCFModel_Rail::maxNextSpeed(double speed, const MSVehicle* const veh) const {
 
     if (speed >= myTrainParams.vmax) {
         return myTrainParams.vmax;
     }
 
-    double targetSpeed = myTrainParams.vmax;
-
-    double res = myTrainParams.getResistance(speed); // kN
-
-    double slope = veh->getSlope();
-    double gr = getWeight(veh) * GRAVITY * sin(DEG2RAD(slope)); //kN
-    double cr = getWeight(veh) * getCurveResistance(veh); //kN
-
-    double totalRes = res + gr + cr; //kN
-
-    double trac = myTrainParams.getTraction(speed); // kN
-    double a;
-    if (speed < targetSpeed) {
-        a = (trac - totalRes) / getRotWeight(veh); //kN/t == N/kg
-        if (a > 0.) {
-            a *= myTrainParams.accelScale;
-        }
-    } else {
-        a = 0.;
-        if (totalRes > trac) {
-            a = (trac - totalRes) / getRotWeight(veh); //kN/t == N/kg
-        }
+    const double trac = myTrainParams.getTraction(speed); // kN
+    double a = trac / getRotWeight(veh) + getCoastingDecel(speed, veh); // kN/t == N/kg
+    if (a > 0.) {
+        a *= myTrainParams.accelScale;
     }
-    double maxNextSpeed = speed + ACCEL2SPEED(a);
+    const double maxNextSpeed = speed + ACCEL2SPEED(a);
 
 //    std::cout << veh->getID() << " speed: " << (speed*3.6) << std::endl;
 
@@ -348,13 +341,7 @@ double MSCFModel_Rail::maxNextSpeed(double speed, const MSVehicle* const veh) co
 
 
 double MSCFModel_Rail::minNextSpeed(double speed, const MSVehicle* const veh) const {
-
-    const double slope = veh->getSlope();
-    const double gr = getWeight(veh) * GRAVITY * sin(DEG2RAD(slope)); //kN
-    const double cr = getWeight(veh) * getCurveResistance(veh);
-    const double res = myTrainParams.getResistance(speed); // kN
-    const double totalRes = res + gr + cr; //kN
-    const double a = myTrainParams.decl + totalRes / getRotWeight(veh);
+    const double a = myTrainParams.decl - getCoastingDecel(speed, veh);
     const double vMin = speed - ACCEL2SPEED(a);
     if (MSGlobals::gSemiImplicitEulerUpdate) {
         return MAX2(vMin, 0.);
@@ -362,7 +349,6 @@ double MSCFModel_Rail::minNextSpeed(double speed, const MSVehicle* const veh) co
         // NOTE: ballistic update allows for negative speeds to indicate a stop within the next timestep
         return vMin;
     }
-
 }
 
 

@@ -17,7 +17,7 @@
 /// @author  Jakob Erdmann
 /// @author  Michael Behrisch
 /// @author  Laura Bieker
-/// @author  Leonhard Lücken
+/// @author  Leonhard Luecken
 /// @date    Mon, 27 Jul 2009
 ///
 // The car-following model abstraction
@@ -25,6 +25,7 @@
 #include <config.h>
 
 #include <cmath>
+#include <utils/emissions/PollutantsInterface.h>
 #include <microsim/MSGlobals.h>
 #include <microsim/MSVehicleType.h>
 #include <microsim/MSVehicle.h>
@@ -348,6 +349,17 @@ MSCFModel::minNextSpeedEmergency(double speed, const MSVehicle* const /*veh*/) c
 }
 
 
+double
+MSCFModel::getCoastingDecel(double speed, const MSVehicle* const veh) const {
+    const EnergyParams* const params = (veh != nullptr && (veh->getPersonDevice() != nullptr || veh->getContainerDevice() != nullptr))
+                                       ? veh->getEmissionParameters()
+                                       : myType->getEmissionParameters();
+    return PollutantsInterface::getCoastingDecel(
+               myType->getEmissionClass(), speed, 0.,
+               veh == nullptr ? 0. : veh->getSlope(), params);
+}
+
+
 
 double
 MSCFModel::freeSpeed(const MSVehicle* const veh, double speed, double seen, double maxSpeed, const bool onInsertion, const CalcReason /*usage*/) const {
@@ -581,7 +593,7 @@ MSCFModel::getMinimalArrivalSpeedEuler(double dist, double currentSpeed) const {
     // we need to handle the mismatch with the discrete dynamics
     if (dist < currentSpeed) {
         arrivalSpeedBraking = INVALID_SPEED; // no time left for braking after this step
-        //	(inserted max() to get rid of arrivalSpeed dependency within method) (Leo)
+        // (inserted max() to get rid of arrivalSpeed dependency within method) (Leo)
     } else if (2 * (dist - currentSpeed * getHeadwayTime()) * -getMaxDecel() + currentSpeed * currentSpeed >= 0) {
         arrivalSpeedBraking = estimateSpeedAfterDistance(dist - currentSpeed * getHeadwayTime(), currentSpeed, -getMaxDecel());
     } else {

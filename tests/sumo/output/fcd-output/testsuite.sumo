@@ -30,6 +30,9 @@ cartesian_slope_length
 # test output of vehicle signals
 signals
 
+# test brake light signals against coasting deceleration and road slope
+signals_coasting
+
 # test angle output in all cardinal directions
 angle
 
