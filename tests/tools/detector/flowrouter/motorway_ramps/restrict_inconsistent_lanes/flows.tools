@@ -1,3 +1,8 @@
 <additional>
-    <flow id="1_0_9_0.qPKW.0" departSpeed="max" departPos="last" departLane="best" route="1_0_9_0.qPKW.0" number="2000" begin="0" end="3600.0"/>
+    <flow id="1_off3.qPKW.0" departSpeed="max" departPos="last" departLane="best" route="1_off3.qPKW.0" number="100" begin="0" end="3600.0"/>
+    <flow id="1_off7.qPKW.0" departSpeed="max" departPos="last" departLane="best" route="1_off7.qPKW.0" number="340" begin="0" end="3600.0"/>
+    <flow id="1_9.qPKW.0" departSpeed="max" departPos="last" departLane="best" route="1_9.qPKW.0" number="1560" begin="0" end="3600.0"/>
+    <flow id="on3_off7.qPKW.0" departSpeed="max" departPos="last" departLane="best" route="on3_off7.qPKW.0" number="60" begin="0" end="3600.0"/>
+    <flow id="on3_9.qPKW.0" departSpeed="max" departPos="last" departLane="best" route="on3_9.qPKW.0" number="440" begin="0" end="3600.0"/>
+    <flow id="on7_off7.qPKW.0" departSpeed="max" departPos="last" departLane="best" route="on7_off7.qPKW.0" number="400" begin="0" end="3600.0"/>
 </additional>

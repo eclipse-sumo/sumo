@@ -88,11 +88,21 @@ class Vertex:
 # Edge class which stores start and end vertex, type amd label of the edge
 # as well as flow and capacity for the flow computation and some parameters
 # read from the net. The members are accessed directly.
+def isChangeAllowed(changeAttr, vclass):
+    if vclass == "ignoring" or not changeAttr or changeAttr == "all":
+        return True
+    if changeAttr == "none":
+        return False
+    return vclass in changeAttr.split()
+
+
 class Edge:
     lanebased = False
 
-    def __init__(self, label, source, target, kind, linkDir=None):
+    def __init__(self, label, source, target, kind, linkDir=None, edgeID=None, isLane=False):
         self.label = label
+        self.edgeID = label if edgeID is None else edgeID
+        self.isLane = isLane
         self.source = source
         self.target = target
         self.kind = kind
@@ -214,9 +224,9 @@ class Net:
                 if edge.kind != "real":
                     self.removeEdge(edge)
 
-    def addIsolatedRealEdge(self, edgeLabel):
+    def addIsolatedRealEdge(self, edgeLabel, edgeID=None, isLane=False):
         self.addEdge(Edge(edgeLabel, self.newVertex(), self.newVertex(),
-                          "real"))
+                          "real", edgeID=edgeID, isLane=isLane))
 
     def addSourceEdge(self, edgeObj):
         newEdge = Edge("s_" + edgeObj.label, self._source, edgeObj.source,
@@ -286,13 +296,15 @@ class Net:
                 outf.write('<detectors>\n')
                 freq = options.interval * 60 if options.interval else 24 * 3600
                 for source in foundSources:
-                    outf.write(('    <e1Detector id="%s_0" lane="%s_0" pos="1" type="source" friendlyPos="true" ' +
+                    laneID = source if self.getEdge(source).isLane else source + "_0"
+                    outf.write(('    <e1Detector id="%s" lane="%s" pos="1" type="source" friendlyPos="true" ' +
                                 'file="NUL" freq="%s"/>\n') %
-                               (source, source, freq))
+                               (laneID, laneID, freq))
                 for sink in foundSinks:
-                    outf.write(('    <e1Detector id="%s_0" lane="%s_0" pos="-1" type="sink" friendlyPos="true" ' +
+                    laneID = sink if self.getEdge(sink).isLane else sink + "_0"
+                    outf.write(('    <e1Detector id="%s" lane="%s" pos="-1" type="sink" friendlyPos="true" ' +
                                 'file="NUL" freq="%s"/>\n') %
-                               (sink, sink, freq))
+                               (laneID, laneID, freq))
                 outf.write('</detectors>\n')
 
         if len(self._sink.inEdges) == 0:
@@ -496,21 +508,25 @@ class Net:
             edge = currVertex.inPathEdge
             if edge.target == currVertex:
                 if edge.kind == "real":
-                    if Edge.lanebased:
-                        edgeID = edge.label[:edge.label.rfind("_")]
-                        route.insert(0, edgeID)
-                    else:
-                        route.insert(0, edge.label)
+                    route.insert(0, edge.edgeID)
                 routeEdgeObj.insert(0, edge)
                 currVertex = edge.source
             else:
                 return False
-        for r in edge.routes:
-            if r.edges == routeEdgeObj:
-                count += r.frequency
+        routeTuple = tuple(route)
+        if Edge.lanebased:
+            for sEdge in self._source.outEdges:
+                if sEdge.target.outEdges[0].edgeID == route[0]:
+                    for r in sEdge.routes:
+                        if tuple(e.edgeID for e in r.edges if e.kind == "real") == routeTuple:
+                            count += r.frequency
+        else:
+            for r in edge.routes:
+                if r.edges == routeEdgeObj:
+                    count += r.frequency
         if DEBUG:
             print("    checking limit for route %s count %s" % (route, count))
-        return count > self._routeRestriction.get(tuple(route),
+        return count > self._routeRestriction.get(routeTuple,
                                                   # check origin-destination restriction
                                                   self._routeRestriction.get((route[0], route[-1]), count))
 
@@ -668,13 +684,15 @@ class Net:
 
     def applyRouteRestrictions(self):
         removed = False
-        deleteRoute = []
+        usedByKey = defaultdict(int)
         for edge in self._source.outEdges:
+            deleteRoute = []
             for route in edge.routes:
-                key = tuple([e.label for e in route.edges if e.kind == "real"])
+                key = tuple([e.edgeID for e in route.edges if e.kind == "real"])
                 restriction = self._routeRestriction.get(key,
                                                          self._routeRestriction.get((key[0], key[-1]), sys.maxsize))
-                surplus = route.frequency - restriction
+                remaining = max(0, restriction - usedByKey[key])
+                surplus = route.frequency - remaining
                 if surplus > 0:
                     if DEBUG:
                         print("route '%s' surplus=%s" % (" ".join(key), surplus))
@@ -682,45 +700,56 @@ class Net:
                     for e in route.edges:
                         e.flow -= surplus
                     for e in route.edges[1:]:
-                        if restriction == 0:
+                        if remaining == 0:
                             e.routes.remove(route)
-                    if restriction == 0:
+                    if remaining == 0:
                         deleteRoute.append(route)
                     else:
-                        route.frequency = restriction
+                        route.frequency = remaining
+                    usedByKey[key] += remaining
+                else:
+                    usedByKey[key] += route.frequency
             if deleteRoute:
                 edge.routes = [r for r in edge.routes if r not in deleteRoute]
         if DEBUG:
             self.testFlowInvariants()
         return removed
 
+    def _mergedOutputRoutes(self, srcEdge):
+        merged = []
+        byKey = {}
+        for route in srcEdge.routes:
+            realEdges = [e for e in route.edges if e.kind == "real"]
+            edgeIDs = tuple(e.edgeID for e in realEdges)
+            viaEdges = []
+            if options.viadetectors:
+                for e in realEdges[1:-1]:
+                    if e.getDetFlow() > 0 and (not viaEdges or viaEdges[-1] != e.edgeID):
+                        viaEdges.append(e.edgeID)
+            key = (edgeIDs, tuple(viaEdges))
+            if key in byKey:
+                byKey[key][1] += route.frequency
+            else:
+                entry = [route, route.frequency, realEdges[0], realEdges[-1], edgeIDs, viaEdges]
+                byKey[key] = entry
+                merged.append(entry)
+        return merged
+
     def writeRoutes(self, routeOut, suffix=""):
         totalFlow = 0
         for edge in self._source.outEdges:
             totalFlow += edge.flow
-            targetCount = defaultdict(lambda: 0)
-            for route in edge.routes:
-                if routeOut is None:
+            if routeOut is None:
+                for route in edge.routes:
                     print(route)
-                    continue
-                firstReal = ''
-                lastReal = None
-                routeString = ''
-                for redge in route.edges:
-                    if redge.kind == "real":
-                        if options.lanebased:
-                            routeString += redge.label[:redge.label.rfind("_")] + " "
-                        else:
-                            routeString += redge.label + " "
-                        if firstReal == '':
-                            firstReal = redge.label
-                        lastReal = redge
-                assert firstReal != '' and lastReal is not None
+                continue
+            targetCount = defaultdict(lambda: 0)
+            for route, _, firstReal, lastReal, edgeIDs, _ in self._mergedOutputRoutes(edge):
                 index = "" if targetCount[lastReal] == 0 else ".%s" % targetCount[lastReal]
                 targetCount[lastReal] += 1
-                route.routeID = "%s_%s%s%s" % (firstReal, lastReal.label, index, suffix)
+                route.routeID = "%s_%s%s%s" % (firstReal.label, lastReal.label, index, suffix)
                 print('    <route id="%s" edges="%s"/>' % (
-                    route.routeID, routeString.strip()), file=routeOut)
+                    route.routeID, " ".join(edgeIDs)), file=routeOut)
         if routeOut is None:
             print("total flow:", totalFlow)
 
@@ -738,37 +767,26 @@ class Net:
             totalFlow += srcEdge.flow
             numSources += 1
             edge = srcEdge.target.outEdges[0]
+            outputRoutes = self._mergedOutputRoutes(srcEdge)
             if options.random:
-                ids = " ".join(r.routeID for r in srcEdge.routes)
-                probs = " ".join([str(route.frequency)
-                                  for route in srcEdge.routes])
+                ids = " ".join(entry[0].routeID for entry in outputRoutes)
+                probs = " ".join([str(entry[1]) for entry in outputRoutes])
                 print('    <flow id="%s%s" %s number="%s" begin="%s" end="%s">' %
                       (edge.label, suffix, options.params, int(srcEdge.flow), begin, end), file=emitOut)
                 print('        <routeDistribution routes="%s" probabilities="%s"/>' % (ids, probs), file=emitOut)
                 print('    </flow>', file=emitOut)
             else:
-                for route in srcEdge.routes:
-                    via = ""
-                    if options.viadetectors:
-                        realEdges = [e for e in route.edges if e.kind == "real"]
-                        # exclude detectors on 'from' and 'to' edge
-                        detEdges = [e.label for e in realEdges[1:-1] if e.getDetFlow() > 0]
-                        # avoid duplicate via-edges
-                        viaEdges = []
-                        for e in detEdges:
-                            if not viaEdges or viaEdges[-1] != e:
-                                viaEdges.append(e)
-                        if viaEdges:
-                            via = ' via="%s"' % " ".join(viaEdges)
+                for route, freq, _, _, _, viaEdges in outputRoutes:
+                    via = ' via="%s"' % " ".join(viaEdges) if viaEdges else ""
                     if options.pedestrians:
                         print('    <personFlow id="%s" %s number="%s" begin="%s" end="%s">' %
-                              (route.routeID, options.params, int(route.frequency), begin, end), file=emitOut)
+                              (route.routeID, options.params, int(freq), begin, end), file=emitOut)
                         print('        <walk route="%s"/>' % route.routeID, file=emitOut)
                         print('    </personFlow>', file=emitOut)
                     else:
                         print('    <flow id="%s" %s route="%s" number="%s" begin="%s" end="%s"%s/>' %
                               (route.routeID, options.params, route.routeID,
-                               int(route.frequency), begin, end, via), file=emitOut)
+                               int(freq), begin, end, via), file=emitOut)
 
         if options.verbose:
             print("Writing %s vehicles from %s sources between time %s and %s (minutes)" % (
@@ -804,7 +822,7 @@ class Net:
                 cap += "-source"
             if edge.isOnSinkPath:
                 cap += "-sink"
-            lane = edge.label if options.lanebased else edge.label + "_0"
+            lane = edge.label if edge.isLane else edge.label + "_0"
             print('    <poi id="%s_f%s%s%s" color="%s" lane="%s" pos="%s"/>' % (
                 edge.label, edge.flow, cap, suffix, color, lane, random.random() * edge.length), file=poiOut)
 
@@ -818,37 +836,149 @@ class NetDetectorFlowReader(handler.ContentHandler):
         self._edge = ''
         self._lane2edge = {}
         self._detReader = None
+        self._lefthand = False
+        self._edgeOrder = []
+        self._edgeLanes = {}
+        self._laneToEdgeID = {}
+        self._connections = []
+        self._splitEdges = set()
 
     def startElement(self, name, attrs):
-        if name == 'edge' and ('function' not in attrs or attrs['function'] != 'internal'):
+        if name == 'net':
+            self._lefthand = attrs.get('lefthand') in ('true', '1')
+        elif name == 'edge' and ('function' not in attrs or attrs['function'] != 'internal'):
             self._edge = attrs['id']
-            if not options.lanebased:
+            if options.lanebased:
+                self._edgeOrder.append(self._edge)
+                self._edgeLanes[self._edge] = []
+            else:
                 self._net.addIsolatedRealEdge(attrs['id'])
         elif name == 'connection':
             fromEdgeID = attrs['from']
             if fromEdgeID[0] != ":":
                 toEdgeID = attrs['to']
                 if options.lanebased:
-                    fromEdgeID += "_" + attrs["fromLane"]
-                    toEdgeID += "_" + attrs["toLane"]
-                v = self._net.getEdge(fromEdgeID).target
-                eID = fromEdgeID + "->" + toEdgeID
-                for e in v.outEdges:
-                    if e.label == eID:
-                        return
-                newEdge = Edge(eID, v, self._net.getEdge(toEdgeID).source, "junction", attrs['dir'])
-                self._net.addEdge(newEdge)
+                    self._connections.append((
+                        fromEdgeID, int(attrs["fromLane"]),
+                        toEdgeID, int(attrs["toLane"]), attrs['dir']))
+                else:
+                    self._addJunctionEdge(fromEdgeID, toEdgeID, attrs['dir'])
         elif name == 'lane' and self._edge != '':
+            allowed = (options.vclass == "ignoring" or
+                       options.vclass in get_allowed(attrs.get('allow'), attrs.get('disallow')))
             if options.lanebased:
-                self._net.addIsolatedRealEdge(attrs['id'])
-                self._edge = attrs['id']
-            self._lane2edge[attrs['id']] = self._edge
-            edgeObj = self._net.getEdge(self._edge)
-            edgeObj.maxSpeed = max(edgeObj.maxSpeed, float(attrs['speed']))
-            edgeObj.length = float(attrs['length'])
-            if (options.vclass == "ignoring" or
-                    options.vclass in get_allowed(attrs.get('allow'), attrs.get('disallow'))):
-                edgeObj.numLanes += 1
+                changeLeft = isChangeAllowed(attrs.get('changeLeft'), options.vclass)
+                changeRight = isChangeAllowed(attrs.get('changeRight'), options.vclass)
+                if self._lefthand:
+                    changeLeft, changeRight = changeRight, changeLeft
+                self._edgeLanes[self._edge].append((
+                    attrs['id'],
+                    int(attrs['index']),
+                    float(attrs['speed']),
+                    float(attrs['length']),
+                    allowed,
+                    changeLeft,
+                    changeRight,
+                ))
+                self._laneToEdgeID[attrs['id']] = self._edge
+            else:
+                self._lane2edge[attrs['id']] = self._edge
+                edgeObj = self._net.getEdge(self._edge)
+                edgeObj.maxSpeed = max(edgeObj.maxSpeed, float(attrs['speed']))
+                edgeObj.length = float(attrs['length'])
+                if allowed:
+                    edgeObj.numLanes += 1
+
+    def _addJunctionEdge(self, fromEdgeID, toEdgeID, linkDir):
+        v = self._net.getEdge(fromEdgeID).target
+        eID = fromEdgeID + "->" + toEdgeID
+        for e in v.outEdges:
+            if e.label == eID:
+                return
+        newEdge = Edge(eID, v, self._net.getEdge(toEdgeID).source, "junction", linkDir)
+        self._net.addEdge(newEdge)
+
+    def _distToEnd(self, laneLength, pos):
+        if pos < 0:
+            return min(laneLength, -pos)
+        return max(0.0, laneLength - pos)
+
+    def _reachableLanes(self, edgeID, startIdx):
+        lanes = self._edgeLanes[edgeID]
+        if startIdx < 0 or startIdx >= len(lanes) or not lanes[startIdx][4]:
+            return []
+        result = [lanes[startIdx][0]]
+        cur = startIdx
+        while cur + 1 < len(lanes) and lanes[cur][5] and lanes[cur + 1][4]:
+            cur += 1
+            result.append(lanes[cur][0])
+        cur = startIdx
+        while cur > 0 and lanes[cur][6] and lanes[cur - 1][4]:
+            cur -= 1
+            result.append(lanes[cur][0])
+        return sorted(result)
+
+    def buildLaneBasedNet(self, detFile):
+        laneMeta = {}
+        for edgeID in self._edgeOrder:
+            self._edgeLanes[edgeID].sort(key=lambda info: info[1])
+            for info in self._edgeLanes[edgeID]:
+                laneMeta[info[0]] = (edgeID, info[3], info[4])
+
+        detDistsByEdge = defaultdict(list)
+        for det in sumolib.xml.parse(detFile, ["detectorDefinition", "e1Detector", "inductionLoop"]):
+            laneID = getattr(det, "lane", None)
+            pos = getattr(det, "pos", None)
+            if laneID in laneMeta and pos is not None:
+                edgeID, laneLength, allowed = laneMeta[laneID]
+                if allowed:
+                    detDistsByEdge[edgeID].append(self._distToEnd(laneLength, float(pos)))
+
+        outTargetsByLane = defaultdict(set)
+        for fromEdge, fromLane, toEdge, toLane, _ in self._connections:
+            fromLanes = self._edgeLanes.get(fromEdge, [])
+            toLanes = self._edgeLanes.get(toEdge, [])
+            if (0 <= fromLane < len(fromLanes) and 0 <= toLane < len(toLanes) and
+                    fromLanes[fromLane][4] and toLanes[toLane][4]):
+                outTargetsByLane[(fromEdge, fromLane)].add(toEdge)
+
+        threshold = options.laneBasedDistance
+        for edgeID in self._edgeOrder:
+            lanes = self._edgeLanes[edgeID]
+            allowedLanes = [info for info in lanes if info[4]]
+            outSets = {frozenset(outTargetsByLane[(edgeID, info[1])]) for info in allowedLanes}
+            dets = detDistsByEdge.get(edgeID, [])
+            closeEnough = bool(dets) and (threshold is None or any(d <= threshold for d in dets))
+            if len(allowedLanes) > 1 and len(outSets) > 1 and closeEnough:
+                self._splitEdges.add(edgeID)
+                for laneID, _, speed, length, allowed, _, _ in lanes:
+                    self._net.addIsolatedRealEdge(laneID, edgeID=edgeID, isLane=True)
+                    self._lane2edge[laneID] = laneID
+                    edgeObj = self._net.getEdge(laneID)
+                    edgeObj.maxSpeed = speed
+                    edgeObj.length = length
+                    if allowed:
+                        edgeObj.numLanes = 1
+            else:
+                self._net.addIsolatedRealEdge(edgeID, edgeID=edgeID, isLane=False)
+                edgeObj = self._net.getEdge(edgeID)
+                for laneID, _, speed, length, allowed, _, _ in lanes:
+                    self._lane2edge[laneID] = edgeID
+                    edgeObj.maxSpeed = max(edgeObj.maxSpeed, speed)
+                    edgeObj.length = length
+                    if allowed:
+                        edgeObj.numLanes += 1
+
+        for fromEdge, fromLane, toEdge, toLane, linkDir in self._connections:
+            fromLanes = self._edgeLanes.get(fromEdge, [])
+            toLanes = self._edgeLanes.get(toEdge, [])
+            if (fromLane < 0 or fromLane >= len(fromLanes) or toLane < 0 or toLane >= len(toLanes) or
+                    not fromLanes[fromLane][4] or not toLanes[toLane][4]):
+                continue
+            fromID = fromLanes[fromLane][0] if fromEdge in self._splitEdges else fromEdge
+            targetIDs = self._reachableLanes(toEdge, toLane) if toEdge in self._splitEdges else [toEdge]
+            for toID in targetIDs:
+                self._addJunctionEdge(fromID, toID, linkDir)
 
     def endElement(self, name):
         if name == 'edge':
@@ -856,22 +986,39 @@ class NetDetectorFlowReader(handler.ContentHandler):
 
     def readDetectors(self, detFile):
         self._detReader = detector.DetectorReader(detFile, self._lane2edge)
+        threshold = options.laneBasedDistance
         for edge, detGroups in self._detReader._edge2DetData.items():
+            edgeObj = self._net.getEdge(edge)
             for group in detGroups:
                 if group.isValid:
-                    self._net.getEdge(edge).detGroup.append(group)
+                    if edgeObj.isLane and threshold is not None:
+                        if self._distToEnd(edgeObj.length, group.pos) > threshold:
+                            continue
+                    edgeObj.detGroup.append(group)
         sources = set()
         sinks = set()
         for det in sumolib.xml.parse(detFile, ["detectorDefinition", "e1Detector"]):
             if hasattr(det, "type"):
                 if det.type == "source":
                     if options.lanebased:
-                        sources.add(det.lane)
+                        edgeID = self._laneToEdgeID.get(det.lane, det.lane[:det.lane.rfind("_")])
+                        if edgeID in self._splitEdges:
+                            for laneInfo in self._edgeLanes[edgeID]:
+                                if laneInfo[4]:
+                                    sources.add(laneInfo[0])
+                        else:
+                            sources.add(edgeID)
                     else:
                         sources.add(det.lane[:det.lane.rfind("_")])
                 if det.type == "sink":
                     if options.lanebased:
-                        sinks.add(det.lane)
+                        edgeID = self._laneToEdgeID.get(det.lane, det.lane[:det.lane.rfind("_")])
+                        if edgeID in self._splitEdges:
+                            for laneInfo in self._edgeLanes[edgeID]:
+                                if laneInfo[4]:
+                                    sinks.add(laneInfo[0])
+                        else:
+                            sinks.add(edgeID)
                     else:
                         sinks.add(det.lane[:det.lane.rfind("_")])
         return sources, sinks
@@ -962,7 +1109,11 @@ parser.add_argument("-D", "--keep-det", action="store_true", dest="keepdet",
 parser.add_argument("-z", "--respect-zero", action="store_true", dest="respectzero",
                     default=False, help="respect detectors without data (or with permanent zero) with zero flow")
 parser.add_argument("-l", "--lane-based", action="store_true", dest="lanebased",
-                    default=False, help="do not aggregate detector data and connections to edges")
+                    default=False, help="keep detector counts lane-based on diverging edges " +
+                    "with strategic lane changing")
+parser.add_argument("--lane-based-distance", type=float, dest="laneBasedDistance",
+                    default=None, help="maximum distance from the downstream junction (in m) for keeping " +
+                    "detector counts lane-based (implies --lane-based)")
 parser.add_argument("-i", "--interval", type=ArgumentParser.time, help="aggregation interval in minutes")
 parser.add_argument("-b", "--begin", type=ArgumentParser.time, help="begin time in minutes")
 parser.add_argument("--pedestrians", action="store_true",
@@ -1001,6 +1152,13 @@ if options.pedestrians:
               p and "departLane" not in p]
     options.params = ' '.join(params)
 
+if options.laneBasedDistance is not None:
+    if options.laneBasedDistance < 0:
+        print("Lane-based distance threshold must be non-negative")
+        parser.print_help()
+        sys.exit(1)
+    options.lanebased = True
+
 DEBUG = options.debug
 saxParser = make_parser()
 if options.verbose:
@@ -1010,6 +1168,8 @@ net = Net()
 reader = NetDetectorFlowReader(net)
 saxParser.setContentHandler(reader)
 saxParser.parse(options.netfile)
+if options.lanebased:
+    reader.buildLaneBasedNet(options.detfile)
 if options.verbose:
     print(len(net._edges), "edges read")
     print("Reading detectors")
