@@ -383,6 +383,12 @@ public:
      */
     bool hasApproachingFoe(SUMOTime arrivalTime, SUMOTime leaveTime, double speed, double decel) const;
 
+    /** @brief Returns whether a lower-priority foe vehicle is already committed to enter
+     * a conflicting link and would conflict with ego arriving on this prioritized link
+     */
+    bool hasCommittedFoe(SUMOTime arrivalTime, SUMOTime leaveTime, double arrivalSpeed, double leaveSpeed,
+                         double decel, const SUMOTrafficObject* ego, const MSLink* origLink = nullptr) const;
+
     /** @brief get the foe vehicle that is closest to the intersection or nullptr along with the foe link
      * This function is used for finding circular deadlock at right_before_left junctions
      * @param[in] wrapAround The link on which the ego vehicle wants to enter the junction
