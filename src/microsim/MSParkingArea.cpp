@@ -239,6 +239,19 @@ MSParkingArea::getLastFreePos(const SUMOVehicle& forVehicle, double brakePos) co
     }
 }
 
+
+double
+MSParkingArea::getLastFreePosBefore(double pos) const {
+    double result = -1;
+    for (const LotSpaceDefinition& lot : mySpaceOccupancies) {
+        if (lot.vehicle == nullptr && lot.endPos <= pos) {
+            result = MAX2(result, lot.endPos);
+        }
+    }
+    return result;
+}
+
+
 bool
 MSParkingArea::mustAdvance(SUMOVehicleClass svc) const {
     return myOnRoad && cannotChange(svc);
