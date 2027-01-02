@@ -173,6 +173,9 @@ private:
     /// @brief Schema cache to be used for grammars which are not declared
     static XERCES_CPP_NAMESPACE::XMLGrammarPool* myGrammarPool;
 
+    /// @brief Whether the bundled schemas have been preloaded into the grammar pool
+    static bool myHavePreloadedGrammars;
+
     /// @brief Whether a warning about missing SUMO_HOME should be emitted
     static bool myNeedsValidationWarning;
 
