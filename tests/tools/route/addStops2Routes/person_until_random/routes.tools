@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-12 23:49:12.946962 by Eclipse SUMO - v1_29_0+0292-bdf88e87b69b
+<configuration>
+    <net-file value="input_net.net.xml"/>
+    <route-files value="input_routes.rou.xml"/>
+    <output-file value="out.rou.xml"/>
+    <duration value="10"/>
+    <person-until value="80-100"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle id="car" depart="0">
+        <route edges="SC CN"/>
+        <stop duration="10" lane="CN_3"/>
+    </vehicle>
+    <person id="p0" depart="1">
+        <walk edges="SC CN"/>
+        <stop until="83"/>
+    </person>
+    <person id="p1" depart="2">
+        <walk edges="SC CN"/>
+        <stop until="80"/>
+    </person>
+</routes>
