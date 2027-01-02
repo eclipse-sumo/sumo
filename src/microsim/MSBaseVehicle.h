@@ -732,6 +732,9 @@ public:
      */
     void addStops(const bool ignoreStopErrors, MSRouteIterator* searchStart = nullptr, bool addRouteStops = true);
 
+    /// @brief validate route-file join stops once the arrival edge is known
+    void validateRouteFileJoinStops(bool ignoreStopErrors);
+
     /// @brief check whether all stop.edge MSRouteIterators are valid and in order
     bool haveValidStopEdges(bool silent = false) const;
 
@@ -1029,6 +1032,9 @@ public:
 
     /// @brief apply departEdge and arrivalEdge attributes
     void setDepartAndArrivalEdge();
+
+    /// @brief check join stops against the current arrival edge
+    void validateJoinStops(bool ignoreStopErrors);
 
     int getDepartEdge() const;
 

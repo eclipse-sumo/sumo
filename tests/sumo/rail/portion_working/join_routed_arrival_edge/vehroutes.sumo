@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle id="joining" type="train" depart="80.00" arrivalEdge="2" arrival="162.00">
+        <route edges="d b c c2"/>
+        <stop busStop="platform" duration="5.00" join="continuing"/>
+    </vehicle>
+
+    <vehicle id="continuing" type="train@continuing" depart="0.00" arrival="192.00">
+        <route edges="a b c c2"/>
+        <stop busStop="platform" duration="60.00" extension="300.00" triggered="join"/>
+    </vehicle>
+
+</routes>
