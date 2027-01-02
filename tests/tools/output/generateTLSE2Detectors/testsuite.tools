@@ -9,3 +9,6 @@ cross3ltl
 
 # output coupled to tls
 coupled
+
+# Run the complete command without SUMO_HOME.
+without_sumo_home
