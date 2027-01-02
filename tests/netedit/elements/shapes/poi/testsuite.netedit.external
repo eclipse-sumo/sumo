@@ -2,6 +2,10 @@ create
 
 delete
 
+delete_selected_by_type
+
+delete_selected_ignore
+
 inspect
 
 inspect_selected

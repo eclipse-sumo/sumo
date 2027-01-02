@@ -18,6 +18,7 @@
 // The Widget for remove network-elements
 /****************************************************************************/
 
+#include <algorithm>
 #include <netedit/GNEApplicationWindow.h>
 #include <netedit/GNENet.h>
 #include <netedit/GNEInternalTest.h>
@@ -30,6 +31,7 @@
 #include <netedit/elements/network/GNEConnection.h>
 #include <netedit/elements/network/GNECrossing.h>
 #include <utils/gui/div/GUIDesigns.h>
+#include <utils/gui/foxwidgets/MFXComboBoxIcon.h>
 
 #include "GNEDeleteFrame.h"
 
@@ -62,6 +64,15 @@ GNEDeleteFrame::DeleteOptions::DeleteOptions(GNEDeleteFrame* deleteFrameParent) 
     // Create checkbox for enable/disable delete only geomtery point(by default, disabled)
     myDeleteOnlyGeometryPoints = new FXCheckButton(getCollapsableFrame(), TL("Delete geometry points"), this, MID_GNE_SET_ATTRIBUTE, GUIDesignCheckButton);
     myDeleteOnlyGeometryPoints->setCheck(FALSE);
+    // create comboBox for the elements removed by a click on a selected element (by default, all selected)
+    new FXLabel(getCollapsableFrame(), TL("Click on selected element"), nullptr, GUIDesignLabelThick(JUSTIFY_NORMAL));
+    mySelectionModeComboBox = new MFXComboBoxIcon(getCollapsableFrame(), deleteFrameParent->getViewNet()->getViewParent()->getGNEAppWindows()->getStaticTooltipMenu(),
+            false, GUIDesignComboBoxVisibleItems, this, MID_GNE_SET_ATTRIBUTE, GUIDesignComboBoxStaticExtended);
+    // same order as SelectionMode
+    mySelectionModeComboBox->appendIconItem(TL("Ignore selection"));
+    mySelectionModeComboBox->appendIconItem(TL("Delete by type"));
+    mySelectionModeComboBox->appendIconItem(TL("Delete all"));
+    mySelectionModeComboBox->setCurrentItem(static_cast<int>(SelectionMode::DELETE_ALL));
 }
 
 
@@ -71,6 +82,12 @@ GNEDeleteFrame::DeleteOptions::~DeleteOptions() {}
 bool
 GNEDeleteFrame::DeleteOptions::deleteOnlyGeometryPoints() const {
     return (myDeleteOnlyGeometryPoints->getCheck() == TRUE);
+}
+
+
+GNEDeleteFrame::DeleteOptions::SelectionMode
+GNEDeleteFrame::DeleteOptions::getSelectionMode() const {
+    return static_cast<SelectionMode>(mySelectionModeComboBox->getCurrentItem());
 }
 
 
@@ -364,12 +381,24 @@ GNEDeleteFrame::hide() {
 
 
 void
-GNEDeleteFrame::removeSelectedAttributeCarriers() {
+GNEDeleteFrame::removeSelectedAttributeCarriers(const GNEViewNetHelper::ViewObjectsSelector& viewObjects) {
+    const auto selectionMode = myDeleteOptions->getSelectionMode();
+    // ignoring the selection, the clicked element is removed like an unselected one
+    if (selectionMode == DeleteOptions::SelectionMode::IGNORE_SELECTION) {
+        removeAttributeCarrier(viewObjects);
+        return;
+    }
+    // only remove elements with this tag (SUMO_TAG_NOTHING removes all)
+    const SumoXMLTag tag = (selectionMode == DeleteOptions::SelectionMode::BY_TYPE) ?
+                           viewObjects.getAttributeCarrierFront()->getTagProperty()->getTag() : SUMO_TAG_NOTHING;
+    const auto hasTag = [tag](const GNEAttributeCarrier * AC) {
+        return (tag == SUMO_TAG_NOTHING) || (AC->getTagProperty()->getTag() == tag);
+    };
     // get attribute carriers
     const auto& attributeCarriers = myViewNet->getNet()->getAttributeCarriers();
     // first check if there is additional to remove
     if (selectedACsToDelete()) {
-        // remove all selected attribute carriers using the following parent-child sequence
+        // remove the selected attribute carriers using the following parent-child sequence
         myViewNet->getUndoList()->begin(GUIIcon::MODEDELETE, TL("remove selected items"));
         // disable update geometry
         myViewNet->getNet()->disableUpdateGeometry();
@@ -378,42 +407,71 @@ GNEDeleteFrame::removeSelectedAttributeCarriers() {
             //junctions
             const auto selectedJunctions = attributeCarriers->getSelectedJunctions();
             for (const auto& selectedJunction : selectedJunctions) {
-                myViewNet->getNet()->deleteJunction(selectedJunction, myViewNet->getUndoList());
+                if (hasTag(selectedJunction)) {
+                    myViewNet->getNet()->deleteJunction(selectedJunction, myViewNet->getUndoList());
+                }
             }
             // edges
             const auto selectedEdges = attributeCarriers->getSelectedEdges();
             for (const auto& selectedEdge : selectedEdges) {
-                myViewNet->getNet()->deleteEdge(selectedEdge, myViewNet->getUndoList(), false);
+                if (hasTag(selectedEdge)) {
+                    myViewNet->getNet()->deleteEdge(selectedEdge, myViewNet->getUndoList(), false);
+                }
             }
             // lanes
             const auto selectedLanes = attributeCarriers->getSelectedLanes();
             for (const auto& selectedLane : selectedLanes) {
-                myViewNet->getNet()->deleteLane(selectedLane, myViewNet->getUndoList(), false);
+                if (hasTag(selectedLane)) {
+                    myViewNet->getNet()->deleteLane(selectedLane, myViewNet->getUndoList(), false);
+                }
             }
             // connections
             const auto selectedConnections = attributeCarriers->getSelectedConnections();
             for (const auto& selectedConnection : selectedConnections) {
-                myViewNet->getNet()->deleteConnection(selectedConnection, myViewNet->getUndoList());
+                if (hasTag(selectedConnection)) {
+                    myViewNet->getNet()->deleteConnection(selectedConnection, myViewNet->getUndoList());
+                }
             }
             // crossings
             const auto selectedCrossings = attributeCarriers->getSelectedCrossings();
             for (const auto& selectedCrossing : selectedCrossings) {
-                myViewNet->getNet()->deleteCrossing(selectedCrossing, myViewNet->getUndoList());
+                if (hasTag(selectedCrossing)) {
+                    myViewNet->getNet()->deleteCrossing(selectedCrossing, myViewNet->getUndoList());
+                }
             }
             // additionals (including Polygons, POIs, TAZs and Wires)
-            while (attributeCarriers->getNumberOfSelectedAdditionals() > 0) {
-                myViewNet->getNet()->deleteAdditional(attributeCarriers->getSelectedAdditionals().front(), myViewNet->getUndoList());
+            // deleting an element also deletes its children, therefore get the selection again after every deletion
+            while (true) {
+                const auto selectedAdditionals = attributeCarriers->getSelectedAdditionals();
+                const auto it = std::find_if(selectedAdditionals.begin(), selectedAdditionals.end(), hasTag);
+                if (it == selectedAdditionals.end()) {
+                    break;
+                }
+                myViewNet->getNet()->deleteAdditional(*it, myViewNet->getUndoList());
             }
         } else if (myViewNet->getEditModes().isCurrentSupermodeDemand()) {
             // demand elements
-            while (attributeCarriers->getNumberOfSelectedDemandElements() > 0) {
-                myViewNet->getNet()->deleteDemandElement(attributeCarriers->getSelectedDemandElements().front(), myViewNet->getUndoList());
+            // deleting an element also deletes its children, therefore get the selection again after every deletion
+            while (true) {
+                const auto selectedDemandElements = attributeCarriers->getSelectedDemandElements();
+                const auto it = std::find_if(selectedDemandElements.begin(), selectedDemandElements.end(), hasTag);
+                if (it == selectedDemandElements.end()) {
+                    break;
+                }
+                if (selectionMode == DeleteOptions::SelectionMode::BY_TYPE) {
+                    // as for a single element, a parent that would be left without plans is removed too
+                    (*it)->deleteGLObject();
+                } else {
+                    myViewNet->getNet()->deleteDemandElement(*it, myViewNet->getUndoList());
+                }
             }
         } else if (myViewNet->getEditModes().isCurrentSupermodeData()) {
             // generic datas
             auto selectedGenericDatas = attributeCarriers->getSelectedGenericDatas();
             for (const auto& selectedGenericData : selectedGenericDatas) {
-                myViewNet->getNet()->deleteGenericData(selectedGenericData, myViewNet->getUndoList());
+                if (hasTag(selectedGenericData)) {
+                    myViewNet->getNet()->deleteGenericData(selectedGenericData, myViewNet->getUndoList());
+                }
             }
         }
         // enable update geometry

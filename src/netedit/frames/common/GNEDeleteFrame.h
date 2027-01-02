@@ -29,6 +29,7 @@
 // ===========================================================================
 
 class GNEHierarchicalElement;
+class MFXComboBoxIcon;
 
 // ===========================================================================
 // class definitions
@@ -47,6 +48,13 @@ public:
         FXDECLARE(GNEDeleteFrame::DeleteOptions)
 
     public:
+        /// @brief elements removed by a click on a selected element (in the order of the comboBox)
+        enum class SelectionMode {
+            IGNORE_SELECTION,   // only the clicked element
+            BY_TYPE,            // all selected elements with the tag of the clicked element
+            DELETE_ALL          // all selected elements
+        };
+
         /// @brief constructor
         DeleteOptions(GNEDeleteFrame* deleteFrameParent);
 
@@ -55,6 +63,9 @@ public:
 
         /// @brief check if only delete geometry points checkbox is enabled
         bool deleteOnlyGeometryPoints() const;
+
+        /// @brief get the elements removed by a click on a selected element
+        SelectionMode getSelectionMode() const;
 
         /// @name FOX-callbacks
         /// @{
@@ -73,6 +84,9 @@ public:
 
         /// @brief checkbox for enable/disable delete only geometry points
         FXCheckButton* myDeleteOnlyGeometryPoints;
+
+        /// @brief comboBox for selecting the SelectionMode
+        MFXComboBoxIcon* mySelectionModeComboBox = nullptr;
     };
 
     // ===========================================================================
@@ -242,8 +256,10 @@ public:
     /// @brief hide delete frame
     void hide();
 
-    /// @brief remove selected attribute carriers (element)
-    void removeSelectedAttributeCarriers();
+    /**@brief remove selected attribute carriers after a click on one of them, according to the selection mode
+     * @param viewObjects objects under cursor, the front attribute carrier is selected
+     */
+    void removeSelectedAttributeCarriers(const GNEViewNetHelper::ViewObjectsSelector& viewObjects);
 
     /**@brief remove attribute carrier (element)
      * @param viewObjects objects under cursors

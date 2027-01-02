@@ -5994,7 +5994,7 @@ GNEViewNet::processLeftButtonPressNetwork(void* eventData) {
                 } else if (myViewObjectsSelector.getAttributeCarrierFront()->isAttributeCarrierSelected()) {
                     // remove all selected attribute carriers
                     if (!myViewObjectsSelector.getAttributeCarrierFront()->getGUIGlObject()->isGLObjectLocked()) {
-                        myViewParent->getDeleteFrame()->removeSelectedAttributeCarriers();
+                        myViewParent->getDeleteFrame()->removeSelectedAttributeCarriers(myViewObjectsSelector);
                     }
                 } else {
                     // remove attribute carrier under cursor
@@ -6304,7 +6304,7 @@ GNEViewNet::processLeftButtonPressDemand(void* eventData) {
             if (markAC) {
                 // check if we are deleting a selection or an single attribute carrier
                 if (markAC->isAttributeCarrierSelected()) {
-                    myViewParent->getDeleteFrame()->removeSelectedAttributeCarriers();
+                    myViewParent->getDeleteFrame()->removeSelectedAttributeCarriers(myViewObjectsSelector);
                 } else {
                     myViewParent->getDeleteFrame()->removeAttributeCarrier(myViewObjectsSelector);
                 }
@@ -6509,7 +6509,7 @@ GNEViewNet::processLeftButtonPressData(void* eventData) {
                     // check if we are deleting a selection or an single attribute carrier
                     if (AC->isAttributeCarrierSelected()) {
                         if (!AC->getGUIGlObject()->isGLObjectLocked()) {
-                            myViewParent->getDeleteFrame()->removeSelectedAttributeCarriers();
+                            myViewParent->getDeleteFrame()->removeSelectedAttributeCarriers(myViewObjectsSelector);
                         }
                     } else {
                         myViewParent->getDeleteFrame()->removeAttributeCarrier(myViewObjectsSelector);

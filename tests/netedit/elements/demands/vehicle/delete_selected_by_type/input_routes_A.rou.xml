@@ -1,0 +1,7 @@
+<routes>
+    <route id="r0" edges="Edge0"/>
+    <route id="r2" edges="Edge2"/>
+    <vehicle id="vehicle0" depart="0.00" route="r0"/>
+    <vehicle id="vehicle2" depart="0.00" route="r2"/>
+    <flow id="flow" begin="0.00" end="3600.00" number="2" from="Edge4" to="Edge4"/>
+</routes>
