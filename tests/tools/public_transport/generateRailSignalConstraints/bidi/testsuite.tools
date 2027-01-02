@@ -49,3 +49,6 @@ duplicate_tripids
 
 # A recorded crossing precedes a train still at its approach stop
 recorded_departure
+
+# prefer a recorded departure before the single-track section over a planned arrival after it
+departure_before_conflict

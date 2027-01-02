@@ -313,19 +313,6 @@ def getTravelTime(net, edges):
     return result
 
 
-def getTravelTimeToStop(net, e1end, edgesBefore, stop, excludeEnd):
-    """compute free flow from the given edge up to the given stop"""
-    # e1end is the end of the conflict section
-    i = edgesBefore.index(e1end)
-    if excludeEnd:
-        i += 1
-    result = getTravelTime(net, edgesBefore[i:])
-    stopEdge = net.getEdge(edgesBefore[-1])
-    distAfterStop = stopEdge.getLength() - float(stop.endPos)
-    result -= distAfterStop / stopEdge.getSpeed()
-    return result
-
-
 def getStopEdges(net, addFile):
     """find edge for each stopping place"""
     stopEdges = {}
@@ -1456,6 +1443,81 @@ def getBidiID(net, edge):
         return None
 
 
+def getDistanceAfterStop(edge, stop):
+    endPos = float(stop.endPos)
+    if endPos < 0:
+        return -endPos
+    return edge.getLength() - endPos
+
+
+def getTravelDistanceAndTime(net, edges):
+    distance = 0
+    travelTime = 0
+    for edgeID in edges:
+        edge = net.getEdge(edgeID)
+        length = edge.getLength()
+        distance += length
+        travelTime += length / edge.getSpeed()
+    return distance, travelTime
+
+
+def getBidiPassageTime(net, stopRoute, stopIndex, endEdge, afterEdge):
+    """Estimate when the train clears the shared section using the nearest reliable stop time."""
+    edgesBefore, stop = stopRoute[stopIndex]
+    boundary = edgesBefore.index(endEdge) + int(afterEdge)
+    fallback = None
+    if boundary == len(edgesBefore):
+        # The stop on the last shared edge is still inside the section.
+        # Its arrival is a fallback if there is no departure or later arrival.
+        fallback = getArrivalSecure(stop)
+        if fallback is not None:
+            stopEdge = net.getEdge(edgesBefore[-1])
+            fallback += getDistanceAfterStop(stopEdge, stop) / stopEdge.getSpeed()
+
+    # Find the next stop beyond the shared section.
+    while boundary == len(edgesBefore) and stopIndex + 1 < len(stopRoute):
+        stopIndex += 1
+        edgesBefore, stop = stopRoute[stopIndex]
+        boundary = 0
+
+    estimates = []
+    if boundary < len(edgesBefore):
+        followingEdges = edgesBefore[boundary:]
+        arrival = getArrivalSecure(stop)
+        if arrival is not None:
+            stopEdge = net.getEdge(followingEdges[-1])
+            remainder = getDistanceAfterStop(stopEdge, stop)
+            distance, travelTime = getTravelDistanceAndTime(net, followingEdges)
+            estimates.append((not stop.hasAttribute("started"), distance - remainder,
+                              arrival - travelTime + remainder / stopEdge.getSpeed()))
+        precedingIndex = stopIndex - 1
+        precedingEdges = edgesBefore[:boundary]
+    else:
+        precedingIndex = stopIndex
+        precedingEdges = ()
+
+    if precedingIndex >= 0:
+        _, precedingStop = stopRoute[precedingIndex]
+        departure = None
+        if precedingStop.hasAttribute("until"):
+            departure = parseTime(precedingStop.until)
+        elif precedingStop.hasAttribute("duration"):
+            arrival = getArrivalSecure(precedingStop)
+            if arrival is not None:
+                departure = arrival + parseTime(precedingStop.duration)
+        if departure is not None:
+            # Consecutive stops on the same route edge have an empty edge list after the first stop.
+            precedingEdge = net.getEdge(next(getEdges(stopRoute, precedingIndex, None, False, noIndex=True)))
+            remainder = getDistanceAfterStop(precedingEdge, precedingStop)
+            distance, travelTime = getTravelDistanceAndTime(net, precedingEdges)
+            estimates.append((not precedingStop.hasAttribute("ended"), distance + remainder,
+                              departure + travelTime + remainder / precedingEdge.getSpeed()))
+
+    if estimates:
+        return min(estimates, key=itemgetter(0, 1))[2]
+    return fallback
+
+
 def findBidiConflicts(options, net, stopEdges, uniqueRoutes, stopRoutes, vehicleStopRoutes):
     """find routes that pass a bidirectional edge sequence between stops in opposite direction
     """
@@ -1622,18 +1684,21 @@ def getRecordedBidiDeparture(net, stopEdges, stopRoute, stopIndex, entryEdge, ex
 
 def collectBidiConflicts(options, net, stopEdges, vehicleStopRoutes, stopRoute, stopIndex, arrivals):
     edgesBefore, stop = stopRoute[stopIndex]
+    nStopArrival = getArrivalSecure(stop)
+    if nStopArrival is None:
+        return
     if stop.busStop == options.debugStop:
         print("findBidiConflicts at stop %s" % options.debugStop)
     for (e2Start, e2end) in sorted(arrivals.keys()):
         arrivalList = arrivals[(e2Start, e2end)]
-        nStopArrival = getArrivalSecure(stop)
         e1End = getBidiID(net, e2Start)
         e1Start = getBidiID(net, e2end)
         nRecorded = stop.hasAttribute("started")
         nCrossed = nRecorded and e1End != edgesBefore[-1]
         # time of reaching the end of the conflict section
-        nTravelTime = getTravelTimeToStop(net, e1End, edgesBefore, stop, True)
-        nArrival = nStopArrival - nTravelTime
+        nArrival = getBidiPassageTime(net, stopRoute, stopIndex, e1End, True)
+        if nArrival is None:
+            continue
         nDeparture = None if nRecorded else getRecordedBidiDeparture(
             net, stopEdges, stopRoute, stopIndex, e1Start, e1End)
         # we want to find the latest arrival that comes before nArrival (and optionally earlier ones)
@@ -1647,18 +1712,23 @@ def collectBidiConflicts(options, net, stopEdges, vehicleStopRoutes, stopRoute, 
                   stop.tripId, stop.vehID, e1Start, e1End))
 
         for pArrival, pStop, sIb, sI2 in arrivalList:
+            pStopArrival = getArrivalSecure(pStop)
+            if pStopArrival is None:
+                continue
             arrival = nArrival
             stopArrival = nStopArrival
             # A completed crossing precedes a train that was still at its approach stop.
-            if pArrival >= nArrival:
-                if (nDeparture is None or not pStop.hasAttribute("started")
-                        or stopEdges[pStop.busStop] == e2end or nDeparture <= getArrivalSecure(pStop)):
-                    continue
+            if (nDeparture is not None and pStop.hasAttribute("started")
+                    and stopEdges[pStop.busStop] != e2end and nDeparture > pStopArrival):
                 arrival = max(nArrival, nDeparture)
-                stopArrival = max(nStopArrival, nDeparture + max(0, nTravelTime))
-                if pArrival >= arrival:
-                    continue
-            elif nCrossed and not pStop.hasAttribute("started"):
+                edgesAfterConflict = edgesBefore[edgesBefore.index(e1End) + 1:]
+                stopEdge = net.getEdge(edgesBefore[-1])
+                nTravelTime = (getTravelTime(net, edgesAfterConflict)
+                               - getDistanceAfterStop(stopEdge, stop) / stopEdge.getSpeed())
+                stopArrival = max(nStopArrival, arrival + max(0, nTravelTime))
+            if pArrival >= arrival:
+                continue
+            if nCrossed and not pStop.hasAttribute("started"):
                 stopRoute2 = vehicleStopRoutes[pStop.vehID]
                 pDeparture = getRecordedBidiDeparture(net, stopEdges, stopRoute2, sI2, e2Start, e2end)
                 if pDeparture is not None and pDeparture > nStopArrival:
@@ -1685,7 +1755,7 @@ def collectBidiConflicts(options, net, stopEdges, vehicleStopRoutes, stopRoute, 
             if options.verbose and stop.busStop == options.debugStop:
                 print("  %s (%s) p: %s %s start: %s end: %s" % (
                       humanReadableTime(pArrival),
-                      humanReadableTime(parseTime(pStop.arrival)),
+                      humanReadableTime(pStopArrival),
                       pStop.tripId, pStop.vehID, e2Start, e2end))
 
             if pStop.vehID != stop.vehID:
@@ -1713,7 +1783,7 @@ def collectBidiConflicts(options, net, stopEdges, vehicleStopRoutes, stopRoute, 
                 limit = 1
                 times = "arrival=%s foeArrival=%s stopArrival=%s foeStopArrival=%s" % (
                     humanReadableTime(arrival), humanReadableTime(pArrival),
-                    humanReadableTime(stopArrival), humanReadableTime(getArrivalSecure(pStop)))
+                    humanReadableTime(stopArrival), humanReadableTime(pStopArrival))
                 info = ""
                 active = not stop.getAttributeSecure(
                     "invalid", False) and not pStop.getAttributeSecure("invalid", False)
@@ -1864,11 +1934,10 @@ def findDivergence(net, arrivals, backwardGen, forwardGen, stopRoute2, sI2, e2St
                 # opposite train has a reversal. This leads to a different kind of conflict
                 return None
             # found divergence
-            edgesBefore, stop2b = stopRoute2[sI2b]
-            arrival = getArrivalSecure(stop2b)
-            arrivalConflictEnd = arrival - getTravelTimeToStop(net, e2, edgesBefore, stop2b, False)
+            arrivalConflictEnd = getBidiPassageTime(net, stopRoute2, sI2b, e2, False)
             # both e2Start and e2Prev are part of the bidi section (e2 is already diverged)
-            arrivals[(e2Start, e2prev)].append((arrivalConflictEnd, stop2b, sIb, sI2))
+            if arrivalConflictEnd is not None:
+                arrivals[(e2Start, e2prev)].append((arrivalConflictEnd, stopRoute2[sI2b][1], sIb, sI2))
             return sI2
         e1prev = e1
         e2prev = e2
