@@ -566,6 +566,9 @@
             <xsd:element name="device.vehroute.probability" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="device.vehroute.explicit" type="strArrayOptionType" minOccurs="0"/>
             <xsd:element name="device.vehroute.deterministic" type="boolOptionType" minOccurs="0"/>
+            <xsd:element name="person-device.vehroute.probability" type="floatOptionType" minOccurs="0"/>
+            <xsd:element name="person-device.vehroute.explicit" type="strArrayOptionType" minOccurs="0"/>
+            <xsd:element name="person-device.vehroute.deterministic" type="boolOptionType" minOccurs="0"/>
         </xsd:all>
     </xsd:complexType>
 

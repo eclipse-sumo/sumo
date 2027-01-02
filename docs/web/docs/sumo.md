@@ -580,6 +580,9 @@ configuration:
 | **--device.vehroute.probability** {{DT_FLOAT}} | The probability for a vehicle to have a 'vehroute' device; *default:* **-1** |
 | **--device.vehroute.explicit** {{DT_STR_LIST}} | Assign a 'vehroute' device to named vehicles |
 | **--device.vehroute.deterministic** {{DT_BOOL}} | The 'vehroute' devices are set deterministic using a fraction of 1000; *default:* **false** |
+| **--person-device.vehroute.probability** {{DT_FLOAT}} | The probability for a person to have a 'vehroute' device; *default:* **-1** |
+| **--person-device.vehroute.explicit** {{DT_STR_LIST}} | Assign a 'vehroute' device to named persons |
+| **--person-device.vehroute.deterministic** {{DT_BOOL}} | The 'vehroute' devices are set deterministic using a fraction of 1000; *default:* **false** |
 
 ### Friction Device
 | Option | Description |

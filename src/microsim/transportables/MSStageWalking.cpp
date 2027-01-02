@@ -299,7 +299,7 @@ MSStageWalking::tripInfoOutput(OutputDevice& os, const MSTransportable* const pe
 
 
 void
-MSStageWalking::routeOutput(const bool /* isPerson */, OutputDevice& os, const bool withRouteLength, const MSStage* const /* previous */, const bool withTiming, const bool saveState) const {
+MSStageWalking::routeOutput(const bool /* isPerson */, OutputDevice& os, const bool withRouteLength, const MSStage* const /* previous */, const bool withTiming, const bool saveState, const StageReplaceInfo* replaced) const {
     os.openTag("walk").writeAttr(SUMO_ATTR_EDGES, myRoute);
     std::string comment = "";
     if (myDestinationStop != nullptr) {
@@ -341,6 +341,7 @@ MSStageWalking::routeOutput(const bool /* isPerson */, OutputDevice& os, const b
     if (saveState && getTotalWaitingTime() > 0) {
         os.writeAttr("waitingTime", time2string(getTotalWaitingTime()));
     }
+    writeReplacedAttrs(os, replaced);
     os.closeTag(comment);
 }
 

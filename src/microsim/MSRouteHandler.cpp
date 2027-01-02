@@ -99,6 +99,7 @@ MSRouteHandler::resetActivePlanAndVehicleParameter() {
     myVehicleParameter = nullptr;
     myActiveTransportablePlan = nullptr;
     myActiveType = ObjectTypeEnum::UNDEFINED;
+    mySkippedReplacedStages = false;
 }
 
 
@@ -853,6 +854,10 @@ void
 MSRouteHandler::closeTransportable() {
     try {
         if (myActiveTransportablePlan->size() == 0) {
+            if (mySkippedReplacedStages) {
+                deleteActivePlanAndVehicleParameter();
+                return;
+            }
             std::string error = myActiveTypeName + " '" + myVehicleParameter->id + "' has no plan.";
             error[0] = (char)::toupper((char)error[0]);
             throw ProcessError(error);
@@ -913,6 +918,10 @@ MSRouteHandler::closeTransportableFlow() {
     try {
         const std::string fid = myVehicleParameter->id;
         if (myActiveTransportablePlan->size() == 0) {
+            if (mySkippedReplacedStages) {
+                deleteActivePlanAndVehicleParameter();
+                return;
+            }
             throw ProcessError(myActiveTypeName + "Flow '" + fid + "' has no plan.");
         }
         // let's check whether this transportable (person/container) had to depart before the simulation starts
@@ -1154,6 +1163,11 @@ MSRouteHandler::addRideOrTransport(const SUMOSAXAttributes& attrs, const SumoXML
     if (myVehicleParameter == nullptr) {
         throw ProcessError(TLF("Cannot define % stage without %.", toString(modeTag), toString(modeTag)));
     }
+    if (attrs.hasAttribute(SUMO_ATTR_REPLACED_AT_TIME)) {
+        mySkippedReplacedStages = true;
+        myParamStack.push_back(nullptr);
+        return;
+    }
     try {
         const std::string mode = modeTag == SUMO_TAG_RIDE ? "ride" : "transport";
         std::string agent = "person";
@@ -1299,6 +1313,11 @@ MSRouteHandler::retrieveStoppingPlace(const SUMOSAXAttributes& attrs, const std:
 Parameterised*
 MSRouteHandler::addStop(const SUMOSAXAttributes& attrs) {
     Parameterised* result = nullptr;
+    if ((myActiveType == ObjectTypeEnum::PERSON || myActiveType == ObjectTypeEnum::CONTAINER)
+            && attrs.hasAttribute(SUMO_ATTR_REPLACED_AT_TIME)) {
+        mySkippedReplacedStages = true;
+        return result;
+    }
     try {
         std::string errorSuffix;
         if (myActiveType == ObjectTypeEnum::PERSON) {
@@ -1581,6 +1600,11 @@ MSRouteHandler::addPersonTrip(const SUMOSAXAttributes& attrs) {
     if (myVehicleParameter == nullptr) {
         throw ProcessError(TL("Cannot define person stage without person."));
     }
+    if (attrs.hasAttribute(SUMO_ATTR_REPLACED_AT_TIME)) {
+        mySkippedReplacedStages = true;
+        myParamStack.push_back(nullptr);
+        return;
+    }
     try {
         myActiveRoute.clear();
         bool ok = true;
@@ -1682,6 +1706,11 @@ void
 MSRouteHandler::addWalk(const SUMOSAXAttributes& attrs) {
     if (myVehicleParameter == nullptr) {
         throw ProcessError(TL("Cannot define person stage without person."));
+    }
+    if (attrs.hasAttribute(SUMO_ATTR_REPLACED_AT_TIME)) {
+        mySkippedReplacedStages = true;
+        myParamStack.push_back(nullptr);
+        return;
     }
     myActiveRouteID = "";
     if (attrs.hasAttribute(SUMO_ATTR_EDGES) || attrs.hasAttribute(SUMO_ATTR_ROUTE)) {
@@ -1806,6 +1835,7 @@ MSRouteHandler::interpretDepartPosLat(const std::string& value, int departLane, 
 void
 MSRouteHandler::addTransportable(const SUMOSAXAttributes& /*attrs*/, const bool isPerson) {
     myActiveType = isPerson ? ObjectTypeEnum::PERSON : ObjectTypeEnum::CONTAINER;
+    mySkippedReplacedStages = false;
     if (!MSNet::getInstance()->getVehicleControl().hasVType(myVehicleParameter->vtypeid)) {
         const std::string error = TLF("The type '%' for % '%' is not known.", myVehicleParameter->vtypeid, myActiveTypeName, myVehicleParameter->id);
         deleteActivePlanAndVehicleParameter();
@@ -1817,6 +1847,11 @@ MSRouteHandler::addTransportable(const SUMOSAXAttributes& /*attrs*/, const bool 
 
 void
 MSRouteHandler::addTranship(const SUMOSAXAttributes& attrs) {
+    if (attrs.hasAttribute(SUMO_ATTR_REPLACED_AT_TIME)) {
+        mySkippedReplacedStages = true;
+        myParamStack.push_back(nullptr);
+        return;
+    }
     try {
         myActiveRoute.clear();
         const std::string cid = myVehicleParameter->id;

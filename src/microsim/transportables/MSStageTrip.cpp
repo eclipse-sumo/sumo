@@ -439,7 +439,7 @@ MSStageTrip::getStageSummary(const bool) const {
 }
 
 void
-MSStageTrip::routeOutput(const bool /*isPerson*/, OutputDevice& os, const bool /*withRouteLength*/, const MSStage* const previous, const bool /*withTiming*/, const bool /*saveState*/) const {
+MSStageTrip::routeOutput(const bool /*isPerson*/, OutputDevice& os, const bool /*withRouteLength*/, const MSStage* const previous, const bool /*withTiming*/, const bool /*saveState*/, const StageReplaceInfo* replaced) const {
     if (myArrived < 0) {
         const bool walkFactorSet = myWalkFactor != OptionsCont::getOptions().getFloat("persontrip.walkfactor");
         const bool groupSet = myGroup != OptionsCont::getOptions().getString("persontrip.default.group");
@@ -485,6 +485,7 @@ MSStageTrip::routeOutput(const bool /*isPerson*/, OutputDevice& os, const bool /
         if (OptionsCont::getOptions().getBool("vehroute-output.cost")) {
             os.writeAttr(SUMO_ATTR_COST, getCosts());
         }
+        writeReplacedAttrs(os, replaced);
         os.closeTag();
     }
 }

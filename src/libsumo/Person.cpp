@@ -771,7 +771,7 @@ Person::replaceStage(const std::string& personID, const int stageIndex, const Tr
     // removing the current stage triggers abort+proceed so the replacement
     // stage must be ready beforehand
     p->appendStage(personStage, stageIndex + 1);
-    p->removeStage(stageIndex);
+    p->removeStage(stageIndex, true, "traci:replaceStage");
 }
 
 
@@ -851,7 +851,7 @@ Person::removeStage(const std::string& personID, int nextStageIndex) {
     if (nextStageIndex < 0) {
         throw TraCIException("The stage index may not be negative.");
     }
-    p->removeStage(nextStageIndex);
+    p->removeStage(nextStageIndex, true, "traci:removeStage");
 }
 
 
@@ -903,7 +903,7 @@ Person::rerouteTraveltime(const std::string& personID) {
         // @note: maybe this should be done automatically by the router
         newEdges.insert(newEdges.begin(), from);
     }
-    p->replaceWalk(newEdges, departPos, firstIndex, nextIndex);
+    p->replaceWalk(newEdges, departPos, firstIndex, nextIndex, "traci:rerouteTraveltime");
 }
 
 
@@ -1075,7 +1075,7 @@ Person::moveToXY(const std::string& personID, const std::string& edgeID, const d
                     p->appendStage(new MSStageWalking(p->getID(), route, nullptr, -1, -1, departPos, departPos, MSPModel::UNSPECIFIED_POS_LAT), 1);
                 }
                 // abort waiting stage and proceed to walking stage
-                p->removeStage(0);
+                p->removeStage(0, true, "traci:moveToXY");
                 assert(p->getStageType(0) == MSStageType::WALKING);
                 if (angle == INVALID_DOUBLE_VALUE) {
                     if (lane != nullptr && !lane->isWalkingArea()) {
@@ -1272,9 +1272,9 @@ Person::remove(const std::string& personID, char /*reason*/) {
     // remove all stages after the current and then abort the current stage
     // (without adding a zero-length waiting stage)
     while (person->getNumRemainingStages() > 1) {
-        person->removeStage(1);
+        person->removeStage(1, true, "traci:remove");
     }
-    person->removeStage(0, false);
+    person->removeStage(0, false, "traci:remove");
 }
 
 void

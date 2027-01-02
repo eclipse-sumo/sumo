@@ -113,7 +113,7 @@ MSStageTranship::tripInfoOutput(OutputDevice& os, const MSTransportable* const) 
 
 
 void
-MSStageTranship::routeOutput(const bool /*isPerson*/, OutputDevice& os, const bool withRouteLength, const MSStage* const /* previous */, const bool withTiming, const bool /*saveState*/) const {
+MSStageTranship::routeOutput(const bool /*isPerson*/, OutputDevice& os, const bool withRouteLength, const MSStage* const /* previous */, const bool withTiming, const bool /*saveState*/, const StageReplaceInfo* replaced) const {
     os.openTag("tranship").writeAttr(SUMO_ATTR_EDGES, myRoute);
     std::string comment = "";
     if (myDestinationStop != nullptr) {
@@ -124,7 +124,7 @@ MSStageTranship::routeOutput(const bool /*isPerson*/, OutputDevice& os, const bo
     }
     os.writeAttr(SUMO_ATTR_SPEED, mySpeed);
     if (withRouteLength) {
-        os.writeAttr("routeLength", mySpeed * STEPS2TIME(myArrived - myDeparted));
+        os.writeAttr("routeLength", (myDeparted >= 0 && myArrived >= 0) ? mySpeed * STEPS2TIME(myArrived - myDeparted) : -1.);
     }
     if (withTiming) {
         os.writeAttr(SUMO_ATTR_STARTED, myDeparted >= 0 ? time2string(myDeparted) : "-1");
@@ -133,6 +133,7 @@ MSStageTranship::routeOutput(const bool /*isPerson*/, OutputDevice& os, const bo
     if (OptionsCont::getOptions().getBool("vehroute-output.cost")) {
         os.writeAttr(SUMO_ATTR_COST, getCosts());
     }
+    writeReplacedAttrs(os, replaced);
     os.closeTag(comment);
 }
 

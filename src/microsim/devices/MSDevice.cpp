@@ -47,6 +47,7 @@
 #include "MSTransportableDevice_Routing.h"
 #include "MSTransportableDevice_FCD.h"
 #include "MSTransportableDevice_FCDReplay.h"
+#include "MSTransportableDevice_Vehroutes.h"
 #include "MSRoutingEngine.h"
 #include "MSDevice_Friction.h"
 #include "MSDevice_FCDReplay.h"
@@ -100,6 +101,7 @@ MSDevice::insertOptions(OptionsCont& oc) {
     MSTransportableDevice_FCD::insertOptions(oc);
     MSTransportableDevice_BTsender::insertOptions(oc);
     MSTransportableDevice_BTreceiver::insertOptions(oc);
+    MSTransportableDevice_Vehroutes::insertOptions(oc);
 }
 
 
@@ -143,6 +145,7 @@ MSDevice::buildTransportableDevices(MSTransportable& p, std::vector<MSTransporta
     MSTransportableDevice_BTsender::buildDevices(p, into);
     MSTransportableDevice_BTreceiver::buildDevices(p, into);
     MSTransportableDevice_FCDReplay::buildDevices(p, into);
+    MSTransportableDevice_Vehroutes::buildDevices(p, into);
 }
 
 

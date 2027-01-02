@@ -1,0 +1,4 @@
+--net-file=three_split.net.xml --route-files=input_routes.rou.xml -e 2000
+--time-to-teleport.ride 100
+--vehroute-output=vehroutes.xml --vehroute-output.exit-times
+--no-step-log --no-duration-log
