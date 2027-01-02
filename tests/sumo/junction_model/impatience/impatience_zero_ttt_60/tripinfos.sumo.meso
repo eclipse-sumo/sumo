@@ -49,5 +49,5 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
-    <tripinfo id="ego" depart="0.00" departLane="right2end_0" departPos="300.00" departSpeed="13.90" departDelay="0.00" arrival="72.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="27.80" duration="72.00" routeLength="700.00" waitingTime="38.80" waitingCount="1" stopTime="0.00" timeLoss="38.80" rerouteNo="0" devices="tripinfo_ego" vType="t" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="ego" depart="0.00" departLane="right2end_0" departPos="300.00" departSpeed="13.90" departDelay="0.00" arrival="95.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="27.80" duration="95.00" routeLength="700.00" waitingTime="61.80" waitingCount="1" stopTime="0.00" timeLoss="61.80" rerouteNo="0" devices="tripinfo_ego" vType="t" speedFactor="1.00" vaporized=""/>
 </tripinfos>
