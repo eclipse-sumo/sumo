@@ -18,9 +18,12 @@
 // A class for route references
 /****************************************************************************/
 
+#include <limits>
+
 #include <netedit/GNENet.h>
 #include <netedit/GNETagProperties.h>
 #include <netedit/changes/GNEChange_Attribute.h>
+#include <utils/common/StringUtils.h>
 
 #include "GNERouteRef.h"
 #include "GNEVehicle.h"
@@ -86,7 +89,14 @@ GNERouteRef::writeDemandElement(OutputDevice& device) const {
     device.openTag(SUMO_TAG_ROUTE);
     device.writeAttr(SUMO_ATTR_REFID, getAttribute(SUMO_ATTR_REFID));
     if (myProbability != INVALID_DOUBLE) {
-        device.writeAttr(SUMO_ATTR_PROB, myProbability);
+        const auto rounded = toString(myProbability, device.getPrecision());
+        if (StringUtils::toDouble(rounded) == myProbability) {
+            device.writeAttr(SUMO_ATTR_PROB, rounded);
+        } else {
+            std::ostringstream lossless;
+            lossless << std::setprecision(std::numeric_limits<double>::max_digits10) << myProbability;
+            device.writeAttr(SUMO_ATTR_PROB, lossless.str());
+        }
     }
     // close tag
     device.closeTag();
