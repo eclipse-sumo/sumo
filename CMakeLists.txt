@@ -766,6 +766,10 @@ if (MSVC)
             PATTERN "*d.dll" EXCLUDE
             PATTERN "*_Debug.dll" EXCLUDE
             PATTERN "gtest*.dll" EXCLUDE)
+    if (ISOLATED_BUILD)
+        install(FILES bin/start-command-line.bat bin/sumo-remove-user.bat bin/sumo-setup-user.bat
+                DESTINATION bin COMPONENT dll)
+    endif()
     # files which end with "d" but are not debug
     install(DIRECTORY ${SUMO_BIN_DIR} DESTINATION bin COMPONENT dll
             FILES_MATCHING
