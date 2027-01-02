@@ -801,6 +801,9 @@
         <!-- Use FLOAT as a factor on pedestrian maximum speed during intermodal routing -->
         <persontrip.walkfactor value="0.75" type="FLOAT"/>
 
+        <!-- Buffer time before boarding a ride at a stop during intermodal routing -->
+        <persontrip.rideReserve value="0" type="TIME"/>
+
         <!-- Use FLOAT as a factor on walking speed against vehicle traffic direction -->
         <persontrip.walk-opposite-factor value="1" type="FLOAT"/>
 

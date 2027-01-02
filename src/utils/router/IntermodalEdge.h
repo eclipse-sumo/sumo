@@ -85,6 +85,11 @@ public:
 
     virtual ~IntermodalEdge() {}
 
+    /// @brief whether this edge represents boarding a ride at a stop
+    virtual bool isBoarding() const {
+        return false;
+    }
+
     virtual bool includeInRoute(bool /* allEdges */) const {
         return false;
     }
@@ -179,6 +184,10 @@ public:
     }
 
     static inline double getTravelTimeStaticRandomized(const IntermodalEdge* const edge, const IntermodalTrip<E, N, V>* const trip, double time) {
+        if (edge != nullptr && edge->isBoarding()) {
+            // the ride reserve is a constant
+            return edge->getTravelTime(trip, time);
+        }
         return edge == nullptr ? 0. : edge->getTravelTime(trip, time) * RandHelper::rand(1., gWeightsRandomFactor) * getRoutingFactor(edge, trip);
     }
 
@@ -187,7 +196,7 @@ public:
     }
 
     static inline double getRoutingFactor(const IntermodalEdge* const edge, const IntermodalTrip<E, N, V>* const trip) {
-        return (!gRoutingPreferences || edge == nullptr || edge->myEdge == nullptr || trip == nullptr) ? 1 : 1 / edge->myEdge->getPreference(trip->getVTypeParameter());
+        return (!gRoutingPreferences || edge == nullptr || edge->myEdge == nullptr || trip == nullptr || edge->isBoarding()) ? 1 : 1 / edge->myEdge->getPreference(trip->getVTypeParameter());
     }
 
     virtual double getEffort(const IntermodalTrip<E, N, V>* const /* trip */, double /* time */) const {

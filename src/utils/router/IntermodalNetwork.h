@@ -88,8 +88,8 @@ public:
      * @param edges The list of MSEdge or ROEdge to build from
      * @param numericalID the start number for the creation of new edges
      */
-    IntermodalNetwork(const std::vector<E*>& edges, const bool pedestrianOnly, const int carWalkTransfer = 0)
-        : myNumericalID(0), myCarWalkTransfer(carWalkTransfer), myHavePTSchedules(false) {
+    IntermodalNetwork(const std::vector<E*>& edges, const bool pedestrianOnly, const int carWalkTransfer = 0, const bool boardingEdges = true)
+        : myNumericalID(0), myCarWalkTransfer(carWalkTransfer), myHavePTSchedules(false), myHaveBoardingEdges(boardingEdges) {
 #ifdef IntermodalRouter_DEBUG_NETWORK
         std::cout << "initIntermodalNetwork\n";
 #endif
@@ -573,7 +573,7 @@ public:
                 if (carSplit != nullptr && transferWalkTaxi && !isAccess) {
                     _AccessEdge* access = new _AccessEdge(myNumericalID++, stopConn, carSplit, 0, SVC_TAXI, SVC_IGNORING, taxiWait);
                     addEdge(access);
-                    stopConn->addSuccessor(access);
+                    connectPassengerAccess(stopConn, access, SVCAll, myHaveBoardingEdges);
                     access->addSuccessor(carSplit);
                 }
 
@@ -658,7 +658,7 @@ public:
                     if (transferWalkTaxi) {
                         _AccessEdge* access = new _AccessEdge(myNumericalID++, stopConn, carSplit, 0, SVC_TAXI, SVC_IGNORING, taxiWait);
                         addEdge(access);
-                        stopConn->addSuccessor(access);
+                        connectPassengerAccess(stopConn, access, SVCAll, myHaveBoardingEdges);
                         access->addSuccessor(carSplit);
                     }
                 }
@@ -735,9 +735,9 @@ public:
                     addEdge(newEdge);
                     newEdge->addSchedule(pars.id, lastTime, pars.repetitionNumber, pars.repetitionOffset, s.until - lastTime);
                     myHavePTSchedules = true;
-                    connectPassengerAccess(lastStop, newEdge, previousBoarding);
+                    connectPassengerAccess(lastStop, newEdge, previousBoarding, myHaveBoardingEdges);
                     connectPassengerAccess(newEdge, currStop, s.unboardingClasses);
-                    if (pattern >= 0 && previousRide != nullptr) {
+                    if ((myHaveBoardingEdges || pattern >= 0) && previousRide != nullptr) {
                         // Riders who remain aboard bypass passenger access at this stop.
                         previousRide->addSuccessor(newEdge);
                     }
@@ -931,23 +931,36 @@ private:
 
     class PassengerAccess : public _IntermodalEdge {
     public:
-        PassengerAccess(int numericalID, const _IntermodalEdge& from, const _IntermodalEdge& to, SVCPermissions permissions)
+        PassengerAccess(int numericalID, const _IntermodalEdge& from, const _IntermodalEdge& to, SVCPermissions permissions, bool boarding)
             : _IntermodalEdge(from.getID() + ":" + to.getID(), numericalID, to.getEdge(), "!access", 0),
-              myPermissions(permissions) { }
+              myPermissions(permissions), myAmBoarding(boarding) { }
 
         bool prohibits(const IntermodalTrip<E, N, V>* const trip) const override {
-            return (trip->pars.vehicleClass & myPermissions) == 0;
+            return myPermissions != SVCAll && (trip->pars.vehicleClass & myPermissions) == 0;
+        }
+
+        double getTravelTime(const IntermodalTrip<E, N, V>* const trip, double time) const override {
+            if (!myAmBoarding) {
+                return 0.;
+            }
+            // the time already spent waiting only counts for boarding at the origin stop
+            return time > STEPS2TIME(trip->departTime) ? trip->rideReserve : MAX2(0., trip->rideReserve - trip->waited);
+        }
+
+        bool isBoarding() const override {
+            return myAmBoarding;
         }
 
     private:
         const SVCPermissions myPermissions;
+        const bool myAmBoarding;
     };
 
-    void connectPassengerAccess(_IntermodalEdge* from, _IntermodalEdge* to, SVCPermissions permissions) {
-        if (permissions == SVCAll) {
+    void connectPassengerAccess(_IntermodalEdge* from, _IntermodalEdge* to, SVCPermissions permissions, bool boarding = false) {
+        if (permissions == SVCAll && !boarding) {
             from->addSuccessor(to);
         } else if (permissions != 0) {
-            auto* access = new PassengerAccess(myNumericalID++, *from, *to, permissions);
+            auto* access = new PassengerAccess(myNumericalID++, *from, *to, permissions, boarding);
             addEdge(access);
             from->addSuccessor(access);
             access->addSuccessor(to);
@@ -970,6 +983,8 @@ private:
     int myNumericalID;
     const int myCarWalkTransfer;
     bool myHavePTSchedules;
+    /// @brief whether rides are entered via boarding edges (which apply the ride reserve)
+    const bool myHaveBoardingEdges;
 
 private:
     /// @brief Invalidated assignment operator

@@ -65,7 +65,7 @@ FXMutex MSStageTrip::myVehCtrlMutex;
 MSStageTrip::MSStageTrip(const MSEdge* origin, MSStoppingPlace* fromStop,
                          const MSEdge* destination, MSStoppingPlace* toStop,
                          const SUMOTime duration, const SVCPermissions modeSet,
-                         const std::string& vTypes, const double speed, const double walkFactor,
+                         const std::string& vTypes, const double speed, const double walkFactor, const double rideReserve,
                          const std::string& group,
                          const double departPosLat, const bool hasArrivalPos, const double arrivalPos):
     MSStage(MSStageType::TRIP, destination, toStop, arrivalPos, 0.0, group),
@@ -76,6 +76,7 @@ MSStageTrip::MSStageTrip(const MSEdge* origin, MSStoppingPlace* fromStop,
     myVTypes(vTypes),
     mySpeed(speed),
     myWalkFactor(walkFactor),
+    myRideReserve(rideReserve),
     myDepartPosLat(departPosLat),
     myHaveArrivalPos(hasArrivalPos) {
 }
@@ -87,7 +88,7 @@ MSStage*
 MSStageTrip::clone() const {
     MSStage* const clon = new MSStageTrip(myOrigin, const_cast<MSStoppingPlace*>(myOriginStop),
                                           myDestination, myDestinationStop, myDuration,
-                                          myModeSet, myVTypes, mySpeed, myWalkFactor, myGroup,
+                                          myModeSet, myVTypes, mySpeed, myWalkFactor, myRideReserve, myGroup,
                                           myDepartPosLat, myHaveArrivalPos, myArrivalPos);
     clon->setParameters(*this);
     return clon;
@@ -183,7 +184,8 @@ MSStageTrip::getVehicles(MSVehicleControl& vehControl, MSTransportable* transpor
 
 const std::string
 MSStageTrip::reroute(const SUMOTime time, MSTransportableRouter& router, MSTransportable* const transportable,
-                     MSStage* previous, const MSEdge* origin, const MSEdge* destination, std::vector<MSStage*>& stages) {
+                     MSStage* previous, const MSEdge* origin, const MSEdge* destination, std::vector<MSStage*>& stages,
+                     const SUMOTime waited) {
     if (origin->isTazConnector() && origin->getSuccessors().size() == 0) {
         // previous stage ended at a taz sink-edge
         origin = transportable->getNextStage(-1)->getDestination();
@@ -213,7 +215,7 @@ MSStageTrip::reroute(const SUMOTime time, MSTransportableRouter& router, MSTrans
         }
         if (router.compute(origin, destination, departPos, prevStop == nullptr ? "" : prevStop->getID(),
                            myArrivalPos, myDestinationStop == nullptr ? "" : myDestinationStop->getID(),
-                           transportable->getMaxSpeed() * myWalkFactor, vehicle, transportable->getVTypeParameter(), myModeSet, time, result)) {
+                           transportable->getMaxSpeed() * myWalkFactor, vehicle, transportable->getVTypeParameter(), myModeSet, time, myRideReserve, result, 0., STEPS2TIME(waited))) {
             double totalCost = 0;
             for (const MSTransportableRouter::TripItem& item : result) {
                 totalCost += item.cost;
@@ -442,9 +444,10 @@ void
 MSStageTrip::routeOutput(const bool /*isPerson*/, OutputDevice& os, const bool /*withRouteLength*/, const MSStage* const previous, const bool /*withTiming*/, const bool /*saveState*/) const {
     if (myArrived < 0) {
         const bool walkFactorSet = myWalkFactor != OptionsCont::getOptions().getFloat("persontrip.walkfactor");
+        const bool rideReserveSet = myRideReserve != STEPS2TIME(string2time(OptionsCont::getOptions().getString("persontrip.rideReserve")));
         const bool groupSet = myGroup != OptionsCont::getOptions().getString("persontrip.default.group");
         // could still be a persontrip but most likely it was a walk in the input
-        SumoXMLTag tag = myModeSet == 0 && !walkFactorSet && !groupSet ? SUMO_TAG_WALK : SUMO_TAG_PERSONTRIP;
+        SumoXMLTag tag = myModeSet == 0 && !walkFactorSet && !rideReserveSet && !groupSet ? SUMO_TAG_WALK : SUMO_TAG_PERSONTRIP;
         os.openTag(tag);
         if (previous == nullptr || previous->getStageType() == MSStageType::WAITING_FOR_DEPART) {
             os.writeAttr(SUMO_ATTR_FROM, myOrigin->getID());
@@ -481,6 +484,9 @@ MSStageTrip::routeOutput(const bool /*isPerson*/, OutputDevice& os, const bool /
         }
         if (walkFactorSet) {
             os.writeAttr(SUMO_ATTR_WALKFACTOR, myWalkFactor);
+        }
+        if (rideReserveSet) {
+            os.writeAttr(SUMO_ATTR_RIDERESERVE, myRideReserve);
         }
         if (OptionsCont::getOptions().getBool("vehroute-output.cost")) {
             os.writeAttr(SUMO_ATTR_COST, getCosts());

@@ -1036,6 +1036,7 @@ SequentialStringBijection::Entry SUMOXMLDefinitions::attrs[] = {
     { "parkingLength",          SUMO_ATTR_PARKING_LENGTH },
     { "modes",                  SUMO_ATTR_MODES },
     { "walkFactor",             SUMO_ATTR_WALKFACTOR },
+    { "rideReserve",            SUMO_ATTR_RIDERESERVE },
 
     { "function",               SUMO_ATTR_FUNCTION },
     { "freq",                   SUMO_ATTR_FREQUENCY },

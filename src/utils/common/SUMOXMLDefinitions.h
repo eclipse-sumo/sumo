@@ -1374,6 +1374,7 @@ enum SumoXMLAttr {
     SUMO_ATTR_PARKING_LENGTH,
     SUMO_ATTR_MODES,
     SUMO_ATTR_WALKFACTOR,
+    SUMO_ATTR_RIDERESERVE,
     /// @}
 
     /// @name source definitions

@@ -786,7 +786,7 @@ MSTriggeredRerouter::triggerRouting(SUMOTrafficObject& tObject, MSMoveReminder::
                                             : MSNet::getInstance()->getIntermodalRouter(tObject.getRNGIndex(), 0, prohibited);
             const bool success = router.compute(tObject.getEdge(), newEdge, tObject.getPositionOnLane(), "",
                                                 rerouteDef->isVia ? newEdge->getLength() / 2. : tObject.getParameter().arrivalPos, "",
-                                                tObject.getMaxSpeed(), nullptr, tObject.getVTypeParameter(), 0, now, items);
+                                                tObject.getMaxSpeed(), nullptr, tObject.getVTypeParameter(), 0, now, 0., items);
             if (!rerouteDef->isVia) {
                 // current reroute destination is the arrival edge of the whole
                 // plan so we need to replace all remaining stages
@@ -846,7 +846,7 @@ MSTriggeredRerouter::triggerRouting(SUMOTrafficObject& tObject, MSMoveReminder::
                                                 : MSNet::getInstance()->getIntermodalRouter(tObject.getRNGIndex(), 0, prohibited);
                 success = router.compute(newEdge, lastEdge, newEdge->getLength() / 2., "",
                                          tObject.getParameter().arrivalPos, "",
-                                         tObject.getMaxSpeed(), nullptr, tObject.getVTypeParameter(), 0, now, items);
+                                         tObject.getMaxSpeed(), nullptr, tObject.getVTypeParameter(), 0, now, 0., items);
             }
             if (success) {
                 for (const MSTransportableRouter::TripItem& it : items) {

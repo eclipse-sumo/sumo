@@ -1651,6 +1651,11 @@ MSRouteHandler::addPersonTrip(const SUMOSAXAttributes& attrs) {
             throw ProcessError(TLF("Non-positive walking speed for '%'.", myVehicleParameter->id));
         }
         const double walkFactor = attrs.getOpt<double>(SUMO_ATTR_WALKFACTOR, id, ok, OptionsCont::getOptions().getFloat("persontrip.walkfactor"));
+        const SUMOTime rideReserve = attrs.getOptSUMOTimeReporting(SUMO_ATTR_RIDERESERVE, id, ok,
+                                     string2time(OptionsCont::getOptions().getString("persontrip.rideReserve")));
+        if (ok && rideReserve < 0) {
+            throw ProcessError("Negative rideReserve for person '" + std::string(id) + "'.");
+        }
         const double departPosLat = interpretDepartPosLat(attrs.getOpt<std::string>(SUMO_ATTR_DEPARTPOS_LAT, nullptr, ok, ""), -1, "personTrip");
         if (ok) {
             if (myActiveTransportablePlan->empty()) {
@@ -1663,7 +1668,7 @@ MSRouteHandler::addPersonTrip(const SUMOSAXAttributes& attrs) {
             myVehicleParameter->parametersSet |= VEHPARS_FORCE_REROUTE;
             MSStoppingPlace* fromStop = myActiveTransportablePlan->empty() ? nullptr : myActiveTransportablePlan->back()->getDestinationStop();
             myActiveTransportablePlan->push_back(new MSStageTrip(from, fromStop, to == nullptr ? &stoppingPlace->getLane().getEdge() : to,
-                                                 stoppingPlace, duration, modeSet, types, speed, walkFactor, group,
+                                                 stoppingPlace, duration, modeSet, types, speed, walkFactor, STEPS2TIME(rideReserve), group,
                                                  departPosLat, attrs.hasAttribute(SUMO_ATTR_ARRIVALPOS), arrivalPos));
             myParamStack.push_back(myActiveTransportablePlan->back());
             if (attrs.hasAttribute(SUMO_ATTR_ARRIVALPOS)) {

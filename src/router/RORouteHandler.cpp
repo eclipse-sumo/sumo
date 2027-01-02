@@ -1236,10 +1236,15 @@ RORouteHandler::addPersonTrip(const SUMOSAXAttributes& attrs) {
     }
     const std::string types = attrs.getOpt<std::string>(SUMO_ATTR_VTYPES, id, ok, "");
     double walkFactor = attrs.getOpt<double>(SUMO_ATTR_WALKFACTOR, id, ok, OptionsCont::getOptions().getFloat("persontrip.walkfactor"));
+    const SUMOTime rideReserve = attrs.getOptSUMOTimeReporting(SUMO_ATTR_RIDERESERVE, id, ok,
+                                 string2time(OptionsCont::getOptions().getString("persontrip.rideReserve")));
+    if (ok && rideReserve < 0) {
+        throw ProcessError("Negative rideReserve for person '" + std::string(id) + "'.");
+    }
     if (ok) {
         const std::string originStopID = myActivePlan->empty() ?  "" : myActivePlan->back()->getStopDest();
         ROPerson::addTrip(*myActivePlan, myVehicleParameter->id, from, to, modeSet, types,
-                          departPos, originStopID, arrivalPos, busStopID, walkFactor, group);
+                          departPos, originStopID, arrivalPos, busStopID, walkFactor, group, STEPS2TIME(rideReserve));
         myParamStack.push_back(myActivePlan->back());
     }
 }

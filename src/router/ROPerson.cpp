@@ -65,8 +65,8 @@ ROPerson::addTrip(std::vector<PlanItem*>& plan, const std::string& id,
                   const std::string& vTypes,
                   const double departPos, const std::string& stopOrigin,
                   const double arrivalPos, const std::string& busStop,
-                  double walkFactor, const std::string& group) {
-    PersonTrip* trip = new PersonTrip(from, to, modeSet, departPos, stopOrigin, arrivalPos, busStop, walkFactor, group);
+                  double walkFactor, const std::string& group, const double rideReserve) {
+    PersonTrip* trip = new PersonTrip(from, to, modeSet, departPos, stopOrigin, arrivalPos, busStop, walkFactor, group, rideReserve);
     RONet* net = RONet::getInstance();
     SUMOVehicleParameter pars;
     pars.departProcedure = DepartDefinition::TRIGGERED;
@@ -244,7 +244,7 @@ ROPerson::Walk::saveAsXML(OutputDevice& os, const bool extended, OptionsCont& op
 
 ROPerson::PlanItem*
 ROPerson::PersonTrip::clone() const {
-    PersonTrip* result = new PersonTrip(from, to, modes, dep, stopOrigin, arr, stopDest, walkFactor, group);
+    PersonTrip* result = new PersonTrip(from, to, modes, dep, stopOrigin, arr, stopDest, walkFactor, group, rideReserve);
     for (auto* item : myTripItems) {
         result->myTripItems.push_back(item->clone());
     }
@@ -321,6 +321,9 @@ ROPerson::PersonTrip::saveAsXML(OutputDevice& os, const bool extended, const boo
         if (walkFactor != 1) {
             os.writeAttr(SUMO_ATTR_WALKFACTOR, walkFactor);
         }
+        if (rideReserve != 0 || string2time(options.getString("persontrip.rideReserve")) != 0) {
+            os.writeAttr(SUMO_ATTR_RIDERESERVE, rideReserve);
+        }
         if (extended && myTripItems.size() != 0) {
             std::vector<double> costs;
             for (const TripItem* const tripItem : myTripItems) {
@@ -354,7 +357,7 @@ ROPerson::computeIntermodal(SUMOTime time, const RORouterProvider& provider,
     provider.getIntermodalRouter().compute(trip->getOrigin(), trip->getDestination(),
                                            trip->getDepartPos(), trip->getStopOrigin(),
                                            trip->getArrivalPos(), trip->getStopDest(),
-                                           speed, veh, *getType(), trip->getModes(), time, result);
+                                           speed, veh, *getType(), trip->getModes(), time, trip->getRideReserve(), result);
     bool carUsed = false;
     SUMOTime start = time;
     int index = 0;

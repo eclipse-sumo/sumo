@@ -734,6 +734,7 @@ Simulation::findIntermodalRoute(const std::string& from, const std::string& to,
     if (walkFactor < 0) {
         walkFactor = OptionsCont::getOptions().getFloat("persontrip.walkfactor");
     }
+    const double rideReserve = STEPS2TIME(string2time(OptionsCont::getOptions().getString("persontrip.rideReserve")));
     const double externalFactor = StringUtils::toDouble(pedType->getParameter().getParameter("externalEffortFactor", "100"));
     if (departPos < 0) {
         departPos += fromEdge->getLength();
@@ -774,7 +775,7 @@ Simulation::findIntermodalRoute(const std::string& from, const std::string& to,
         }
         std::vector<MSTransportableRouter::TripItem> items;
         if (router.compute(fromEdge, toEdge, departPos, "", arrivalPos, destStop,
-                           speed * walkFactor, vehicle, pedType->getParameter(), modeSet, departStep, items, externalFactor)) {
+                           speed * walkFactor, vehicle, pedType->getParameter(), modeSet, departStep, rideReserve, items, externalFactor)) {
             double cost = 0;
             for (std::vector<MSTransportableRouter::TripItem>::iterator it = items.begin(); it != items.end(); ++it) {
                 if (!it->edges.empty()) {
