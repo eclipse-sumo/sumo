@@ -1,0 +1,7 @@
+<nodes>
+    <node id="start" x="-30" y="0"/>
+    <node id="end" x="0" y="0"/>
+    <node id="west" x="-30" y="40"/>
+    <node id="crossing" x="0" y="40"/>
+    <node id="east" x="30" y="40"/>
+</nodes>

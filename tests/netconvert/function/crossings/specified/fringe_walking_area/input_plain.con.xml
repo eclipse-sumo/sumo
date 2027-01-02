@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<connections version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/connections_file.xsd">
+    <connection from="-E0"/>
+
+    <connection from="-E1" to="-E0" fromLane="1" toLane="1"/>
+
+    <connection from="E0" to="E1" fromLane="1" toLane="1"/>
+
+    <connection from="E1"/>
+
+    <crossing node="J1" edges="E1 -E1" priority="0" width="4.000000" outlineShape="-19.870544,-7.020000 -19.870544,-0.620000 -23.854512,-0.610711 -23.870544,-7.020000 -19.870544,-7.120000 -19.870544,-9.020000 -23.870544,-9.010673"/>
+</connections>

@@ -1,0 +1,26 @@
+<edges>
+    <edge id="approach" from="start" to="end" numLanes="2">
+        <lane index="0" allow="pedestrian" width="1.2"/>
+        <lane index="1" disallow="pedestrian" width="3.2"/>
+    </edge>
+    <edge id="return" from="end" to="start" numLanes="2">
+        <lane index="0" allow="pedestrian" width="2.4"/>
+        <lane index="1" disallow="pedestrian" width="4.1"/>
+    </edge>
+    <edge id="fromWest" from="west" to="crossing" numLanes="2">
+        <lane index="0" allow="pedestrian" width="1.2"/>
+        <lane index="1" disallow="pedestrian" width="3.2"/>
+    </edge>
+    <edge id="toWest" from="crossing" to="west" numLanes="2">
+        <lane index="0" allow="pedestrian" width="2.4"/>
+        <lane index="1" disallow="pedestrian" width="4.1"/>
+    </edge>
+    <edge id="toEast" from="crossing" to="east" numLanes="2">
+        <lane index="0" allow="pedestrian" width="1.2"/>
+        <lane index="1" disallow="pedestrian" width="3.2"/>
+    </edge>
+    <edge id="fromEast" from="east" to="crossing" numLanes="2">
+        <lane index="0" allow="pedestrian" width="2.4"/>
+        <lane index="1" disallow="pedestrian" width="4.1"/>
+    </edge>
+</edges>
