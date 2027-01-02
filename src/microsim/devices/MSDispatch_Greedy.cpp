@@ -19,7 +19,10 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <cmath>
+#include <map>
 #include <limits>
+#include <utils/common/StdDefs.h>
 #include <microsim/MSNet.h>
 #include <microsim/MSEdge.h>
 #include <microsim/transportables/MSTransportable.h>
@@ -190,16 +193,52 @@ MSDispatch_GreedyClosest::computeDispatch(SUMOTime now, const std::vector<MSDevi
         const std::vector<MSDevice_Taxi*> availableVec(available.begin(), available.end());
         std::vector<DispatchCandidate> candidates;
         candidates.reserve(activeReservations.size() * availableVec.size());
+        std::vector<int> pickupSlots;
+        std::vector<SUMOTime> pickupTimes;
+        if (gWeightsRandomFactor == 1. && activeReservations.size() > 1) {
+            // Only allocate cache slots for locations shared by multiple requests.
+            std::map<std::pair<int, double>, int> firstAtPickup;
+            pickupSlots.resize(activeReservations.size(), -1);
+            for (int i = 0; i < (int)activeReservations.size(); ++i) {
+                const Reservation& res = *activeReservations[i];
+                if (!std::isfinite(res.fromPos)) {
+                    continue;
+                }
+                const auto first = firstAtPickup.try_emplace(std::make_pair(res.from->getNumericalID(), res.fromPos), i);
+                if (!first.second) {
+                    int& slot = pickupSlots[first.first->second];
+                    if (slot < 0) {
+                        slot = (int)pickupTimes.size();
+                        pickupTimes.push_back(SUMOTime_MIN);
+                    }
+                    pickupSlots[i] = slot;
+                }
+            }
+            if (pickupTimes.empty()) {
+                pickupSlots.clear();
+            }
+        }
         router.init(-1, now);
         router.setAutoBulkMode(true);
         for (int tIdx = 0; tIdx < (int)availableVec.size(); ++tIdx) {
             MSDevice_Taxi* const taxi = availableVec[tIdx];
+            std::fill(pickupTimes.begin(), pickupTimes.end(), SUMOTime_MIN);
             for (int rIdx = 0; rIdx < (int)activeReservations.size(); ++rIdx) {
                 Reservation* const res = activeReservations[rIdx];
                 if (remainingCapacity(taxi, res) < 0 || !taxi->compatibleLine(res)) {
                     continue;
                 }
-                const SUMOTime travelTime = computePickupTime(now, taxi, *res, router);
+                const int slot = pickupSlots.empty() ? -1 : pickupSlots[rIdx];
+                SUMOTime travelTime;
+                if (slot < 0) {
+                    travelTime = computePickupTime(now, taxi, *res, router);
+                } else {
+                    SUMOTime& cached = pickupTimes[slot];
+                    if (cached == SUMOTime_MIN) {
+                        cached = computePickupTime(now, taxi, *res, router);
+                    }
+                    travelTime = cached;
+                }
                 const SUMOTime taxiWait = res->pickupTime - (now + travelTime);
 #ifdef DEBUG_TRAVELTIME
                 if (DEBUG_COND2(res)) std::cout << SIMTIME << " taxi=" << taxi->getHolder().getID() << " person=" << toString(res->persons)
