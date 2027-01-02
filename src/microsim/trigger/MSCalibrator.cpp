@@ -234,6 +234,7 @@ MSCalibrator::myStartElement(int element,
                 WRITE_WARNINGF(TL("Insertion lane may differ from calibrator lane for calibrator '%'."), getID());
             }
             if (state.vehicleParameter->vtypeid != DEFAULT_VTYPE_ID &&
+                    !MSNet::getInstance()->getVehicleControl().isTimedVTypeDistribution(state.vehicleParameter->vtypeid) &&
                     MSNet::getInstance()->getVehicleControl().getVType(state.vehicleParameter->vtypeid) == nullptr) {
                 WRITE_ERRORF(TL("Unknown vehicle type '%' in calibrator '%'."), state.vehicleParameter->vtypeid, getID());
             }
@@ -637,7 +638,7 @@ MSCalibrator::VehicleRemover::notifyEnter(SUMOTrafficObject& veh, Notification /
             // calibrate type
             const std::string origType = veh.getParameter().vtypeid; // could by id of vTypeDistribution
             const MSVehicleControl& vc = MSNet::getInstance()->getVehicleControl();
-            const RandomDistributor<MSVehicleType*>* oldDist = vc.getVTypeDistribution(origType);
+            const RandomDistributor<MSVehicleType*>* oldDist = vc.getVTypeDistribution(origType, veh.getParameter().depart);
             const RandomDistributor<MSVehicleType*>* newDist = vc.getVTypeDistribution(typeID);
             bool matchDistribution = false;
             if (oldDist != nullptr && newDist != nullptr &&  oldDist->getVals().size() == newDist->getVals().size()) {

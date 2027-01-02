@@ -97,8 +97,7 @@ MSInsertionControl::initScale(const std::string vtypeid) {
     MSVehicleControl& vc = MSNet::getInstance()->getVehicleControl();
     if (vc.hasVTypeDistribution(vtypeid)) {
         double result = -1;
-        const RandomDistributor<MSVehicleType*>* dist = vc.getVTypeDistribution(vtypeid);
-        for (const MSVehicleType* t : dist->getVals()) {
+        for (const MSVehicleType* t : vc.getVTypeDistributionMembers(vtypeid)) {
             if (result == -1) {
                 result = t->getParameter().scale;
             } else if (result != t->getParameter().scale) {
@@ -237,8 +236,12 @@ MSInsertionControl::determineCandidates(SUMOTime time) {
         SUMOVehicleParameter* const pars = i->pars;
         double typeScale = i->scale;
         if (typeScale < 0) {
+            if (vehControl.isTimedVTypeDistribution(pars->vtypeid) && pars->depart > time && time < pars->repetitionEnd) {
+                ++i;
+                continue;
+            }
             // must sample from distribution to determine scale value
-            vtype = vehControl.getVType(pars->vtypeid, MSRouteHandler::getParsingRNG());
+            vtype = vehControl.getVType(pars->vtypeid, MSRouteHandler::getParsingRNG(), false, time);
             typeScale = vtype->getParameter().scale;
         }
         const double scale = vehControl.getScale() * typeScale;
@@ -257,7 +260,8 @@ MSInsertionControl::determineCandidates(SUMOTime time) {
             tryEmitByProb = false; // only emit one per step
             SUMOVehicleParameter* const newPars = new SUMOVehicleParameter(*pars);
             newPars->id = pars->id + "." + toString(i->index);
-            newPars->depart = pars->repetitionProbability > 0 ? time : pars->depart + pars->repetitionTotalOffset + computeRandomDepartOffset();
+            const SUMOTime nominalDepart = pars->repetitionProbability > 0 ? time : pars->depart + pars->repetitionTotalOffset;
+            newPars->depart = pars->repetitionProbability > 0 ? time : nominalDepart + computeRandomDepartOffset();
             pars->incrementFlow(scale, &myFlowRNG);
             myFlowIDs[pars->id] = i->index;
             //std::cout << SIMTIME << " flow=" << pars->id << " done=" << pars->repetitionsDone << " totalOffset=" << STEPS2TIME(pars->repetitionTotalOffset) << "\n";
@@ -265,7 +269,7 @@ MSInsertionControl::determineCandidates(SUMOTime time) {
             if (vehControl.getVehicle(newPars->id) == nullptr) {
                 ConstMSRoutePtr const route = MSRoute::dictionary(pars->routeid);
                 if (vtype == nullptr) {
-                    vtype = vehControl.getVType(pars->vtypeid, MSRouteHandler::getParsingRNG());
+                    vtype = vehControl.getVType(pars->vtypeid, MSRouteHandler::getParsingRNG(), false, nominalDepart);
                 }
                 SUMOVehicle* const vehicle = vehControl.buildVehicle(newPars, route, vtype, !MSGlobals::gCheckRoutes);
                 // for equidistant vehicles, all scaling is done via repetitionOffset (to avoid artefacts, #11441)
@@ -495,6 +499,14 @@ MSInsertionControl::hasTaxiFlow() const {
 bool
 MSInsertionControl::hasTaxiDeviceType(const std::string& vtypeId, SumoRNG& rng) {
     MSVehicleControl& vehControl = MSNet::getInstance()->getVehicleControl();
+    if (vehControl.isTimedVTypeDistribution(vtypeId)) {
+        for (const MSVehicleType* const vtype : vehControl.getVTypeDistributionMembers(vtypeId)) {
+            if (StringUtils::toBool(vtype->getParameter().getParameter("has.taxi.device", "false"))) {
+                return true;
+            }
+        }
+        return false;
+    }
     const MSVehicleType* vtype = vehControl.getVType(vtypeId, &rng);
     return StringUtils::toBool(vtype->getParameter().getParameter("has.taxi.device", "false"));
 }

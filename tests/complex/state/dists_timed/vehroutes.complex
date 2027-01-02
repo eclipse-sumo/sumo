@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-15T07:35:46.266521+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c142
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="input_net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <vehroute-output value="vehroutes.xml"/>
+        <save-state.times value="15"/>
+        <save-state.files value="state.xml"/>
+        <save-state.rng value="true"/>
+    </output>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+    </processing>
+
+    <report>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle id="f.0" type="v1" depart="0.00" departSpeed="9.752" speedFactor="0.9752" arrival="258.00">
+        <route edges="4/1to3/1 3/1to2/1 2/1to1/1 1/1to0/1"/>
+    </vehicle>
+
+    <vehicle id="f.1" type="v1" depart="10.00" departSpeed="9.752" speedFactor="1.0827" arrival="259.00">
+        <route edges="4/1to3/1 3/1to2/1 2/1to1/1 1/1to0/1"/>
+    </vehicle>
+
+    <vehicle id="f.2" type="v1" depart="20.00" departSpeed="9.876" speedFactor="1.2004" arrival="261.00">
+        <route edges="4/1to3/1 3/1to2/1 2/1to1/1 1/1to0/1"/>
+    </vehicle>
+
+    <vehicle id="f.3" type="v2" depart="30.00" departSpeed="9.9173" speedFactor="1.0458" arrival="262.00">
+        <route edges="4/1to3/1 3/1to2/1 2/1to1/1 1/1to0/1"/>
+    </vehicle>
+
+    <vehicle id="f.4" type="v2" depart="40.00" departSpeed="9.9226" speedFactor="1.0777" arrival="342.00">
+        <route edges="4/1to3/1 3/1to2/1 2/1to1/1 1/1to0/1"/>
+    </vehicle>
+
+    <vehicle id="f.5" type="v3" depart="50.00" departSpeed="9.379" speedFactor="0.9379" arrival="347.00">
+        <route edges="4/1to3/1 3/1to2/1 2/1to1/1 1/1to0/1"/>
+    </vehicle>
+
+</routes>

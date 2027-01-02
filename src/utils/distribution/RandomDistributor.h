@@ -25,6 +25,7 @@
 #include <cassert>
 #include <limits>
 #include <utils/common/RandHelper.h>
+#include <utils/common/SUMOTime.h>
 #include <utils/common/UtilExceptions.h>
 
 
@@ -196,4 +197,19 @@ private:
     /// @brief the corresponding probabilities
     std::vector<double> myProbs;
 
+};
+
+
+/**
+ * @struct TimedDistribution
+ * @brief Represents a random distribution valid over a half-open time interval [begin, end)
+ */
+template<class T>
+struct TimedDistribution {
+    /// @brief Inclusive start time of the interval (SUMOTime_MIN for unbounded start)
+    SUMOTime begin;
+    /// @brief Exclusive end time of the interval (SUMOTime_MAX for unbounded end)
+    SUMOTime end;
+    /// @brief The distribution active during [begin, end)
+    RandomDistributor<T> dist;
 };

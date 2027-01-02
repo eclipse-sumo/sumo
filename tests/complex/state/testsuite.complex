@@ -227,3 +227,6 @@ route_steps_reroute
 
 # the CCH update threshold state is saved, so a reloaded state replicates
 cch_update_threshold
+
+# saving and loading time-varying vTypeDistribution state
+dists_timed

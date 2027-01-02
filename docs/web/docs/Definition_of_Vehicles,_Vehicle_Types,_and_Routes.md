@@ -1155,6 +1155,30 @@ Previously defined vehicle type distributions can be referenced as well.
 </routes>
 ```
 
+### Time-varying Vehicle Type Distributions
+
+A `vTypeDistribution` can vary its member probabilities across time using child `<interval>` elements. Each `<interval>` covers the half-open time range `[begin, end)` and supports inline `<vType>` definitions, `<vType refId="..."/>` references to existing types or static distributions, and the compact `vTypes` and `probabilities` attributes. Omitting `begin` or `end` leaves the corresponding bound open. Top-level `vTypes` attributes or `<vType>` children defined outside `<interval>` serve as a fallback for departure times outside all defined intervals.
+
+```xml
+<routes>
+    <vType id="car"/>
+    <vType id="truck" vClass="truck"/>
+    <vType id="bus" vClass="bus"/>
+    <vTypeDistribution id="morning" vTypes="car truck" probabilities="0.8 0.2"/>
+    <vTypeDistribution id="evening" vTypes="car truck" probabilities="0.6 0.4"/>
+    <vTypeDistribution id="dailyTypes">
+        <interval begin="0" end="12:0:0">
+            <vType refId="morning" probability="0.9"/>
+            <vType refId="bus" probability="0.1"/>
+        </interval>
+        <interval begin="12:0:0" end="24:0:0">
+            <vType refId="evening" probability="0.9"/>
+            <vType refId="bus" probability="0.1"/>
+        </interval>
+    </vTypeDistribution>
+</routes>
+```
+
 ## Route Distributions
 
 ```xml
