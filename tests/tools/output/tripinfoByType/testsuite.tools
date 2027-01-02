@@ -7,6 +7,9 @@ interval
 # aggregated tripinfos by type
 xml_out
 
+# write compressed XML output
+gzip_output
+
 # aggregated tripinfos by type and time
 xml_out_interval
 

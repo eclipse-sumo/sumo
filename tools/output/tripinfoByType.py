@@ -77,7 +77,7 @@ def main(options):
                 typeStats[stage.name].add(parseTime(getattr(stage, options.attribute)), person.id)
 
     if options.output:
-        with open(options.output, 'w') as outf:
+        with sumolib.openz(os.path.abspath(options.output), 'w') as outf:
             sumolib.writeXMLHeader(outf, "$Id$", "tripinfosByType", options=options)  # noqa
             for time in sorted(intervals.keys()):
                 typeStats = intervals[time]

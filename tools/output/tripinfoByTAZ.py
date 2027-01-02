@@ -122,7 +122,7 @@ def writeTraveltimeMatrix(options):
         odpairs[odpair].add(parseTime(getattr(trip, options.attribute)), tripID)
 
     if options.output:
-        with open(options.output, 'w') as outf:
+        with sumolib.openz(os.path.abspath(options.output), 'w') as outf:
             sumolib.writeXMLHeader(outf, "$Id$", "data", options=options)
             outf.write(' ' * 4 + '<interval id="%s" begin="%s" end="%s">\n' % (
                 os.path.basename(options.tripinfoFile), firstDepart, lastArrival))
