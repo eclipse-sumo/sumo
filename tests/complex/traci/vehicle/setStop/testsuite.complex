@@ -26,3 +26,6 @@ updateDuration_reached
 
 # Copy of updateDuration_reached
 updateDuration_upcoming
+
+# parking area flags imply parking
+parkingArea

@@ -1,0 +1,4 @@
+<additional>
+    <parkingArea id="offRoad" lane="SC_0" startPos="20" endPos="40" roadsideCapacity="2"/>
+    <parkingArea id="onRoad" lane="CN_0" startPos="20" endPos="40" roadsideCapacity="2" onRoad="true"/>
+</additional>

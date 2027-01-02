@@ -1,0 +1,6 @@
+offRoad parking: 1
+SC_0 parking: 0
+onRoad parking: 1
+offRoad on lane: False
+SC_0 on lane: True
+onRoad on lane: True
