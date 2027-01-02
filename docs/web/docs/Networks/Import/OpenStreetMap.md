@@ -325,6 +325,8 @@ before the node id.
 To cover the cases where this heuristic fails, the options below may be
 used to computed a joint tls plan for multiple nodes.
 
+A road signal tagged with `traffic_signals=emergency` operates only in emergencies. netconvert omits its traffic light program during OSM import.
+
 ### Joining traffic lights
 
 OSM does not have the possibility to assign several nodes to a single
