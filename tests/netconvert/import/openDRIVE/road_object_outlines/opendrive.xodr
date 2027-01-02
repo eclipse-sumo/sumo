@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenDRIVE>
+    <header revMajor="1" revMinor="6"/>
+    <road id="1" junction="-1" length="100">
+        <planView>
+            <geometry s="0" x="10" y="20" hdg="1.5707963267948966" length="100"><line/></geometry>
+        </planView>
+        <elevationProfile>
+            <elevation s="0" a="2" b="0.1" c="0" d="0"/>
+        </elevationProfile>
+        <lanes>
+            <laneSection s="0">
+                <center><lane id="0" type="none" level="false"/></center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <width sOffset="0" a="3.2" b="0" c="0" d="0"/>
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+        <objects>
+            <object id="local" name="Triangle" type="building" s="20" t="3" zOffset="1"
+                    hdg="-1.5707963267948966" length="8" width="6" orientation="none">
+                <outline id="0" closed="true" outer="true">
+                    <cornerLocal id="0" u="0" v="0" z="0" height="1"/>
+                    <cornerLocal id="1" u="4" v="0" z="0.5" height="1"/>
+                    <cornerLocal id="2" u="1" v="3" z="0.75" height="1"/>
+                </outline>
+            </object>
+            <object id="road" name="Barrier" type="barrier" s="40" t="-3" zOffset="0" orientation="none">
+                <outlines>
+                    <outline id="0" closed="false" outer="true">
+                        <cornerRoad id="0" s="40" t="-3" dz="1" height="1"/>
+                        <cornerRoad id="1" s="55" t="-2" dz="2" height="1"/>
+                    </outline>
+                </outlines>
+            </object>
+            <object id="repeat" name="Post" type="obstacle" s="60" t="5" zOffset="0.2" orientation="none">
+                <repeat s="60" length="10" distance="10" tStart="5" tEnd="6"
+                        widthStart="1" widthEnd="1" heightStart="1" heightEnd="1"
+                        zOffsetStart="0.2" zOffsetEnd="0.5"/>
+                <outlines>
+                    <outline id="0" closed="true" outer="true">
+                        <cornerLocal id="0" u="0" v="0" z="0" height="1"/>
+                        <cornerLocal id="1" u="1" v="0" z="0" height="1"/>
+                        <cornerLocal id="2" u="0" v="1" z="0" height="1"/>
+                    </outline>
+                </outlines>
+            </object>
+            <object id="court" name="Courtyard" type="building" s="64" t="-8" zOffset="0" orientation="none">
+                <outlines>
+                    <outline id="0" closed="true" outer="true">
+                        <cornerLocal u="0" v="0" z="0" height="0"/>
+                        <cornerLocal u="5" v="0" z="0" height="0"/>
+                        <cornerLocal u="5" v="5" z="0" height="0"/>
+                        <cornerLocal u="0" v="5" z="0" height="0"/>
+                    </outline>
+                    <outline id="1" closed="true" outer="false">
+                        <cornerLocal u="1" v="1" z="0" height="0"/>
+                        <cornerLocal u="1" v="2" z="0" height="0"/>
+                        <cornerLocal u="2" v="2" z="0" height="0"/>
+                    </outline>
+                </outlines>
+            </object>
+            <object id="lamp" name="Lamp" type="streetLamp" s="80" t="-3" zOffset="0" radius="0.5" orientation="none"/>
+        </objects>
+    </road>
+</OpenDRIVE>

@@ -111,6 +111,9 @@ SequentialStringBijection::Entry NIImporter_OpenDrive::openDriveTags[] = {
     { "geoReference",     NIImporter_OpenDrive::OPENDRIVE_TAG_GEOREFERENCE },
     { "offset",           NIImporter_OpenDrive::OPENDRIVE_TAG_OFFSET },
     { "object",           NIImporter_OpenDrive::OPENDRIVE_TAG_OBJECT },
+    { "outline",          NIImporter_OpenDrive::OPENDRIVE_TAG_OUTLINE },
+    { "cornerLocal",      NIImporter_OpenDrive::OPENDRIVE_TAG_CORNER_LOCAL },
+    { "cornerRoad",       NIImporter_OpenDrive::OPENDRIVE_TAG_CORNER_ROAD },
     { "repeat",           NIImporter_OpenDrive::OPENDRIVE_TAG_REPEAT },
     { "include",          NIImporter_OpenDrive::OPENDRIVE_TAG_INCLUDE },
 
@@ -139,7 +142,17 @@ SequentialStringBijection::Entry NIImporter_OpenDrive::openDriveAttrs[] = {
     { "x",              NIImporter_OpenDrive::OPENDRIVE_ATTR_X },
     { "y",              NIImporter_OpenDrive::OPENDRIVE_ATTR_Y },
     { "z",              NIImporter_OpenDrive::OPENDRIVE_ATTR_Z },
+    { "u",              NIImporter_OpenDrive::OPENDRIVE_ATTR_U },
+    { "v",              NIImporter_OpenDrive::OPENDRIVE_ATTR_V },
+    { "dz",             NIImporter_OpenDrive::OPENDRIVE_ATTR_DZ },
+    { "zOffset",        NIImporter_OpenDrive::OPENDRIVE_ATTR_ZOFFSET },
+    { "zOffsetStart",   NIImporter_OpenDrive::OPENDRIVE_ATTR_ZOFFSET_START },
+    { "zOffsetEnd",     NIImporter_OpenDrive::OPENDRIVE_ATTR_ZOFFSET_END },
+    { "closed",         NIImporter_OpenDrive::OPENDRIVE_ATTR_CLOSED },
+    { "outer",          NIImporter_OpenDrive::OPENDRIVE_ATTR_OUTER },
     { "hdg",            NIImporter_OpenDrive::OPENDRIVE_ATTR_HDG },
+    { "pitch",          NIImporter_OpenDrive::OPENDRIVE_ATTR_PITCH },
+    { "roll",           NIImporter_OpenDrive::OPENDRIVE_ATTR_ROLL },
     { "curvStart",      NIImporter_OpenDrive::OPENDRIVE_ATTR_CURVSTART },
     { "curvEnd",        NIImporter_OpenDrive::OPENDRIVE_ATTR_CURVEND },
     { "curvature",      NIImporter_OpenDrive::OPENDRIVE_ATTR_CURVATURE },
@@ -988,9 +1001,70 @@ NIImporter_OpenDrive::writeRoadObjects(const OpenDriveEdge* e) {
                               oc.isDefault("proj.plain-geo") || oc.getBool("proj.plain-geo"));
     OutputDevice& dev = OutputDevice::getDevice(oc.getString("polygon-output"));
     dev.writeXMLHeader("additional", "additional_file.xsd");
+    const bool flatten = oc.getBool("flatten");
+    const double stationScale = e->length > 0 ? e->geom.length2D() / e->length : 1;
     //SUMOPolygon poly("road_" + e->id, "road", RGBColor::BLUE, e->geom, true, false);
     //poly.writeXML(dev, false);
-    for (auto& o : e->objects) {
+    for (const OpenDriveObject& o : e->objects) {
+        bool wroteOutline = false;
+        if (!o.outlines.empty() && e->geom.size() > 1) {
+            const double offset = o.s * stationScale;
+            const Position center = e->geom.positionAtOffset2D(offset, 0, true);
+            const Position left = e->geom.positionAtOffset2D(offset, -1, true);
+            Position origin = e->geom.positionAtOffset2D(offset, -o.t, true);
+            origin.add(0, 0, o.zOffset);
+            const double heading = center.angleTo2D(left) - M_PI / 2 + o.hdg;
+            const double cosPitch = std::cos(o.pitch);
+            const double sinPitch = std::sin(o.pitch);
+            const double cosRoll = std::cos(o.roll);
+            const double sinRoll = std::sin(o.roll);
+            // SUMO shapes represent an interior boundary as a separate stroke.
+            const bool hasInner = std::any_of(o.outlines.begin(), o.outlines.end(), [](const OpenDriveOutline& outline) {
+                return !outline.outer && outline.corners.size() >= 2;
+            });
+            for (size_t index = 0; index < o.outlines.size(); ++index) {
+                const OpenDriveOutline& outline = o.outlines[index];
+                if (outline.corners.size() < 2) {
+                    continue;
+                }
+                PositionVector shape;
+                for (const Position& corner : outline.corners) {
+                    if (outline.roadCoordinates) {
+                        Position p = e->geom.positionAtOffset2D(corner.x() * stationScale, -corner.y(), true);
+                        p.add(0, 0, corner.z());
+                        shape.push_back(p);
+                    } else {
+                        const double y = cosRoll * corner.y() - sinRoll * corner.z();
+                        const double z = sinRoll * corner.y() + cosRoll * corner.z();
+                        shape.push_back(Position(cosPitch * corner.x() + sinPitch * z, y, cosPitch * z - sinPitch * corner.x()));
+                    }
+                }
+                if (!outline.roadCoordinates) {
+                    shape.rotate2D(heading);
+                    shape.add(origin);
+                }
+                const bool closed = outline.closed && shape.size() >= 3;
+                if (closed) {
+                    shape.closePolygon();
+                }
+                for (Position& p : shape) {
+                    if (flatten) {
+                        p.setz(0);
+                    }
+                    if (writeGeo) {
+                        GeoConvHelper::getLoaded().cartesian2geo(p);
+                    }
+                }
+                const std::string id = o.outlines.size() == 1 ? o.id : o.id + ":" + toString(index);
+                SUMOPolygon poly(id, o.type, RGBColor::YELLOW, shape, true, closed && !hasInner, 1, 7);
+                poly.setParameter("name", o.name);
+                poly.writeXML(dev, writeGeo);
+                wroteOutline = true;
+            }
+        }
+        if (wroteOutline) {
+            continue;
+        }
         Position ref = e->geom.positionAtOffset2D(o.s, -o.t);
         if (o.radius >= 0) {
             // cicrular shape
@@ -2682,29 +2756,66 @@ NIImporter_OpenDrive::myStartElement(int element,
         }
         break;
         case OPENDRIVE_TAG_OBJECT: {
+            myCurrentObject = OpenDriveObject{};
+            myRepeatedObjects.clear();
             if (!attrs.hasAttribute(OPENDRIVE_ATTR_ID)) {
                 WRITE_WARNINGF(TL("Ignoring object without id at edge '%'."), toString(myCurrentEdge.id));
                 break;
             }
-            OpenDriveObject o;
+            OpenDriveObject& o = myCurrentObject;
             o.id = attrs.get<std::string>(OPENDRIVE_ATTR_ID, 0, ok);
             o.type = attrs.getOpt<std::string>(OPENDRIVE_ATTR_TYPE, o.id.c_str(), ok, "", false);
             o.name = attrs.getOpt<std::string>(OPENDRIVE_ATTR_NAME, o.id.c_str(), ok, "", false);
             o.s = attrs.get<double>(OPENDRIVE_ATTR_S, o.id.c_str(), ok);
             o.t = attrs.get<double>(OPENDRIVE_ATTR_T, o.id.c_str(), ok);
+            o.zOffset = attrs.getOpt<double>(OPENDRIVE_ATTR_ZOFFSET, o.id.c_str(), ok, 0);
             o.width = attrs.getOpt<double>(OPENDRIVE_ATTR_WIDTH, o.id.c_str(), ok, -1);
             o.length = attrs.getOpt<double>(OPENDRIVE_ATTR_LENGTH, o.id.c_str(), ok, -1);
             o.radius = attrs.getOpt<double>(OPENDRIVE_ATTR_RADIUS, o.id.c_str(), ok, -1);
             o.hdg = attrs.getOpt<double>(OPENDRIVE_ATTR_HDG, o.id.c_str(), ok, 0);
-            myCurrentEdge.objects.push_back(o);
+            o.pitch = attrs.getOpt<double>(OPENDRIVE_ATTR_PITCH, o.id.c_str(), ok, 0);
+            o.roll = attrs.getOpt<double>(OPENDRIVE_ATTR_ROLL, o.id.c_str(), ok, 0);
+            if (!ok) {
+                o.id.clear();
+            }
+        }
+        break;
+        case OPENDRIVE_TAG_OUTLINE: {
+            if (!myCurrentObject.id.empty()) {
+                OpenDriveOutline outline;
+                outline.closed = attrs.getOpt<bool>(OPENDRIVE_ATTR_CLOSED, myCurrentObject.id.c_str(), ok, true);
+                outline.outer = attrs.getOpt<bool>(OPENDRIVE_ATTR_OUTER, myCurrentObject.id.c_str(), ok, true);
+                myCurrentObject.outlines.push_back(outline);
+            }
+        }
+        break;
+        case OPENDRIVE_TAG_CORNER_LOCAL:
+        case OPENDRIVE_TAG_CORNER_ROAD: {
+            if (!myCurrentObject.outlines.empty() && !myElementStack.empty() && myElementStack.back() == OPENDRIVE_TAG_OUTLINE) {
+                OpenDriveOutline& outline = myCurrentObject.outlines.back();
+                const bool road = element == OPENDRIVE_TAG_CORNER_ROAD;
+                if (!outline.corners.empty() && outline.roadCoordinates != road) {
+                    WRITE_WARNINGF(TL("Ignoring mixed corner coordinates in the outline of object '%'."), myCurrentObject.id);
+                    break;
+                }
+                const char* id = myCurrentObject.id.c_str();
+                const double x = attrs.get<double>(road ? OPENDRIVE_ATTR_S : OPENDRIVE_ATTR_U, id, ok);
+                const double y = attrs.get<double>(road ? OPENDRIVE_ATTR_T : OPENDRIVE_ATTR_V, id, ok);
+                const double z = attrs.get<double>(road ? OPENDRIVE_ATTR_DZ : OPENDRIVE_ATTR_Z, id, ok);
+                if (ok) {
+                    outline.corners.push_back(Position(x, y, z));
+                    outline.roadCoordinates = road;
+                }
+            }
         }
         break;
         case OPENDRIVE_TAG_REPEAT: {
-            if (myCurrentEdge.objects.empty()) {
+            if (myCurrentObject.id.empty()) {
                 WRITE_ERRORF(TL("Repeat without object at edge '%'."), toString(myCurrentEdge.id));
                 ok = false;
             } else {
-                OpenDriveObject o = myCurrentEdge.objects.back();
+                OpenDriveObject o = myCurrentObject;
+                o.outlines.clear();
                 const std::string baseID = o.id;
                 double dist = attrs.get<double>(OPENDRIVE_ATTR_DISTANCE, o.id.c_str(), ok);
                 if (dist == 0) {
@@ -2712,20 +2823,24 @@ NIImporter_OpenDrive::myStartElement(int element,
                     dist = OptionsCont::getOptions().getFloat("opendrive.curve-resolution");
                 }
 
-                myCurrentEdge.objects.pop_back();
                 const double length = attrs.get<double>(OPENDRIVE_ATTR_LENGTH, o.id.c_str(), ok);
                 o.s = attrs.getOpt<double>(OPENDRIVE_ATTR_S, o.id.c_str(), ok, o.s);
                 double wStart = attrs.getOpt<double>(OPENDRIVE_ATTR_WIDTHSTART, o.id.c_str(), ok, o.width);
                 double wEnd = attrs.getOpt<double>(OPENDRIVE_ATTR_WIDTHEND, o.id.c_str(), ok, o.width);
                 double tStart = attrs.getOpt<double>(OPENDRIVE_ATTR_TSTART, o.id.c_str(), ok, o.t);
                 double tEnd = attrs.getOpt<double>(OPENDRIVE_ATTR_TEND, o.id.c_str(), ok, o.t);
-                int index = 0;
+                const double zStart = attrs.getOpt<double>(OPENDRIVE_ATTR_ZOFFSET_START, o.id.c_str(), ok, o.zOffset);
+                const double zEnd = attrs.getOpt<double>(OPENDRIVE_ATTR_ZOFFSET_END, o.id.c_str(), ok, o.zOffset);
+                if (!ok || !(dist > 0) || !std::isfinite(length)) {
+                    break;
+                }
                 for (double x = 0; x <= length + NUMERICAL_EPS; x += dist) {
-                    o.id = baseID + "#" + toString(index++);
-                    const double a = x / length;
+                    o.id = baseID + "#" + toString(myRepeatedObjects.size());
+                    const double a = length > 0 ? x / length : 0;
                     o.width = wStart * (1 - a) + wEnd * a;
                     o.t = tStart * (1 - a) + tEnd * a;
-                    myCurrentEdge.objects.push_back(o);
+                    o.zOffset = zStart * (1 - a) + zEnd * a;
+                    myRepeatedObjects.push_back(o);
                     o.s += dist;
                 }
             }
@@ -2784,6 +2899,26 @@ NIImporter_OpenDrive::myEndElement(int element) {
             break;
         case OPENDRIVE_TAG_ROAD:
             myEdges[myCurrentEdge.id] = new OpenDriveEdge(myCurrentEdge);
+            break;
+        case OPENDRIVE_TAG_OBJECT:
+            if (!myCurrentObject.id.empty()) {
+                if (myRepeatedObjects.empty()) {
+                    myCurrentEdge.objects.push_back(std::move(myCurrentObject));
+                } else {
+                    for (OpenDriveObject& object : myRepeatedObjects) {
+                        object.outlines = myCurrentObject.outlines;
+                        for (OpenDriveOutline& outline : object.outlines) {
+                            if (outline.roadCoordinates) {
+                                outline.corners.add(object.s - myCurrentObject.s, object.t - myCurrentObject.t,
+                                                    object.zOffset - myCurrentObject.zOffset);
+                            }
+                        }
+                        myCurrentEdge.objects.push_back(std::move(object));
+                    }
+                }
+            }
+            myCurrentObject = OpenDriveObject{};
+            myRepeatedObjects.clear();
             break;
         case OPENDRIVE_TAG_CONNECTION:
             if (myConnectionWasEmpty) {
