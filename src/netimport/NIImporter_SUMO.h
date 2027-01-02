@@ -329,9 +329,9 @@ private:
     };
 
     /** @struct WalkingAreaParsedCustomShape
-     * @brief Describes custom shape for a walking area during parsing
+     * @brief Describes custom shape and params for a walking area during parsing
      */
-    struct WalkingAreaParsedCustomShape {
+    struct WalkingAreaParsedCustomShape : public Parameterised {
         PositionVector shape;
         std::vector<std::string> fromEdges;
         std::vector<std::string> toEdges;

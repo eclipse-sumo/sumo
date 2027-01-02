@@ -410,6 +410,8 @@ NBEdgeCont::retrievePossiblySplit(const std::string& id, double pos) const {
 void
 NBEdgeCont::erase(NBDistrictCont& dc, NBEdge* edge) {
     extract(dc, edge);
+    edge->getFromNode()->removeWalkingAreaShapes(edge);
+    edge->getToNode()->removeWalkingAreaShapes(edge);
     delete edge;
 }
 

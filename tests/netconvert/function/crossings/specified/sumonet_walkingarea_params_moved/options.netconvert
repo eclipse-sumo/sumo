@@ -1,0 +1,1 @@
+--sumo-net-file input_net.net.xml --edge-files input_edges.edg.xml --keep-edges.postload --keep-edges.explicit NS,NZ,Y,Y0 --geometry.remove --output net.net.xml

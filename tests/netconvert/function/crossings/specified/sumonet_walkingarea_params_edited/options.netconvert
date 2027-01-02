@@ -1,0 +1,1 @@
+-s input_net.net.xml --output net.net.xml --plain-output-prefix plain --geometry.remove --keep-edges.explicit WG,GW,GC,CG,CE,EC,CS,SC --keep-edges.postload
