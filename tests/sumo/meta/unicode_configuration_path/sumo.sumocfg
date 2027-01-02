@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <input>
+        <net-file value="data/交通/net.net.xml"/>
+    </input>
+    <time>
+        <end value="1"/>
+    </time>
+</configuration>
