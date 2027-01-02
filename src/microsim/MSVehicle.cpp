@@ -1432,17 +1432,71 @@ MSVehicle::validatePosition(Position result, double offset) const {
 }
 
 
+static bool
+canTakeReroutingLink(const MSVehicle& veh, const MSLink* link) {
+    const MSLane* const target = link->getLane();
+    // A valid continuation cannot visit more lanes than exist in the network.
+    for (int remaining = MSLane::dictSize(); remaining > 0; --remaining) {
+        if (link->isTLSControlled() || link->getState() != LINKSTATE_MAJOR) {
+            return false;
+        }
+        const MSLane* lane = link->getViaLaneOrLane();
+        if (lane == nullptr || !lane->allowsVehicleClass(veh.getVClass())
+                || lane->getVehicleMaxSpeed(&veh) < veh.getSpeed() - NUMERICAL_EPS) {
+            return false;
+        }
+        if (link->getViaLane() == nullptr) {
+            return lane == target;
+        }
+        const auto& next = lane->getLinkCont();
+        if (!lane->isInternal() || next.size() != 1) {
+            return false;
+        }
+        link = next.front();
+    }
+    return false;
+}
+
+
 ConstMSEdgeVector::const_iterator
 MSVehicle::getRerouteOrigin() const {
-    // too close to the next junction, so avoid an emergency brake here
-    if (myLane != nullptr && (myCurrEdge + 1) != myRoute->end() && !isRailway(getVClass())) {
+    const SUMOVehicleClass vClass = getVClass();
+    if (myLane != nullptr && (myCurrEdge + 1) != myRoute->end() && !isRailway(vClass)) {
+        const MSEdge& edge = myLane->getEdge();
         if (myLane->isInternal()) {
             return myCurrEdge + 1;
         }
         if (myState.myPos > myLane->getLength() - getCarFollowModel().brakeGap(myState.mySpeed, getCarFollowModel().getMaxDecel(), 0.)) {
-            return myCurrEdge + 1;
+            // Rerouting a vehicle that just finished a stop may run on a worker during movement.
+            if (MSGlobals::gNumThreads > 1 || &edge != *myCurrEdge || ignoreTransientPermissions()
+                    || myLaneChangeModel->isOpposite() || myLaneChangeModel->getShadowLane() != nullptr
+                    || myLaneChangeModel->getTargetLane() != nullptr) {
+                return myCurrEdge + 1;
+            }
+            const MSEdgeVector& successors = edge.getSuccessors(vClass);
+            if (successors.empty()) {
+                return myCurrEdge + 1;
+            }
+            // The router may choose any successor. Every selectable link from this lane
+            // must allow that choice without braking for priority or a lower speed limit.
+            for (const MSEdge* successor : successors) {
+                bool reachable = false;
+                for (const MSLink* link : myLane->getLinkCont()) {
+                    const MSLane* target = link->getLane();
+                    if (target != nullptr && &target->getEdge() == successor
+                            && target->allowsVehicleClass(vClass) && link->getViaLaneOrLane()->allowsVehicleClass(vClass)) {
+                        if (!canTakeReroutingLink(*this, link)) {
+                            return myCurrEdge + 1;
+                        }
+                        reachable = true;
+                    }
+                }
+                if (!reachable) {
+                    return myCurrEdge + 1;
+                }
+            }
         }
-        if (myLane->getEdge().hasChangeProhibitions(getVClass(), myLane->getIndex())) {
+        if (edge.hasChangeProhibitions(vClass, myLane->getIndex())) {
             return myCurrEdge + 1;
         }
     }
