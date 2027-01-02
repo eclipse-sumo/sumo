@@ -1387,8 +1387,11 @@ struct GNEViewNetHelper {
         bool startDrawing;
 
     private:
-        /// @brief Process boundary Selection
-        void processBoundarySelection(const Boundary& boundary);
+        /// @brief get the corners of the rectangle, whose sides are parallel to the window borders
+        PositionVector getRectangleShape() const;
+
+        /// @brief Process selection within the given shape
+        void processShapeSelection(const PositionVector& shape);
 
         /// @brief first corner of the rectangle-selection
         Position selectionCorner1;
