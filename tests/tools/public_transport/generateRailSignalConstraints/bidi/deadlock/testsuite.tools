@@ -1,0 +1,8 @@
+# two opposite trains across two single-track sections separated by a passing loop
+two_trains
+
+# bidi constraint conflicting with an insertionPredecessor constraint
+insertion
+
+# four trains forming a cyclic wait across two single-track sections
+four_trains

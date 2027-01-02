@@ -1,0 +1,11 @@
+read 7 busStops on 7 edges
+found 2 bidi-stops (max stops per edge 1 on -a2)
+read 3 routes (3 unique) and 7 stops at 6 busStops
+Shifted stop times by up to 130.0
+processed 3 routes across 18 edges with 0 merging switches
+Found 0 stops after merging switches and 0 signals that guard switches
+Found 0 conflicts
+Found 0 insertion conflicts
+Found bidi conflict causing deadlock (tripId=t0, foeId=t1b, busStop=f2).
+Removed 1 deadlock-causing bidi conflicts.
+Found 1 bidi conflicts
