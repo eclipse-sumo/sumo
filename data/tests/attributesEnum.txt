@@ -904,6 +904,7 @@ netedit.attrs.edge.create.bikelaneWidth 19
 netedit.attrs.edge.create.defaultShort 3
 netedit.attrs.edge.create.disallow 13
 netedit.attrs.edge.create.disallowPedestrians 4
+netedit.attrs.edge.create.id 33
 netedit.attrs.edge.create.numLanes 9
 netedit.attrs.edge.create.parameters 21
 netedit.attrs.edge.create.parametersButton 22

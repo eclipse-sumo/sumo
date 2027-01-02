@@ -29,6 +29,7 @@
 #include <netedit/elements/network/GNELaneType.h>
 #include <netedit/frames/GNEAttributesEditor.h>
 #include <netedit/frames/common/GNEInspectorFrame.h>
+#include <utils/common/StringUtils.h>
 #include <utils/foxtools/MFXDynamicLabel.h>
 #include <utils/gui/div/GUIDesigns.h>
 #include <utils/gui/windows/GUIAppEnum.h>
@@ -678,6 +679,11 @@ GNECreateEdgeFrame::GNECreateEdgeFrame(GNEViewParent* viewParent, GNEViewNet* vi
     myLaneTypeSelector = new LaneTypeSelector(this);
     // Create laneType parameters
     myLaneTypeAttributesEditor = new GNEAttributesEditor(this, GNEAttributesEditorType::EditorType::CREATOR);
+    // Optional ID for the next edge. A blank field uses the generated ID.
+    auto edgeIDFrame = new FXHorizontalFrame(getContentFrame(), GUIDesignAuxiliarHorizontalFrame);
+    new FXLabel(edgeIDFrame, TL("Edge ID"), nullptr, GUIDesignLabelThickedFixed(100));
+    myEdgeIDTextField = new FXTextField(edgeIDFrame, GUIDesignTextFieldNCol, nullptr, 0, GUIDesignTextField);
+    myEdgeIDTextField->setTipText(TL("Leave empty to generate an edge ID automatically."));
     // create edge selector legend
     myLegend = new Legend(this);
 }
@@ -689,6 +695,17 @@ GNECreateEdgeFrame::~GNECreateEdgeFrame() {}
 void
 GNECreateEdgeFrame::processClick(const Position& clickedPosition, const GNEViewNetHelper::ViewObjectsSelector& viewObjects,
                                  const bool oppositeEdge, const bool chainEdge) {
+    const std::string edgeID = myEdgeIDTextField->getText().text();
+    if (!edgeID.empty()) {
+        if (!StringUtils::isValidNetID(edgeID)) {
+            myViewNet->setStatusBarText(TL("Invalid edge ID."));
+            return;
+        }
+        if (myViewNet->getNet()->getAttributeCarriers()->retrieveEdge(edgeID, false) != nullptr) {
+            myViewNet->setStatusBarText(TL("This edge ID already exists."));
+            return;
+        }
+    }
     // first check if there is an edge template, an edge type (default or custom)
     if (!myEdgeTypeSelector->useDefaultEdgeType() && !myEdgeTypeSelector->useDefaultEdgeTypeShort() &&
             !myEdgeTypeSelector->useEdgeTemplate() && (myEdgeTypeSelector->getEdgeTypeSelected() == nullptr)) {
@@ -717,7 +734,7 @@ GNECreateEdgeFrame::processClick(const Position& clickedPosition, const GNEViewN
                 // create new junction
                 auto newJunction = myViewNet->getNet()->createJunction(myViewNet->snapToActiveGrid(clickedPosition) + Position(5, 0), myViewNet->getUndoList());
                 // create new small edge
-                GNEEdge* newEdge = myViewNet->getNet()->createEdge(junction, newJunction, nullptr, myViewNet->getUndoList());
+                GNEEdge* newEdge = createEdge(junction, newJunction, edgeID);
                 // set parameters
                 newEdge->copyEdgeType(edgeType, myViewNet->getUndoList());
                 // check pedestrians and sidewalks
@@ -747,7 +764,7 @@ GNECreateEdgeFrame::processClick(const Position& clickedPosition, const GNEViewN
             // make sure that junctions source and destination are different
             if (myJunctionSource != junction) {
                 // may fail to prevent double edges
-                GNEEdge* newEdge = myViewNet->getNet()->createEdge(myJunctionSource, junction, nullptr, myViewNet->getUndoList());
+                GNEEdge* newEdge = createEdge(myJunctionSource, junction, edgeID);
                 // check if edge was successfully created
                 if (newEdge) {
                     // set parameters
@@ -773,7 +790,8 @@ GNECreateEdgeFrame::processClick(const Position& clickedPosition, const GNEViewN
                     // create another edge, if create opposite edge is enabled
                     if (oppositeEdge && (myViewNet->getNet()->getAttributeCarriers()->retrieveEdges(junction, myJunctionSource).size() == 0)) {
                         GNEEdge* newOppositeEdge = myViewNet->getNet()->createEdge(junction, myJunctionSource, nullptr,
-                                                   myViewNet->getUndoList(), "-" + newEdge->getNBEdge()->getID());
+                                                   myViewNet->getUndoList(), edgeID.empty() ? "-" + newEdge->getID() : "",
+                                                   false, false, true, !edgeID.empty());
                         // set parameters
                         if (myEdgeTypeSelector->useEdgeTemplate()) {
                             newOppositeEdge->copyTemplate(myViewNet->getViewParent()->getInspectorFrame()->getTemplateEditor()->getEdgeTemplate(), myViewNet->getUndoList());
@@ -820,6 +838,17 @@ GNECreateEdgeFrame::processClick(const Position& clickedPosition, const GNEViewN
             update();
         }
     }
+}
+
+
+GNEEdge*
+GNECreateEdgeFrame::createEdge(GNEJunction* source, GNEJunction* destination, const std::string& id) {
+    auto undoList = myViewNet->getUndoList();
+    auto edge = myViewNet->getNet()->createEdge(source, destination, nullptr, undoList, id, false, false, true, !id.empty());
+    if (edge != nullptr && !id.empty()) {
+        myEdgeIDTextField->setText("");
+    }
+    return edge;
 }
 
 

@@ -307,6 +307,7 @@ class attrs:
             bikelaneWidth = 19
             parameters = 21
             parametersButton = 22
+            id = 33
 
         class inspect:
             id = 2

@@ -302,7 +302,7 @@ GNENet::createJunction(const Position& pos, GNEUndoList* undoList) {
 
 GNEEdge*
 GNENet::createEdge(GNEJunction* src, GNEJunction* dest, GNEEdge* edgeTemplate, GNEUndoList* undoList,
-                   const std::string& suggestedName, bool wasSplit, bool allowDuplicateGeom, bool recomputeConnections) {
+                   const std::string& suggestedName, bool wasSplit, bool allowDuplicateGeom, bool recomputeConnections, bool useLiteralID) {
     // prevent duplicate edge (same geometry)
     for (const auto& outgoingEdge : src->getNBNode()->getOutgoingEdges()) {
         if (outgoingEdge->getToNode() == dest->getNBNode() && outgoingEdge->getGeometry().size() == 2) {
@@ -319,13 +319,20 @@ GNENet::createEdge(GNEJunction* src, GNEJunction* dest, GNEEdge* edgeTemplate, G
     std::string edgeInfix = OptionsCont::getOptions().getString("edge-infix");
     // declare edge id
     std::string edgeID;
-    // update id
-    if (oppositeEdges.size() > 0) {
+    // An explicit ID overrides the ID normally derived from an opposite edge.
+    if (useLiteralID && !suggestedName.empty()) {
+        if (!StringUtils::isValidNetID(suggestedName) || myAttributeCarriers->retrieveEdge(suggestedName, false) != nullptr) {
+            return nullptr;
+        }
+        edgeID = suggestedName;
+    } else if (oppositeEdges.size() > 0) {
         // avoid ids with "--..."
-        if ((oppositeEdges.front()->getID().size() > 1) && (oppositeEdges.front()->getID().front() == '-')) {
-            edgeID = oppositeEdges.front()->getID().substr(1);
+        const auto& oppositeID = oppositeEdges.front()->getID();
+        if (oppositeID.size() > 1 && oppositeID.front() == '-'
+                && (!useLiteralID || oppositeID[1] != ':')) {
+            edgeID = oppositeID.substr(1);
         } else {
-            edgeID = "-" + oppositeEdges.front()->getID();
+            edgeID = "-" + oppositeID;
         }
         // check if already exist an edge with edgeID
         if (myAttributeCarriers->getEdges().count(edgeID) > 0) {
@@ -355,12 +362,10 @@ GNENet::createEdge(GNEJunction* src, GNEJunction* dest, GNEEdge* edgeTemplate, G
     } else {
         edgeID = myAttributeCarriers->generateEdgeID();
     }
-    GNEEdge* edge;
+    NBEdge* nbe;
     // check if there is a template edge
     if (edgeTemplate) {
-        // create NBEdgeTemplate
-        NBEdge* nbe = new NBEdge(edgeID, src->getNBNode(), dest->getNBNode(), edgeTemplate->getNBEdge());
-        edge = new GNEEdge(this, nbe, wasSplit);
+        nbe = new NBEdge(edgeID, src->getNBNode(), dest->getNBNode(), edgeTemplate->getNBEdge());
     } else {
         // default if no template is given
         const auto& neteditOptions = OptionsCont::getOptions();
@@ -372,13 +377,16 @@ GNENet::createEdge(GNEJunction* src, GNEJunction* dest, GNEEdge* edgeTemplate, G
         const double defaultOffset = NBEdge::UNSPECIFIED_OFFSET;
         const LaneSpreadFunction spread = LaneSpreadFunction::RIGHT;
         // build NBEdge
-        NBEdge* nbe = new NBEdge(edgeID, src->getNBNode(), dest->getNBNode(),
-                                 defaultType, defaultSpeed, NBEdge::UNSPECIFIED_FRICTION,
-                                 defaultNrLanes, defaultPriority,
-                                 defaultWidth, defaultOffset, spread);
-        // create edge
-        edge = new GNEEdge(this, nbe, wasSplit);
+        nbe = new NBEdge(edgeID, src->getNBNode(), dest->getNBNode(),
+                         defaultType, defaultSpeed, NBEdge::UNSPECIFIED_FRICTION,
+                         defaultNrLanes, defaultPriority,
+                         defaultWidth, defaultOffset, spread);
     }
+    if (useLiteralID) {
+        // Keep the exact spelling of authored IDs before registering the edge.
+        nbe->setID(edgeID);
+    }
+    auto edge = new GNEEdge(this, nbe, wasSplit);
     // add edge using undo list
     undoList->begin(edge, TL("create edge"));
     undoList->add(new GNEChange_Edge(edge, true), true);
