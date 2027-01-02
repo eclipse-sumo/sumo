@@ -198,6 +198,15 @@ public:
      * @note These methods are located outside of GeoConvHelper to avoid linker-dependencies on GDAL for libgeom
      */
     static bool transformCoordinate(Position& from, bool includeInBoundary = true, GeoConvHelper* from_srs = nullptr);
+
+    /// @brief offset to convert a Cartesian overlay to the loaded network's coordinate system
+    static Position getCartesianOverlayOffset(const GeoConvHelper* fromSRS);
+
+    /// @brief transform a coordinate supplied in a PlainXML overlay
+    static bool transformPlainCoordinate(Position& from, bool includeInBoundary, GeoConvHelper* fromSRS);
+
+    /// @brief transform a shape supplied in a PlainXML overlay
+    static bool transformPlainCoordinates(PositionVector& from, bool includeInBoundary, GeoConvHelper* fromSRS);
     static bool transformCoordinates(PositionVector& from, bool includeInBoundary = true, GeoConvHelper* from_srs = nullptr);
 
     /// @brief insertion geometry points to ensure maximum segment length between points

@@ -34,6 +34,7 @@ from xml.dom import pulldom
 from xml.dom import Node
 from subprocess import call
 from collections import defaultdict
+from decimal import Decimal, InvalidOperation
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
 import sumolib  # noqa
@@ -172,13 +173,14 @@ IGNORE_TAGS = set([TAG_LOCATION])
 class AttributeStore:
     patchImport = False
 
-    def __init__(self, type, copy_tags, level=1, ignore_attrs=None):
+    def __init__(self, type, copy_tags, level=1, ignore_attrs=None, offset=None):
         # xml type being parsed
         self.type = type
         # tag names to copy even if unchanged
         self.copy_tags = copy_tags
         # attribute names to ignore
         self.ignore_attrs = ignore_attrs or set()
+        self.offset = offset
         # indent level
         self.level = level
         # dict of names-tuples
@@ -228,7 +230,7 @@ class AttributeStore:
         children = None
         if any([c.nodeType == Node.ELEMENT_NODE for c in xmlnode.childNodes]):
             children = AttributeStore(
-                self.type, self.copy_tags, self.level + 1, self.ignore_attrs)
+                self.type, self.copy_tags, self.level + 1, self.ignore_attrs, self.offset)
         tag = xmlnode.localName
         id = tuple([xmlnode.getAttribute(a)
                     for a in IDATTRS[tag] if xmlnode.hasAttribute(a)])
@@ -289,7 +291,7 @@ class AttributeStore:
                     if len(child_strings.getvalue()) > 0 or tag in self.copy_tags:
                         # there are some changes. Go back and store everything
                         children = AttributeStore(
-                            self.type, self.copy_tags, self.level + 1, self.ignore_attrs)
+                            self.type, self.copy_tags, self.level + 1, self.ignore_attrs, self.offset)
                         for child in xmlnode.childNodes:
                             if child.nodeType == Node.ELEMENT_NODE:
                                 children.compare(child)
@@ -325,6 +327,8 @@ class AttributeStore:
                     self.idless_copied[tag].add(attrs)
             elif tag in IGNORE_TAGS:
                 self.idless_deleted[tag].clear()
+                if tag in self.copy_tags:
+                    self.idless_copied[tag].add(attrs)
             else:
                 self.idless_created[tag].add(attrs)
 
@@ -352,6 +356,24 @@ class AttributeStore:
             return names, values, dchildren
 
     def diff(self, tag, name, sourceValue, destValue):
+        if self.offset is not None:
+            try:
+                if tag == TAG_NODE and name in ("x", "y", "z"):
+                    if name == "z":
+                        sourceValue, destValue = sourceValue or "0", destValue or "0"
+                    if sourceValue is not None and destValue is not None:
+                        axis = ("x", "y", "z").index(name)
+                        return None if Decimal(sourceValue) + self.offset[axis] == Decimal(destValue) else destValue
+                if name == "shape" and sourceValue and destValue:
+                    sourcePoints, destPoints = sourceValue.split(), destValue.split()
+                    if len(sourcePoints) == len(destPoints) and all(
+                            tuple(x + shift for x, shift in zip(parseCoordinates(sourcePoint), self.offset))
+                            == parseCoordinates(destPoint)
+                            for sourcePoint, destPoint in zip(sourcePoints, destPoints)):
+                        return None
+                    return destValue
+            except InvalidOperation:
+                pass
         if sourceValue == destValue:
             return None
         elif destValue is None:
@@ -436,9 +458,11 @@ class AttributeStore:
     def writeCopies(self, file, copy_tags):
         tagids_unchanged = self.ids_copied - \
             (self.ids_deleted | self.ids_created)
+        self.write_idless(file, self.idless_copied.get(TAG_LOCATION, ()), TAG_LOCATION)
         self.write_tagids(file, tagids_unchanged, False)
         for tag, value_set in self.idless_copied.items():
-            self.write_idless(file, value_set, tag)
+            if tag != TAG_LOCATION:
+                self.write_idless(file, value_set, tag)
 
     def write_idless(self, file, attr_set, tag):
         for names, values, children in attr_set:
@@ -567,12 +591,25 @@ def create_plain(netfile, netconvert, plain_geo):
     return prefix
 
 
+def parseCoordinates(value):
+    coords = tuple(Decimal(coord) for coord in value.split(","))
+    return coords + (Decimal(0),) * (3 - len(coords))
+
+
+def readCartesianOffset(path):
+    if os.path.isfile(path):
+        location = next(sumolib.xml.parse(path, ["location", "node"]), None)
+        if location is not None and location.name == "location" and location.projParameter == "!":
+            return parseCoordinates(location.netOffset)
+    return None
+
+
 # creates diff of a flat xml structure
 # (only children of the root element and their attrs are compared)
 def xmldiff(options, source, dest, diff, type, copy_tags, patchImport,
             selectionOutputFiles, shapeOutputFiles,
-            sourceNet=None, destNet=None, ignore_attrs=None):
-    attributeStore = AttributeStore(type, copy_tags, ignore_attrs=ignore_attrs)
+            sourceNet=None, destNet=None, ignore_attrs=None, offset=None):
+    attributeStore = AttributeStore(type, copy_tags, ignore_attrs=ignore_attrs, offset=offset)
     root = None
     have_source = os.path.isfile(source)
     have_dest = os.path.isfile(dest)
@@ -712,6 +749,13 @@ def main(options):
             options.source = create_plain(options.source, netconvert, options.plain_geo)
             options.dest = create_plain(options.dest, netconvert, options.plain_geo)
 
+        offset = None
+        if TAG_LOCATION in copy_tags:
+            sourceOffset = readCartesianOffset(options.source + TYPE_NODES)
+            destOffset = readCartesianOffset(options.dest + TYPE_NODES)
+            if sourceOffset is not None and destOffset is not None and sourceOffset != destOffset:
+                offset = tuple(dest - source for source, dest in zip(sourceOffset, destOffset))
+
         for type in PLAIN_TYPES:
             xmldiff(options,
                     options.source + type,
@@ -723,7 +767,7 @@ def main(options):
                     selectionOutputFiles,
                     shapeOutputFiles,
                     sourceNet, destNet,
-                    ignore_attrs=ignore_attrs)
+                    ignore_attrs=ignore_attrs, offset=offset)
             if options.remove_plain:
                 os.remove(options.source + type)
                 os.remove(options.dest + type)
