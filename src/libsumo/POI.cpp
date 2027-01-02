@@ -132,13 +132,15 @@ POI::setColor(const std::string& poiID, const TraCIColor& c) {
 
 void
 POI::setWidth(const std::string& poiID, double width) {
-    getPoI(poiID)->setWidth(width);
+    PointOfInterest* p = getPoI(poiID);
+    MSNet::getInstance()->getShapeContainer().reshapePOI(poiID, width, p->getHeight(), p->getShapeImgFile());
 }
 
 
 void
 POI::setHeight(const std::string& poiID, double height) {
-    getPoI(poiID)->setHeight(height);
+    PointOfInterest* p = getPoI(poiID);
+    MSNet::getInstance()->getShapeContainer().reshapePOI(poiID, p->getWidth(), height, p->getShapeImgFile());
 }
 
 
@@ -150,7 +152,8 @@ POI::setAngle(const std::string& poiID, double angle) {
 
 void
 POI::setImageFile(const std::string& poiID, const std::string& imageFile) {
-    getPoI(poiID)->setShapeImgFile(imageFile);
+    PointOfInterest* p = getPoI(poiID);
+    MSNet::getInstance()->getShapeContainer().reshapePOI(poiID, p->getWidth(), p->getHeight(), imageFile);
 }
 
 

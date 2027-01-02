@@ -34,3 +34,6 @@ paradeOSG
 
 # draw objects at their true z level
 trueZ
+
+# test RTree checks in gl-debug mode
+gl_debug
