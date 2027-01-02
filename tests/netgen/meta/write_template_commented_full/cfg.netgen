@@ -198,17 +198,17 @@
         <!-- The generated net will be written to FILE using OpenDRIVE format -->
         <opendrive-output value="" type="FILE"/>
 
-        <!-- The generated net will be written to dlr-navteq files with the given PREFIX -->
-        <dlr-navteq-output value="" type="FILE"/>
+        <!-- The generated net will be written to dlr-tdp files with the given PREFIX -->
+        <dlr-tdp-output value="" synonymes="dlr-navteq-output" type="FILE"/>
 
-        <!-- The dlr-navteq output format version to write -->
-        <dlr-navteq.version value="6.5" type="STR"/>
+        <!-- The dlr-tdp output format version to write -->
+        <dlr-tdp.version value="6.5" synonymes="dlr-navteq.version" type="STR"/>
 
         <!-- The network coordinates are written with the specified level of output precision -->
-        <dlr-navteq.precision value="2" type="INT"/>
+        <dlr-tdp.precision value="2" synonymes="dlr-navteq.precision" type="INT"/>
 
         <!-- Write extra attributes into plain output -->
-        <dlr-navteq.plain value="false" type="BOOL"/>
+        <dlr-tdp.plain value="false" synonymes="dlr-navteq.plain" type="BOOL"/>
 
         <!-- Street names will be included in the output (if available) -->
         <output.street-names value="false" type="BOOL"/>

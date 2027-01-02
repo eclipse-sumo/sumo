@@ -37,7 +37,10 @@
             <xsd:element name="ptline-files" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="polygon-files" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="shapefile-prefix" type="fileOptionType" minOccurs="0"/>
+            <xsd:element name="dlr-tdp-prefix" type="fileOptionType" minOccurs="0"/>
+            <xsd:element name="dlr-navteq" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="dlr-navteq-prefix" type="fileOptionType" minOccurs="0"/>
+            <xsd:element name="dlr-tdp" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="osm-files" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="opendrive-files" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="visum-file" type="fileOptionType" minOccurs="0"/>
@@ -73,9 +76,13 @@
             <xsd:element name="amitran-output" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="matsim-output" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="opendrive-output" type="fileOptionType" minOccurs="0"/>
+            <xsd:element name="dlr-tdp-output" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="dlr-navteq-output" type="fileOptionType" minOccurs="0"/>
+            <xsd:element name="dlr-tdp.version" type="strOptionType" minOccurs="0"/>
             <xsd:element name="dlr-navteq.version" type="strOptionType" minOccurs="0"/>
+            <xsd:element name="dlr-tdp.precision" type="intOptionType" minOccurs="0"/>
             <xsd:element name="dlr-navteq.precision" type="intOptionType" minOccurs="0"/>
+            <xsd:element name="dlr-tdp.plain" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="dlr-navteq.plain" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="output.street-names" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="output.original-names" type="boolOptionType" minOccurs="0"/>
@@ -415,7 +422,9 @@
             <xsd:element name="shapefile.all-bidirectional" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="shapefile.guess-projection" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="shapefile.traditional-axis-mapping" type="boolOptionType" minOccurs="0"/>
+            <xsd:element name="dlr-tdp.tolerant-permissions" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="dlr-navteq.tolerant-permissions" type="boolOptionType" minOccurs="0"/>
+            <xsd:element name="dlr-tdp.keep-length" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="dlr-navteq.keep-length" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="vissim.join-distance" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="vissim.default-speed" type="floatOptionType" minOccurs="0"/>

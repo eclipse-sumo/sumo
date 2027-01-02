@@ -59,6 +59,7 @@ plugins:
           "Contact.md" : "https://eclipse.dev/sumo/contact/"
           "Contributed/SUMOPy.md" : "Contributed/hybridPY/index.md"
           "Networks/Import.md" : "Networks/Import/index.md"
+          "Networks/Import/DlrNavteq.md" : "Networks/Import/DlrTdp.md"
           "TraCI.md" : "TraCI/index.md"
 #  - spellcheck:
 #      backends:  # the backends you want to use

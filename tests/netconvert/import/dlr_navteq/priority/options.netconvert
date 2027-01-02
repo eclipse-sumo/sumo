@@ -1,1 +1,1 @@
---dlr-navteq-prefix=elmar --plain-output-prefix=plain
+--dlr-tdp-prefix=elmar --dlr-tdp.keep-length false --plain-output-prefix=plain

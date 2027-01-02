@@ -81,10 +81,12 @@ fillOptions() {
     oc.addDescription("net-file", "Input", TL("Loads SUMO-network FILE as reference to offset and projection"));
 
     // dlrnavteq import
-    oc.doRegister("dlr-navteq-poly-files", new Option_FileName());
-    oc.addDescription("dlr-navteq-poly-files", "Input", TL("Reads polygons from FILE assuming they're coded in DLR-Navteq (Elmar)-format"));
-    oc.doRegister("dlr-navteq-poi-files", new Option_FileName());
-    oc.addDescription("dlr-navteq-poi-files", "Input", TL("Reads pois from FILE assuming they're coded in DLR-Navteq (Elmar)-format"));
+    oc.doRegister("dlr-tdp-poly-files", new Option_FileName());
+    oc.addXMLSynonyme("dlr-tdp-poly-files", "dlr-navteq-poly-files");
+    oc.addDescription("dlr-tdp-poly-files", "Input", TL("Reads polygons from FILE assuming they're coded in DLR-TDP (Elmar) format"));
+    oc.doRegister("dlr-tdp-poi-files", new Option_FileName());
+    oc.addXMLSynonyme("dlr-tdp-poi-files", "dlr-navteq-poi-files");
+    oc.addDescription("dlr-tdp-poi-files", "Input", TL("Reads pois from FILE assuming they're coded in DLR-TDP (Elmar) format"));
 
     // visum import
     oc.doRegister("visum-files", new Option_FileName());
@@ -263,7 +265,7 @@ main(int argc, char** argv) {
         SystemFrame::initOutputOptions();
         // build the projection
         double scale = 1.0;
-        if ((oc.isSet("dlr-navteq-poly-files") || oc.isSet("dlr-navteq-poi-files")) && oc.isDefault("proj.scale")) {
+        if ((oc.isSet("dlr-tdp-poly-files") || oc.isSet("dlr-tdp-poi-files")) && oc.isDefault("proj.scale")) {
             scale = 1e-5;
         }
         if (!oc.isSet("net")) {
@@ -271,8 +273,8 @@ main(int argc, char** argv) {
 #ifdef PROJ_API_FILE
             const int numProjections = oc.getBool("simple-projection") + oc.getBool("proj.utm") + oc.getBool("proj.dhdn") + (oc.getString("proj").length() > 1);
             if ((oc.isSet("osm-files")
-                    || oc.isSet("dlr-navteq-poly-files")
-                    || oc.isSet("dlr-navteq-poi-files")
+                    || oc.isSet("dlr-tdp-poly-files")
+                    || oc.isSet("dlr-tdp-poi-files")
                     || oc.isSet("geojson-files")
                     || oc.isSet("shapefile-prefixes"))
                     && numProjections == 0) {
@@ -332,7 +334,7 @@ main(int argc, char** argv) {
                 WRITE_WARNING(TL("Environment variable SUMO_HOME is not set, using built in type maps."));
             } else {
                 const std::string path = sumoPath + std::string("/data/typemap/");
-                if (oc.isSet("dlr-navteq-poly-files")) {
+                if (oc.isSet("dlr-tdp-poly-files")) {
                     oc.setDefault("type-file", path + "navteqPolyconvert.typ.xml");
                 }
                 if (oc.isSet("osm-files")) {
@@ -353,7 +355,7 @@ main(int argc, char** argv) {
         } else {
             handler.setFileName("built in type map");
             SUMOSAXReader* reader = XMLSubSys::getSAXReader(handler);
-            if (oc.isSet("dlr-navteq-poly-files")) {
+            if (oc.isSet("dlr-tdp-poly-files")) {
                 reader->parseString(navteqTypemap);
             }
             if (oc.isSet("osm-files")) {

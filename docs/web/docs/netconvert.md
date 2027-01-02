@@ -69,8 +69,7 @@ the following formats:
   e.g. ArcView and newer Tiger networks
 - [Robocup Rescue League](Networks/Import/RoboCup.md),
   including shapes
-- [a DLR internal variant of Navteq's
-  GDF](Networks/Import/DlrNavteq.md) (Elmar format)
+- [DLR-TDP](Networks/Import/DlrTdp.md) (Elmar format)
 
 ### Merging networks
 - any input files may be combined
@@ -89,8 +88,7 @@ the following formats:
   (\*.edg.xml, \*.nod.xml, \*.con.xml, \*.tll.xml)
 - [OpenDRIVE](Networks/Export.md#opendrive)
 - [MATsim](Networks/Export.md#matsim)
-- [a DLR internal variant of Navteq's
-  GDF](Networks/Export.md#dlrnavteq) (Elmar format)
+- [DLR-TDP](Networks/Export.md#dlr-tdp) (Elmar format)
 - [a basic network view developed in the Amitran
   project](Networks/Export.md#amitran)
 
@@ -170,7 +168,7 @@ Files](Basics/Using_the_Command_Line_Applications.md#configuration_files).
 | **--ptline-files** {{DT_FILE}} | Reads public transport lines from FILE |
 | **--polygon-files** {{DT_FILE}} | Reads polygons from FILE for embedding in network where applicable |
 | **--shapefile-prefix** {{DT_FILE}} | Read shapefiles (ArcView, Tiger, ...) from files starting with 'FILE' |
-| **--dlr-navteq-prefix** {{DT_FILE}} | Read converted Navteq GDF data (unsplitted Elmar-network) from path 'FILE' |
+| **--dlr-tdp-prefix** {{DT_FILE}} | Read a DLR-TDP network converted from Navteq GDF data using FILE as the prefix |
 | **--osm-files** {{DT_FILE}} | Read OSM-network from path 'FILE(s)' |
 | **--opendrive-files** {{DT_FILE}} | Read OpenDRIVE-network from FILE |
 | **--visum-file** {{DT_FILE}} | Read VISUM-net from FILE |
@@ -206,10 +204,10 @@ Files](Basics/Using_the_Command_Line_Applications.md#configuration_files).
 | **--amitran-output** {{DT_FILE}} | The generated net will be written to FILE using Amitran format |
 | **--matsim-output** {{DT_FILE}} | The generated net will be written to FILE using MATSim format |
 | **--opendrive-output** {{DT_FILE}} | The generated net will be written to FILE using OpenDRIVE format |
-| **--dlr-navteq-output** {{DT_FILE}} | The generated net will be written to dlr-navteq files with the given PREFIX |
-| **--dlr-navteq.version** {{DT_STR}} | The dlr-navteq output format version to write; *default:* **6.5** |
-| **--dlr-navteq.precision** {{DT_INT}} | The network coordinates are written with the specified level of output precision; *default:* **2** |
-| **--dlr-navteq.plain** {{DT_BOOL}} | Write extra attributes into plain output; *default:* **false** |
+| **--dlr-tdp-output** {{DT_FILE}} | The generated net will be written to dlr-tdp files with the given PREFIX |
+| **--dlr-tdp.version** {{DT_STR}} | The dlr-tdp output format version to write; *default:* **6.5** |
+| **--dlr-tdp.precision** {{DT_INT}} | The network coordinates are written with the specified level of output precision; *default:* **2** |
+| **--dlr-tdp.plain** {{DT_BOOL}} | Write extra attributes into plain output; *default:* **false** |
 | **--output.street-names** {{DT_BOOL}} | Street names will be included in the output (if available); *default:* **false** |
 | **--output.original-names** {{DT_BOOL}} | Writes original names, if given, as parameter; *default:* **false** |
 | **--output.removed-nodes** {{DT_BOOL}} | Writes IDs of nodes remove with --geometry.remove into edge param; *default:* **false** |
@@ -548,8 +546,8 @@ Files](Basics/Using_the_Command_Line_Applications.md#configuration_files).
 | **--shapefile.all-bidirectional** {{DT_BOOL}} | Insert edges in both directions; *default:* **false** |
 | **--shapefile.guess-projection** {{DT_BOOL}} | Guess the proper projection; *default:* **false** |
 | **--shapefile.traditional-axis-mapping** {{DT_BOOL}} | Use traditional axis order (lon, lat); *default:* **false** |
-| **--dlr-navteq.tolerant-permissions** {{DT_BOOL}} | Allow more vehicle classes by default; *default:* **false** |
-| **--dlr-navteq.keep-length** {{DT_BOOL}} | The edge lengths given in the DLR Navteq-file will be kept; *default:* **false** |
+| **--dlr-tdp.tolerant-permissions** {{DT_BOOL}} | Allow more vehicle classes by default; *default:* **false** |
+| **--dlr-tdp.keep-length** {{DT_BOOL}} | Keep the edge lengths given in the DLR-TDP file; *default:* **false** |
 | **--vissim.join-distance** {{DT_FLOAT}} | Structure join offset; *default:* **5** |
 | **--vissim.default-speed** {{DT_FLOAT}} | Use FLOAT as default speed; *default:* **50** |
 | **--vissim.speed-norm** {{DT_FLOAT}} | Factor for edge velocity; *default:* **1** |

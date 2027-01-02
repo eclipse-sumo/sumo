@@ -27,7 +27,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <output>
         <write-license value="true"/>
         <output-file value="net.net.xml"/>
-        <dlr-navteq-output value="elmar_output"/>
+        <dlr-tdp-output value="elmar_output"/>
         <output.street-names value="true"/>
     </output>
 

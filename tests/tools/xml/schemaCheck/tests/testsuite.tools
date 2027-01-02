@@ -1,6 +1,9 @@
 # Testing configuration files
 cfgs
 
+# Both generations of DLR-TDP option names in one netconvert configuration
+dlr_tdp_config
+
 # Testing netconvert input files
 netconvert
 
