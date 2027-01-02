@@ -1,0 +1,10 @@
+<nodes>
+    <node id="origin" x="0" y="0"/>
+    <node id="grouped" x="100" y="0" type="traffic_light" tl="road-group"/>
+    <node id="road" x="200" y="0" type="traffic_light"/>
+    <node id="rail-crossing" x="300" y="0" type="rail_crossing"/>
+    <node id="rail-signal" x="400" y="0" type="rail_signal"/>
+    <node id="destination" x="500" y="0"/>
+    <node id="north" x="300" y="100"/>
+    <node id="south" x="300" y="-100"/>
+</nodes>

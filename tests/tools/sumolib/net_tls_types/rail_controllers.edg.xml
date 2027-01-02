@@ -1,0 +1,9 @@
+<edges>
+    <edge id="e0" from="origin" to="grouped" speed="13.89"/>
+    <edge id="e1" from="grouped" to="road" speed="13.89"/>
+    <edge id="e2" from="road" to="rail-crossing" speed="13.89" allow="rail"/>
+    <edge id="e3" from="rail-crossing" to="rail-signal" speed="13.89" allow="rail"/>
+    <edge id="e4" from="rail-signal" to="destination" speed="13.89" allow="rail"/>
+    <edge id="south-in" from="south" to="rail-crossing" speed="13.89" allow="passenger"/>
+    <edge id="north-out" from="rail-crossing" to="north" speed="13.89" allow="passenger"/>
+</edges>
