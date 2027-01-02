@@ -1,0 +1,2 @@
+-t "$SUMO_HOME/tests/tools/output/edgeDepartDelay/tripinfos.xml" -o edgedata.xml.gz
+tools/output/edgeDepartDelay.py
