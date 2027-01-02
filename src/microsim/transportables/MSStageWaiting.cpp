@@ -28,6 +28,7 @@
 #include <microsim/MSEdge.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSNet.h>
+#include <microsim/devices/MSDevice_Tripinfo.h>
 #include <microsim/MSStoppingPlace.h>
 #include <microsim/transportables/MSTransportable.h>
 #include <microsim/transportables/MSTransportableControl.h>
@@ -122,7 +123,7 @@ void
 MSStageWaiting::tripInfoOutput(OutputDevice& os, const MSTransportable* const) const {
     if (myType != MSStageType::WAITING_FOR_DEPART) {
         os.openTag(SUMO_TAG_STOP);
-        os.writeAttr("duration", getDuration() != SUMOTime_MAX ? time2string(getDuration()) : "-1");
+        os.writeAttr("duration", getDuration() != SUMOTime_MAX ? MSDevice_Tripinfo::formatTimeInterval(getDuration()) : "-1");
         os.writeAttr("arrival", time2string(myArrived));
         os.writeAttr("arrivalPos", toString(myArrivalPos));
         os.writeAttr("actType", myActType == "" ? "waiting" : myActType);

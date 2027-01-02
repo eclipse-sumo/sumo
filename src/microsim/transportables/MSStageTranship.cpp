@@ -28,6 +28,7 @@
 #include <utils/common/StringUtils.h>
 #include <utils/geom/GeomHelper.h>
 #include <microsim/MSNet.h>
+#include <microsim/devices/MSDevice_Tripinfo.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSStoppingPlace.h>
@@ -105,7 +106,7 @@ MSStageTranship::tripInfoOutput(OutputDevice& os, const MSTransportable* const) 
     os.writeAttr("departPos", myDepartPos);
     os.writeAttr("arrival", time2string(myArrived));
     os.writeAttr("arrivalPos", myArrivalPos);
-    os.writeAttr("duration", myArrived >= 0 ? time2string(getDuration()) : "-1");
+    os.writeAttr("duration", myArrived >= 0 ? MSDevice_Tripinfo::formatTimeInterval(getDuration()) : "-1");
     os.writeAttr("routeLength", getDistance());
     os.writeAttr("maxSpeed", mySpeed);
     os.closeTag();

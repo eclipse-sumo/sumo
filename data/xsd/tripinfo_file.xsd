@@ -39,7 +39,7 @@
             <xsd:attribute name="waitingTime" use="required" type="timeType"/>
             <xsd:attribute name="waitingCount" use="required" type="xsd:nonNegativeInteger"/>
             <xsd:attribute name="stopTime" use="required" type="timeType"/>
-            <xsd:attribute name="timeLoss" use="optional" type="timeType"/>
+            <xsd:attribute name="timeLoss" use="optional" type="signedTimeType"/>
             <xsd:attribute name="rerouteNo" type="xsd:nonNegativeInteger" use="required"/>
             <xsd:attribute name="devices" use="required" type="xsd:string"/>
             <xsd:attribute name="vType" use="required" type="xsd:string"/>
@@ -115,8 +115,8 @@
             <xsd:attribute name="type" use="required" type="xsd:string"/>
             <xsd:attribute name="speedFactor" type="positiveFloatType"/>
             <xsd:attribute name="duration" type="timeTypeWithErrorValue"/>
-            <xsd:attribute name="waitingTime" type="timeTypeWithErrorValue"/>
-            <xsd:attribute name="timeLoss" type="timeTypeWithErrorValue"/>
+            <xsd:attribute name="waitingTime" type="signedTimeType"/>
+            <xsd:attribute name="timeLoss" type="signedTimeType"/>
             <xsd:attribute name="traveltime" type="timeTypeWithErrorValue"/>
         </xsd:complexType>
     </xsd:element>
@@ -132,8 +132,8 @@
             <xsd:attribute name="depart" use="required" type="timeTypeWithErrorValue"/>
             <xsd:attribute name="type" use="required" type="xsd:string"/>
             <xsd:attribute name="duration" type="timeTypeWithErrorValue"/>
-            <xsd:attribute name="waitingTime" type="timeTypeWithErrorValue"/>
-            <xsd:attribute name="timeLoss" type="timeTypeWithErrorValue"/>
+            <xsd:attribute name="waitingTime" type="signedTimeType"/>
+            <xsd:attribute name="timeLoss" type="signedTimeType"/>
             <xsd:attribute name="traveltime" type="timeTypeWithErrorValue"/>
         </xsd:complexType>
     </xsd:element>
@@ -149,14 +149,14 @@
 
     <xsd:element name="ride">
         <xsd:complexType>
-            <xsd:attribute name="waitingTime" use="required" type="timeTypeWithErrorValue"/>
+            <xsd:attribute name="waitingTime" use="required" type="signedTimeType"/>
             <xsd:attribute name="vehicle" use="required" type="xsd:string"/>
             <xsd:attribute name="depart" use="required" type="timeTypeWithErrorValue"/>
             <xsd:attribute name="arrival" use="required" type="timeTypeWithErrorValue"/>
             <xsd:attribute name="arrivalPos" use="required" type="nonNegativeFloatTypeWithErrorValue"/>
             <xsd:attribute name="duration" use="required" type="timeTypeWithErrorValue"/>
             <xsd:attribute name="routeLength" use="required" type="nonNegativeFloatTypeWithErrorValue"/>
-            <xsd:attribute name="timeLoss" use="required" type="timeTypeWithErrorValue"/> <!-- negative values indicate jumps -->
+            <xsd:attribute name="timeLoss" use="required" type="signedTimeType"/> <!-- negative values indicate jumps -->
         </xsd:complexType>
     </xsd:element>
 
@@ -170,7 +170,7 @@
             <xsd:attribute name="routeLength" use="required" type="nonNegativeFloatTypeWithErrorValue"/>
             <xsd:attribute name="timeLoss" use="required" type="signedTimeType"/> <!-- negative values indicate jumps or shortcuts in jupedsim -->
             <xsd:attribute name="maxSpeed" use="required" type="nonNegativeFloatType"/>
-            <xsd:attribute name="waitingTime" use="required" type="nonNegativeFloatType"/>
+            <xsd:attribute name="waitingTime" use="required" type="timeType"/>
         </xsd:complexType>
     </xsd:element>
 
@@ -186,14 +186,14 @@
 
     <xsd:element name="transport">
         <xsd:complexType>
-            <xsd:attribute name="waitingTime" use="required" type="timeTypeWithErrorValue"/>
+            <xsd:attribute name="waitingTime" use="required" type="signedTimeType"/>
             <xsd:attribute name="vehicle" use="required" type="xsd:string"/>
             <xsd:attribute name="depart" use="required" type="timeTypeWithErrorValue"/>
             <xsd:attribute name="arrival" use="required" type="timeTypeWithErrorValue"/>
             <xsd:attribute name="arrivalPos" use="required" type="nonNegativeFloatTypeWithErrorValue"/>
             <xsd:attribute name="duration" use="required" type="timeTypeWithErrorValue"/>
             <xsd:attribute name="routeLength" use="required" type="nonNegativeFloatTypeWithErrorValue"/>
-            <xsd:attribute name="timeLoss" use="required" type="timeTypeWithErrorValue"/> <!-- negative values indicate jumps -->
+            <xsd:attribute name="timeLoss" use="required" type="signedTimeType"/> <!-- negative values indicate jumps -->
         </xsd:complexType>
     </xsd:element>
 

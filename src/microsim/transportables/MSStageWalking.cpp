@@ -289,11 +289,11 @@ MSStageWalking::tripInfoOutput(OutputDevice& os, const MSTransportable* const pe
     os.writeAttr("arrival", myArrived >= 0 ? time2string(myArrived) : "-1");
     os.writeAttr("arrivalPos", myArrived >= 0 ? toString(myArrivalPos) : "-1");
     os.writeAttr("duration", myDeparted < 0 ? "-1" :
-                 time2string(myArrived >= 0 ? duration : MSNet::getInstance()->getCurrentTimeStep() - myDeparted));
+                 MSDevice_Tripinfo::formatTimeInterval(myArrived >= 0 ? duration : MSNet::getInstance()->getCurrentTimeStep() - myDeparted));
     os.writeAttr("routeLength", myArrived >= 0 ? toString(distance) : "-1");
-    os.writeAttr("timeLoss", time2string(timeLoss));
+    os.writeAttr("timeLoss", MSDevice_Tripinfo::formatTimeInterval(timeLoss));
     os.writeAttr("maxSpeed", maxSpeed);
-    os.writeAttr("waitingTime", time2string(getTotalWaitingTime()));
+    os.writeAttr("waitingTime", MSDevice_Tripinfo::formatTimeInterval(getTotalWaitingTime()));
     os.closeTag();
 }
 

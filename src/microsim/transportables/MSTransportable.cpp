@@ -31,6 +31,7 @@
 #include <microsim/MSEdge.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSNet.h>
+#include <microsim/devices/MSDevice_Tripinfo.h>
 #include <microsim/MSEventControl.h>
 #include <microsim/MSStoppingPlace.h>
 #include <microsim/MSVehicleControl.h>
@@ -267,10 +268,10 @@ MSTransportable::tripInfoOutput(OutputDevice& os) const {
             travelTimeOK = false;
         }
     }
-    os.writeAttr(SUMO_ATTR_DURATION, durationOK ? time2string(duration) : "-1");
-    os.writeAttr(SUMO_ATTR_WAITINGTIME, waitingTimeOK ? time2string(waitingTime) : "-1");
-    os.writeAttr(SUMO_ATTR_TIMELOSS, timeLossOK ? time2string(timeLoss) : "-1");
-    os.writeAttr(SUMO_ATTR_TRAVELTIME, travelTimeOK ? time2string(travelTime) : "-1");
+    os.writeAttr(SUMO_ATTR_DURATION, durationOK ? MSDevice_Tripinfo::formatTimeInterval(duration) : "-1");
+    os.writeAttr(SUMO_ATTR_WAITINGTIME, waitingTimeOK ? MSDevice_Tripinfo::formatTimeInterval(waitingTime) : "-1");
+    os.writeAttr(SUMO_ATTR_TIMELOSS, timeLossOK ? MSDevice_Tripinfo::formatTimeInterval(timeLoss) : "-1");
+    os.writeAttr(SUMO_ATTR_TRAVELTIME, travelTimeOK ? MSDevice_Tripinfo::formatTimeInterval(travelTime) : "-1");
     for (MSStage* const i : *myPlan) {
         i->tripInfoOutput(os, this);
     }
