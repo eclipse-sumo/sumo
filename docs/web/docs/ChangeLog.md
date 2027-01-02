@@ -101,6 +101,8 @@ title: ChangeLog
 
 ## Version 1.29.0 (03.12.2026)
 
+[Downloads](https://sumo.dlr.de/releases/1.29.0/)
+
 ### Bugfixes
 
 - sumo
@@ -343,7 +345,7 @@ title: ChangeLog
 
 ## Version 1.28.0 (08.10.2026)
 
-[Downloads](https://sumo.dlr.de/docs/Downloads.php)
+[Downloads](https://sumo.dlr.de/releases/1.28.0/)
 
 ### Bugfixes
 
