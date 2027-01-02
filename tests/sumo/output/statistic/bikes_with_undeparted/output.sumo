@@ -9,7 +9,7 @@ Performance:
  Real time factor: 7500
  UPS: 228000.000000
 Vehicles:
- Inserted: 64 (Loaded: 91)
+ Inserted: 64 (Loaded: 93)
  Running: 58
  Waiting: 26
 Statistics (avg of 33):
@@ -27,4 +27,4 @@ Bike Statistics (avg of 31):
  TimeLoss: 8.88
  DepartDelay: 5.26
 Statistics (avg of 64):
- DepartDelayWaiting: 7.38
+ DepartDelayWaiting: 6.86
