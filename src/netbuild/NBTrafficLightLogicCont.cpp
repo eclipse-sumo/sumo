@@ -232,7 +232,27 @@ NBTrafficLightLogicCont::computeLogics(OptionsCont& oc) {
         }
     }
     int numPrograms = 0;
+    // the programs of a traffic light share their crossings but each program shifts the custom indices when removing links
+    std::string lastID;
+    std::map<NBNode::Crossing*, std::pair<int, int> > customIndices;
     for (NBTrafficLightDefinition* def : getDefinitions()) {
+        if (def->getID() != lastID) {
+            lastID = def->getID();
+            customIndices.clear();
+            for (NBNode* node : def->getNodes()) {
+                for (NBNode::Crossing* c : node->getCrossings()) {
+                    customIndices[c] = std::make_pair(c->customTLIndex, c->customTLIndex2);
+                }
+            }
+        } else if (dynamic_cast<NBLoadedSUMOTLDef*>(def) != nullptr) {
+            for (auto& item : customIndices) {
+                // do not restore indices that were reset by rebuilding a program
+                if (item.first->customTLIndex != NBConnection::InvalidTlIndex) {
+                    item.first->customTLIndex = item.second.first;
+                    item.first->customTLIndex2 = item.second.second;
+                }
+            }
+        }
         if (computeSingleLogic(oc, def)) {
             numPrograms++;
         }

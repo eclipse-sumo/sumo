@@ -21,6 +21,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
 #include <vector>
 #include <bitset>
 #include <utility>
@@ -198,8 +199,12 @@ NBTrafficLightLogic::getDuration() const {
 
 void
 NBTrafficLightLogic::closeBuilding(bool checkVarDurations) {
+    // merging phases would invalidate the phase indices in 'next'
+    const bool usesNext = std::any_of(myPhases.begin(), myPhases.end(), [](const PhaseDefinition & p) {
+        return p.next.size() > 0;
+    });
     for (int i = 0; i < (int)myPhases.size() - 1;) {
-        if (myPhases[i].state != myPhases[i + 1].state || myPhases[i].next.size() > 0 || myPhases[i + 1].next.size() > 0 || myPhases[i].name != myPhases[i + 1].name) {
+        if (usesNext || myPhases[i].state != myPhases[i + 1].state || myPhases[i].name != myPhases[i + 1].name) {
             ++i;
             continue;
         }
