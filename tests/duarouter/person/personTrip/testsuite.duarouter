@@ -149,6 +149,9 @@ late_pt
 # as above but with a flow that starts late
 late_pt_flow
 
+# initialize intermodal routing on the first request in parallel
+parallel_pt
+
 # testing intermodal net output
 write_net_weight
 
