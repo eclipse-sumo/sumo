@@ -862,7 +862,7 @@ GNENetHelper::AttributeCarriers::retrieveLane(const std::string& id, bool hardFa
         if (lane == nullptr) {
             if (hardFail) {
                 // Throw exception if hardFail is enabled
-                throw UnknownElement(toString(SUMO_TAG_LANE) + " " + id);
+                throw UnknownElement(TLF("lane %", id));
             }
         } else {
             // check if the recomputing with volatile option has changed the number of lanes (needed for additionals and demand elements)
