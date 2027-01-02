@@ -76,18 +76,14 @@ def get_options(args=None):
                         default=False, help="tell me what you are doing")
     options = parser.parse_args(args=args)
     if not options.flowfile or not options.output:
-        parser.print_help()
-        sys.exit()
+        sys.exit("Options --detector-flow-file and --output-file are required")
 
     if options.turnOut and not options.netfile:
-        print("Option --net-file must be set to compute --turn-output", file=sys.stderr)
-        sys.exit()
+        sys.exit("Option --net-file must be set to compute --turn-output")
     if options.turnOut and not options.detfile:
-        print("Option --net-file must be set to compute --detector-file", file=sys.stderr)
-        sys.exit()
+        sys.exit("Option --detector-file must be set to compute --turn-output")
     if options.skipIncomplete and not options.netfile:
-        print("Option --net-file must be set when using --skip-incomplete", file=sys.stderr)
-        sys.exit()
+        sys.exit("Option --net-file must be set when using --skip-incomplete")
 
     return options
 
