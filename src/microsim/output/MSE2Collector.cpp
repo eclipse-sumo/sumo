@@ -425,7 +425,14 @@ MSE2Collector::addDetectorToLanes(std::vector<MSLane*>& lanes) {
     }
 #endif
     for (std::vector<MSLane*>::iterator l = lanes.begin(); l != lanes.end(); ++l) {
-        (*l)->addMoveReminder(this);
+        (*l)->addMoveReminder(this, false);
+        // register vehicles which are already on the lane if the detector is built while the simulation is running
+        for (MSVehicle* const veh : (*l)->getVehiclesSecure()) {
+            if (notifyEnter(*veh, NOTIFICATION_DEPARTED, *l)) {
+                veh->addReminder(this);
+            }
+        }
+        (*l)->releaseVehicles();
 #ifdef DEBUG_E2_CONSTRUCTOR
         if (DEBUG_COND) {
             std::cout << (*l)->getID() << std::endl;

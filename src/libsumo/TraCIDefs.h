@@ -390,8 +390,12 @@ struct TraCIPhase {
                const double _maxDur = libsumo::INVALID_DOUBLE_VALUE,
                const std::vector<int>& _next = std::vector<int>(),
                const std::string& _name = "",
-               const std::string& _earlyTarget = "") :
-        duration(_duration), state(_state), minDur(_minDur), maxDur(_maxDur), next(_next), name(_name), earlyTarget(_earlyTarget) {}
+               const std::string& _earlyTarget = "",
+               const double _vehext = libsumo::INVALID_DOUBLE_VALUE,
+               const double _yellow = libsumo::INVALID_DOUBLE_VALUE,
+               const double _red = libsumo::INVALID_DOUBLE_VALUE) :
+        duration(_duration), state(_state), minDur(_minDur), maxDur(_maxDur), next(_next), name(_name), earlyTarget(_earlyTarget),
+        vehext(_vehext), yellow(_yellow), red(_red) {}
 
     double duration;
     std::string state;
@@ -399,6 +403,10 @@ struct TraCIPhase {
     std::vector<int> next;
     std::string name;
     std::string earlyTarget;
+    /// @brief vehicle extension, yellow and red time of a NEMA phase
+    double vehext = libsumo::INVALID_DOUBLE_VALUE;
+    double yellow = libsumo::INVALID_DOUBLE_VALUE;
+    double red = libsumo::INVALID_DOUBLE_VALUE;
 };
 }
 

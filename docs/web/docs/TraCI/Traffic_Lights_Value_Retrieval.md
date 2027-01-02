@@ -83,6 +83,12 @@ Each phase is a compound with six elements:
 MinDuration and MaxDuration are only relevant in the context of actuated
 traffic lights. The state is a string representing the lights.
 
+The attributes `vehext`, `yellow` and `red` of a NEMA phase are not part of the returned phase.
+They have to be set before passing the phase to
+[*setProgramLogic*](Change_Traffic_Lights_State.md#complete_program_definition_0x2c).
+The phases which *sumolib.net* reads from a file contain them.
+Libsumo returns them as well.
+
 ### Structure of compound object controlled links
 
 If you request the list of links, the compound object is structured as

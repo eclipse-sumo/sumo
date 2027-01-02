@@ -432,13 +432,20 @@ class TrafficLightDomain(Domain):
             values.append(logic.offset)
         values.append(len(logic.phases))
         for p in logic.phases:
+            # the NEMA attributes are only sent if one of them is set
+            nema = [getattr(p, attr, None) for attr in ("vehext", "yellow", "red")]
+            nema = [tc.INVALID_DOUBLE_VALUE if value is None else value for value in nema]
+            withNema = nema != [tc.INVALID_DOUBLE_VALUE] * 3
             format += "tdsddt"
-            values += [6, p.duration, p.state, p.minDur, p.maxDur, len(p.next)]
+            values += [9 if withNema else 6, p.duration, p.state, p.minDur, p.maxDur, len(p.next)]
             for n in p.next:
                 format += "i"
                 values += [n]
             format += "s"
             values += [p.name]
+            if withNema:
+                format += "ddd"
+                values += nema
         # subparams
         format += "t"
         values += [len(logic.subParameter)]

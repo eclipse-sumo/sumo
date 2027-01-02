@@ -229,7 +229,11 @@ TrafficLight::setProgramLogic(const std::string& tlsID, const libsumo::TraCILogi
     }
     StoHelp::writeCompound(content, (int)logic.phases.size());
     for (const std::shared_ptr<libsumo::TraCIPhase>& phase : logic.phases) {
-        StoHelp::writeCompound(content, 6);
+        // the NEMA attributes are only sent if one of them is set
+        const bool withNema = (phase->vehext != libsumo::INVALID_DOUBLE_VALUE
+                               || phase->yellow != libsumo::INVALID_DOUBLE_VALUE
+                               || phase->red != libsumo::INVALID_DOUBLE_VALUE);
+        StoHelp::writeCompound(content, withNema ? 9 : 6);
         StoHelp::writeTypedDouble(content, phase->duration);
         StoHelp::writeTypedString(content, phase->state);
         StoHelp::writeTypedDouble(content, phase->minDur);
@@ -239,6 +243,11 @@ TrafficLight::setProgramLogic(const std::string& tlsID, const libsumo::TraCILogi
             StoHelp::writeTypedInt(content, n);
         }
         StoHelp::writeTypedString(content, phase->name);
+        if (withNema) {
+            StoHelp::writeTypedDouble(content, phase->vehext);
+            StoHelp::writeTypedDouble(content, phase->yellow);
+            StoHelp::writeTypedDouble(content, phase->red);
+        }
     }
     StoHelp::writeCompound(content, (int)logic.subParameter.size());
     for (const auto& key_value : logic.subParameter) {
