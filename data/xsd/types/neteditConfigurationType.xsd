@@ -260,6 +260,7 @@
         <xsd:all>
             <xsd:element name="ramps.guess" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="ramps.guess-acceleration-lanes" type="boolOptionType" minOccurs="0"/>
+            <xsd:element name="ramps.weave-connections" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="ramps.max-ramp-speed" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="ramps.min-highway-speed" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="ramps.ramp-length" type="floatOptionType" minOccurs="0"/>

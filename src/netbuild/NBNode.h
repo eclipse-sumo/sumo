@@ -628,6 +628,10 @@ public:
     bool tlsStrandedConflict(const NBEdge* from, const NBEdge::Connection& c,
                              const NBEdge* foeFrom, const NBEdge::Connection& foe) const;
 
+    /// @brief whether this split node terminates a combined on-off-ramp weaving section
+    bool isCombinedOnOffRamp(const NBEdge* in, const NBEdge* out1, const NBEdge* out2,
+                             int inOffset, int out1Offset, int out2Offset, double maxWeaveLength) const;
+
 
     /**@brief Compute the shape for an internal lane
      * @param[in] fromE The starting edge

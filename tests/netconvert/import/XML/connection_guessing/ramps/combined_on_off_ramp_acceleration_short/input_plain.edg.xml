@@ -1,0 +1,5 @@
+<edges>
+<edge id="h1" from="a" to="b" numLanes="2" speed="30"/><edge id="on" from="r" to="b" numLanes="1" speed="20"/><edge id="x" from="q" to="b" numLanes="1" speed="20"/>
+<edge id="w" length="19" from="b" to="c" numLanes="3" speed="30"><lane index="0" acceleration="1"/></edge>
+<edge id="h2" from="c" to="d" numLanes="2" speed="30"/><edge id="off" from="c" to="o" numLanes="1" speed="20"/>
+</edges>

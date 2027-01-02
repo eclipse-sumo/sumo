@@ -9,3 +9,18 @@
 
 # keep default connections even though not all lanes are reachable via changing
 ramp_target_prohibits_turns
+
+# build deadlock-preventing relief connection at combined on-off-ramp
+combined_on_off_ramp
+
+# disable automatic relief connection via option
+combined_on_off_ramp_disabled
+
+# do not add relief connection when weaving section exceeds maximum length
+combined_on_off_ramp_long
+
+# add the relief connection when a longer weaving length is configured
+combined_on_off_ramp_raised_limit
+
+# the acceleration lane marks a weaving section that is shorter than the minimum length
+combined_on_off_ramp_acceleration_short

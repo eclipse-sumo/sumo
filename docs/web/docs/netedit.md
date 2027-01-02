@@ -259,6 +259,7 @@ configuration: [sumoConfiguration.xsd](https://sumo.dlr.de/xsd/neteditConfigurat
 |--------|-------------|
 | **--ramps.guess** {{DT_BOOL}} | Enable ramp-guessing; *default:* **false** |
 | **--ramps.guess-acceleration-lanes** {{DT_BOOL}} | Guess on-ramps and mark acceleration lanes if they exist but do not add new lanes; *default:* **true** |
+| **--ramps.weave-connections** {{DT_FLOAT}} | Build extra off-ramp connections at weaving sections up to FLOAT meters long (0 disables them); *default:* **300** |
 | **--ramps.max-ramp-speed** {{DT_FLOAT}} | Treat edges with speed > FLOAT as no ramps; *default:* **-1** |
 | **--ramps.min-highway-speed** {{DT_FLOAT}} | Treat edges with speed < FLOAT as no highways; *default:* **21.9444** |
 | **--ramps.ramp-length** {{DT_FLOAT}} | Use FLOAT as ramp-length; *default:* **100** |

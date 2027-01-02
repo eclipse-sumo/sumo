@@ -94,6 +94,8 @@ edge is by setting its maximum speed using **--ramps.max-ramp-speed** {{DT_FLOAT
 in m/s). Furthermore, **--ramps.ramp-length** tells [netconvert](../netconvert.md) how
 long the added ramp shall be in meters.
 
+For combined on-off-ramps with a weaving length between 20 m and 300 m, [netconvert](../netconvert.md) adds a yielding off-ramp connection from the adjacent highway lane to prevent weaving deadlocks. Use **--ramps.weave-connections** to set the maximum weaving length in meters. Set it to 0 to disable the extra connection.
+
 !!! note
     Normally, we keep **--ramps.ramp-length** unset and let the geometry computation do the rest.
 

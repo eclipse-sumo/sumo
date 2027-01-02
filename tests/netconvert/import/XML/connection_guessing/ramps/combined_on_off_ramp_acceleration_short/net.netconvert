@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-25T01:58:29.778291+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_plain.nod.xml"/>
+        <edge-files value="input_plain.edg.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-internal-links value="true"/>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,80.00" convBoundary="0.00,0.00,1200.00,160.00" origBoundary="0.00,-80.00,1200.00,80.00" projParameter="!"/>
+
+    <edge id="h1" from="a" to="b" priority="-1">
+        <lane id="h1_0" index="0" speed="30.00" length="482.94" shape="0.00,75.20 472.00,75.20"/>
+        <lane id="h1_1" index="1" speed="30.00" length="482.94" shape="0.00,78.40 472.00,78.40"/>
+    </edge>
+    <edge id="h2" from="c" to="d" priority="-1">
+        <lane id="h2_0" index="0" speed="30.00" length="489.90" shape="717.50,75.20 1200.00,75.20"/>
+        <lane id="h2_1" index="1" speed="30.00" length="489.90" shape="717.50,78.40 1200.00,78.40"/>
+    </edge>
+    <edge id="off" from="c" to="o" priority="-1">
+        <lane id="off_0" index="0" speed="20.00" length="198.21" shape="717.37,71.33 899.41,-1.49"/>
+    </edge>
+    <edge id="on" from="r" to="b" priority="-1">
+        <lane id="on_0" index="0" speed="20.00" length="292.84" shape="200.41,-1.55 472.14,70.92"/>
+    </edge>
+    <edge id="w" from="b" to="c" priority="-1" length="19.00">
+        <lane id="w_0" index="0" speed="30.00" length="19.00" acceleration="1" shape="492.00,72.00 713.88,72.00"/>
+        <lane id="w_1" index="1" speed="30.00" length="19.00" shape="492.00,75.20 713.88,75.20"/>
+        <lane id="w_2" index="2" speed="30.00" length="19.00" shape="492.00,78.40 713.88,78.40"/>
+    </edge>
+    <edge id="x" from="q" to="b" priority="-1">
+        <lane id="x_0" index="0" speed="20.00" length="302.03" shape="199.59,158.45 484.13,82.58"/>
+    </edge>
+
+    <junction id="a" type="dead_end" x="0.00" y="80.00" incLanes="" intLanes="" shape="0.00,80.00 0.00,73.60"/>
+    <junction id="b" type="priority" x="500.00" y="80.00" incLanes="on_0 h1_0 h1_1 x_0" intLanes="" shape="492.00,80.00 492.00,70.40 487.83,70.50 484.72,70.69 482.15,70.83 479.61,70.75 476.59,70.32 472.55,69.37 471.73,72.46 472.00,73.60 472.00,80.00 476.65,80.03 480.23,80.11 482.72,80.26 484.13,80.46 484.46,80.72 483.72,81.03 484.54,84.12 487.36,82.57 488.22,81.65 489.09,80.82 490.25,80.23">
+        <request index="0" response="0000" foes="0000"/>
+        <request index="1" response="0000" foes="1000"/>
+        <request index="2" response="0000" foes="1000"/>
+        <request index="3" response="0110" foes="0110"/>
+    </junction>
+    <junction id="c" type="priority" x="700.00" y="80.00" incLanes="w_0 w_1 w_2" intLanes="" shape="717.50,80.00 717.50,73.60 717.96,72.81 716.78,69.84 715.75,70.23 715.37,70.33 714.98,70.38 714.51,70.40 713.88,70.40 713.88,80.00">
+        <request index="0" response="000" foes="000"/>
+        <request index="1" response="000" foes="000"/>
+        <request index="2" response="000" foes="000"/>
+    </junction>
+    <junction id="d" type="dead_end" x="1200.00" y="80.00" incLanes="h2_0 h2_1" intLanes="" shape="1200.00,73.60 1200.00,80.00"/>
+    <junction id="o" type="dead_end" x="900.00" y="0.00" incLanes="off_0" intLanes="" shape="898.81,-2.97 900.00,0.00"/>
+    <junction id="q" type="dead_end" x="200.00" y="160.00" incLanes="" intLanes="" shape="200.00,160.00 199.18,156.91"/>
+    <junction id="r" type="dead_end" x="200.00" y="0.00" incLanes="" intLanes="" shape="200.00,-0.00 200.82,-3.09"/>
+
+    <connection from="h1" to="w" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from="h1" to="w" fromLane="1" toLane="2" dir="s" state="M"/>
+    <connection from="on" to="w" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="w" to="off" fromLane="0" toLane="0" dir="R" state="M"/>
+    <connection from="w" to="h2" fromLane="1" toLane="0" dir="s" state="M"/>
+    <connection from="w" to="h2" fromLane="2" toLane="1" dir="s" state="M"/>
+    <connection from="x" to="w" fromLane="0" toLane="2" dir="s" state="m"/>
+
+</net>

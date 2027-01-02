@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nodes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
+    <node id="J0" x="-100.0" y="0.0"/>
+    <node id="J1" x="0.0" y="0.0"/>
+    <node id="J2" x="100.0" y="0.0"/>
+    <node id="J3" x="200.0" y="0.0"/>
+    <node id="J4" x="-100.0" y="-40.0"/>
+    <node id="J5" x="200.0" y="-40.0"/>
+</nodes>
