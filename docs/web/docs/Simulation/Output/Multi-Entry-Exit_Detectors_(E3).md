@@ -39,6 +39,8 @@ The definition:
 </additional>
 ```
 
+Set `friendlyPos` on a `<detEntry>` or `<detExit>` to let SUMO [clip an out-of-range position](../Friendly_Positioning.md#detectors) for that entry or exit.
+
 will build a Multi-Entry-Exit Detector starting at either lane
 "LANE_ID1" or "LANE_ID2" and end at the same lane of "LANE_ID1" or
 "LANE_ID3". All values will aggregated over a time of
