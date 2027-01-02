@@ -1,0 +1,4 @@
+pyautogui_start_stop
+
+# Test file shortcuts while TraCI controls SUMO GUI
+traci_loading_shortcuts

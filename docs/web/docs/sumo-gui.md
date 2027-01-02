@@ -41,6 +41,8 @@ the "play" button again. When stopped, also single steps may be
 performed by pressing the "single step" button
 (![icon_step.png](images/icon_step.png "Step")).
 
+When a TraCI client controls SUMO GUI, the client can load a new simulation with `traci.load` or restore a saved state with `traci.simulation.loadState`. The corresponding GUI commands and keyboard shortcuts are disabled during the connection.
+
 If the simulation is running, the current simulation second is shown in
 the "digital digits" field, right to "Time:"
 (![Current_step_example.png](images/Current_step_example.png "Current step")). By clicking on the word "Time:", the
