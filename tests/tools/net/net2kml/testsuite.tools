@@ -3,3 +3,6 @@ edges
 
 # write kml lane geometries
 lanes
+
+missing_net_file
+missing_output_file

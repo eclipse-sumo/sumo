@@ -30,11 +30,11 @@ import sumolib  # noqa
 
 
 def parse_args():
-    USAGE = "Usage: " + sys.argv[0] + " -n <net> <options>"
-    argParser = sumolib.options.ArgumentParser(usage=USAGE)
+    usage = "%(prog)s -n <net> -o <output> [options]"
+    argParser = sumolib.options.ArgumentParser(usage=usage)
     argParser.add_argument("-n", "--net-file", dest="netFile", required=True,
                            category="input", type=argParser.net_file, help="The .net.xml file to convert")
-    argParser.add_argument("-o", "--output-file", dest="outFile", category="output",
+    argParser.add_argument("-o", "--output-file", dest="outFile", required=True, category="output",
                            type=argParser.file, help="The polygon output file name")
     argParser.add_argument("-l", "--lanes", action="store_true", default=False,
                            category="processing", help="Export lane geometries instead of edge geometries")
