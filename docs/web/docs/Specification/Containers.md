@@ -30,6 +30,7 @@ below. Each container must have at least one stage in its plan.
 | --------- | --------- | ------------------- | ------- | ------ |
 | **id**    | string    | valid XML ids       | \-      |        |
 | **depart**| float(s)  | ≥0                  | \-      |        |
+| departPos | float(m)  | ≥0, "random"        | 0       | initial position on the starting edge |
 | type      | string    | any declared vType  |         |        |
 | color     | rgb color |                     |         |        |
 
@@ -81,7 +82,7 @@ are child elements of plan definitions.
 | to         | string     | valid edge ids | \-      | id of the destination edge              |
 | containerStop | string  | valid containerStop ids | \- | id of the destination container stop|
 | speed      | float(m/s) | \>0            | 5km/h   | speed of the container for this tranship in m/s |
-| departPos  | float(m)   |                | 0       | initial position on the starting edge   |
+| departPos  | float(m)   |                | 0       | initial position on the starting edge (deprecated, determined by the departPos of the container, the arrivalPos of the previous step, or explicit stops) |
 | arrivalPos | float(m)   | [0,toEdge.length] | toEdge.length  | arrival position on the destination edge|
 
 You can define either a list of "edges" to travel or a "from" and a "to"
@@ -130,10 +131,7 @@ with the next step in the plan.
 
 ## Tranship
 
-The container moves from the "departPos" of the "from" edge to the
-"arrivalPos" of the "to" edge. Thereby, the container is not following
-edges. Instead, it makes a straight movement between these two points.
-Any obstacles, like buildings, will be ignored.
+The container moves from its starting position on the "from" edge (its container `departPos` for the first stage or the arrival position of the preceding plan element) to the "arrivalPos" of the "to" edge. Thereby, the container does not follow edges. Instead, it moves in a straight line between these two points and ignores obstacles such as buildings.
 
 ## Stopping
 
@@ -149,8 +147,8 @@ transported again.
 
 ```xml
 <routes>
-    <container id="container0" depart="0">
-        <tranship from="2/3to1/3" to="1/3to0/3" departPos="80" arrivalPos="55"/>
+    <container id="container0" depart="0" departPos="80">
+        <tranship from="2/3to1/3" to="1/3to0/3" arrivalPos="55"/>
         <transport from="1/3to0/3" to="0/4to1/4" lines="train0"/>
         <tranship from="0/4to1/4" to="1/4to2/4" arrivalPos="30"/>
         <stop lane="1/4to2/4_0" duration="20" startPos="40"/>
