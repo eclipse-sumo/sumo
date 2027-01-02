@@ -8,6 +8,12 @@ mileage_direction
 # measured elevations at geographic mapping points
 geo_elevations
 
+# Use surveyed slopes before the first gradient
+geo_gradient
+
+# Share a surveyed level-crossing split with speed and grade changes
+geo_gradient_crossing
+
 # road geometry at an oblique level crossing
 level_crossing_angle
 
@@ -39,6 +45,8 @@ tunnels
 
 # platform edges become pedestrian edges
 platforms
+# signed grades along track segments
+gradient
 
 # induction loops for railML train detectors
 detectors

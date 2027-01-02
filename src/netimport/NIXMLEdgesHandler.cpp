@@ -544,10 +544,15 @@ void NIXMLEdgesHandler::addSplit(const SUMOSAXAttributes& attrs) {
             }
         }
         if (attrs.hasAttribute(SUMO_ATTR_GRADE)) {
-            e.grade = attrs.get<double>(SUMO_ATTR_GRADE, myCurrentID.c_str(), ok);
-            if (ok && !std::isfinite(*e.grade)) {
-                WRITE_ERRORF(TL("Grade for edge '%' must be finite."), myCurrentID);
-                ok = false;
+            if (attrs.get<std::string>(SUMO_ATTR_GRADE, myCurrentID.c_str(), ok) == "auto") {
+                e.grade.emplace(std::nullopt);
+            } else if (ok) {
+                const double grade = attrs.get<double>(SUMO_ATTR_GRADE, myCurrentID.c_str(), ok);
+                if (ok && !std::isfinite(grade)) {
+                    WRITE_ERRORF(TL("Grade for edge '%' must be finite."), myCurrentID);
+                    ok = false;
+                }
+                e.grade.emplace(grade);
             }
         }
         e.idBefore = attrs.getOpt(SUMO_ATTR_ID_BEFORE, nullptr, ok, std::string(""));

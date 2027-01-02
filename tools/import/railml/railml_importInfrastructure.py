@@ -49,11 +49,11 @@ SUMO = sumolib.checkBinary('sumo')
 IMPORTED_SIGNALS = ["main", "combined"]
 STOP_OCPS = ['station', 'stoppingPoint', 'depot', 'siding']
 TrackEdge = compound_object("edge", ("id", "from", "to", "shape", "type", "routingType", "name",
-                                     "distance", "length", "speed"))
+                                     "distance", "length", "speed", "grade"))
 JumpEdge = compound_object("edge", ("id", "from", "to", "type", "length", "width", "speed"))
 CrossingEdge = compound_object("edge", ("id", "from", "to", "allow", "spreadType", "width"))
 PlatformEdge = compound_object("edge", ("id", "from", "to", "allow", "shape", "name", "length"))
-TrackSplit = compound_object("split", ("id", "pos", "idAfter", "type", "speed", "distance", "name"))
+TrackSplit = compound_object("split", ("id", "pos", "idAfter", "type", "speed", "distance", "name", "grade"))
 MARKER_STYLES = {
     "switch":             ("128,128,128", 1,   11.4),
     "crossing":           ("160,128,128", 1,   10.4),
@@ -959,6 +959,20 @@ def isBufferStop(pos, track):
         if float(elem.pos) == pos and elem.bufferStop:
             return True
     return False
+
+
+def readGradients(track, beginPos, endPos):
+    gradients = {}
+    if track.trackElements and track.trackElements[0].gradientChanges:
+        for change in track.trackElements[0].gradientChanges[0].gradientChange or []:
+            try:
+                pos, slope = float(change.pos), float(change.slope)
+            except (TypeError, ValueError):
+                continue
+            if change.id is not None and beginPos <= pos < endPos and math.isfinite(slope):
+                # railML slopes use per mille, while SUMO edge grades use percent.
+                gradients.setdefault(pos, (change.id, slope / 10))
+    return gradients
 
 
 def writeParam(f, key, value):
@@ -1960,19 +1974,35 @@ def main(options):
                 crossingEdges = []
                 signalDir = dict()  # id -> dir
                 speedChanges = defaultdict(list)  # dir -> [(pos, speed), ...]
+                gradients = readGradients(track, startOffset, endOffset)
+                gradesUp = {pos: grade for pos, (_, grade) in gradients.items()}
+                gradesDown = {}
+                downStartGrade = None
+                for pos, grade in sorted(gradesUp.items()):
+                    # Reverse travel enters the preceding interval.
+                    if pos > startOffset:
+                        gradesDown[pos] = "auto" if downStartGrade is None else downStartGrade
+                    downStartGrade = -grade if grade != 0 else 0
                 try:
                     splits, splitNames = findSplits(options, track, posCoords, crossingEdges, fpoi, fnod,
                                                     useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir,
                                                     speedChanges, splitIdOf, elementNames, crossingRoadNodes)
                     if useGeo and splits and any(len(coord) == 3 and coord[2] != 0 for coord in shape):
                         elevatedSplits.update(sId for _, sId, _, _ in splits)
-                    if mileageChanges:
+                    if mileageChanges or gradients:
                         splitIDs = {pos: ids for pos, _, _, ids in splits}
                         for pos, change in mileageChanges.items():
                             if pos in splitIDs:
                                 splitIDs[pos].append(change.id)
                             else:
-                                splits.append((pos, change.id, "", [change.id]))
+                                splitIDs[pos] = [change.id]
+                                splits.append((pos, change.id, "", splitIDs[pos]))
+                        # Keep the identity of an existing split, including a mileage change.
+                        for pos, (changeID, _) in gradients.items():
+                            if pos > startOffset and pos not in splitIDs:
+                                splits.append((pos, changeID, "", [changeID]))
+                                if changeID in elementNames:
+                                    splitNames[changeID] = elementNames[changeID]
                         splits.sort(key=lambda split: split[0])
                     for pos, sId, _, ids in splits:
                         coord = shape[0] if pos == 0 else None
@@ -2010,7 +2040,7 @@ def main(options):
                     edge = TrackEdge((track.id, fromNode, toNode, ' '.join(writeCoord(p) for p in shape),
                                       str(track.type), upRoutingType, name,
                                       forwardMileage.get(startOffset, kilometrage),
-                                      length or None, None),
+                                      length or None, None, gradesUp.get(startOffset)),
                                      text="")
                     inherited = recordTrackSpeed(edge, speedChanges['up'], startOffset, False,
                                                  trackSpeeds, (track.id, 'up'), options.noSpeeds)
@@ -2031,7 +2061,7 @@ def main(options):
                         if 1 <= pos <= length - 1:
                             splitEdges.setdefault((track.id, sId), {})['up'] = (idBefore, idAfter)
                         split = TrackSplit((sId, pos, idAfterAttr, nodeType or None, None,
-                                            forwardMileage.get(splitPos), splitNames.get(sId)))
+                                            forwardMileage.get(splitPos), splitNames.get(sId), gradesUp.get(splitPos)))
                         setSpeed(split, speedChanges['up'], splitPos, False, inherited)
                         children.append(split)
                         if signalDir.get(sId) == "down":
@@ -2066,7 +2096,7 @@ def main(options):
                     distance = -kilometrage - length if kilometrage is not None else None
                     edge = TrackEdge((nID, toNode, fromNode, ' '.join(writeCoord(p) for p in reversed(shape)),
                                       str(track.type), downRoutingType, name, backwardMileage.get(-endOffset, distance),
-                                      length or None, None),
+                                      length or None, None, downStartGrade),
                                      text="")
                     inherited = recordTrackSpeed(edge, speedChanges['down'], startOffset + length, True,
                                                  trackSpeeds, (track.id, 'down'), options.noSpeeds)
@@ -2087,7 +2117,8 @@ def main(options):
                         if 1 <= nPos <= length - 1:
                             splitEdges.setdefault((track.id, sId), {})['down'] = (idBefore, idAfter)
                         split = TrackSplit((sId, nPos, idAfterAttr, nodeType or None, None,
-                                            backwardMileage.get(-splitPos), splitNames.get(sId)))
+                                            backwardMileage.get(-splitPos), splitNames.get(sId),
+                                            gradesDown.get(splitPos)))
                         setSpeed(split, speedChanges['down'], splitPos, True, inherited)
                         children.append(split)
                         if signalDir.get(sId) == "up":

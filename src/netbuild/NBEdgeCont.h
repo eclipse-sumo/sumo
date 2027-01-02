@@ -200,8 +200,8 @@ public:
         std::optional<double> distance;
         /// @brief The curvature after this change
         std::optional<double> curvature;
-        /// @brief The grade after this change
-        std::optional<double> grade;
+        /// @brief Grade override after this split. An empty inner value restores the geometry slope.
+        std::optional<std::optional<double>> grade;
         /// @brief The new node that is created for this split
         NBNode* node = nullptr;
         /// @brief The id for the edge before the split

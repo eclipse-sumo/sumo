@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-21 13:05:32.616723 by Eclipse SUMO railml_importInfrastructure.py v1.28.0
+<configuration>
+    <output-basename value="out"/>
+    <bidi value="True"/>
+    <infile value="input.railml"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <poi id="aCrossing.rail" lon="13.00145" lat="52.0" type="levelCrossing:true" color="80,120,160" width="1" height="1" layer="10.4">
+        <param key="name" value="levelCrossing"/>
+        <param key="pos" value="100"/>
+        <param key="absPos" value="100"/>
+    </poi>
+</additional>
