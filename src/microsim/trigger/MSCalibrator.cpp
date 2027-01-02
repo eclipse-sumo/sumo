@@ -24,6 +24,8 @@
 #include <string>
 #include <algorithm>
 #include <cmath>
+#include <iomanip>
+#include <sstream>
 #include <microsim/MSNet.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSJunction.h>
@@ -61,12 +63,45 @@ std::map<std::string, MSCalibrator*> MSCalibrator::myInstances;
 // ===========================================================================
 
 SUMOTime
+MSCalibrator::CalibratorCommand::execute(SUMOTime currentTime) {
+    if (myCalibrator->myRestoreSchedule) {
+        myCalibrator->myRestoreSchedule = false;
+        if (myCalibrator->myNextExecution > currentTime) {
+            // Requeue at the saved time before running calibration.
+            return myCalibrator->myNextExecution - currentTime;
+        }
+        myCalibrator->myNextExecution = currentTime;
+    } else if (myCalibrator->myNextExecution < 0) {
+        myCalibrator->myNextExecution = currentTime;
+    }
+    const SUMOTime delay = myCalibrator->execute(currentTime);
+    myCalibrator->myNextExecution += delay;
+    return delay;
+}
+
+
+SUMOTime
 MSCalibrator::CalibratorCommand::shiftTime(SUMOTime currentTime, SUMOTime execTime, SUMOTime newTime) {
     UNUSED_PARAMETER(currentTime);
     UNUSED_PARAMETER(execTime);
-    UNUSED_PARAMETER(newTime);
+    if (myCalibrator->myConfiguredIntervals) {
+        myCalibrator->myIntervals = std::move(*myCalibrator->myConfiguredIntervals);
+        myCalibrator->myConfiguredIntervals.reset();
+    }
     myCalibrator->myCurrentStateInterval = myCalibrator->myIntervals.begin();
-    return 0;
+    myCalibrator->myNextExecution = -1;
+    myCalibrator->myRestoreSchedule = false;
+    myCalibrator->myInserted = 0;
+    myCalibrator->myRemoved = 0;
+    myCalibrator->myClearedInJam = 0;
+    myCalibrator->myToRemove.clear();
+    myCalibrator->myAmActive = false;
+    myCalibrator->myHaveInvalidJam = false;
+    myCalibrator->myHaveWarnedAboutClearingJam = false;
+    myCalibrator->myDidSpeedAdaption = false;
+    myCalibrator->reset();
+    myCalibrator->resetSpeed();
+    return newTime;
 }
 
 
@@ -366,15 +401,7 @@ MSCalibrator::execute(SUMOTime currentTime) {
     } else {
         myAmActive = false;
         reset();
-        if (!mySpeedIsDefault) {
-            // reset speed to default
-            if (myLane == nullptr) {
-                myEdge->setMaxSpeed(myDefaultSpeed, false);
-            } else {
-                myLane->setMaxSpeed(myDefaultSpeed, false);
-            }
-            mySpeedIsDefault = true;
-        }
+        resetSpeed();
         if (myCurrentStateInterval == myIntervals.end()) {
             // keep calibrator alive for gui but do not call again
             return SUMOTime_MAX - currentTime;
@@ -523,6 +550,133 @@ MSCalibrator::reset() {
 }
 
 
+void
+MSCalibrator::resetSpeed() {
+    if (!mySpeedIsDefault) {
+        if (myLane != nullptr) {
+            myLane->setMaxSpeed(myDefaultSpeed, false);
+        } else if (MSGlobals::gUseMesoSim) {
+            myEdge->setMaxSpeed(myDefaultSpeed, false, OptionsCont::getOptions().getFloat("meso-jam-threshold"));
+        } else {
+            myEdge->setMaxSpeed(myDefaultSpeed, false);
+        }
+        mySpeedIsDefault = true;
+    }
+}
+
+
+void
+MSCalibrator::saveState(OutputDevice& out) const {
+    if (myCurrentStateInterval == myIntervals.end()) {
+        return;
+    }
+    std::ostringstream state;
+    state << myInserted << ' ' << myRemoved << ' ' << myClearedInJam << ' '
+          << myAmActive << ' ' << myHaveInvalidJam << ' ' << myHaveWarnedAboutClearingJam << ' '
+          << myDidSpeedAdaption << ' '
+          << std::fixed << std::setprecision(out.getPrecision());
+    myEdgeMeanData.saveCalibrationState(state);
+    for (const auto* laneData : myLaneMeanData) {
+        state << ' ';
+        laneData->saveCalibrationState(state);
+    }
+    out.openTag(SUMO_TAG_CALIBRATOR);
+    out.writeAttr(SUMO_ATTR_ID, StringUtils::escapeXML(getID()));
+    out.writeAttr(SUMO_ATTR_BEGIN, myCurrentStateInterval->begin);
+    if (myNextExecution >= 0) {
+        out.writeAttr(SUMO_ATTR_NEXT, myNextExecution);
+    }
+    if (!mySpeedIsDefault) {
+        out.writeAttr(SUMO_ATTR_SPEED, myLane == nullptr ? myEdge->getSpeedLimit() : myLane->getSpeedLimit());
+    }
+    out.writeAttr(SUMO_ATTR_STATE, state.str());
+    if (!myToRemove.empty()) {
+        out.writeAttr(SUMO_ATTR_VEHICLES, StringUtils::escapeXML(toString(myToRemove)));
+    }
+    if (myConfiguredIntervals) {
+        std::ostringstream flows;
+        flows << std::setprecision(std::numeric_limits<double>::max_digits10);
+        for (const AspiredState& interval : myIntervals) {
+            if (interval.modifiedByTraCI) {
+                const SUMOVehicleParameter& pars = *interval.vehicleParameter;
+                flows << interval.begin << ' ' << interval.end << ' ' << interval.q << ' ' << interval.v << ' '
+                      << std::quoted(pars.vtypeid) << ' ' << std::quoted(pars.routeid) << ' '
+                      << pars.departLane << ' ' << static_cast<int>(pars.departLaneProcedure) << ' '
+                      << pars.departSpeed << ' ' << static_cast<int>(pars.departSpeedProcedure) << ' ';
+            }
+        }
+        out.writeAttr(SUMO_ATTR_VALUE, StringUtils::escapeXML(flows.str()));
+    }
+    out.closeTag();
+}
+
+
+void
+MSCalibrator::loadState(const SUMOSAXAttributes& attrs, SUMOTime offset) {
+    if (attrs.hasAttribute(SUMO_ATTR_VALUE)) {
+        std::istringstream flows(attrs.getString(SUMO_ATTR_VALUE));
+        SUMOTime begin;
+        while (flows >> begin) {
+            SUMOTime end;
+            double q;
+            double v;
+            int laneProcedure;
+            int speedProcedure;
+            SUMOVehicleParameter pars;
+            if (!(flows >> end >> q >> v >> std::quoted(pars.vtypeid) >> std::quoted(pars.routeid)
+                  >> pars.departLane >> laneProcedure >> pars.departSpeed >> speedProcedure)) {
+                throw ProcessError(TLF("Invalid flow state for calibrator '%'.", getID()));
+            }
+            pars.departLaneProcedure = static_cast<DepartLaneDefinition>(laneProcedure);
+            pars.departSpeedProcedure = static_cast<DepartSpeedDefinition>(speedProcedure);
+            setFlow(begin, end, q, v, pars);
+        }
+        if (!flows.eof()) {
+            throw ProcessError(TLF("Invalid flow state for calibrator '%'.", getID()));
+        }
+    }
+    bool ok = true;
+    const SUMOTime begin = attrs.get<SUMOTime>(SUMO_ATTR_BEGIN, getID().c_str(), ok);
+    const auto interval = std::find_if(myIntervals.cbegin(), myIntervals.cend(), [begin](const AspiredState& item) {
+        return item.begin == begin;
+    });
+    if (!ok || interval == myIntervals.cend()) {
+        return;
+    }
+    myCurrentStateInterval = interval;
+    if (attrs.hasAttribute(SUMO_ATTR_NEXT)) {
+        myNextExecution = attrs.get<SUMOTime>(SUMO_ATTR_NEXT, getID().c_str(), ok) - offset;
+        myRestoreSchedule = true;
+    }
+    std::istringstream state(attrs.getString(SUMO_ATTR_STATE));
+    state >> myInserted >> myRemoved >> myClearedInJam
+          >> myAmActive >> myHaveInvalidJam >> myHaveWarnedAboutClearingJam >> myDidSpeedAdaption;
+    myEdgeMeanData.loadCalibrationState(state);
+    for (auto* laneData : myLaneMeanData) {
+        laneData->loadCalibrationState(state);
+    }
+    if (!state) {
+        throw ProcessError(TLF("Invalid state for calibrator '%'.", getID()));
+    }
+    if (attrs.hasAttribute(SUMO_ATTR_SPEED)) {
+        const double speed = attrs.get<double>(SUMO_ATTR_SPEED, getID().c_str(), ok);
+        if (ok) {
+            if (myLane == nullptr) {
+                myEdge->setMaxSpeed(speed);
+            } else {
+                myLane->setMaxSpeed(speed);
+            }
+            mySpeedIsDefault = false;
+        }
+    }
+    myToRemove.clear();
+    if (attrs.hasAttribute(SUMO_ATTR_VEHICLES)) {
+        const auto vehicles = attrs.get<std::vector<std::string>>(SUMO_ATTR_VEHICLES, getID().c_str(), ok);
+        myToRemove.insert(vehicles.begin(), vehicles.end());
+    }
+}
+
+
 bool
 MSCalibrator::invalidJam(int laneIndex) const {
     if (laneIndex < 0) {
@@ -599,14 +753,14 @@ MSCalibrator::updateMeanData() {
 
 
 bool
-MSCalibrator::VehicleRemover::notifyEnter(SUMOTrafficObject& veh, Notification /* reason */, const MSLane* /* enteredLane */) {
+MSCalibrator::VehicleRemover::notifyEnter(SUMOTrafficObject& veh, Notification reason, const MSLane* /* enteredLane */) {
     if (myParent == nullptr) {
         return false;
     }
     if (!myParent->vehicleApplies(veh)) {
         return false;
     }
-    if (myParent->isActive()) {
+    if (reason != NOTIFICATION_LOAD_STATE && myParent->isActive()) {
         myParent->updateMeanData();
         const bool calibrateFlow = myParent->myCurrentStateInterval->q >= 0;
         const int totalWishedNum = myParent->totalWished();
@@ -721,6 +875,14 @@ MSCalibrator::setFlow(SUMOTime begin, SUMOTime end, double vehsPerHour, double s
         } else if (it->begin == begin && it->end == end) {
             // update current interval
             AspiredState& state = const_cast<AspiredState&>(*it);
+            if (!state.modifiedByTraCI) {
+                if (!myConfiguredIntervals) {
+                    myConfiguredIntervals = myIntervals;
+                }
+                state.vehicleParameter = new SUMOVehicleParameter(*state.vehicleParameter);
+                myLeftoverVehicleParameters.push_back(state.vehicleParameter);
+                state.modifiedByTraCI = true;
+            }
             state.q = vehsPerHour;
             state.v = speed;
             state.vehicleParameter->vtypeid = vehicleParameter.vtypeid;
@@ -738,6 +900,9 @@ MSCalibrator::setFlow(SUMOTime begin, SUMOTime end, double vehsPerHour, double s
         it++;
     }
     // add interval at the end of the known intervals
+    if (!myConfiguredIntervals) {
+        myConfiguredIntervals = myIntervals;
+    }
     const int intervalIndex = (int)(myCurrentStateInterval - myIntervals.begin());
     AspiredState state;
     state.begin = begin;
@@ -745,6 +910,8 @@ MSCalibrator::setFlow(SUMOTime begin, SUMOTime end, double vehsPerHour, double s
     state.q = vehsPerHour;
     state.v = speed;
     state.vehicleParameter = new SUMOVehicleParameter(vehicleParameter);
+    myLeftoverVehicleParameters.push_back(state.vehicleParameter);
+    state.modifiedByTraCI = true;
     myIntervals.push_back(state);
     // fix iterator
     myCurrentStateInterval = myIntervals.begin() + intervalIndex;
