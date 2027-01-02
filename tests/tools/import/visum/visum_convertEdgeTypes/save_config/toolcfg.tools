@@ -1,0 +1,4 @@
+<configuration>
+    <visumNet value="data/visum.net"/>
+    <output value="out.xml"/>
+</configuration>
