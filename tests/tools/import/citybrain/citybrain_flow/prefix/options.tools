@@ -1,0 +1,1 @@
+--flow-file input_flows.txt --output out.rou.xml --prefix cb_ tools/import/citybrain/citybrain_flow.py
