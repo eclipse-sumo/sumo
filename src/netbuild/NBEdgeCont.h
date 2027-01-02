@@ -636,6 +636,9 @@ private:
     /// @brief compute the form factor for a loop of edges
     static double formFactor(const EdgeVector& loopEdges);
 
+    /// @brief whether both boundary lines have the same points and are not separated vertically by zThreshold
+    static bool isSameLine(const PositionVector& line1, const PositionVector& line2, double zThreshold);
+
     /// @brief remove roundabout edges
     void removeRoundaboutEdges(const EdgeSet& toRemove, std::set<EdgeSet>& roundabouts);
 
