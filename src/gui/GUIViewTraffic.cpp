@@ -779,6 +779,10 @@ GUIViewTraffic::endSnapshot() {
 
 void
 GUIViewTraffic::checkSnapshots() {
+    // A minimized view receives simulation steps without receiving paint events.
+    if (myTrackedID != GUIGlObject::INVALID_ID) {
+        centerTo(myTrackedID, false);
+    }
 #ifdef HAVE_FFMPEG
     if (myCurrentVideo != nullptr) {
         addSnapshot(getCurrentTimeStep() - DELTA_T, "");
