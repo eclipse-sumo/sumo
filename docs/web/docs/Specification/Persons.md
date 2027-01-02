@@ -84,6 +84,16 @@ known:
 
 \*: Only one of these attributes is allowed.
 
+## Demand scaling
+
+The persons of a `<personFlow>` and the containers of a `<containerFlow>` are scaled according to the option **--scale** and the vType attribute `scale`.
+If the scale changes during the simulation (i.e. with *sumo-gui* or [TraCI](../TraCI/Change_Simulation_State.md)), the value which is valid at the departure time applies.
+This is also the case if a [saved state](../Simulation/SaveAndLoad.md) is loaded with a different scale.
+The following exceptions apply:
+
+- Persons with a [ride](#rides) which has the parameter `earliestPickupTime` keep the scale which was valid when the flow was loaded (the taxi is booked in advance).
+- Members which were discarded when the flow was loaded are not part of a [saved state](../Simulation/SaveAndLoad.md). They do not depart after loading this state, even if the scale increases. The exception is a flow without any pending member in the state which is loaded again from the route file (see option **--route-steps**).
+
 ## Examples
 
 ```xml

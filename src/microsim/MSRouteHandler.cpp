@@ -924,6 +924,14 @@ MSRouteHandler::closeTransportableFlow() {
         // instantiate all persons/containers of this flow
         int i = 0;
         registerLastDepart();
+        MSNet* const net = MSNet::getInstance();
+        if (MSGlobals::gStateLoaded && !myAmLoadingState
+                && (myActiveType == ObjectTypeEnum::PERSON ? net->getPersonControl() : net->getContainerControl()).hasFlowMember(fid)) {
+            // the route file was rewound but the state contains the members of this flow after scaling
+            deleteActivePlanAndVehicleParameter();
+            myStartTriggeredInFlow = false;
+            return;
+        }
         std::string baseID = myVehicleParameter->id;
         if (myVehicleParameter->repetitionProbability > 0) {
             if (myVehicleParameter->repetitionEnd == SUMOTime_MAX) {
@@ -968,9 +976,28 @@ MSRouteHandler::addFlowTransportable(SUMOTime depart, MSVehicleType* type, const
         MSTransportableControl& tc = myActiveType == ObjectTypeEnum::PERSON ? net->getPersonControl() : net->getContainerControl();
         const MSVehicleControl& vc = MSNet::getInstance()->getVehicleControl();
         //MSTransportableControl& pc = net->getPersonControl();
-        const int quota = vc.getQuota(vc.getScale() * type->getParameter().scale, tc.getLoadedNumber());
+        const double scale = vc.getScale() * type->getParameter().scale;
+        const int loaded = tc.getLoadedNumber();
+        // the state holds every copy and scaling was already applied to them
+        const int quota = myAmLoadingState ? 1 : vc.getQuota(scale, loaded);
+        // members of a flow follow later changes of the scale. An advance booking of a ride
+        // cannot be taken back, so such members keep the scale which is valid now
+        bool rescale = i >= 0;
+        for (const MSStage* const stage : *myActiveTransportablePlan) {
+            rescale &= !stage->hasParameter("earliestPickupTime");
+        }
+        const int index = scale > 1 ? (int)(loaded / scale) : loaded;
         if (quota == 0) {
             tc.addDiscarded();
+            if (rescale) {
+                SUMOVehicleParameter* const pars = new SUMOVehicleParameter(*myVehicleParameter);
+                pars->id = baseID + "." + toString(i);
+                // the copy must not change the random numbers of the following entries
+                const SumoRNG backup = myParsingRNG;
+                tc.addDiscardedFlowMember(pars, MSTransportableControl::copyPlan(*myActiveTransportablePlan, *pars, &myParsingRNG),
+                {type, scale, index, 0, 0}, depart);
+                myParsingRNG = backup;
+            }
         }
         for (int j = 0; j < quota; j++) {
             if (i > 0 || j > 0) {
@@ -978,21 +1005,7 @@ MSRouteHandler::addFlowTransportable(SUMOTime depart, MSVehicleType* type, const
                 SUMOVehicleParameter* copyParam = new SUMOVehicleParameter();
                 *copyParam = *myVehicleParameter;
                 myVehicleParameter = copyParam;
-                MSTransportable::MSTransportablePlan* copyPlan = new MSTransportable::MSTransportablePlan();
-                MSStage* lastStage = nullptr;
-                for (MSStage* const s : *myActiveTransportablePlan) {
-                    copyPlan->push_back(s->clone());
-                    if (lastStage != nullptr && s->getStageType() == MSStageType::WALKING && lastStage->getDestinationStop() != nullptr) {
-                        MSStageMoving* walk = static_cast<MSStageMoving*>(copyPlan->back());
-                        walk->setDepartPos(lastStage->getDestinationStop()->getAccessPos(walk->getEdge(), &myParsingRNG));
-                    }
-                    lastStage = s;
-                }
-                myActiveTransportablePlan = copyPlan;
-                if (myVehicleParameter->departPosProcedure == DepartPosDefinition::RANDOM) {
-                    const double initialDepartPos = RandHelper::rand(myActiveTransportablePlan->front()->getDestination()->getLength(), &myParsingRNG);
-                    myActiveTransportablePlan->front()->setArrivalPos(initialDepartPos);
-                }
+                myActiveTransportablePlan = MSTransportableControl::copyPlan(*myActiveTransportablePlan, *myVehicleParameter, &myParsingRNG);
             }
             myVehicleParameter->id = (baseID
                                       + (i >= 0 ? "." + toString(i) : "")
@@ -1013,6 +1026,9 @@ MSRouteHandler::addFlowTransportable(SUMOTime depart, MSVehicleType* type, const
             } else if ((net->hasPersons() && net->getPersonControl().get(myVehicleParameter->id) != nullptr)
                        && (net->hasContainers() && net->getContainerControl().get(myVehicleParameter->id) != nullptr)) {
                 WRITE_WARNINGF(TL("There exists a person and a container with the same id '%'. Starting with SUMO 1.9.0 this is an error."), myVehicleParameter->id);
+            }
+            if (rescale) {
+                tc.addFlowMember(transportable, {type, scale, index, j, quota});
             }
         }
         return numCreated;

@@ -1,0 +1,5 @@
+<routes>
+    <containerFlow id="c" begin="0" end="60" period="10">
+        <tranship edges="footpath" speed="10"/>
+    </containerFlow>
+</routes>

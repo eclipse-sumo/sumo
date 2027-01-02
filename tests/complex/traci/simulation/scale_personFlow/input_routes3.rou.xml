@@ -1,0 +1,5 @@
+<routes>
+    <vehicle id="w" depart="40">
+        <route edges="o"/>
+    </vehicle>
+</routes>

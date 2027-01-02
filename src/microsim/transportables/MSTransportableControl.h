@@ -35,6 +35,8 @@
 // ===========================================================================
 class MSNet;
 class MSPModel;
+class MSVehicleType;
+class SumoRNG;
 
 
 // ===========================================================================
@@ -194,6 +196,47 @@ public:
         myTeleportsWrongDest++;
     }
 
+    /// @brief how demand scaling was applied to a member of a personFlow or containerFlow
+    struct FlowMember {
+        /// @brief the type from the flow definition
+        MSVehicleType* type;
+        /// @brief the demand scale applied so far
+        double scale;
+        /// @brief the load count which determines the scaling quota
+        int index;
+        /// @brief the number of this copy
+        int copy;
+        /// @brief the number of copies built for this flow entry
+        int quota;
+    };
+
+    /// @brief remember a flow member to apply the demand scale again at its departure
+    void addFlowMember(const MSTransportable* transportable, const FlowMember& member) {
+        myFlowMembers[transportable] = member;
+    }
+
+    /// @brief whether the flow with the given id has members which wait for their departure
+    bool hasFlowMember(const std::string& flowID) const;
+
+    /// @brief append the demand scaling of a pending flow member to its state
+    void saveFlowMember(std::ostringstream& out, const MSTransportable* transportable) const;
+
+    /// @brief restore the demand scaling of a pending flow member if its state contains it
+    void loadFlowMember(std::istringstream& state, const MSTransportable* transportable);
+
+    /// @brief keep a flow member which was discarded by scaling in case the scale increases until its departure
+    void addDiscardedFlowMember(SUMOVehicleParameter* pars, MSTransportable::MSTransportablePlan* plan,
+                                const FlowMember& member, const SUMOTime depart);
+
+    /// @brief whether there are discarded flow members which still have to be checked
+    bool hasDiscardedFlowMembers() const {
+        return !myDiscardedFlowMembers.empty();
+    }
+
+    /// @brief copy the plan for another transportable with the given parameters
+    static MSTransportable::MSTransportablePlan* copyPlan(const MSTransportable::MSTransportablePlan& plan,
+            const SUMOVehicleParameter& pars, SumoRNG* rng);
+
     /// @brief decrement counter to avoid double counting transportables loaded from state
     void fixLoadCount(const MSTransportable* transportable);
 
@@ -333,6 +376,19 @@ protected:
     /// @brief Transportables waiting for departure
     std::map<SUMOTime, TransportableVector> myWaiting4Departure;
 
+    /// @brief a flow member which was not built because of demand scaling
+    struct DiscardedFlowMember {
+        SUMOVehicleParameter* pars;
+        MSTransportable::MSTransportablePlan* plan;
+        FlowMember member;
+    };
+
+    /// @brief flow members which were discarded at load time by their departure step
+    std::map<SUMOTime, std::vector<DiscardedFlowMember> > myDiscardedFlowMembers;
+
+    /// @brief flow members waiting for departure
+    std::map<const MSTransportable*, FlowMember> myFlowMembers;
+
     /// the lists of walking / stopping transportables
     std::map<SUMOTime, TransportableVector> myWaitingUntil;
 
@@ -341,6 +397,9 @@ protected:
 
     /// @brief The number of build transportables
     int myLoadedNumber;
+
+    /// @brief Whether this control handles persons or containers
+    const bool myAmPerson;
 
     /// @brief The number of discarded transportables
     int myDiscardedNumber;
@@ -398,6 +457,13 @@ private:
 
     /// @brief The time until waiting for a ride is aborted
     SUMOTime myAbortWaitingTimeout;
+
+    /// @brief apply the current demand scale to the flow members which depart now
+    void applyDemandScaling(const SUMOTime time);
+
+    /// @brief build another member of a flow entry, takes ownership of pars and plan
+    void buildFlowMember(SUMOVehicleParameter* pars, MSTransportable::MSTransportablePlan* plan,
+                         const FlowMember& member, const SUMOTime time);
 
 private:
     /// @brief invalidated assignment operator

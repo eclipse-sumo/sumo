@@ -24,6 +24,7 @@
 
 #include <vector>
 #include <algorithm>
+#include <limits>
 #include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/iodevices/OutputDevice_String.h>
 #include <utils/options/OptionsCont.h>
@@ -40,7 +41,10 @@
 #include <microsim/transportables/MSTransportableControl.h>
 #include <microsim/devices/MSDevice_Vehroutes.h>
 #include <microsim/devices/MSDevice_Taxi.h>
+#include <microsim/MSInsertionControl.h>
 #include <microsim/MSNet.h>
+#include <microsim/MSRouteHandler.h>
+#include <microsim/MSVehicleControl.h>
 #include <microsim/MSStop.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSVehicle.h>
@@ -52,6 +56,7 @@
 // ===========================================================================
 MSTransportableControl::MSTransportableControl(const bool isPerson):
     myLoadedNumber(0),
+    myAmPerson(isPerson),
     myDiscardedNumber(0),
     myRunningNumber(0),
     myJammedNumber(0),
@@ -184,6 +189,7 @@ MSTransportableControl::erase(MSTransportable* transportable) {
         if (i->second->hasDeparted()) {
             myRunningNumber--;
         }
+        myFlowMembers.erase(transportable);
         myEndedNumber++;
         MSNet::getInstance()->informTransportableStateListener(transportable,
                 transportable->isPerson() ? MSNet::TransportableState::PERSON_ARRIVED : MSNet::TransportableState::CONTAINER_ARRIVED);
@@ -218,6 +224,7 @@ MSTransportableControl::setWaitEnd(const SUMOTime time, MSTransportable* transpo
 void
 MSTransportableControl::checkWaiting(MSNet* net, const SUMOTime time) {
     myHaveNewWaiting = false;
+    applyDemandScaling(time);
     while (myWaiting4Departure.find(time) != myWaiting4Departure.end()) {
         TransportableVector& transportables = myWaiting4Departure[time];
         // we cannot use an iterator here because there might be additions to the vector while proceeding
@@ -235,6 +242,7 @@ MSTransportableControl::checkWaiting(MSNet* net, const SUMOTime time) {
             }
             it = transportables.erase(it);
             myWaitingForDepartureNumber--;
+            myFlowMembers.erase(t);
             const bool isPerson = t->isPerson();
             t->setDeparted(time);
             if (t->proceed(net, time)) {
@@ -267,6 +275,175 @@ MSTransportableControl::checkWaiting(MSNet* net, const SUMOTime time) {
             }
         }
     }
+}
+
+
+void
+MSTransportableControl::applyDemandScaling(const SUMOTime time) {
+    const double globalScale = MSNet::getInstance()->getVehicleControl().getScale();
+    const auto discarded = myDiscardedFlowMembers.find(time);
+    if (discarded != myDiscardedFlowMembers.end()) {
+        for (const DiscardedFlowMember& d : discarded->second) {
+            const double scale = globalScale * d.member.type->getParameter().scale;
+            if (scale != d.member.scale && getScalingQuota(scale, d.member.index) > 0) {
+                // the transportable is counted again when it is added
+                myLoadedNumber--;
+                myDiscardedNumber--;
+                buildFlowMember(d.pars, d.plan, d.member, time);
+            } else {
+                delete d.pars;
+                for (MSStage* const stage : *d.plan) {
+                    delete stage;
+                }
+                delete d.plan;
+            }
+        }
+        myDiscardedFlowMembers.erase(discarded);
+    }
+    const auto waiting = myWaiting4Departure.find(time);
+    if (waiting == myWaiting4Departure.end() || myFlowMembers.empty()) {
+        return;
+    }
+    // iterate over a copy because transportables are added and removed
+    const TransportableVector candidates = waiting->second;
+    for (MSTransportable* const t : candidates) {
+        const auto it = myFlowMembers.find(t);
+        if (it == myFlowMembers.end()) {
+            continue;
+        }
+        FlowMember& member = it->second;
+        const double scale = globalScale * member.type->getParameter().scale;
+        // a quota of 0 marks a member which was discarded at load time and built afterwards
+        if (scale == member.scale && member.quota > 0) {
+            continue;
+        }
+        const int quota = getScalingQuota(scale, member.index);
+        if (member.copy >= quota) {
+            TransportableVector& transportables = myWaiting4Departure[time];
+            transportables.erase(std::find(transportables.begin(), transportables.end(), t));
+            myFlowMembers.erase(it);
+            myTransportables.erase(t->getID());
+            myWaitingForDepartureNumber--;
+            myDiscardedNumber++;
+            if (t->getCurrentStage()->getDestinationStop() != nullptr) {
+                // loading a state registers pending transportables at the stop where they start
+                t->getCurrentStage()->getDestinationStop()->removeTransportable(t);
+            }
+            delete t;
+            continue;
+        }
+        member.scale = scale;
+        if (member.copy == 0) {
+            MSTransportable::MSTransportablePlan plan;
+            for (int i = 0; i < t->getNumRemainingStages(); i++) {
+                plan.push_back(t->getNextStage(i));
+            }
+            for (int j = MAX2(1, member.quota); j < quota; j++) {
+                const std::string id = t->getID() + "." + toString(j);
+                if (myFlowMembers.count(get(id)) != 0) {
+                    // this copy still waits for its departure (random-depart-offset, max-num-persons)
+                    continue;
+                }
+                SUMOVehicleParameter* const pars = new SUMOVehicleParameter(t->getParameter());
+                pars->id = id;
+                if (!pars->wasSet(VEHPARS_SPEEDFACTOR_SET)) {
+                    // loading a state stores the individual value of the first copy in its parameters
+                    pars->speedFactor = -1;
+                }
+                buildFlowMember(pars, copyPlan(plan, *pars, MSRouteHandler::getParsingRNG()),
+                {member.type, scale, member.index, j, quota}, time);
+            }
+            member.quota = quota;
+        }
+    }
+}
+
+
+void
+MSTransportableControl::buildFlowMember(SUMOVehicleParameter* pars, MSTransportable::MSTransportablePlan* plan,
+                                        const FlowMember& member, const SUMOTime time) {
+    pars->depart += MSNet::getInstance()->getInsertionControl().computeRandomDepartOffset();
+    if (pars->depart <= time - DELTA_T) {
+        // the departure was delayed (max-num-persons)
+        pars->depart = time;
+    }
+    MSTransportable* const transportable = myAmPerson
+                                           ? buildPerson(pars, member.type, plan, MSRouteHandler::getParsingRNG())
+                                           : buildContainer(pars, member.type, plan);
+    if (add(transportable)) {
+        addFlowMember(transportable, member);
+    } else {
+        WRITE_WARNINGF(TL("Another % with the id '%' exists."), myAmPerson ? "person" : "container", transportable->getID());
+        delete transportable;
+    }
+}
+
+
+void
+MSTransportableControl::addDiscardedFlowMember(SUMOVehicleParameter* pars, MSTransportable::MSTransportablePlan* plan,
+        const FlowMember& member, const SUMOTime depart) {
+    pars->depart = depart;
+    const SUMOTime step = depart % DELTA_T == 0 ? depart : (depart / DELTA_T + 1) * DELTA_T;
+    myDiscardedFlowMembers[step].push_back({pars, plan, member});
+}
+
+
+bool
+MSTransportableControl::hasFlowMember(const std::string& flowID) const {
+    const std::string prefix = flowID + ".";
+    for (auto it = myTransportables.lower_bound(prefix); it != myTransportables.end() && it->first.compare(0, prefix.size(), prefix) == 0; ++it) {
+        // members which keep the scale of the load are not part of myFlowMembers
+        const auto member = myFlowMembers.find(it->second);
+        // the first copy has the id flowID.index
+        if (!it->second->hasDeparted() && (member == myFlowMembers.end() || member->second.copy == 0)
+                && it->first.find_first_not_of("0123456789", prefix.size()) == std::string::npos) {
+            return true;
+        }
+    }
+    return false;
+}
+
+
+void
+MSTransportableControl::saveFlowMember(std::ostringstream& out, const MSTransportable* transportable) const {
+    const auto it = myFlowMembers.find(transportable);
+    if (it != myFlowMembers.end()) {
+        const FlowMember& m = it->second;
+        // the scale is compared for equality at the departure
+        const std::streamsize precision = out.precision(std::numeric_limits<double>::max_digits10);
+        out << " " << m.scale << " " << m.index << " " << m.copy << " " << m.quota;
+        out.precision(precision);
+    }
+}
+
+
+void
+MSTransportableControl::loadFlowMember(std::istringstream& state, const MSTransportable* transportable) {
+    FlowMember m;
+    if (state >> m.scale >> m.index >> m.copy >> m.quota) {
+        m.type = MSNet::getInstance()->getVehicleControl().getVType(transportable->getVehicleType().getID());
+        addFlowMember(transportable, m);
+    }
+}
+
+
+MSTransportable::MSTransportablePlan*
+MSTransportableControl::copyPlan(const MSTransportable::MSTransportablePlan& plan, const SUMOVehicleParameter& pars, SumoRNG* rng) {
+    MSTransportable::MSTransportablePlan* const copy = new MSTransportable::MSTransportablePlan();
+    MSStage* lastStage = nullptr;
+    for (MSStage* const s : plan) {
+        copy->push_back(s->clone());
+        if (lastStage != nullptr && s->getStageType() == MSStageType::WALKING && lastStage->getDestinationStop() != nullptr) {
+            MSStageMoving* walk = static_cast<MSStageMoving*>(copy->back());
+            walk->setDepartPos(lastStage->getDestinationStop()->getAccessPos(walk->getEdge(), rng));
+        }
+        lastStage = s;
+    }
+    if (pars.departPosProcedure == DepartPosDefinition::RANDOM) {
+        const double initialDepartPos = RandHelper::rand(copy->front()->getDestination()->getLength(), rng);
+        copy->front()->setArrivalPos(initialDepartPos);
+    }
+    return copy;
 }
 
 
@@ -509,6 +686,17 @@ MSTransportableControl::clearState() {
     myWaiting4Vehicle.clear();
     myWaiting4Departure.clear();
     myWaitingUntil.clear();
+    myFlowMembers.clear();
+    for (const auto& it : myDiscardedFlowMembers) {
+        for (const DiscardedFlowMember& d : it.second) {
+            delete d.pars;
+            for (MSStage* const stage : *d.plan) {
+                delete stage;
+            }
+            delete d.plan;
+        }
+    }
+    myDiscardedFlowMembers.clear();
     myLoadedNumber = 0;
     myDiscardedNumber = 0;
     myRunningNumber = 0;

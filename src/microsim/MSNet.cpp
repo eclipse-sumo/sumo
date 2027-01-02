@@ -904,11 +904,11 @@ MSNet::simulationStep(const bool onlyMove) {
     loadRoutes();
 
     // persons
-    if (myPersonControl != nullptr && myPersonControl->hasTransportables()) {
+    if (myPersonControl != nullptr && (myPersonControl->hasTransportables() || myPersonControl->hasDiscardedFlowMembers())) {
         myPersonControl->checkWaiting(this, myStep);
     }
     // containers
-    if (myContainerControl != nullptr && myContainerControl->hasTransportables()) {
+    if (myContainerControl != nullptr && (myContainerControl->hasTransportables() || myContainerControl->hasDiscardedFlowMembers())) {
         myContainerControl->checkWaiting(this, myStep);
     }
 #ifdef HAVE_FOX

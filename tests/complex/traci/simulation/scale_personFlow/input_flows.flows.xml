@@ -1,0 +1,10 @@
+<routes>
+    <personFlow id="q" begin="35" end="50" period="5">
+        <walk edges="footpath"/>
+    </personFlow>
+    <personFlow id="r" begin="50" end="65" period="5">
+        <ride from="o" to="2o" lines="any">
+            <param key="earliestPickupTime" value="70"/>
+        </ride>
+    </personFlow>
+</routes>
