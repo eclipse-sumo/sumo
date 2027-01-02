@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Reduced from tests/tools/import/OSM/osm_bbox.osm.xml. Data (c) OpenStreetMap contributors. -->
+<osm version="0.6">
+    <node id="2071423309" lat="52.5140044" lon="13.3892462" />
+    <node id="2071423328" lat="52.5143455" lon="13.3893138" />
+    <node id="2071423333" lat="52.5145127" lon="13.3892225" />
+    <node id="25662916" lat="52.5147632" lon="13.3891805" />
+    <node id="25662928" lat="52.5138539" lon="13.3893371" />
+    <way id="42102542">
+        <nd ref="25662916" />
+        <nd ref="2071423333" />
+        <tag k="highway" v="secondary" />
+        <tag k="lanes" v="2" />
+        <tag k="maxspeed" v="50" />
+        <tag k="sidewalk" v="both" />
+    </way>
+    <way id="196850607">
+        <nd ref="25662928" />
+        <nd ref="2071423328" />
+        <nd ref="2071423333" />
+        <tag k="highway" v="secondary" />
+        <tag k="lanes" v="1" />
+        <tag k="maxspeed" v="50" />
+        <tag k="oneway" v="yes" />
+        <tag k="sidewalk" v="right" />
+    </way>
+    <way id="196850608">
+        <nd ref="2071423333" />
+        <nd ref="2071423309" />
+        <nd ref="25662928" />
+        <tag k="highway" v="secondary" />
+        <tag k="lanes" v="1" />
+        <tag k="maxspeed" v="50" />
+        <tag k="oneway" v="yes" />
+        <tag k="sidewalk" v="right" />
+    </way>
+</osm>
