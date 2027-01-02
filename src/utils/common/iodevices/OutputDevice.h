@@ -374,7 +374,7 @@ public:
         return *this;
     }
 
-    void flush() {
+    virtual void flush() {
         getOStream().flush();
     }
 

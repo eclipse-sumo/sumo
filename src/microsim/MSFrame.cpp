@@ -117,6 +117,9 @@ MSFrame::fillOptions() {
     SystemFrame::addReportOptions(oc);
 
     //  register output options
+    oc.doRegister("output.flush", new Option_Bool(false));
+    oc.addDescription("output.flush", "Output", TL("Flush output streams after each simulation step"));
+
     oc.doRegister("netstate-dump", new Option_FileName());
     oc.addSynonyme("netstate-dump", "ndump");
     oc.addSynonyme("netstate-dump", "netstate");

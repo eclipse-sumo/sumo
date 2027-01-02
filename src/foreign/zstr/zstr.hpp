@@ -326,6 +326,7 @@ public:
     {
         zstrm_p->next_in = reinterpret_cast< decltype(zstrm_p->next_in) >(pbase());
         zstrm_p->avail_in = uint32_t(pptr() - pbase());
+        has_input |= zstrm_p->avail_in > 0;
         while (zstrm_p->avail_in > 0)
         {
             int r = deflate_loop(Z_NO_FLUSH);
@@ -343,11 +344,15 @@ public:
         // first, call overflow to clear in_buff
         overflow();
         if (! pptr()) return -1;
+        // do not append an empty gzip member if nothing was written since the last sync
+        if (synced && ! has_input) return 0;
         // then, call deflate asking to finish the zlib stream
         zstrm_p->next_in = nullptr;
         zstrm_p->avail_in = 0;
         if (deflate_loop(Z_FINISH) != 0) return -1;
         deflateReset(zstrm_p.get());
+        synced = true;
+        has_input = false;
         return 0;
     }
 private:
@@ -357,6 +362,8 @@ private:
     std::unique_ptr<detail::z_stream_wrapper> zstrm_p;
     std::size_t buff_size;
     bool failed = false;
+    bool synced = false;
+    bool has_input = false;
 
 }; // class ostreambuf
 
