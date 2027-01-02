@@ -80,6 +80,16 @@
                             <label data-i18n><input id="pt_ferry" type="checkbox" checked/> Ferry</label>
                             <label data-i18n><input id="pt_aerialway" type="checkbox" checked /> Cable car / Aerialway</label>
                         </div>
+                        <div id="gtfs-options" hidden>
+                            <label data-i18n>Use GTFS schedules <input id="gtfs-enabled" type="checkbox" /></label>
+                            <div id="gtfs-fields" hidden>
+                                <button id="gtfs-find" type="button" data-i18n>Find feeds for selected area</button>
+                                <label data-i18n>GTFS feed <select id="gtfs-feed"></select></label>
+                                <label data-i18n>Service date <input id="gtfs-date" type="date" /></label>
+                                <label data-i18n>Start time <input id="gtfs-time" type="time" value="08:00" /></label>
+                                <p id="gtfs-status" role="status"></p>
+                            </div>
+                        </div>
                         <label data-i18n>Car-only Network <input id="carOnlyNetwork" type="checkbox" /></label>
                         <label data-i18n>Satellite background <input id="decal" type="checkbox" /></label>
                         <div id="tileZoomRow" style="display:none; margin-left: 18px;">

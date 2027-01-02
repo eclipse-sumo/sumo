@@ -1,0 +1,12 @@
+[
+  {
+    "id": "mdb-01",
+    "provider": "City Transit",
+    "url": "https://files.mobilitydatabase.org/mdb-01/latest.zip"
+  },
+  {
+    "id": "mdb-20",
+    "provider": "Regional Rail, Berlin",
+    "url": "https://files.mobilitydatabase.org/mdb-20/latest.zip"
+  }
+]

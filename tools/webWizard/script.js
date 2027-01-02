@@ -361,10 +361,51 @@ on("ready", async function(){
     canvasToggle.on("click", toggleCanvas);
     toggleCanvas();
 
+    const gtfsOptions = elem("#gtfs-options");
+    const gtfsEnabled = elem("#gtfs-enabled");
+    const gtfsFields = elem("#gtfs-fields");
+    const gtfsFind = elem("#gtfs-find");
+    const gtfsFeed = elem("#gtfs-feed");
+    const gtfsStatus = elem("#gtfs-status");
+    let gtfsBounds = null;
+
+    async function findGtfsFeeds() {
+        const bounds = selectedBounds().join(",");
+        gtfsBounds = null;
+        gtfsFind.disabled = true;
+        gtfsFeed.replaceChildren();
+        gtfsStatus.textContent = TL("Looking up GTFS feeds");
+        try {
+            const result = await fetch("/gtfs-feeds?bbox=" + encodeURIComponent(bounds));
+            if (!result.ok) {
+                throw new Error(result.status);
+            }
+            const feeds = await result.json();
+            if (feeds.length) {
+                gtfsFeed.append(new Option(TL("Select a feed"), ""));
+                for (const feed of feeds) {
+                    gtfsFeed.append(new Option((feed.provider || feed.id) + " (" + feed.id + ")", feed.id));
+                }
+                gtfsStatus.textContent = "";
+                gtfsBounds = bounds;
+            } else {
+                gtfsStatus.textContent = TL("No public GTFS feeds found for this area");
+            }
+        } catch (error) {
+            gtfsStatus.textContent = TL("Could not load the public GTFS catalog");
+        } finally {
+            gtfsFind.disabled = false;
+        }
+    }
+
+    gtfsFind.on("click", findGtfsFeeds);
+    gtfsEnabled.on("change", () => { gtfsFields.hidden = !gtfsEnabled.checked; });
+
     // Enable/disable pt mode checkboxes depending on the main publicTransport checkbox
     let ptModesContainer = elem("#pt-modes");
     function updatePtModesState() {
         let enabled = elem("#publicTransport").checked;
+        gtfsOptions.hidden = !enabled || globalThis.location.protocol === "file:";
         if(ptModesContainer) {
             Array.from(ptModesContainer.querySelectorAll("input[type=checkbox]")).forEach(function(ch){ ch.disabled = !enabled; });
         }
@@ -655,19 +696,30 @@ on("ready", async function(){
         }
     }
 
+    function selectedBounds() {
+        const bounds = map.getBounds();
+        const left = bounds.getWest();
+        const bottom = bounds.getSouth();
+        const right = bounds.getEast();
+        const top = bounds.getNorth();
+        if (!canvasActive) {
+            return [left, bottom, right, top];
+        }
+        const width = right - left;
+        const height = bottom - top;
+        return [
+            left + width * canvasRect[0],
+            top + height * canvasRect[3],
+            left + width * canvasRect[2],
+            top + height * canvasRect[1]
+        ];
+    }
+
     /**
      * @function
-     * generate and send the data to the websocket
+     * generate and send the data to the server
      */
     function startBuild(){
-        let bounds = map.getBounds();
-        let cor = {
-            left: bounds.getWest(),
-            bottom: bounds.getSouth(),
-            right: bounds.getEast(),
-            top: bounds.getNorth()
-        };
-
         let data = {
             language: currentLanguage,
             poly: elem("#polygons").checked,
@@ -695,18 +747,24 @@ on("ready", async function(){
             roadTypes:{} // sab-inf
         };
 
-        // calculates the coordinates of the rectangle if area-picking is active
-        if(canvasActive){
-            let width = cor.right - cor.left;
-            let height = cor.bottom - cor.top;
-            data.coords = [
-                cor.left + width * canvasRect[0],
-                cor.top + height * canvasRect[3],
-                cor.left + width * canvasRect[2],
-                cor.top + height * canvasRect[1]
-            ];
-        } else
-            data.coords = [cor.left, cor.bottom, cor.right, cor.top];
+        data.coords = selectedBounds();
+        if (!gtfsOptions.hidden && gtfsEnabled.checked) {
+            const date = elem("#gtfs-date").value;
+            const time = elem("#gtfs-time").value;
+            if (gtfsBounds !== data.coords.join(",")) {
+                gtfsStatus.textContent = TL("Find feeds for the current area before generating the scenario");
+                return;
+            }
+            if (!gtfsFeed.value || !date || !time) {
+                gtfsStatus.textContent = TL("Select a GTFS feed, service date, and start time");
+                return;
+            }
+            const [hours, minutes] = time.split(":").map(Number);
+            data.gtfsFeed = gtfsFeed.value;
+            data.gtfsDate = date;
+            data.begin = hours * 3600 + minutes * 60;
+            gtfsStatus.textContent = "";
+        }
 
         vehicleClasses.forEach(function(vehicleClass){
             let result = vehicleClass.toJSON();

@@ -8,6 +8,7 @@ webWizard
 webWizard_missingEdges
 webWizard_saveTemplate
 webWizard_saveConfig
+webWizard_listGtfsFeeds
 
 # test extraction of taxi stands as chargingStations
 taxiStop

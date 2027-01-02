@@ -1,0 +1,10 @@
+id,data_type,provider,status,urls.authentication_type,urls.latest,location.bounding_box.minimum_longitude,location.bounding_box.minimum_latitude,location.bounding_box.maximum_longitude,location.bounding_box.maximum_latitude
+mdb-20,gtfs,"Regional Rail, Berlin",active,0,https://files.mobilitydatabase.org/mdb-20/latest.zip,13.40,52.50,13.60,52.70
+mdb-01,gtfs,City Transit,,,https://files.mobilitydatabase.org/mdb-01/latest.zip,13.00,52.21,13.35,52.51
+mdb-31,gtfs,Rural Bus,active,0,https://files.mobilitydatabase.org/mdb-31/latest.zip,6.10,45.01,7.50,46.10
+mdb-32,gtfs,Retired,deprecated,0,https://files.mobilitydatabase.org/mdb-32/latest.zip,13.40,52.50,13.60,52.70
+mdb-33,gtfs,Private,active,1,https://files.mobilitydatabase.org/mdb-33/latest.zip,13.40,52.50,13.60,52.70
+mdb-34,gtfs-rt,Updates,active,0,https://files.mobilitydatabase.org/mdb-34/latest.zip,13.40,52.50,13.60,52.70
+mdb-35,gtfs,Bad Coverage,active,0,https://files.mobilitydatabase.org/mdb-35/latest.zip,,52.50,13.60,52.70
+mdb-36,gtfs,Outside Catalog Host,active,0,https://example.org/latest.zip,13.40,52.50,13.60,52.70
+mdb-37,gtfs,Reversed Longitude,active,0,https://files.mobilitydatabase.org/mdb-37/latest.zip,13.60,52.50,13.40,52.70
