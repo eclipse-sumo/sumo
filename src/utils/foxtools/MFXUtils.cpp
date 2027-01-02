@@ -28,6 +28,23 @@
 // ===========================================================================
 // method definitions
 // ===========================================================================
+bool
+MFXUtils::onlyWindowGeometryOptions(int argc, const char* const argv[]) {
+    for (int i = 1; i < argc; ++i) {
+        const std::string arg = argv[i];
+        const auto equals = arg.find('=');
+        const auto option = arg.substr(0, equals);
+        if (option != "--window-size" && option != "--window-pos") {
+            return false;
+        }
+        if (equals == std::string::npos) {
+            ++i; // the following argument is the option value
+        }
+    }
+    return true;
+}
+
+
 void
 MFXUtils::deleteChildren(FXWindow* w) {
     while (w->numChildren() != 0) {
