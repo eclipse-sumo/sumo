@@ -120,7 +120,9 @@ To import all sidewalk related information, the option **--osm.sidewalks** can b
 
 ### Lane-To-Lane Connections
 
-By default, lane-to-lane connections are guessed by [netconvert](../../netconvert.md) and only turning restrictions are loaded from OSM to influence connection generation. When setting option **--osm.turn-lanes**, the turn direction road markings from OSM are evaluated to guide connection generation.
+[netconvert](../../netconvert.md) guesses lane-to-lane connections and uses OSM turning restrictions to constrain them. The option **--osm.turn-lanes** also uses the turn direction markings in OSM to guide connection generation.
+
+[OSM connectivity relations](https://wiki.openstreetmap.org/wiki/Relation:connectivity) can define direct links between numbered road lanes when the two ways meet at a single `via` node. Lane 1 is the leftmost lane in the direction of travel. For example, `1:1|2:1,2` connects the first lane to lane 1 and the second lane to lanes 1 and 2. The importer uses unparenthesized destinations as direct links. Parentheses indicate that access requires a lane change. Turning restrictions and loaded SUMO connections take precedence. Relations with via ways, shared bidirectional lanes (`bw`), or separately imported bicycle lanes retain the generated connections.
 
 !!! caution
     At roads where some lanes have turn markings and others do not, the unmarked lanes are interpreted as through-lanes. This may not be correct in all cases.
