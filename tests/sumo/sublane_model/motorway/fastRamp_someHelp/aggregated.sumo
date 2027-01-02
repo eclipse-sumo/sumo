@@ -46,7 +46,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 <meandata xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/meandata_file.xsd">
     <interval begin="0.00" end="493.00" id="DEFAULT_LANEDATA">
         <edge id="main_beg">
-            <lane id="main_beg_0" sampledSeconds="2500.90" traveltime="12.69" overlapTraveltime="13.41" density="50.11" overlapDensity="52.94" laneDensity="50.11" occupancy="25.74" waitingTime="495.00" timeLoss="1560.55" speed="7.52" speedRelative="0.38" departed="185" arrived="0" entered="0" left="185" laneChangedFrom="0" laneChangedTo="0" flow="1362.74" distance="17881.96"/>
+            <lane id="main_beg_0" sampledSeconds="2423.67" traveltime="13.07" overlapTraveltime="13.80" density="48.48" overlapDensity="51.31" laneDensity="48.48" occupancy="24.92" waitingTime="495.00" timeLoss="1538.26" speed="7.31" speedRelative="0.37" departed="185" arrived="0" entered="0" left="185" laneChangedFrom="0" laneChangedTo="0" flow="1279.01" distance="16783.20"/>
         </edge>
         <edge id="main_end">
             <lane id="main_end_0" sampledSeconds="2799.34" traveltime="11.11" overlapTraveltime="11.37" density="27.83" overlapDensity="28.39" laneDensity="27.83" occupancy="13.80" waitingTime="0.00" timeLoss="275.96" speed="18.03" speedRelative="0.90" departed="0" arrived="247" entered="247" left="0" laneChangedFrom="0" laneChangedTo="0" flow="1803.65" distance="49400.00"/>
@@ -56,7 +56,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <lane id="merge_1" sampledSeconds="2899.94" traveltime="13.24" overlapTraveltime="13.61" density="52.41" overlapDensity="54.27" laneDensity="52.41" occupancy="26.03" waitingTime="545.00" timeLoss="1691.56" speed="8.33" speedRelative="0.42" departed="0" arrived="0" entered="185" left="247" laneChangedFrom="0" laneChangedTo="62" flow="1544.97" distance="22932.64"/>
         </edge>
         <edge id="ramp_beg">
-            <lane id="ramp_beg_0" sampledSeconds="4644.31" traveltime="72.83" overlapTraveltime="78.18" density="83.96" overlapDensity="90.26" laneDensity="83.96" occupancy="43.18" waitingTime="2911.00" timeLoss="4319.45" speed="1.40" speedRelative="0.07" departed="62" arrived="0" entered="0" left="62" laneChangedFrom="0" laneChangedTo="0" flow="433.15" distance="6190.94"/>
+            <lane id="ramp_beg_0" sampledSeconds="4636.46" traveltime="73.13" overlapTraveltime="78.48" density="83.81" overlapDensity="90.11" laneDensity="83.81" occupancy="43.11" waitingTime="2911.00" timeLoss="4313.41" speed="1.39" speedRelative="0.07" departed="62" arrived="0" entered="0" left="62" laneChangedFrom="0" laneChangedTo="0" flow="430.62" distance="6154.74"/>
         </edge>
     </interval>
 </meandata>
