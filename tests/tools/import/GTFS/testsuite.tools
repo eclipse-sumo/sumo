@@ -20,6 +20,9 @@ mapping
 block_id
 projected_boundary
 
+# use optional paths from GTFS shapes
+shape_preferences
+
 # handling of coupled trains
 coupling
 

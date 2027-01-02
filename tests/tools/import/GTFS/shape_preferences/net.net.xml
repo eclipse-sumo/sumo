@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-12T18:35:22.767976+00:00 by Eclipse SUMO netconvert v1.28.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="diamond.nod.xml"/>
+        <edge-files value="diamond.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <projection>
+        <proj.utm value="true"/>
+    </projection>
+
+    <junctions>
+        <no-internal-links value="true"/>
+        <no-turnarounds value="true"/>
+        <junctions.corner-detail value="0"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-391800.00,-5820000.00" convBoundary="0.00,0.00,400.00,100.00" origBoundary="13.405329,52.519356,13.411222,52.520294" projParameter="+proj=utm +zone=33 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+
+    <edge id="approach" from="origin" to="fork" priority="-1">
+        <lane id="approach_0" index="0" allow="bus" speed="10.00" length="100.00" shape="0.00,-1.60 98.34,-1.60"/>
+    </edge>
+    <edge id="bend_left" from="fork" to="bend" priority="-1">
+        <lane id="bend_left_0" index="0" allow="bus" speed="10.00" length="140.61" shape="104.57,2.30 198.87,96.61"/>
+    </edge>
+    <edge id="bend_right" from="bend" to="merge" priority="-1">
+        <lane id="bend_right_0" index="0" allow="bus" speed="10.00" length="140.61" shape="201.13,96.61 295.43,2.30"/>
+    </edge>
+    <edge id="direct" from="fork" to="merge" priority="-1">
+        <lane id="direct_0" index="0" allow="bus" speed="10.00" length="200.00" shape="106.18,-1.60 293.82,-1.60"/>
+    </edge>
+    <edge id="exit" from="merge" to="finish" priority="-1">
+        <lane id="exit_0" index="0" allow="bus" speed="10.00" length="100.00" shape="301.66,-1.60 400.00,-1.60"/>
+    </edge>
+
+    <junction id="bend" type="priority" x="200.00" y="100.00" incLanes="bend_left_0" intLanes="" shape="202.26,97.74 200.00,95.47 197.74,97.74">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="finish" type="dead_end" x="400.00" y="0.00" incLanes="exit_0" intLanes="" shape="400.00,-3.20 400.00,0.00"/>
+    <junction id="fork" type="priority" x="100.00" y="0.00" incLanes="approach_0" intLanes="" shape="103.43,3.43 105.70,1.17 106.18,0.00 106.18,-3.20 98.34,-3.20 98.34,0.00">
+        <request index="0" response="00" foes="00"/>
+        <request index="1" response="00" foes="00"/>
+    </junction>
+    <junction id="merge" type="right_before_left" x="300.00" y="0.00" incLanes="direct_0 bend_right_0" intLanes="" shape="301.66,0.00 301.66,-3.20 293.82,-3.20 293.82,0.00 294.30,1.17 296.57,3.43">
+        <request index="0" response="00" foes="10"/>
+        <request index="1" response="01" foes="01"/>
+    </junction>
+    <junction id="origin" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-3.20"/>
+
+    <connection from="approach" to="direct" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="approach" to="bend_left" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from="bend_left" to="bend_right" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from="bend_right" to="exit" fromLane="0" toLane="0" dir="l" state="="/>
+    <connection from="direct" to="exit" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>

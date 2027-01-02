@@ -726,27 +726,42 @@ def joinBlocks(data):
 
 
 def get_merged_data(options, idOrigins=None):
-    feeds = readMergedFeeds(options)
-    mappings = getFeedIDMaps([(frame,) for frame in feeds], MERGED_ID_COLUMNS,
-                             getJoinedBlockIDs(feeds, options.joinBlocks))
+    shapePoints = getattr(options, '_shapePoints', None)
+    shapesByFeed = [] if shapePoints is not None else None
+    feeds = readMergedFeeds(options, shapesByFeed)
+    columns = MERGED_ID_COLUMNS if shapesByFeed is None else MERGED_ID_COLUMNS + ('shape_id',)
+    mappings = getFeedIDMaps([(frame,) for frame in feeds], columns, getJoinedBlockIDs(feeds, options.joinBlocks))
     if idOrigins is not None:
         idOrigins.update(getFeedIDOrigins(mappings))
     for frame, mapping in zip(feeds, mappings):
         applyFeedIDMap(frame, mapping)
+    if shapesByFeed is not None:
+        for feedShapes, mapping in zip(shapesByFeed, mappings):
+            shapeIDs = mapping.get('shape_id', {})
+            shapePoints.update((shapeIDs.get(shapeID, shapeID), points) for shapeID, points in feedShapes.items())
     merged = concatFeeds(feeds)
+    if 'shape_id' in merged.columns:
+        merged['shape_id'] = merged['shape_id'].fillna('')
     if "block_id" not in merged:
         options.joinBlocks = False
     return merged
 
 
-def readMergedFeeds(options):
-    return [_get_merged_feed(options, filename) for filename in options.gtfs.split(',')]
+def readMergedFeeds(options, shapesByFeed=None):
+    if shapesByFeed is None:
+        return [_get_merged_feed(options, filename) for filename in options.gtfs.split(',')]
+    feeds = []
+    for filename in options.gtfs.split(','):
+        shapePoints = {}
+        feeds.append(_get_merged_feed(options, filename, shapePoints))
+        shapesByFeed.append(shapePoints)
+    return feeds
 
 
-def _get_merged_feed(options, filename):
+def _get_merged_feed(options, filename, shapePoints=None):
     with sumolib.openz(filename, mode="rb", tryGZip=False, printErrors=True) as stream:
         with zipfile.ZipFile(stream) as gtfsZip:
-            routes, trips_on_day, _, stops, stop_times, veh_cats = import_gtfs(
+            routes, trips_on_day, shapes, stops, stop_times, veh_cats = import_gtfs(
                 options, gtfsZip, include_vehicle_categories=True, filename=filename)
             zones = None
             if "fare_stops.txt" in gtfsZip.namelist():
@@ -784,6 +799,20 @@ def _get_merged_feed(options, filename):
     for column in VEHICLE_CATEGORY_COLUMNS:
         if column in merged.columns and (merged[column] != "").any():
             cols.append(column)
+    if shapePoints is not None and shapes is not None and 'shape_id' in merged.columns:
+        pointFields = ['shape_pt_sequence', 'shape_pt_lon', 'shape_pt_lat']
+        if set(['shape_id'] + pointFields).issubset(shapes.columns):
+            shapes = shapes[shapes['shape_id'].isin(merged['shape_id'])].copy()
+            for col in pointFields:
+                shapes[col] = pd.to_numeric(shapes[col], errors='coerce')
+            shapes = shapes.dropna(subset=pointFields)
+            shapes = shapes[shapes['shape_pt_lon'].between(-180, 180) & shapes['shape_pt_lat'].between(-90, 90)]
+            for shapeID, points in shapes.sort_values('shape_pt_sequence').groupby('shape_id', sort=False):
+                if len(points) >= 2:
+                    shapePoints[shapeID] = list(zip(points['shape_pt_lon'], points['shape_pt_lat']))
+        if shapePoints:
+            cols.append('shape_id')
+            merged['shape_id'] = merged['shape_id'].where(merged['shape_id'].isin(shapePoints), '')
     return merged[cols]
 
 
@@ -848,6 +877,9 @@ def loadGTFS(options, idOrigins=None):
         full_data_merged = coupling.remove_coupled(full_data_merged)
     if options.mergedCSVOutput:
         full_data_merged.sort_values(by=['trip_id', 'stop_sequence'], inplace=True)
-        full_data_merged.to_csv(options.mergedCSVOutput, sep=";", index=False)
+        output = full_data_merged
+        if getattr(options, '_shapePoints', None):
+            output = output.drop(columns='shape_id')
+        output.to_csv(options.mergedCSVOutput, sep=";", index=False)
 
     return full_data_merged

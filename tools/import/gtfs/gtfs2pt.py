@@ -27,6 +27,7 @@ from __future__ import division
 import os
 import sys
 import random
+import math
 import subprocess
 import collections
 import rtree
@@ -86,6 +87,8 @@ def get_options(args=None):
                     help="file with replacement stops (based on stop ids)")
     ap.add_argument("--rail-priority-factor", type=float, dest="rpFactor",
                     help="Take into account edge routingType values scaled by FLOAT (routingTypes must correspond to integers in [0,4])")  # noqa
+    ap.add_argument("--shape-priority-factor", type=float, default=1.0, dest="shapePriorityFactor",
+                    help="divide travel time on edges matched to a GTFS shape by FLOAT (at least 1)")
     ap.add_argument("--radius", default=150, category="input", type=float,
                     help="maximum matching radius for candidate edges and stops")
     ap.add_argument("--distance-penalty", default=None, category="input", type=float, dest="distPenalty",
@@ -174,6 +177,14 @@ def get_options(args=None):
     if options.sbahnLR:
         GTFS2OSM_MODES['109'] = 'light_rail'
 
+    if not math.isfinite(options.shapePriorityFactor) or options.shapePriorityFactor < 1:
+        ap.error("--shape-priority-factor must be a finite number of at least 1")
+    if options.shapePriorityFactor > 1:
+        if options.mergedCSV:
+            ap.error("--shape-priority-factor requires a GTFS archive")
+        if options.osm_routes and not options.stops:
+            ap.error("--shape-priority-factor requires --stops when using --osm-routes")
+
     random.seed(options.seed)
     return options
 
@@ -211,6 +222,9 @@ def precomputeRoutes(options, net, modePreferences, noIntNet, veh2mode, fixedSto
                      tripOrigins=None, stopOrigins=None):
     tripOrigins = tripOrigins or {}
     stopOrigins = stopOrigins or {}
+    if getattr(options, '_shapePoints', None):
+        # Bulk routing uses one set of costs per mode instead of per trip.
+        return
     tripfile = options.bulkPrefix + ".trips.xml"
     tripIndex = 0
     outf = open(tripfile, 'w')
@@ -325,6 +339,15 @@ def precomputeRoutes(options, net, modePreferences, noIntNet, veh2mode, fixedSto
         net.cacheRoute(fromEdge, toEdge, True, vClass, PRACTICAL_INFINITY, None)
 
 
+def matchShape(options, net, radius, points, vclass):
+    trace = [net.convertLonLat2XY(lon, lat) for lon, lat in points]
+    trace = [(x, y) for x, y in trace if math.isfinite(x) and math.isfinite(y)]
+    if len(trace) < 2:
+        return ()
+    return sumolib.route.mapTrace(trace, net, radius, fillGaps=options.fill_gaps, vClass=vclass,
+                                  reversalPenalty=options.reversalPenalty, direction=True)
+
+
 @benchmark
 def traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, radius, geoRoutes,
              tripOrigins=None, stopOrigins=None):
@@ -338,6 +361,8 @@ def traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, ra
         sumolib.writeXMLHeader(outf, "$Id$", "additional", options=options)
 
     routes = collections.OrderedDict()
+    tripShapes = getattr(options, '_tripShapes', None)
+    shapePoints = getattr(options, '_shapePoints', None)
     for mode in sorted(geoRoutes.keys()):
         vclass = OSM2SUMO_MODES.get(mode)
         preferences = modePreferences[mode]
@@ -349,7 +374,13 @@ def traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, ra
         numRoutes = 0
         cacheHits = 0
         traceCache = {}
+        matchedShapes = {}
+        shapedTraceCaches = collections.defaultdict(dict)
+        shapeIDs = ()
         for tid, stops in geoRoutes[mode].items():
+            if shapePoints and tripShapes:
+                shapeIDs = tripShapes.get(tid, ())
+                traceCache = shapedTraceCaches[tid if fixedStops else shapeIDs]
             trace = tuple(net.convertLonLat2XY(s.lon, s.lat) for s in stops)
             if options.poiOut is not None:
                 for idx, pos in enumerate(trace):
@@ -376,6 +407,11 @@ def traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, ra
                     indices = indices[:]
                     cacheHits += 1
                 else:
+                    edgePreferences = {}
+                    for shapeID in shapeIDs:
+                        if shapeID not in matchedShapes:
+                            matchedShapes[shapeID] = matchShape(options, net, radius, shapePoints[shapeID], vclass)
+                        edgePreferences.update(dict.fromkeys(matchedShapes[shapeID], options.shapePriorityFactor))
                     detours = []
                     indices = []
                     mappedRoute = sumolib.route.mapTrace(trace, net, radius, verbose=options.verbose,
@@ -386,7 +422,8 @@ def traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, ra
                                                          resultDetours=detours,
                                                          preferences=preferences,
                                                          distPenalty=options.distPenalty,
-                                                         resultIndices=indices)
+                                                         resultIndices=indices,
+                                                         edgePreferences=edgePreferences)
                     assert len(detours) == len(trace)
                     assert len(indices) == len(trace)
                     for i in range(1, len(trace)):
@@ -782,8 +819,10 @@ def main(options):
         gtfs2osm.process(options, orignet)
     else:
         veh2mode = {}
+        options._shapePoints = {} if options.shapePriorityFactor > 1 else None
         idOrigins = {}
         full_data_merged = gtfsutils.loadGTFS(options, idOrigins)
+        options._tripShapes = {} if options._shapePoints else None
         if full_data_merged.empty:
             print("Warning! GTFS data did not contain any trips with stops within the given bounding box area.",
                   file=sys.stderr)

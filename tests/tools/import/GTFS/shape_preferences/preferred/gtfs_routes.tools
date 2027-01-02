@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-12 18:37:05.265211 by Eclipse SUMO gtfs2pt.py v1_29_0+0310-3505072be373
+<configuration>
+    <gtfs value="gtfs.zip"/>
+    <date value="20241008"/>
+    <modes value="bus"/>
+    <vtype-output value="vehtypes.xml"/>
+    <bbox value="13,52,14,53.5"/>
+    <network value="net.net.xml"/>
+    <skip-access value="True"/>
+    <shape-priority-factor value="2.0"/>
+    <radius value="20.0"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="detour" edges="approach bend_left bend_right exit">
+        <stop busStop="detour.0" duration="10" until="0"/> <!-- Start -->
+        <stop busStop="detour.1" duration="10" until="50"/> <!-- End -->
+    </route>
+    <route id="fast" edges="approach direct exit">
+        <stop busStop="detour.0" duration="10" until="0"/> <!-- Start -->
+        <stop busStop="detour.1" duration="10" until="50"/> <!-- End -->
+    </route>
+    <route id="unshaped" edges="approach direct exit">
+        <stop busStop="detour.0" duration="10" until="0"/> <!-- Start -->
+        <stop busStop="detour.1" duration="10" until="50"/> <!-- End -->
+    </route>
+    <vehicle id="detour.0" route="detour" type="bus" depart="0" line="Example">
+        <param key="gtfs.route_name" value="Example"/>
+    </vehicle>
+    <vehicle id="fast.0" route="fast" type="bus" depart="120" line="Example#1">
+        <param key="gtfs.route_name" value="Example"/>
+    </vehicle>
+    <vehicle id="unshaped.0" route="unshaped" type="bus" depart="240" line="Example#2">
+        <param key="gtfs.route_name" value="Example"/>
+    </vehicle>
+</routes>

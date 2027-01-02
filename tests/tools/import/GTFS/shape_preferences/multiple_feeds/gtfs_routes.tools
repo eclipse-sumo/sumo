@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="feed1.detour" edges="approach bend_left bend_right exit">
+        <stop busStop="detour.0" duration="10" until="0"/> <!-- Start -->
+        <stop busStop="detour.1" duration="10" until="50"/> <!-- End -->
+    </route>
+    <route id="feed1.fast" edges="approach direct exit">
+        <stop busStop="detour.0" duration="10" until="0"/> <!-- Start -->
+        <stop busStop="detour.1" duration="10" until="50"/> <!-- End -->
+    </route>
+    <route id="feed1.unshaped" edges="approach direct exit">
+        <stop busStop="detour.0" duration="10" until="0"/> <!-- Start -->
+        <stop busStop="detour.1" duration="10" until="50"/> <!-- End -->
+    </route>
+    <route id="feed2.detour" edges="approach direct exit">
+        <stop busStop="detour.0" duration="10" until="0"/> <!-- Start -->
+        <stop busStop="detour.1" duration="10" until="50"/> <!-- End -->
+    </route>
+    <route id="feed2.fast" edges="approach bend_left bend_right exit">
+        <stop busStop="detour.0" duration="10" until="0"/> <!-- Start -->
+        <stop busStop="detour.1" duration="10" until="50"/> <!-- End -->
+    </route>
+    <route id="feed2.unshaped" edges="approach direct exit">
+        <stop busStop="detour.0" duration="10" until="0"/> <!-- Start -->
+        <stop busStop="detour.1" duration="10" until="50"/> <!-- End -->
+    </route>
+    <route id="feed3.detour" edges="approach direct exit">
+        <stop busStop="detour.0" duration="10" until="0"/> <!-- Start -->
+        <stop busStop="detour.1" duration="10" until="50"/> <!-- End -->
+    </route>
+    <vehicle id="feed1.detour.0" route="feed1.detour" type="bus" depart="0" line="Example">
+        <param key="gtfs.route_name" value="Example"/>
+    </vehicle>
+    <vehicle id="feed2.detour.0" route="feed2.detour" type="bus" depart="0" line="Example#3">
+        <param key="gtfs.route_name" value="Example"/>
+    </vehicle>
+    <vehicle id="feed3.detour.0" route="feed3.detour" type="bus" depart="0" line="Example#6">
+        <param key="gtfs.route_name" value="Example"/>
+    </vehicle>
+    <vehicle id="feed1.fast.0" route="feed1.fast" type="bus" depart="120" line="Example#1">
+        <param key="gtfs.route_name" value="Example"/>
+    </vehicle>
+    <vehicle id="feed2.fast.0" route="feed2.fast" type="bus" depart="120" line="Example#4">
+        <param key="gtfs.route_name" value="Example"/>
+    </vehicle>
+    <vehicle id="feed3.fast.0" route="feed3.detour" type="bus" depart="120" line="Example#6">
+        <param key="gtfs.route_name" value="Example"/>
+    </vehicle>
+    <vehicle id="feed1.unshaped.0" route="feed1.unshaped" type="bus" depart="240" line="Example#2">
+        <param key="gtfs.route_name" value="Example"/>
+    </vehicle>
+    <vehicle id="feed2.unshaped.0" route="feed2.unshaped" type="bus" depart="240" line="Example#5">
+        <param key="gtfs.route_name" value="Example"/>
+    </vehicle>
+    <vehicle id="feed3.unshaped.0" route="feed3.detour" type="bus" depart="240" line="Example#6">
+        <param key="gtfs.route_name" value="Example"/>
+    </vehicle>
+</routes>

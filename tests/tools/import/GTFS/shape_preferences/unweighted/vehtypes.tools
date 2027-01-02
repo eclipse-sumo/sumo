@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-12 18:37:01.038250 by Eclipse SUMO gtfs2pt.py v1_29_0+0310-3505072be373
+<configuration>
+    <gtfs value="gtfs.zip"/>
+    <date value="20241008"/>
+    <modes value="bus"/>
+    <vtype-output value="vehtypes.xml"/>
+    <bbox value="13,52,14,53.5"/>
+    <network value="net.net.xml"/>
+    <skip-access value="True"/>
+    <radius value="20.0"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <vType id="bus" vClass="bus"/>
+</additional>

@@ -1,0 +1,1 @@
+-n net.net.xml --gtfs gtfs.zip --date 20241008 --modes bus --bbox 13,52,14,53.5 --radius 20 --skip-access --vtype-output vehtypes.xml --shape-priority-factor 2 tools/import/gtfs/gtfs2pt.py
