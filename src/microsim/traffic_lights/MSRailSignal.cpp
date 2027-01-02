@@ -69,7 +69,6 @@ MSRailSignal::VehicleVector MSRailSignal::myBlockingVehicles;
 MSRailSignal::VehicleVector MSRailSignal::myRivalVehicles;
 MSRailSignal::VehicleVector MSRailSignal::myPriorityVehicles;
 std::string MSRailSignal::myConstraintInfo;
-int MSRailSignal::myRSIndex(0);
 std::vector<const MSDriveWay*> MSRailSignal::myBlockingDriveWays;
 std::string MSRailSignal::myRequestedDriveWay;
 
@@ -80,7 +79,6 @@ MSRailSignal::MSRailSignal(MSTLLogicControl& tlcontrol,
                            const std::string& id, const std::string& programID, SUMOTime delay,
                            const Parameterised::Map& parameters) :
     MSTrafficLightLogic(tlcontrol, id, programID, 0, TrafficLightType::RAIL_SIGNAL, delay, parameters),
-    myNumericalID(myRSIndex++),
     myCurrentPhase(DELTA_T, std::string(SUMO_MAX_CONNECTIONS, 'X')), // dummy phase
     myPhaseIndex(0),
     myDriveWayIndex(0) {

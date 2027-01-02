@@ -42,6 +42,7 @@
 // static value definitions
 // ===========================================================================
 const MSTrafficLightLogic::LaneVector MSTrafficLightLogic::myEmptyLaneVector;
+int MSTrafficLightLogic::myNumLogics(0);
 
 #define SHORT_EDGE ((SUMOVTypeParameter::getDefault().length + SUMOVTypeParameter::getDefault().minGap) * 2)
 
@@ -125,6 +126,7 @@ MSTrafficLightLogic::MSTrafficLightLogic(MSTLLogicControl& tlcontrol, const std:
         const std::string& programID, const SUMOTime offset, const TrafficLightType logicType, const SUMOTime delay,
         const Parameterised::Map& parameters) :
     Named(id), Parameterised(parameters),
+    myNumericalID(myNumLogics++),
     myProgramID(programID),
     myOffset(offset),
     myLogicType(logicType),

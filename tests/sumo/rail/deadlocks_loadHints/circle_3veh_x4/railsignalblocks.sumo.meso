@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-10-27T17:13:20.267049+01:00 by Eclipse SUMO sumo v1_28_0+0262-c98aeb3e7fe
+<!-- generated on 2027-01-02T17:03:21.315722+01:00 by Eclipse SUMO sumo v1_29_0+0884-c686323c9c2
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -50,14 +50,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 <railsignal-block-output>
     <railSignal id="A">
         <link linkIndex="0" from="a4_0" to=":A_0_0">
-            <driveWay id="A.2" vehicle="t1" edges="b b2 c c2 a a2">
+            <driveWay id="A.1" vehicle="t1" edges="b b2 c c2 a a2">
                 <forward lanes=":A_0_0 b_0 :J2_1_0 b2_0"/>
                 <bidi lanes=""/>
                 <flank lanes=""/>
                 <conflictLinks signals="A_1"/>
                 <foes driveWays="A.0 A.1 A.2 A.3 A.4.0 A.5.0 A.6.0 A.7.0 A.d0 A.d1.0"/>
             </driveWay>
-            <subDriveWay id="A.2.0" vehicle="" edges="b">
+            <subDriveWay id="A.1.0" vehicle="" edges="b">
                 <forward lanes=":A_0_0 b_0"/>
             </subDriveWay>
             <driveWay id="A.4" vehicle="t6" edges="b b4 c4 a4">
@@ -70,7 +70,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <subDriveWay id="A.4.0" vehicle="" edges="b">
                 <forward lanes=":A_0_0 b_0"/>
             </subDriveWay>
-            <driveWay id="A.6" vehicle="t8" edges="b b4 c4">
+            <driveWay id="A.6" vehicle="t7" edges="b b4">
                 <forward lanes=":A_0_0 b_0 :J2_0_0 b4_0"/>
                 <bidi lanes=""/>
                 <flank lanes=""/>
@@ -80,7 +80,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <subDriveWay id="A.6.0" vehicle="" edges="b">
                 <forward lanes=":A_0_0 b_0"/>
             </subDriveWay>
-            <driveWay id="A.7" vehicle="t7" edges="b b4">
+            <driveWay id="A.7" vehicle="t8" edges="b b4 c4">
                 <forward lanes=":A_0_0 b_0 :J2_0_0 b4_0"/>
                 <bidi lanes=""/>
                 <flank lanes=""/>
@@ -102,17 +102,17 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <subDriveWay id="A.0.0" vehicle="" edges="b">
                 <forward lanes=":A_1_0 b_0"/>
             </subDriveWay>
-            <driveWay id="A.1" vehicle="t2" edges="b b2">
+            <driveWay id="A.2" vehicle="t1" edges="b b2 c c2 a a2">
                 <forward lanes=":A_1_0 b_0 :J2_1_0 b2_0"/>
                 <bidi lanes=""/>
                 <flank lanes=""/>
                 <conflictLinks signals="A_0"/>
                 <foes driveWays="A.0 A.1 A.2 A.3 A.4.0 A.5.0 A.6.0 A.7.0 A.d0 A.d1.0"/>
             </driveWay>
-            <subDriveWay id="A.1.0" vehicle="" edges="b">
+            <subDriveWay id="A.2.0" vehicle="" edges="b">
                 <forward lanes=":A_1_0 b_0"/>
             </subDriveWay>
-            <driveWay id="A.3" vehicle="t1" edges="b b2 c c2 a a2">
+            <driveWay id="A.3" vehicle="t2" edges="b b2">
                 <forward lanes=":A_1_0 b_0 :J2_1_0 b2_0"/>
                 <bidi lanes=""/>
                 <flank lanes=""/>
@@ -136,14 +136,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </railSignal>
     <railSignal id="B">
         <link linkIndex="0" from="b5_0" to=":B_0_0">
-            <driveWay id="B.1" vehicle="t2" edges="c c2 a a2 b b2">
+            <driveWay id="B.2" vehicle="t2" edges="c c2 a a2 b b2">
                 <forward lanes=":B_0_0 c_0 :J3_1_0 c2_0"/>
                 <bidi lanes=""/>
                 <flank lanes=""/>
                 <conflictLinks signals="B_1"/>
                 <foes driveWays="B.0 B.1 B.2 B.3 B.4.0 B.5.0 B.6.0 B.7.0 B.d0 B.d1.0"/>
             </driveWay>
-            <subDriveWay id="B.1.0" vehicle="" edges="c">
+            <subDriveWay id="B.2.0" vehicle="" edges="c">
                 <forward lanes=":B_0_0 c_0"/>
             </subDriveWay>
             <driveWay id="B.4" vehicle="t9" edges="c c5 a5 b5">
@@ -188,17 +188,17 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <subDriveWay id="B.0.0" vehicle="" edges="c">
                 <forward lanes=":B_1_0 c_0"/>
             </subDriveWay>
-            <driveWay id="B.2" vehicle="t2" edges="c c2 a a2 b b2">
+            <driveWay id="B.1" vehicle="t1" edges="c c2 a a2">
                 <forward lanes=":B_1_0 c_0 :J3_1_0 c2_0"/>
                 <bidi lanes=""/>
                 <flank lanes=""/>
                 <conflictLinks signals="B_0"/>
                 <foes driveWays="B.0 B.1 B.2 B.3 B.4.0 B.5.0 B.6.0 B.7.0 B.d0 B.d1.0"/>
             </driveWay>
-            <subDriveWay id="B.2.0" vehicle="" edges="c">
+            <subDriveWay id="B.1.0" vehicle="" edges="c">
                 <forward lanes=":B_1_0 c_0"/>
             </subDriveWay>
-            <driveWay id="B.3" vehicle="t1" edges="c c2 a a2">
+            <driveWay id="B.3" vehicle="t2" edges="c c2 a a2 b b2">
                 <forward lanes=":B_1_0 c_0 :J3_1_0 c2_0"/>
                 <bidi lanes=""/>
                 <flank lanes=""/>
@@ -232,7 +232,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <subDriveWay id="C.0.0" vehicle="" edges="a">
                 <forward lanes=":C_0_0 a_0"/>
             </subDriveWay>
-            <driveWay id="C.2" vehicle="t2" edges="a a2 b b2">
+            <driveWay id="C.2" vehicle="t1" edges="a a2">
                 <forward lanes=":C_0_0 a_0 :J4_1_0 a2_0"/>
                 <bidi lanes=""/>
                 <flank lanes=""/>
@@ -242,7 +242,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <subDriveWay id="C.2.0" vehicle="" edges="a">
                 <forward lanes=":C_0_0 a_0"/>
             </subDriveWay>
-            <driveWay id="C.3" vehicle="t1" edges="a a2">
+            <driveWay id="C.3" vehicle="t2" edges="a a2 b b2">
                 <forward lanes=":C_0_0 a_0 :J4_1_0 a2_0"/>
                 <bidi lanes=""/>
                 <flank lanes=""/>
@@ -284,7 +284,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <subDriveWay id="C.5.0" vehicle="" edges="a">
                 <forward lanes=":C_1_0 a_0"/>
             </subDriveWay>
-            <driveWay id="C.6" vehicle="t5" edges="a a3 b3">
+            <driveWay id="C.6" vehicle="t4" edges="a a3">
                 <forward lanes=":C_1_0 a_0 :J4_0_0 a3_0"/>
                 <bidi lanes=""/>
                 <flank lanes=""/>
@@ -294,7 +294,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <subDriveWay id="C.6.0" vehicle="" edges="a">
                 <forward lanes=":C_1_0 a_0"/>
             </subDriveWay>
-            <driveWay id="C.7" vehicle="t4" edges="a a3">
+            <driveWay id="C.7" vehicle="t5" edges="a a3 b3">
                 <forward lanes=":C_1_0 a_0 :J4_0_0 a3_0"/>
                 <bidi lanes=""/>
                 <flank lanes=""/>
@@ -315,14 +315,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <conflictLinks signals=""/>
                 <foes driveWays="J0.0 J0.1 J0.2 J0.d0"/>
             </driveWay>
-            <driveWay id="J0.1" vehicle="t5" edges="b3">
+            <driveWay id="J0.1" vehicle="t4" edges="b3 c3 a a3">
                 <forward lanes=":J0_0_0 b3_0"/>
                 <bidi lanes=""/>
                 <flank lanes=""/>
                 <conflictLinks signals=""/>
                 <foes driveWays="J0.0 J0.1 J0.2 J0.d0"/>
             </driveWay>
-            <driveWay id="J0.2" vehicle="t4" edges="b3 c3 a a3">
+            <driveWay id="J0.2" vehicle="t5" edges="b3">
                 <forward lanes=":J0_0_0 b3_0"/>
                 <bidi lanes=""/>
                 <flank lanes=""/>
@@ -340,14 +340,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <conflictLinks signals=""/>
                 <foes driveWays="J1.0 J1.1 J1.2 J1.d0"/>
             </driveWay>
-            <driveWay id="J1.1" vehicle="t5" edges="c3 a a3 b3">
+            <driveWay id="J1.1" vehicle="t4" edges="c3 a a3">
                 <forward lanes=":J1_0_0 c3_0"/>
                 <bidi lanes=""/>
                 <flank lanes=""/>
                 <conflictLinks signals=""/>
                 <foes driveWays="J1.0 J1.1 J1.2 J1.d0"/>
             </driveWay>
-            <driveWay id="J1.2" vehicle="t4" edges="c3 a a3">
+            <driveWay id="J1.2" vehicle="t5" edges="c3 a a3 b3">
                 <forward lanes=":J1_0_0 c3_0"/>
                 <bidi lanes=""/>
                 <flank lanes=""/>
@@ -365,14 +365,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <conflictLinks signals=""/>
                 <foes driveWays="J5.0 J5.1 J5.2 J5.d0"/>
             </driveWay>
-            <driveWay id="J5.1" vehicle="t8" edges="c4">
+            <driveWay id="J5.1" vehicle="t7" edges="c4 a4 b b4">
                 <forward lanes=":J5_0_0 c4_0"/>
                 <bidi lanes=""/>
                 <flank lanes=""/>
                 <conflictLinks signals=""/>
                 <foes driveWays="J5.0 J5.1 J5.2 J5.d0"/>
             </driveWay>
-            <driveWay id="J5.2" vehicle="t7" edges="c4 a4 b b4">
+            <driveWay id="J5.2" vehicle="t8" edges="c4">
                 <forward lanes=":J5_0_0 c4_0"/>
                 <bidi lanes=""/>
                 <flank lanes=""/>
@@ -390,14 +390,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <conflictLinks signals=""/>
                 <foes driveWays="J6.0 J6.1 J6.2 J6.d0"/>
             </driveWay>
-            <driveWay id="J6.1" vehicle="t8" edges="a4 b b4 c4">
+            <driveWay id="J6.1" vehicle="t7" edges="a4 b b4">
                 <forward lanes=":J6_0_0 a4_0"/>
                 <bidi lanes=""/>
                 <flank lanes=""/>
                 <conflictLinks signals=""/>
                 <foes driveWays="J6.0 J6.1 J6.2 J6.d0"/>
             </driveWay>
-            <driveWay id="J6.2" vehicle="t7" edges="a4 b b4">
+            <driveWay id="J6.2" vehicle="t8" edges="a4 b b4 c4">
                 <forward lanes=":J6_0_0 a4_0"/>
                 <bidi lanes=""/>
                 <flank lanes=""/>
@@ -463,15 +463,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <flank lanes=""/>
             <conflictLinks signals="C_0 C_1"/>
             <foes driveWays="C.0 C.1 C.2 C.3 C.d0 C.d1.0"/>
-            <deadlock foes="A.d0 B.1"/>
-            <deadlock foes="A.d0 B.2"/>
-            <deadlock foes="A.d0 B.d0"/>
-            <deadlock foes="A.2 B.1"/>
-            <deadlock foes="A.3 B.1"/>
-            <deadlock foes="A.2 B.2"/>
-            <deadlock foes="A.3 B.2"/>
+            <deadlock foes="A.1 B.d0"/>
             <deadlock foes="A.2 B.d0"/>
-            <deadlock foes="A.3 B.d0"/>
+            <deadlock foes="A.d0 B.d0"/>
+            <deadlock foes="A.1 B.2"/>
+            <deadlock foes="A.2 B.2"/>
+            <deadlock foes="A.d0 B.2"/>
+            <deadlock foes="A.1 B.3"/>
+            <deadlock foes="A.2 B.3"/>
+            <deadlock foes="A.d0 B.3"/>
         </driveWay>
         <subDriveWay id="C.d0.0" vehicle="" edges="a">
             <forward lanes="a_0"/>
@@ -482,7 +482,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <flank lanes=""/>
             <conflictLinks signals="C_0 C_1"/>
             <foes driveWays="C.0.0 C.1.0 C.2.0 C.3.0 C.4 C.5 C.6 C.7 C.d0.0 C.d1"/>
-            <deadlock foes="J0.d0 J1.1"/>
+            <deadlock foes="J0.1 J1.d0"/>
             <deadlock foes="J0.d0 J1.d0"/>
         </driveWay>
         <subDriveWay id="C.d1.0" vehicle="" edges="a">
@@ -496,8 +496,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <flank lanes=""/>
             <conflictLinks signals="J6_0"/>
             <foes driveWays="J6.0 J6.1 J6.2 J6.d0"/>
+            <deadlock foes="A.4 J5.1"/>
             <deadlock foes="A.4 J5.d0"/>
+            <deadlock foes="A.5 J5.1"/>
             <deadlock foes="A.5 J5.d0"/>
+            <deadlock foes="A.d1 J5.1"/>
             <deadlock foes="A.d1 J5.d0"/>
         </driveWay>
     </departJunction>
@@ -520,15 +523,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <flank lanes=""/>
             <conflictLinks signals="A_0 A_1"/>
             <foes driveWays="A.0 A.1 A.2 A.3 A.d0 A.d1.0"/>
-            <deadlock foes="B.1 C.0"/>
-            <deadlock foes="B.1 C.1"/>
-            <deadlock foes="B.1 C.d0"/>
-            <deadlock foes="B.2 C.0"/>
-            <deadlock foes="B.2 C.1"/>
-            <deadlock foes="B.2 C.d0"/>
             <deadlock foes="B.d0 C.0"/>
             <deadlock foes="B.d0 C.1"/>
             <deadlock foes="B.d0 C.d0"/>
+            <deadlock foes="B.2 C.0"/>
+            <deadlock foes="B.2 C.1"/>
+            <deadlock foes="B.2 C.d0"/>
+            <deadlock foes="B.3 C.0"/>
+            <deadlock foes="B.3 C.1"/>
+            <deadlock foes="B.3 C.d0"/>
         </driveWay>
         <subDriveWay id="A.d0.0" vehicle="" edges="b">
             <forward lanes="b_0"/>
@@ -539,7 +542,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <flank lanes=""/>
             <conflictLinks signals="A_0 A_1"/>
             <foes driveWays="A.0.0 A.1.0 A.2.0 A.3.0 A.4 A.5 A.6 A.7 A.d0.0 A.d1"/>
-            <deadlock foes="J5.d0 J6.1"/>
+            <deadlock foes="J5.1 J6.d0"/>
             <deadlock foes="J5.d0 J6.d0"/>
         </driveWay>
         <subDriveWay id="A.d1.0" vehicle="" edges="b">
@@ -553,9 +556,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <flank lanes=""/>
             <conflictLinks signals="J0_0"/>
             <foes driveWays="J0.0 J0.1 J0.2 J0.d0"/>
-            <deadlock foes="C.4 J1.1"/>
-            <deadlock foes="C.5 J1.1"/>
-            <deadlock foes="C.d1 J1.1"/>
             <deadlock foes="C.4 J1.d0"/>
             <deadlock foes="C.5 J1.d0"/>
             <deadlock foes="C.d1 J1.d0"/>
@@ -583,15 +583,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <flank lanes=""/>
             <conflictLinks signals="B_0 B_1"/>
             <foes driveWays="B.0 B.1 B.2 B.3 B.d0 B.d1.0"/>
-            <deadlock foes="A.d0 C.0"/>
-            <deadlock foes="A.d0 C.1"/>
-            <deadlock foes="A.d0 C.d0"/>
+            <deadlock foes="A.1 C.0"/>
             <deadlock foes="A.2 C.0"/>
-            <deadlock foes="A.3 C.0"/>
+            <deadlock foes="A.d0 C.0"/>
+            <deadlock foes="A.1 C.1"/>
             <deadlock foes="A.2 C.1"/>
-            <deadlock foes="A.3 C.1"/>
+            <deadlock foes="A.d0 C.1"/>
+            <deadlock foes="A.1 C.d0"/>
             <deadlock foes="A.2 C.d0"/>
-            <deadlock foes="A.3 C.d0"/>
+            <deadlock foes="A.d0 C.d0"/>
         </driveWay>
         <subDriveWay id="B.d0.0" vehicle="" edges="c">
             <forward lanes="c_0"/>
@@ -616,8 +616,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <flank lanes=""/>
             <conflictLinks signals="J1_0"/>
             <foes driveWays="J1.0 J1.1 J1.2 J1.d0"/>
+            <deadlock foes="C.4 J0.1"/>
             <deadlock foes="C.4 J0.d0"/>
+            <deadlock foes="C.5 J0.1"/>
             <deadlock foes="C.5 J0.d0"/>
+            <deadlock foes="C.d1 J0.1"/>
             <deadlock foes="C.d1 J0.d0"/>
         </driveWay>
     </departJunction>
@@ -628,9 +631,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <flank lanes=""/>
             <conflictLinks signals="J5_0"/>
             <foes driveWays="J5.0 J5.1 J5.2 J5.d0"/>
-            <deadlock foes="A.4 J6.1"/>
-            <deadlock foes="A.5 J6.1"/>
-            <deadlock foes="A.d1 J6.1"/>
             <deadlock foes="A.4 J6.d0"/>
             <deadlock foes="A.5 J6.d0"/>
             <deadlock foes="A.d1 J6.d0"/>
