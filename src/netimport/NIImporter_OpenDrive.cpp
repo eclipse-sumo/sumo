@@ -499,24 +499,49 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
         sanitizeWidths(e);
         if (myMinWidth > 0) {
             const double minDist = oc.getFloat("opendrive.curve-resolution");
+            splitWidthTransitions(e, tc, minDist);
+            markWidthTransitions(e, tc, geomWithOffset, cF);
             splitMinWidths(e, tc, minDist);
         }
 
         // build along lane sections
         int sectionIndex = 0;
-        for (std::vector<OpenDriveLaneSection>::iterator j = e->laneSections.begin(); j != e->laneSections.end(); ++j) {
+        int prevBuiltIdx = -1;
+        for (int idx = 0; idx < (int)e->laneSections.size(); ++idx) {
+            std::vector<OpenDriveLaneSection>::iterator j = e->laneSections.begin() + idx;
+            if (j->isTransition) {
+                continue;
+            }
+            int nextIdx = idx + 1;
+            while (nextIdx < (int)e->laneSections.size() && e->laneSections[nextIdx].isTransition) {
+                ++nextIdx;
+            }
+            double nextSB = sE;
             // add internal node if needed
-            if (j == e->laneSections.end() - 1) {
+            if (nextIdx >= (int)e->laneSections.size()) {
                 sTo = e->to;
                 sE = e->length / cF;
-            } else {
-                double nextS = (j + 1)->s;
+                nextSB = sE;
+            } else if (nextIdx == idx + 1) {
+                const double nextS = e->laneSections[nextIdx].s;
                 const std::string nodeID = e->id + (positionIDs ? "." + toString(nextS) : "#" + toString(sectionIndex + 1));
                 sTo = new NBNode(nodeID, geomWithOffset.positionAtOffset(nextS));
                 if (!nb.getNodeCont().insert(sTo)) {
                     throw ProcessError(TLF("Could not add node '%'.", sTo->getID()));
                 }
                 sE = nextS / cF;
+                nextSB = sE;
+            } else {
+                const double transStart = e->laneSections[idx + 1].s;
+                const double transEnd = e->laneSections[nextIdx].s;
+                const double midS = 0.5 * (transStart + transEnd);
+                const std::string nodeID = e->id + (positionIDs ? "." + toString(midS) : "#" + toString(sectionIndex + 1));
+                sTo = new NBNode(nodeID, geomWithOffset.positionAtOffset(midS / cF));
+                if (!nb.getNodeCont().insert(sTo)) {
+                    throw ProcessError(TLF("Could not add node '%'.", sTo->getID()));
+                }
+                sE = transStart / cF;
+                nextSB = transEnd / cF;
             }
             const PositionVector geom = geomWithOffset.getSubpart2D(sB, sE).simplified2(false);
             std::string id = e->id;
@@ -585,14 +610,18 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                 } else {
                     // connect lane sections
                     if (prevRight != nullptr) {
-                        std::map<int, int> connections = (*j).getInnerConnections(OPENDRIVE_TAG_RIGHT, *(j - 1));
-                        for (std::map<int, int>::const_iterator k = connections.begin(); k != connections.end(); ++k) {
+                        if (prevBuiltIdx >= 0 && idx > prevBuiltIdx + 1) {
+                            addTransitionConnections(prevRight, currRight, e->laneSections, prevBuiltIdx, idx, OPENDRIVE_TAG_RIGHT);
+                        } else {
+                            std::map<int, int> connections = (*j).getInnerConnections(OPENDRIVE_TAG_RIGHT, *(j - 1));
+                            for (std::map<int, int>::const_iterator k = connections.begin(); k != connections.end(); ++k) {
 #ifdef DEBUG_CONNECTIONS
-                            if (DEBUG_COND(e)) {
-                                std::cout << "addCon1 from=" << prevRight->getID() << "_" << (*k).first << " to=" << currRight->getID() << "_" << (*k).second << "\n";
-                            }
+                                if (DEBUG_COND(e)) {
+                                    std::cout << "addCon1 from=" << prevRight->getID() << "_" << (*k).first << " to=" << currRight->getID() << "_" << (*k).second << "\n";
+                                }
 #endif
-                            prevRight->addLane2LaneConnection((*k).first, currRight, (*k).second, NBEdge::Lane2LaneInfoType::VALIDATED);
+                                prevRight->addLane2LaneConnection((*k).first, currRight, (*k).second, NBEdge::Lane2LaneInfoType::VALIDATED);
+                            }
                         }
                     }
                     prevRight = currRight;
@@ -643,14 +672,18 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                 } else {
                     // connect lane sections
                     if (prevLeft != nullptr) {
-                        std::map<int, int> connections = (*j).getInnerConnections(OPENDRIVE_TAG_LEFT, *(j - 1));
-                        for (std::map<int, int>::const_iterator k = connections.begin(); k != connections.end(); ++k) {
+                        if (prevBuiltIdx >= 0 && idx > prevBuiltIdx + 1) {
+                            addTransitionConnections(currLeft, prevLeft, e->laneSections, prevBuiltIdx, idx, OPENDRIVE_TAG_LEFT);
+                        } else {
+                            std::map<int, int> connections = (*j).getInnerConnections(OPENDRIVE_TAG_LEFT, *(j - 1));
+                            for (std::map<int, int>::const_iterator k = connections.begin(); k != connections.end(); ++k) {
 #ifdef DEBUG_CONNECTIONS
-                            if (DEBUG_COND(e)) {
-                                std::cout << "addCon2 from=" << currLeft->getID() << "_" << (*k).first << " to=" << prevLeft->getID() << "_" << (*k).second << "\n";
-                            }
+                                if (DEBUG_COND(e)) {
+                                    std::cout << "addCon2 from=" << currLeft->getID() << "_" << (*k).first << " to=" << prevLeft->getID() << "_" << (*k).second << "\n";
+                                }
 #endif
-                            currLeft->addLane2LaneConnection((*k).first, prevLeft, (*k).second, NBEdge::Lane2LaneInfoType::VALIDATED);
+                                currLeft->addLane2LaneConnection((*k).first, prevLeft, (*k).second, NBEdge::Lane2LaneInfoType::VALIDATED);
+                            }
                         }
                     }
                     prevLeft = currLeft;
@@ -658,10 +691,17 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
             }
             (*j).sumoID = id;
 
-
-            sB = sE;
+            prevBuiltIdx = idx;
+            sB = nextSB;
             sFrom = sTo;
         }
+        std::vector<OpenDriveLaneSection> builtSections;
+        for (const OpenDriveLaneSection& sec : e->laneSections) {
+            if (!sec.isTransition) {
+                builtSections.push_back(sec);
+            }
+        }
+        e->laneSections.swap(builtSections);
         if (oc.isSet("polygon-output")) {
             writeRoadObjects(e);
         }
@@ -2020,7 +2060,8 @@ NIImporter_OpenDrive::calcPointOnCurve(double* ad_x, double* ad_y, double ad_cen
 // ---------------------------------------------------------------------------
 // section
 // ---------------------------------------------------------------------------
-NIImporter_OpenDrive::OpenDriveLaneSection::OpenDriveLaneSection(double sArg) : s(sArg), sOrig(sArg) {
+NIImporter_OpenDrive::OpenDriveLaneSection::OpenDriveLaneSection(double sArg) :
+    s(sArg), sOrig(sArg), isTransition(false) {
     lanesByDir[OPENDRIVE_TAG_LEFT] = std::vector<OpenDriveLane>();
     lanesByDir[OPENDRIVE_TAG_RIGHT] = std::vector<OpenDriveLane>();
     lanesByDir[OPENDRIVE_TAG_CENTER] = std::vector<OpenDriveLane>();
@@ -2960,6 +3001,387 @@ NIImporter_OpenDrive::sanitizeWidths(std::vector<OpenDriveLane>& lanes, double l
 }
 
 
+double
+NIImporter_OpenDrive::computeWidthAt(const OpenDriveLane& lane, double ds, bool atEnd) {
+    if (lane.widthData.empty()) {
+        return lane.width;
+    }
+    const OpenDriveWidth* active = &lane.widthData.front();
+    for (const OpenDriveWidth& w : lane.widthData) {
+        if (atEnd ? (w.s < ds - NUMERICAL_EPS) : (w.s <= ds + NUMERICAL_EPS)) {
+            active = &w;
+        } else {
+            break;
+        }
+    }
+    return MAX2(0.0, active->computeAt(ds));
+}
+
+
+void
+NIImporter_OpenDrive::splitWidthTransitions(OpenDriveEdge* e, const NBTypeCont& tc, double minDist) {
+    static const OpenDriveXMLTag dirs[2] = {OPENDRIVE_TAG_RIGHT, OPENDRIVE_TAG_LEFT};
+    std::vector<OpenDriveLaneSection> newSections;
+    for (std::vector<OpenDriveLaneSection>::iterator j = e->laneSections.begin(); j != e->laneSections.end(); ++j) {
+        OpenDriveLaneSection& sec = *j;
+        const double sectionEnd = (j + 1) == e->laneSections.end() ? e->length : (*(j + 1)).s;
+        const double relStart = sec.s - sec.sOrig;
+        const double relEnd = sectionEnd - sec.sOrig;
+        std::vector<double> splitPositions;
+        for (OpenDriveXMLTag dir : dirs) {
+            auto itDir = sec.lanesByDir.find(dir);
+            if (itDir == sec.lanesByDir.end()) {
+                continue;
+            }
+            for (const OpenDriveLane& l : itDir->second) {
+                if (sec.laneMap.count(l.id) == 0 || l.widthData.size() < 2) {
+                    continue;
+                }
+                const SVCPermissions perms = (l.permission > 0 ? l.permission : tc.getEdgeTypePermissions(l.type)) & ~SVC_VULNERABLE;
+                const bool isMotorized = perms != 0;
+                struct WidthSeg {
+                    double eStart;
+                    double eEnd;
+                    double w0;
+                    double w1;
+                    bool isConst;
+                };
+                std::vector<WidthSeg> segs;
+                for (int i = 0; i < (int)l.widthData.size(); ++i) {
+                    const double segEndRaw = (i + 1 < (int)l.widthData.size()) ? l.widthData[i + 1].s : relEnd;
+                    const double eStart = MAX2(relStart, l.widthData[i].s);
+                    const double eEnd = MIN2(relEnd, segEndRaw);
+                    if (eEnd - eStart <= POSITION_EPS) {
+                        continue;
+                    }
+                    const double w0 = MAX2(0.0, l.widthData[i].computeAt(eStart));
+                    const double w1 = MAX2(0.0, l.widthData[i].computeAt(eEnd));
+                    const double wMid = MAX2(0.0, l.widthData[i].computeAt(0.5 * (eStart + eEnd)));
+                    const bool isConst = fabs(w1 - w0) <= POSITION_EPS && fabs(wMid - w0) <= POSITION_EPS;
+                    segs.push_back({eStart, eEnd, w0, w1, isConst});
+                }
+                for (int i = 0; i < (int)segs.size();) {
+                    if (segs[i].isConst) {
+                        ++i;
+                        continue;
+                    }
+                    int rEnd = i;
+                    while (rEnd + 1 < (int)segs.size() && !segs[rEnd + 1].isConst) {
+                        ++rEnd;
+                    }
+                    const double wRunStart = segs[i].w0;
+                    const double wRunEnd = segs[rEnd].w1;
+                    bool crosses = (wRunStart <= POSITION_EPS && wRunEnd > POSITION_EPS)
+                                   || (wRunEnd <= POSITION_EPS && wRunStart > POSITION_EPS);
+                    if (isMotorized) {
+                        crosses = crosses
+                                  || (wRunStart < myMinWidth && wRunEnd >= myMinWidth)
+                                  || (wRunStart >= myMinWidth && wRunEnd < myMinWidth);
+                    }
+                    if (crosses) {
+                        splitPositions.push_back(sec.sOrig + segs[i].eStart);
+                        splitPositions.push_back(sec.sOrig + segs[rEnd].eEnd);
+                    }
+                    i = rEnd + 1;
+                }
+            }
+        }
+        std::sort(splitPositions.begin(), splitPositions.end());
+        double prevSplit = sec.s;
+        for (std::vector<double>::iterator it = splitPositions.begin(); it != splitPositions.end();) {
+            if ((*it) <= sec.s || (*it) - prevSplit < minDist || sectionEnd - (*it) < minDist) {
+                it = splitPositions.erase(it);
+            } else {
+                prevSplit = *it;
+                ++it;
+            }
+        }
+        if (splitPositions.empty()) {
+            newSections.push_back(sec);
+            continue;
+        }
+        std::vector<double> bounds;
+        bounds.push_back(sec.s);
+        bounds.insert(bounds.end(), splitPositions.begin(), splitPositions.end());
+        bounds.push_back(sectionEnd);
+        for (int b = 0; b + 1 < (int)bounds.size(); ++b) {
+            OpenDriveLaneSection sub = sec;
+            sub.s = bounds[b];
+            sub.length = bounds[b + 1] - bounds[b];
+            if (b > 0) {
+                for (OpenDriveXMLTag dir : dirs) {
+                    setStraightConnections(sub.lanesByDir[dir]);
+                }
+            }
+            if (b + 2 < (int)bounds.size()) {
+                for (OpenDriveXMLTag dir : dirs) {
+                    for (OpenDriveLane& l : sub.lanesByDir[dir]) {
+                        l.successor = l.id;
+                    }
+                }
+            }
+            recomputeWidths(sub, bounds[b], bounds[b + 1], sec.sOrig, sectionEnd);
+            bool removedZero = false;
+            for (OpenDriveXMLTag dir : dirs) {
+                std::vector<OpenDriveLane>& dirLanes = sub.lanesByDir[dir];
+                const double ds0 = bounds[b] - sec.sOrig;
+                const double ds1 = bounds[b + 1] - sec.sOrig;
+                for (auto it = dirLanes.begin(); it != dirLanes.end();) {
+                    if (!it->widthData.empty() && it->width <= POSITION_EPS
+                            && computeWidthAt(*it, ds0, false) <= POSITION_EPS
+                            && computeWidthAt(*it, ds1, true) <= POSITION_EPS) {
+                        it = dirLanes.erase(it);
+                        removedZero = true;
+                    } else {
+                        ++it;
+                    }
+                }
+            }
+            if (removedZero) {
+                sub.laneMap.clear();
+                sub.buildLaneMapping(tc);
+            }
+            newSections.push_back(sub);
+        }
+    }
+    e->laneSections = newSections;
+}
+
+
+void
+NIImporter_OpenDrive::markWidthTransitions(OpenDriveEdge* e, const NBTypeCont& tc,
+        const PositionVector& geomWithOffset, double cF) {
+    static const OpenDriveXMLTag dirs[2] = {OPENDRIVE_TAG_RIGHT, OPENDRIVE_TAG_LEFT};
+    const int numSections = (int)e->laneSections.size();
+    if (numSections < 3) {
+        return;
+    }
+    auto findWidthAtBoundary = [](const OpenDriveLaneSection & sec, OpenDriveXMLTag dir, int laneID, double absS, bool atEnd) -> double {
+        auto itDir = sec.lanesByDir.find(dir);
+        if (itDir == sec.lanesByDir.end()) {
+            return 0.0;
+        }
+        for (const OpenDriveLane& l : itDir->second) {
+            if (l.id == laneID) {
+                return computeWidthAt(l, absS - sec.sOrig, atEnd);
+            }
+        }
+        return 0.0;
+    };
+    for (int k = 1; k < numSections - 1; ++k) {
+        OpenDriveLaneSection& sec = e->laneSections[k];
+        const OpenDriveLaneSection& prev = e->laneSections[k - 1];
+        const OpenDriveLaneSection& next = e->laneSections[k + 1];
+        const double secStart = sec.s;
+        const double secEnd = next.s;
+        if (secEnd - secStart <= POSITION_EPS) {
+            continue;
+        }
+        const double dsStart = secStart - sec.sOrig;
+        const double dsEnd = secEnd - sec.sOrig;
+        for (OpenDriveXMLTag dir : dirs) {
+            auto itDir = sec.lanesByDir.find(dir);
+            if (itDir == sec.lanesByDir.end()) {
+                continue;
+            }
+            const std::vector<OpenDriveLane>& lanes = itDir->second;
+            std::map<int, int> predCount;
+            std::map<int, int> succCount;
+            for (const OpenDriveLane& l : lanes) {
+                if (sec.laneMap.count(l.id) == 0) {
+                    continue;
+                }
+                if (l.predecessor != UNSET_CONNECTION) {
+                    predCount[l.predecessor]++;
+                }
+                if (l.successor != UNSET_CONNECTION) {
+                    succCount[l.successor]++;
+                }
+            }
+            for (const OpenDriveLane& l : lanes) {
+                if (sec.laneMap.count(l.id) == 0 || l.widthData.empty()) {
+                    continue;
+                }
+                const double wStart = computeWidthAt(l, dsStart, false);
+                const double wEnd = computeWidthAt(l, dsEnd, true);
+                const SVCPermissions perms = (l.permission > 0 ? l.permission : tc.getEdgeTypePermissions(l.type)) & ~SVC_VULNERABLE;
+                const bool isMotorized = perms != 0;
+                bool hasUniquePred = false;
+                if (!prev.isTransition) {
+                    if (sec.sOrig == prev.sOrig) {
+                        hasUniquePred = prev.laneMap.count(l.id) > 0
+                                        && findWidthAtBoundary(prev, dir, l.id, secStart, true) > POSITION_EPS;
+                    } else if (l.predecessor != UNSET_CONNECTION && predCount[l.predecessor] == 1) {
+                        hasUniquePred = prev.laneMap.count(l.predecessor) > 0
+                                        && findWidthAtBoundary(prev, dir, l.predecessor, secStart, true) > POSITION_EPS;
+                    }
+                }
+                bool hasUniqueSucc = false;
+                if (sec.sOrig == next.sOrig) {
+                    hasUniqueSucc = next.laneMap.count(l.id) > 0
+                                    && findWidthAtBoundary(next, dir, l.id, secEnd, false) > POSITION_EPS;
+                } else if (l.successor != UNSET_CONNECTION && succCount[l.successor] == 1) {
+                    hasUniqueSucc = next.laneMap.count(l.successor) > 0
+                                    && findWidthAtBoundary(next, dir, l.successor, secEnd, false) > POSITION_EPS;
+                }
+                const bool appearing = (wStart <= POSITION_EPS && wEnd > POSITION_EPS)
+                                       || (isMotorized && wStart < myMinWidth && wEnd >= myMinWidth && !hasUniquePred);
+                const bool disappearing = (wEnd <= POSITION_EPS && wStart > POSITION_EPS)
+                                          || (isMotorized && wStart >= myMinWidth && wEnd < myMinWidth && !hasUniqueSucc);
+                if (appearing || disappearing) {
+                    sec.isTransition = true;
+                    break;
+                }
+            }
+            if (sec.isTransition) {
+                break;
+            }
+        }
+    }
+    // validate contiguous transition runs
+    for (int k = 1; k < numSections - 1;) {
+        if (!e->laneSections[k].isTransition) {
+            ++k;
+            continue;
+        }
+        int kEnd = k;
+        while (kEnd + 1 < numSections - 1 && e->laneSections[kEnd + 1].isTransition) {
+            ++kEnd;
+        }
+        const OpenDriveLaneSection& prev = e->laneSections[k - 1];
+        const OpenDriveLaneSection& next = e->laneSections[kEnd + 1];
+        const bool hasSharedDir = (prev.rightLaneNumber > 0 && next.rightLaneNumber > 0)
+                                  || (prev.leftLaneNumber > 0 && next.leftLaneNumber > 0);
+        const double sTransStart = e->laneSections[k].s;
+        const double sTransEnd = e->laneSections[kEnd + 1].s;
+        const Position pStart = geomWithOffset.positionAtOffset2D(sTransStart / cF);
+        const Position pEnd = geomWithOffset.positionAtOffset2D(sTransEnd / cF);
+        const double angleStart = geomWithOffset.rotationAtOffset(sTransStart / cF);
+        const double angleEnd = geomWithOffset.rotationAtOffset(sTransEnd / cF);
+        const bool validGeom = (sTransEnd - sTransStart > POSITION_EPS)
+                               && (pStart.distanceTo2D(pEnd) > POSITION_EPS)
+                               && (fabs(GeomHelper::angleDiff(angleStart, angleEnd)) < DEG2RAD(90));
+        if (!hasSharedDir || !validGeom) {
+            for (int m = k; m <= kEnd; ++m) {
+                e->laneSections[m].isTransition = false;
+            }
+        }
+        k = kEnd + 1;
+    }
+}
+
+
+void
+NIImporter_OpenDrive::addTransitionConnections(NBEdge* fromEdge, NBEdge* toEdge,
+        const std::vector<OpenDriveLaneSection>& sections,
+        int prevIdx, int nextIdx, OpenDriveXMLTag dir) {
+    if (fromEdge == nullptr || toEdge == nullptr || fromEdge->getToNode() != toEdge->getFromNode()) {
+        return;
+    }
+    std::map<int, std::set<int> > reach;
+    auto itPrevDir = sections[prevIdx].lanesByDir.find(dir);
+    if (itPrevDir != sections[prevIdx].lanesByDir.end()) {
+        for (const OpenDriveLane& l : itPrevDir->second) {
+            reach[l.id].insert(l.id);
+        }
+    }
+    for (int m = prevIdx; m < nextIdx; ++m) {
+        std::map<int, std::set<int> > stepMap;
+        auto itCurr = sections[m].lanesByDir.find(dir);
+        auto itNext = sections[m + 1].lanesByDir.find(dir);
+        if (sections[m].sOrig == sections[m + 1].sOrig) {
+            if (itNext != sections[m + 1].lanesByDir.end()) {
+                for (const OpenDriveLane& lNext : itNext->second) {
+                    stepMap[lNext.id].insert(lNext.id);
+                }
+            }
+        } else {
+            if (itCurr != sections[m].lanesByDir.end()) {
+                for (const OpenDriveLane& lCurr : itCurr->second) {
+                    if (lCurr.successor != UNSET_CONNECTION) {
+                        stepMap[lCurr.id].insert(lCurr.successor);
+                    }
+                }
+            }
+            if (itNext != sections[m + 1].lanesByDir.end()) {
+                for (const OpenDriveLane& lNext : itNext->second) {
+                    if (lNext.predecessor != UNSET_CONNECTION) {
+                        stepMap[lNext.predecessor].insert(lNext.id);
+                    }
+                }
+            }
+        }
+        std::map<int, std::set<int> > nextReach;
+        for (const auto& item : reach) {
+            for (int midLane : item.second) {
+                auto itStep = stepMap.find(midLane);
+                if (itStep != stepMap.end()) {
+                    nextReach[item.first].insert(itStep->second.begin(), itStep->second.end());
+                }
+            }
+        }
+        reach.swap(nextReach);
+    }
+
+    auto compatible = [fromEdge, toEdge](int fromLane, int toLane) -> bool {
+        const SVCPermissions fromPerms = fromEdge->getPermissions(fromLane);
+        const SVCPermissions toPerms = toEdge->getPermissions(toLane);
+        const SVCPermissions common = fromPerms & toPerms;
+        return common != 0 && (toPerms == SVC_PEDESTRIAN || (common & ~SVC_PEDESTRIAN) != 0);
+    };
+
+    std::set<std::pair<int, int> > conns;
+    std::map<int, std::set<int> > to2from;
+    for (const auto& item : reach) {
+        auto itPrev = sections[prevIdx].laneMap.find(item.first);
+        if (itPrev == sections[prevIdx].laneMap.end()) {
+            continue;
+        }
+        for (int nextOD : item.second) {
+            auto itNext = sections[nextIdx].laneMap.find(nextOD);
+            if (itNext == sections[nextIdx].laneMap.end()) {
+                continue;
+            }
+            const int fromLane = (dir == OPENDRIVE_TAG_RIGHT) ? itPrev->second : itNext->second;
+            const int toLane = (dir == OPENDRIVE_TAG_RIGHT) ? itNext->second : itPrev->second;
+            if (compatible(fromLane, toLane)) {
+                conns.insert(std::make_pair(fromLane, toLane));
+                to2from[toLane].insert(fromLane);
+            }
+        }
+    }
+    if (!conns.empty()) {
+        for (int toLane = 0; toLane < toEdge->getNumLanes(); ++toLane) {
+            if (to2from.count(toLane) > 0 || toEdge->getPermissions(toLane) == 0) {
+                continue;
+            }
+            int bestFrom = -1;
+            for (int d = 1; d < toEdge->getNumLanes() && bestFrom == -1; ++d) {
+                if (toLane - d >= 0 && to2from.count(toLane - d) > 0) {
+                    const int cand = *to2from[toLane - d].rbegin();
+                    if (compatible(cand, toLane)) {
+                        bestFrom = cand;
+                    }
+                }
+                if (bestFrom == -1 && toLane + d < toEdge->getNumLanes() && to2from.count(toLane + d) > 0) {
+                    const int cand = *to2from[toLane + d].begin();
+                    if (compatible(cand, toLane)) {
+                        bestFrom = cand;
+                    }
+                }
+            }
+            if (bestFrom != -1) {
+                conns.insert(std::make_pair(bestFrom, toLane));
+                to2from[toLane].insert(bestFrom);
+            }
+        }
+        for (const auto& c : conns) {
+            fromEdge->addLane2LaneConnection(c.first, toEdge, c.second, NBEdge::Lane2LaneInfoType::VALIDATED);
+        }
+    }
+}
+
+
 void
 NIImporter_OpenDrive::splitMinWidths(OpenDriveEdge* e, const NBTypeCont& tc, double minDist) {
     std::vector<OpenDriveLaneSection> newSections;
@@ -2971,6 +3393,10 @@ NIImporter_OpenDrive::splitMinWidths(OpenDriveEdge* e, const NBTypeCont& tc, dou
 #endif
     for (std::vector<OpenDriveLaneSection>::iterator j = e->laneSections.begin(); j != e->laneSections.end(); ++j) {
         OpenDriveLaneSection& sec = *j;
+        if (sec.isTransition) {
+            newSections.push_back(sec);
+            continue;
+        }
         std::vector<double> splitPositions;
         const double sectionEnd = (j + 1) == e->laneSections.end() ? e->length : (*(j + 1)).s;
         const int section = (int)(j - e->laneSections.begin());
