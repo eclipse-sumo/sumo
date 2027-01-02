@@ -31,6 +31,8 @@ title: netedit
 - OSM-files
 - [netconvert](../netconvert.md)-configuration files
 
+If the version of a loaded SUMO-net file differs from the current network version, netedit writes a warning with both versions and marks the network as modified. Saving such a network may change it even without further modifications.
+
 ## Output
 
 - SUMO-net files

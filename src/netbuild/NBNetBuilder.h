@@ -38,6 +38,7 @@
 #include "NBDistrictCont.h"
 #include "NBPTStopCont.h"
 #include "NBPTLineCont.h"
+#include <utils/common/StdDefs.h>
 #include <utils/common/UtilExceptions.h>
 
 
@@ -132,6 +133,16 @@ public:
      * @exception ProcessError (recheck)
      */
     void compute(OptionsCont& oc, const std::set<std::string>& explicitTurnarounds = std::set<std::string>(), bool mayAddOrRemove = true);
+
+    /// @brief set the version of a loaded network which differs from the current one
+    inline void setLoadedNetworkVersion(const MMVersion& version) {
+        myLoadedNetworkVersion = version;
+    }
+
+    /// @brief the version of the loaded network (NETWORK_VERSION if it is current or no network was loaded)
+    inline const MMVersion& getLoadedNetworkVersion() const {
+        return myLoadedNetworkVersion;
+    }
 
     /// @name Retrieval of subcontainers
     /// @{
@@ -252,6 +263,9 @@ protected:
 
     /// @brief flag to indicate that network has crossings
     bool myNetworkHaveCrossings;
+
+    /// @brief the version of the loaded network
+    MMVersion myLoadedNetworkVersion = NETWORK_VERSION;
 
 private:
     /// @brief shift network so its lower left corner is at 0,0
