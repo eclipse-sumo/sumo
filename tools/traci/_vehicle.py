@@ -316,6 +316,16 @@ class VehicleDomain(VTypeDomain):
         """
         return self._getUniversal(tc.VAR_POSITION3D, vehID)
 
+    def getShape(self, vehID):
+        """getShape(string) -> tuple((double, double))
+
+        Returns the front and back of each rail carriage in travel order as
+        Cartesian (x, y) positions in metres. A train without carriage
+        dimensions returns one pair for the whole vehicle. The result is empty
+        for vehicles without a current rail position in microscopic simulation.
+        """
+        return self._getUniversal(tc.VAR_SHAPE, vehID)
+
     def getAngle(self, vehID):
         """getAngle(string) -> double
 

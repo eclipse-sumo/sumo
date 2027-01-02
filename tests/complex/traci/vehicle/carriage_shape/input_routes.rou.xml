@@ -1,0 +1,18 @@
+<routes>
+    <vType id="trainType" vClass="rail" length="40" speedFactor="1">
+        <param key="locomotiveLength" value="10"/>
+        <param key="carriageLength" value="15"/>
+        <param key="carriageGap" value="1"/>
+    </vType>
+    <vType id="railBody" vClass="rail" guiShape="passenger" length="12" speedFactor="1"/>
+    <vType id="car" vClass="passenger" speedFactor="1"/>
+    <vehicle id="roadVehicle" type="car" depart="0" departPos="30" departSpeed="5">
+        <route edges="road"/>
+    </vehicle>
+    <vehicle id="train" type="trainType" depart="2" departPos="90" departSpeed="10">
+        <route edges="horizontal vertical"/>
+    </vehicle>
+    <vehicle id="body" type="railBody" depart="22" departPos="50" departSpeed="5">
+        <route edges="horizontal vertical"/>
+    </vehicle>
+</routes>
