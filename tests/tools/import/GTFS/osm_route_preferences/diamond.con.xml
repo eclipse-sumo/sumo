@@ -1,0 +1,8 @@
+<connections>
+    <connection from="start" to="fast" fromLane="0" toLane="0"/>
+    <connection from="start" to="preferred" fromLane="0" toLane="0"/>
+    <connection from="start" to="passenger_only" fromLane="0" toLane="0"/>
+    <connection from="fast" to="end" fromLane="0" toLane="0"/>
+    <connection from="preferred" to="end" fromLane="0" toLane="0"/>
+    <connection from="passenger_only" to="end" fromLane="0" toLane="0"/>
+</connections>

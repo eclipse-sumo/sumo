@@ -1,0 +1,8 @@
+<ptLines>
+    <ptLine id="bus_line" type="bus" line="B" name="Bus route">
+        <route edges="start preferred end"/>
+    </ptLine>
+    <ptLine id="unusable_line" type="bus" line="X" name="Unusable route">
+        <route edges="unknown passenger_only"/>
+    </ptLine>
+</ptLines>

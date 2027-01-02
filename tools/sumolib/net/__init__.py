@@ -247,10 +247,11 @@ class Net:
     def initRoutingCache(self, maxsize=1000):
         self._routingCache = lru_cache(maxsize=maxsize)(lambda fromEdge, fastest, vClass, ignoreDirection, reversalPenalty, preferences: {})  # noqa
 
-    def cacheRoute(self, fromEdge, toEdge, fastest, vClass, cost, path):
+    def cacheRoute(self, fromEdge, toEdge, fastest, vClass, cost, path, preferences=None):
         if self._routingCacheOD is None:
             self._routingCacheOD = dict()
-        self._routingCacheOD[(fromEdge, toEdge, fastest, vClass)] = (cost, path)
+        routingPreferences = tuple(preferences.items()) if preferences else ()
+        self._routingCacheOD[(fromEdge, toEdge, fastest, vClass, routingPreferences)] = (cost, path)
 
     def getVersion(self):
         return self._version
@@ -775,18 +776,20 @@ class Net:
                 else:
                     return None, PRACTICAL_INFINITY
 
-            if self._routingCacheOD is not None and (fromEdge, toEdge, fastest, vClass) in self._routingCacheOD:
-                cost, path = self._routingCacheOD[(fromEdge, toEdge, fastest, vClass)]
-                if cost == PRACTICAL_INFINITY:
-                    return None, cost
-                cost = finalizeCost(cost, path)
-                if cost > maxCost:
-                    return None, cost
-                else:
+            routingPreferences = tuple(preferences.items())
+            if self._routingCacheOD is not None:
+                cachedRoute = self._routingCacheOD.get((fromEdge, toEdge, fastest, vClass, routingPreferences))
+                if cachedRoute is not None:
+                    cost, path = cachedRoute
+                    if cost == PRACTICAL_INFINITY:
+                        return None, cost
+                    cost = finalizeCost(cost, path)
+                    if cost > maxCost:
+                        return None, cost
                     return tuple(path), cost
 
             dist = self._routingCache(fromEdge, fastest, vClass, ignoreDirection, reversalPenalty,
-                                      tuple(preferences.items()))
+                                      routingPreferences)
             if toEdge in dist:
                 return constructPath(dist)
             else:
