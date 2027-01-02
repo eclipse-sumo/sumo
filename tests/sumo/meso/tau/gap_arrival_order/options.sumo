@@ -1,0 +1,1 @@
+-c sumo.sumocfg --no-step-log --no-duration-log -e 21 --save-state.times 12 --save-state.files state.xml --vehroute-output vehroutes.xml --vehroute-output.exit-times
