@@ -1,0 +1,3 @@
+{CLEAR}
+--mesosim --meso-junction-control --meso-lane-queue --meso-edgelength 20
+tests/complex/traci/person/replaceStage_rideDestination/runner.py
