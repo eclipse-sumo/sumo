@@ -499,7 +499,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="9_1" index="1" allow="pedestrian passenger" speed="19.44" length="417.36" shape="1774.53,541.00 1867.62,630.01 1925.30,694.10 2061.21,843.84"/>
     </edge>
 
-    <tlLogic id="3" type="static" programID="0" offset="0">
+    <tlLogic id="3" type="static" programID="0" offset="1">
         <phase duration="39" state="GGgGrrrGGGgrrr"/>
         <phase duration="3"  state="yyyyrrryyyyrrr"/>
         <phase duration="8"  state="rrrrrrrrrrrrrr"/>
@@ -509,7 +509,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="3"  state="rrrrrrrrrrryyy"/>
         <phase duration="7"  state="rrrrrrrrrrrrrr"/>
     </tlLogic>
-    <tlLogic id="8" type="static" programID="0" offset="0">
+    <tlLogic id="8" type="static" programID="0" offset="40">
         <phase duration="3"  state="yyyGGGrrr"/>
         <phase duration="4"  state="rrrGGGrrr"/>
         <phase duration="7"  state="rrrGGGGrr"/>

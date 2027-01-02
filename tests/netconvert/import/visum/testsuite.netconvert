@@ -27,3 +27,6 @@ messstreckeV3
 
 # Import of link-based and node-based public transport stops
 ptstops
+
+# Preserve VISUM cycle timing when the first signal changes after zero
+signal_cycle_origin
