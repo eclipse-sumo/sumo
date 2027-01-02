@@ -1,0 +1,4 @@
+Warning: Disconnected plan for triggered person 'badTriggered' (edge '1o' != edge '1fi'). Skipping this plan.
+Warning: Disconnected plan for person 'badWalk' (1o not connected to 1fi). Skipping this plan.
+Warning: Disconnected plan for person 'badRide' (edge '1o' != edge '1fi'). Skipping this plan.
+Warning: Disconnected plan for person 'badStop' (1o!=1fi). Skipping this plan.

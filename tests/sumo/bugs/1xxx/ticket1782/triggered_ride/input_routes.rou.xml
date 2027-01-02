@@ -1,0 +1,12 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <flow id="carrier" begin="0" period="30" number="1" departPos="5">
+        <route edges="1fi 1si"/>
+    </flow>
+    <personFlow id="badTriggered" begin="triggered" number="1" departPos="5">
+        <ride from="1o" to="1si" lines="carrier"/>
+    </personFlow>
+    <person id="control" depart="30">
+        <walk edges="1fi" arrivalPos="10"/>
+    </person>
+</routes>

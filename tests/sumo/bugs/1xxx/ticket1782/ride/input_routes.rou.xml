@@ -1,0 +1,14 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <person id="badRide" depart="2">
+        <walk edges="1fi" arrivalPos="5"/>
+        <ride from="1o" to="1si" lines="bus"/>
+    </person>
+    <vehicle id="bus" depart="8">
+        <route edges="1fi 1si"/>
+        <stop lane="1fi_0" endPos="5" duration="15"/>
+    </vehicle>
+    <person id="control" depart="30">
+        <walk edges="1fi" arrivalPos="10"/>
+    </person>
+</routes>

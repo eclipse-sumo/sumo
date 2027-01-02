@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-22T20:52:55.495082+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <tripinfo-output value="tripinfos.xml"/>
+    </output>
+
+    <time>
+        <end value="600"/>
+    </time>
+
+    <processing>
+        <ignore-route-errors value="true"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <mesoscopic>
+        <mesosim value="true"/>
+        <meso-junction-control value="true"/>
+    </mesoscopic>
+
+</sumoConfiguration>
+-->
+
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+    <personinfo id="goodStop" depart="5.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="9.00" waitingTime="0.00" timeLoss="0.80" traveltime="8.00">
+        <walk depart="5.00" departPos="0.00" arrival="9.00" arrivalPos="5.00" duration="4.00" routeLength="5.00" timeLoss="0.40" maxSpeed="1.39" waitingTime="0.00"/>
+        <stop duration="1.00" arrival="10.00" arrivalPos="5.00" actType="waiting"/>
+        <walk depart="10.00" departPos="5.00" arrival="14.00" arrivalPos="10.00" duration="4.00" routeLength="5.00" timeLoss="0.40" maxSpeed="1.39" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="goodWalk.0" depart="10.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="9.00" waitingTime="0.00" timeLoss="1.33" traveltime="9.00">
+        <walk depart="10.00" departPos="0.00" arrival="14.00" arrivalPos="5.00" duration="4.00" routeLength="5.00" timeLoss="0.40" maxSpeed="1.39" waitingTime="0.00"/>
+        <walk depart="14.00" departPos="4.35" arrival="19.00" arrivalPos="10.00" duration="5.00" routeLength="5.65" timeLoss="0.93" maxSpeed="1.39" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="goodWalk.1" depart="12.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="9.00" waitingTime="0.00" timeLoss="1.33" traveltime="9.00">
+        <walk depart="12.00" departPos="0.00" arrival="16.00" arrivalPos="5.00" duration="4.00" routeLength="5.00" timeLoss="0.40" maxSpeed="1.39" waitingTime="0.00"/>
+        <walk depart="16.00" departPos="4.35" arrival="21.00" arrivalPos="10.00" duration="5.00" routeLength="5.65" timeLoss="0.93" maxSpeed="1.39" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="control" depart="30.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="8.00" waitingTime="0.00" timeLoss="0.80" traveltime="8.00">
+        <walk depart="30.00" departPos="0.00" arrival="38.00" arrivalPos="10.00" duration="8.00" routeLength="10.00" timeLoss="0.80" maxSpeed="1.39" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="goodTriggered.0" depart="1.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="40.00" waitingTime="0.00" timeLoss="0.00" traveltime="40.00">
+        <ride waitingTime="0.00" vehicle="carrier.0" depart="1.00" arrival="41.00" arrivalPos="250.00" duration="40.00" routeLength="416.67" timeLoss="0.00"/>
+    </personinfo>
+    <tripinfo id="carrier.0" depart="0.00" departLane="1fi_0" departPos="0.00" departSpeed="11.11" departDelay="0.00" arrival="41.00" arrivalLane="1si_0" arrivalPos="250.00" arrivalSpeed="13.89" duration="41.00" routeLength="500.00" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_carrier.0 person_carrier.0" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
+    <personinfo id="goodRide" depart="4.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="60.00" waitingTime="15.50" timeLoss="0.40" traveltime="44.50">
+        <walk depart="4.00" departPos="0.00" arrival="8.00" arrivalPos="5.00" duration="4.00" routeLength="5.00" timeLoss="0.40" maxSpeed="1.39" waitingTime="0.00"/>
+        <ride waitingTime="15.50" vehicle="bus" depart="23.50" arrival="64.00" arrivalPos="250.00" duration="40.50" routeLength="416.67" timeLoss="0.00"/>
+    </personinfo>
+    <tripinfo id="bus" depart="8.00" departLane="1fi_0" departPos="0.00" departSpeed="0.00" departDelay="0.00" arrival="64.00" arrivalLane="1si_0" arrivalPos="250.00" arrivalSpeed="13.89" duration="56.00" routeLength="500.00" waitingTime="0.00" waitingCount="0" stopTime="15.00" timeLoss="15.00" rerouteNo="0" devices="tripinfo_bus person_bus" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
+</tripinfos>

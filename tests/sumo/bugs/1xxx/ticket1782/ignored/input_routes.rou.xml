@@ -1,0 +1,50 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <flow id="carrier" begin="0" period="30" number="1" departPos="5">
+        <route edges="1fi 1si"/>
+    </flow>
+    <personFlow id="goodTriggered" begin="triggered" number="1" departPos="5">
+        <ride from="1fi" to="1si" lines="carrier"/>
+    </personFlow>
+    <personFlow id="badTriggered" begin="triggered" number="1" departPos="5">
+        <ride from="1o" to="1si" lines="carrier"/>
+    </personFlow>
+    <personFlow id="badWalk" begin="1" period="2" number="2">
+        <walk edges="1fi" arrivalPos="5"/>
+        <walk edges="1o">
+            <param key="proof" value="nested"/>
+        </walk>
+        <walk edges="1fi"/>
+    </personFlow>
+    <person id="badRide" depart="2">
+        <walk edges="1fi" arrivalPos="5"/>
+        <ride from="1o" to="1si" lines="bus"/>
+    </person>
+    <person id="badStop" depart="3">
+        <walk edges="1fi" arrivalPos="5"/>
+        <stop lane="1o_0" endPos="5" duration="1">
+            <param key="proof" value="nested"/>
+        </stop>
+        <walk edges="1fi" arrivalPos="10"/>
+    </person>
+    <person id="goodRide" depart="4">
+        <walk edges="1fi" arrivalPos="5"/>
+        <ride from="1fi" to="1si" lines="bus"/>
+    </person>
+    <person id="goodStop" depart="5">
+        <walk edges="1fi" arrivalPos="5"/>
+        <stop lane="1fi_0" endPos="5" duration="1"/>
+        <walk edges="1fi" arrivalPos="10"/>
+    </person>
+    <vehicle id="bus" depart="8">
+        <route edges="1fi 1si"/>
+        <stop lane="1fi_0" endPos="5" duration="15"/>
+    </vehicle>
+    <personFlow id="goodWalk" begin="10" period="2" number="2">
+        <walk edges="1fi" arrivalPos="5"/>
+        <walk edges="1fi" arrivalPos="10"/>
+    </personFlow>
+    <person id="control" depart="30">
+        <walk edges="1fi" arrivalPos="10"/>
+    </person>
+</routes>
