@@ -1,0 +1,12 @@
+<meandata>
+    <interval begin="0" end="60">
+        <edge id="0/0to0/1" occupancy="2" speed="5"/>
+        <edge id="0/0to1/0" occupancy="10" speed="11"/>
+    </interval>
+    <interval begin="60" end="120">
+        <edge id="0/0to0/1" occupancy="6"/>
+    </interval>
+    <interval begin="120" end="180">
+        <edge id="0/0to0/1" speed="9"/>
+    </interval>
+</meandata>

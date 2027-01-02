@@ -18,3 +18,9 @@ missingData
 
 # empty interval
 missingData_logScale
+
+# Average each edge attribute over intervals that report it
+join
+
+# Use the default width when the second file has no intervals
+join_empty_width
