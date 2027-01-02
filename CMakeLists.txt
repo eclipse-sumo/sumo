@@ -220,6 +220,12 @@ endif ()
 
 # we need to build position independent code when generating a shared library
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+if (UNIX AND NOT APPLE AND NOT PROFILING AND CMAKE_VERSION VERSION_GREATER_EQUAL 3.14)
+    # honor POSITION_INDEPENDENT_CODE when linking executables (CMP0083) so
+    # toolchains without default PIE (e.g. manylinux) emit ET_DYN PIE binaries
+    include(CheckPIESupported)
+    check_pie_supported()
+endif ()
 if (SUMO_UTILS)
     set(ENABLED_FEATURES "${ENABLED_FEATURES} SumoUtilsLibrary")
 endif ()

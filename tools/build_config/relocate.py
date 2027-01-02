@@ -19,12 +19,9 @@ import glob
 import hashlib
 import os
 import shutil
+import struct
 import subprocess
 import sys
-if sys.platform == "darwin":
-    from delocate.delocating import filter_system_libs
-    from delocate.libsana import tree_libs_from_directory
-    from delocate.tools import get_install_names, set_install_name
 
 
 def file_hash(path, chunk_size=8192):
@@ -33,6 +30,68 @@ def file_hash(path, chunk_size=8192):
         for chunk in iter(lambda: f.read(chunk_size), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def check_elf_layout(path):
+    if os.path.isdir(path):
+        return []
+    with open(path, "rb") as f:
+        header = f.read(64)
+        if len(header) < 52 or header[:4] != b"\x7fELF":
+            return []
+        ei_class, ei_data = header[4], header[5]
+        if ei_data not in (1, 2):
+            return []
+        endian = "<" if ei_data == 1 else ">"
+        if ei_class == 1:
+            e_type, e_machine = struct.unpack(endian + "HH", header[16:20])
+            e_phoff = struct.unpack(endian + "I", header[28:32])[0]
+            e_phentsize, e_phnum = struct.unpack(endian + "HH", header[42:46])
+            ph_fmt, ph_min = endian + "IIIIIIII", 32
+        elif ei_class == 2:
+            if len(header) < 64:
+                return []
+            e_type, e_machine = struct.unpack(endian + "HH", header[16:20])
+            e_phoff = struct.unpack(endian + "Q", header[32:40])[0]
+            e_phentsize, e_phnum = struct.unpack(endian + "HH", header[54:58])
+            ph_fmt, ph_min = endian + "IIQQQQQQ", 56
+        else:
+            return []
+        if e_phnum == 0 or e_phentsize < ph_min:
+            return []
+        f.seek(e_phoff)
+        ph_table = f.read(e_phentsize * e_phnum)
+    errors = []
+    if e_type == 2:  # ET_EXEC
+        errors.append("%s: non-PIE executable (ET_EXEC)" % path)
+    loads = []
+    for i in range(e_phnum):
+        entry = ph_table[i * e_phentsize:i * e_phentsize + ph_min]
+        if len(entry) < ph_min:
+            break
+        if ei_class == 1:
+            p_type, _, p_vaddr, _, _, p_memsz, _, p_align = struct.unpack(ph_fmt, entry)
+        else:
+            p_type, _, _, p_vaddr, _, _, p_memsz, p_align = struct.unpack(ph_fmt, entry)
+        if p_type == 1 and p_memsz > 0:  # PT_LOAD
+            loads.append((p_vaddr, p_vaddr + p_memsz, p_align))
+    if loads:
+        aligns = [a for _, _, a in loads if a > 0]
+        min_align = min(aligns) if aligns else 0x1000
+        # aarch64 kernels may use 64 KiB pages; x86_64 always uses 4 KiB pages
+        page_size = 0x10000 if (e_machine == 183 and min_align >= 0x10000) else 0x1000
+        for i in range(len(loads)):
+            s1 = loads[i][0] & ~(page_size - 1)
+            e1 = (loads[i][1] + page_size - 1) & ~(page_size - 1)
+            for j in range(i + 1, len(loads)):
+                s2 = loads[j][0] & ~(page_size - 1)
+                e2 = (loads[j][1] + page_size - 1) & ~(page_size - 1)
+                if s1 < e2 and s2 < e1:
+                    errors.append(
+                        "%s: overlapping PT_LOAD segments [%#x, %#x) and [%#x, %#x) at page size %#x"
+                        % (path, loads[i][0], loads[i][1], loads[j][0], loads[j][1], page_size)
+                    )
+    return errors
 
 
 def compare_directories(dir1, dir2):
@@ -53,6 +112,9 @@ def compare_directories(dir1, dir2):
 
 
 def relink_macos(binary, data_libs):
+    from delocate.delocating import filter_system_libs
+    from delocate.libsana import tree_libs_from_directory
+    from delocate.tools import set_install_name
     # the wheel was not delocated, so point every non-system dependency to the shared sumo_data libs;
     # delocate's analysis resolves @rpath entries and symlinks to the real library files for us
     binary = os.path.realpath(binary)
@@ -71,6 +133,7 @@ def fix_links_and_strip(binaries, lib_dir_prefix, up_levels=1):
     # root (where the sumo_data package lives as a sibling), e.g. 1 for libsumo/_libsumo.so
     # but 2 for sumo/bin/<binary> and sumo/lib/<lib>.so
     if sys.platform == "darwin":
+        from delocate.tools import get_install_names, set_install_name
         # delocate already encodes the right number of "../" in the existing @loader_path
         # entry (relative to the binary's own location), so we only need to swap out the
         # ".dylibs" suffix, no need to adjust for up_levels here
@@ -87,11 +150,25 @@ def fix_links_and_strip(binaries, lib_dir_prefix, up_levels=1):
             subprocess.check_call(["patchelf", "--force-rpath", "--add-rpath",
                                    "$ORIGIN/" + up + "/sumo_data/.libs", bin])
         lib_dir = lib_dir_prefix + ".libs"
-        subprocess.check_call(["strip", "--strip-unneeded"] + binaries + glob.glob(lib_dir + "/*"))
+        all_bins = binaries + glob.glob(lib_dir + "/*")
+        subprocess.check_call(["strip", "--strip-unneeded"] + all_bins)
+        errors = []
+        for path in all_bins:
+            errors.extend(check_elf_layout(path))
+        if errors:
+            sys.exit("\n".join(errors))
     return lib_dir
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "--check-elf":
+        errors = []
+        for path in sys.argv[2:]:
+            errors.extend(check_elf_layout(path))
+        if errors:
+            sys.exit("\n".join(errors))
+        sys.exit(0)
+
     root = sys.argv[1]
     # preparing sumo_data wheel
     sumo_data = glob.glob(root + "/sumo_data*.whl")[0]

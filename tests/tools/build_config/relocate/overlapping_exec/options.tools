@@ -1,0 +1,1 @@
+--check-elf input.elf tools/build_config/relocate.py
