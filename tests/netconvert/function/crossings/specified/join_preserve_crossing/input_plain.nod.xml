@@ -1,0 +1,9 @@
+<nodes>
+    <node id="w" x="-80" y="0"/>
+    <node id="a" x="0" y="0" type="priority"/>
+    <node id="b" x="35" y="0" type="priority"/>
+    <node id="e" x="115" y="0"/>
+    <node id="n" x="0" y="75"/>
+    <node id="s" x="35" y="-75"/>
+    <join nodes="a b" id="joined" type="priority"/>
+</nodes>

@@ -90,3 +90,6 @@ rail_crossing
 
 # see #15136
 custom_shape_proj
+
+# Retain loaded crossings over roads outside a joined cluster
+join_preserve_crossing
