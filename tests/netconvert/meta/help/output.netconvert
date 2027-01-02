@@ -252,6 +252,8 @@ Processing Options:
                                         FLOAT
   --edges.join-tram-dist FLOAT         Joins tram edges into road lanes with
                                         similar geometry (within FLOAT distance)
+  --edges.join-tram-explicit STR[]     Joins specified tram edges into road
+                                        lanes (TRAM_EDGE=ROAD_LANE)
   --tls.actuated.jam-threshold FLOAT   Sets default jam-threshold parameter for
                                         all actuation detectors
   --tls.actuated.show-detectors        Sets default show-detectors parameter

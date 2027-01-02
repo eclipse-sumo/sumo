@@ -1,0 +1,68 @@
+<osm version="0.6">
+    <node id="1" lat="52.00000" lon="13.00000">
+        <tag k="public_transport" v="stop_position"/>
+        <tag k="tram" v="yes"/>
+        <tag k="name" v="Start"/>
+    </node>
+    <node id="2" lat="52.00000" lon="13.00200"/>
+    <node id="3" lat="52.00000" lon="13.00400"/>
+    <node id="4" lat="52.00000" lon="13.00600">
+        <tag k="public_transport" v="stop_position"/>
+        <tag k="tram" v="yes"/>
+        <tag k="name" v="End"/>
+    </node>
+    <node id="5" lat="52.00000" lon="13.00300">
+        <tag k="public_transport" v="stop_position"/>
+        <tag k="tram" v="yes"/>
+        <tag k="name" v="Middle"/>
+    </node>
+    <node id="6" lat="52.00010" lon="13.00300"/>
+    <node id="7" lat="52.000015" lon="13.00280"/>
+    <node id="8" lat="52.00005" lon="13.00400"/>
+    <way id="5">
+        <nd ref="1"/>
+        <nd ref="2"/>
+        <tag k="railway" v="tram"/>
+    </way>
+    <way id="10">
+        <nd ref="2"/>
+        <nd ref="5"/>
+        <nd ref="3"/>
+        <tag k="railway" v="tram"/>
+    </way>
+    <way id="15">
+        <nd ref="3"/>
+        <nd ref="4"/>
+        <tag k="railway" v="tram"/>
+    </way>
+    <way id="90">
+        <nd ref="7"/>
+        <nd ref="6"/>
+        <nd ref="8"/>
+        <tag k="highway" v="tertiary"/>
+        <tag k="oneway" v="yes"/>
+    </way>
+    <way id="91">
+        <nd ref="8"/>
+        <nd ref="7"/>
+        <tag k="highway" v="tertiary"/>
+        <tag k="oneway" v="yes"/>
+    </way>
+    <way id="92">
+        <nd ref="2"/>
+        <nd ref="7"/>
+        <tag k="highway" v="tertiary"/>
+        <tag k="oneway" v="yes"/>
+    </way>
+    <relation id="101">
+        <member type="node" ref="1" role="stop"/>
+        <member type="node" ref="5" role="stop"/>
+        <member type="node" ref="4" role="stop"/>
+        <member type="way" ref="5" role=""/>
+        <member type="way" ref="10" role=""/>
+        <member type="way" ref="15" role=""/>
+        <tag k="type" v="route"/>
+        <tag k="route" v="tram"/>
+        <tag k="ref" v="T1"/>
+    </relation>
+</osm>
