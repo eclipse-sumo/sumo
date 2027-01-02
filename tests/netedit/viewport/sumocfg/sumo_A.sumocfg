@@ -1,0 +1,8 @@
+<configuration>
+    <input>
+        <net-file value="input_net_A.net.xml"/>
+    </input>
+    <gui_only>
+        <gui-settings-file value="input_guisettings.xml,input_guisettings2.xml"/>
+    </gui_only>
+</configuration>

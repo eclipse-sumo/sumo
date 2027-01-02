@@ -147,6 +147,8 @@ Open **Help > News** to see release announcements and change the automatic check
 Most of the visualization options that are available in [sumo-gui](../sumo-gui.md#changing_the_appearancevisualization_of_the_simulation) can also be set in netedit. This includes the facilities for [loading
 background images](../sumo-gui.md#showing_background_images). It is also possible to load [POIs and Polygons](elementsShape.md) using the menu *File-> Additionals and Shapes-> Load Additionals*.
 
+When netedit loads a sumo configuration which defines a `gui-settings-file`, it applies only the [viewport](../sumo-gui.md#gui-settings_files) and the [background images](../sumo-gui.md#showing_background_images) of that file. Color schemes and all other settings are ignored because they differ between sumo-gui and netedit. The netedit option **--gui-settings-file** has priority over the file of the sumo configuration.
+
 ### Background Grid
 
 When activating the background grid via the visualization settings dialog ![](../images/icon_colorwheel.png) or via the *show grid* option in [Create Edge Mode](editModesNetwork.md#create_edges), all clicks that create or move objects will snap to the nearest grid point. The resolution of the grid can be

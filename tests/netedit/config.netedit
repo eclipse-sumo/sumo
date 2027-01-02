@@ -151,6 +151,7 @@ copy_test_path:joinedjunctions_B.txt
 # OTHER
 copy_test_path:test.py
 copy_test_path:input_guisettings.xml
+copy_test_path:input_guisettings2.xml
 copy_test_path:berlin_icon.ico
 copy_test_path:fileA.txt
 copy_test_path:fileB.txt
@@ -159,6 +160,9 @@ copy_test_path_merge:myOwnFilenameRerouter.txt
 copy_test_path:loadViewport.xml
 
 [collate_file]
+
+# VIEW SETTINGS written by --gui-testing.setting-output
+guiviewport:gui_viewport.xml
 
 # CONFIGS
 netedit_A:netedit_A.netecfg
@@ -343,6 +347,9 @@ errorScreenshot:errorScreenshot.png
 viewport:viewport.xml
 
 [run_dependent_text]
+
+# only compare the scheme name and the viewport
+guiviewport:<opengl {[->]}</scheme>
 
 # CONFIGS
 netedit_A:<!-- generated{[->]}-->
