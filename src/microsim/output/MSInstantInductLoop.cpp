@@ -23,6 +23,7 @@
 
 #include "MSInstantInductLoop.h"
 #include <algorithm>
+#include <array>
 #include <cassert>
 #include <numeric>
 #include <utility>
@@ -77,11 +78,7 @@ MSInstantInductLoop::notifyEnter(SUMOTrafficObject& veh, Notification reason, co
         }
         if (veh.getPositionOnLane() >= myPosition) {
             double entryTime = SIMTIME;
-            if (myLastExitTime >= 0) {
-                write("enter", entryTime, veh, veh.getSpeed(), "gap", entryTime - myLastExitTime);
-            } else {
-                write("enter", entryTime, veh, veh.getSpeed());
-            }
+            write(EventState::ENTER, entryTime, veh, veh.getSpeed());
             myEntryTimes[&veh] = entryTime;
         }
     }
@@ -110,11 +107,7 @@ MSInstantInductLoop::notifyMove(SUMOTrafficObject& veh, double oldPos,
         const double timeBeforeEnter = MSCFModel::passingTime(oldPos, myPosition, newPos, oldSpeed, newSpeed);
         const double entryTime = SIMTIME - TS + timeBeforeEnter;
         enterSpeed = MSCFModel::speedAfterTime(timeBeforeEnter, oldSpeed, newPos - oldPos);
-        if (myLastExitTime >= 0) {
-            write("enter", entryTime, veh, enterSpeed, "gap", entryTime - myLastExitTime);
-        } else {
-            write("enter", entryTime, veh, enterSpeed);
-        }
+        write(EventState::ENTER, entryTime, veh, enterSpeed);
         myEntryTimes[&veh] = entryTime;
     }
     const double newBackPos = newPos - veh.getVehicleType().getLength();
@@ -125,23 +118,22 @@ MSInstantInductLoop::notifyMove(SUMOTrafficObject& veh, double oldPos,
             // vehicle passed the detector
             const double timeBeforeLeave = MSCFModel::passingTime(oldBackPos, myPosition, newBackPos, oldSpeed, newSpeed);
             const double leaveTime = SIMTIME - TS + timeBeforeLeave;
-            write("leave", leaveTime, veh, newSpeed, "occupancy", leaveTime - (*i).second);
+            write(EventState::LEAVE, leaveTime, veh, newSpeed, leaveTime - i->second);
             myEntryTimes.erase(i);
-            myLastExitTime = leaveTime;
         }
         return false;
     }
     // vehicle stays on the detector
-    write("stay", SIMTIME, veh, newSpeed);
+    write(EventState::STAY, SIMTIME, veh, newSpeed);
     return true;
 }
 
 
 void
-MSInstantInductLoop::write(const char* state, double t, SUMOTrafficObject& veh, double speed, const char* add, double addValue) {
+MSInstantInductLoop::write(EventState state, double t, SUMOTrafficObject& veh, double speed, std::optional<double> occupancy) {
     if (!myOutputDevice.isNull()) {
         // with threads, detectors sharing a file must not write while vehicles move
-        myEvents.push_back({t, veh.getNumericalID(), state, veh.getID(), speed, veh.getVehicleType().getLength(), veh.getVehicleType().getID(), add, addValue});
+        myEvents.push_back({t, veh.getNumericalID(), state, veh.getID(), speed, veh.getVehicleType().getLength(), veh.getVehicleType().getID(), occupancy});
     }
 }
 
@@ -152,14 +144,20 @@ MSInstantInductLoop::detectorUpdate(const SUMOTime /* step */) {
     std::stable_sort(myEvents.begin(), myEvents.end(), [](const Event & a, const Event & b) {
         return a.time < b.time || (a.time == b.time && a.numericalID < b.numericalID);
     });
+    static constexpr std::array<const char*, 3> stateNames = {"enter", "stay", "leave"};
     for (const Event& e : myEvents) {
         myOutputDevice.openTag("instantOut").writeAttr(
-            "id", getID()).writeAttr("time", toString(e.time)).writeAttr("state", e.state).writeAttr(
+            "id", getID()).writeAttr("time", toString(e.time)).writeAttr("state", stateNames[static_cast<int>(e.state)]).writeAttr(
                 "vehID", e.vehID).writeAttr("speed", toString(e.speed)).writeAttr(
                     "length", toString(e.length)).writeAttr(
                         "type", e.typeID);
-        if (e.add != nullptr) {
-            myOutputDevice.writeAttr(e.add, toString(e.addValue));
+        if (e.state == EventState::LEAVE) {
+            myLastExitTime = e.time;
+            if (e.occupancy) {
+                myOutputDevice.writeAttr("occupancy", toString(*e.occupancy));
+            }
+        } else if (e.state == EventState::ENTER && myLastExitTime >= 0) {
+            myOutputDevice.writeAttr("gap", toString(e.time - myLastExitTime));
         }
         myOutputDevice.closeTag();
     }
@@ -179,7 +177,7 @@ MSInstantInductLoop::notifyLeave(SUMOTrafficObject& veh, double /* lastPos */, M
 #endif
     std::map<SUMOTrafficObject*, double>::iterator i = myEntryTimes.find(&veh);
     if (i != myEntryTimes.end()) {
-        write("leave", SIMTIME, veh, veh.getSpeed());
+        write(EventState::LEAVE, SIMTIME, veh, veh.getSpeed());
         myEntryTimes.erase(i);
     }
     return false;
