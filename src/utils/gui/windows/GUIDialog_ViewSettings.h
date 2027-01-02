@@ -359,6 +359,7 @@ protected:
     FXComboBox* myParamKey = nullptr;
     FXComboBox* myScalingParamKey = nullptr;
     MFXComboBoxIcon* myMeanDataID = nullptr;
+    MFXComboBoxIcon* myScalingMeanDataID = nullptr;
 
     /// @brief ... lane scaler
     MFXComboBoxIcon* myLaneEdgeScaleMode = nullptr;
