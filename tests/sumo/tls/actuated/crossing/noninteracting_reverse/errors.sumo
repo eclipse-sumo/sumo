@@ -1,0 +1,3 @@
+Warning: Missing green phase in tlLogic 'C', program '0' for tl-index 20.
+Warning: Missing yellow phase in tlLogic 'C', program 'directionDemand' for tl-index 3 when switching to phase 2.
+Warning: Missing green phase in tlLogic 'C', program 'directionDemand' for tl-index 4.
