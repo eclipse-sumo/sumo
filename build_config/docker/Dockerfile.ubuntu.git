@@ -63,12 +63,8 @@ COPY --from=build /opt/sumo/tools/req_ci.txt /tmp/req_ci.txt
 
 # Installing runtime dependencies (for simplicity we use the build dependencies. Possibility for optimization in the future)
 RUN apt-get -qq update && \
-    apt-get -y install git ca-certificates lsb-release wget && \
-    wget https://packages.apache.org/artifactory/arrow/$(lsb_release --id --short | tr 'A-Z' 'a-z')/apache-arrow-apt-source-latest-$(lsb_release --codename --short).deb && \
-    apt-get -y install ./apache-arrow-apt-source-latest-$(lsb_release --codename --short).deb && \
-    apt-get -qq update && \
     apt-get -qq -y install $(cat /tmp/build_req_deb.txt) $(cat /tmp/tools_req_deb.txt) \
-                           libavformat58 libopenscenegraph161 libswscale5 libarrow$ARROW_VERSION libparquet$ARROW_VERSION && \
+                           libavformat62 libopenscenegraph161 libswscale9 libarrow$ARROW_VERSION libparquet$ARROW_VERSION && \
     apt-get -qq clean autoclean && \
     apt-get -qq -y autoremove && \
     rm -rf /var/lib/apt/lists/*
