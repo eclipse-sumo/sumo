@@ -1,0 +1,7 @@
+<routes>
+    <vType id="attentive" sigma="0" speedDev="0" speedFactor="1" accel="1"/>
+    <vType id="distracted" sigma="0" speedDev="0" speedFactor="1" accel="1" actionStepSkipProb="1"/>
+    <route id="route" edges="beg beg2left left left2end end"/>
+    <vehicle id="control" type="attentive" route="route" depart="0" departSpeed="3"/>
+    <vehicle id="skipping" type="distracted" route="route" depart="12" departSpeed="3"/>
+</routes>

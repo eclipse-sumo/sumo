@@ -1,0 +1,1 @@
+tests/complex/traci/vehicle/action_step_skip_prob/runner.py -n $TEXTTEST_HOME/sumo/three_split.net.xml -r input_routes.rou.xml --no-step-log

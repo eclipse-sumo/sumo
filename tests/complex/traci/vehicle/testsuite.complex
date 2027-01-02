@@ -32,6 +32,9 @@ add
 # test traci access to cfmodel features
 cfmodel
 
+# Test acceleration during skipped vehicle action steps
+action_step_skip_prob
+
 # Tests the vehicle API
 vehicle
 
