@@ -431,8 +431,8 @@ protected:
         SUMOTime timeLoss;
         /// @brief The timeLoss of the vehicle when entering. Updated to the current timeLoss at interval write
         SUMOTime intervalTimeLoss;
-        /// @brief An internal information whether the update step was performed
-        bool hadUpdate;
+        /// @brief The first full-step distance sample, or -1 before any update
+        double firstUpdateDistance;
         /// @brief the reminder on which the vehicle entered the detector
         MSE3EntryReminder* entryReminder;
     };
