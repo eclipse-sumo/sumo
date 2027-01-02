@@ -76,7 +76,7 @@ class LaneMap:
 
 def getDetectorPositions(detfile):
     det2pos = {}  # detID -> (laneID, pos)
-    for det in sumolib.xml.parse(detfile, ['e1Detector', 'inductionLoop']):
+    for det in sumolib.xml.parse(detfile, ['detectorDefinition', 'e1Detector', 'inductionLoop']):
         det2pos[det.id] = (det.lane, det.pos)
     return det2pos
 

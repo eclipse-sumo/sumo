@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-04 06:40:49.800919 by Eclipse SUMO csv2vss.py v1_29_0+0009-aa6132d6ffaa
+<configuration>
+    <outfile value="out.add.xml"/>
+    <detectorfile value="input_detectors.det.xml"/>
+    <csvfile value="input_flows.txt"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <variableSpeedSign id="vss_modern" lanes="downstream_0">
+        <step time="0.000" speed="10.000"/>
+    </variableSpeedSign>
+    <variableSpeedSign id="vss_e1" lanes="downstream_1">
+        <step time="0.000" speed="15.000"/>
+    </variableSpeedSign>
+</additional>
