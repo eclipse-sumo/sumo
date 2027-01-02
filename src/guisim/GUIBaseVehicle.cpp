@@ -1032,6 +1032,9 @@ GUIBaseVehicle::drawStopLabels(const GUIVisualizationSettings& s, bool noLoop, c
                     label += "(" + stop.pars.join + ")";
                 }
             }
+            if (stop.chargedTriggered) {
+                label += "charged";
+            }
         }
         if (stop.pars.ended >= 0 && MSGlobals::gUseStopEnded) {
             label += " ended:" + time2string(stop.pars.ended);

@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-25T16:23:32.355970+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <battery-output value="battery.xml"/>
+        <vehroute-output value="vehroutes.xml"/>
+        <stop-output value="stopinfos.xml"/>
+    </output>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <battery>
+        <device.battery.probability value="1"/>
+    </battery>
+
+    <mesoscopic>
+        <mesosim value="true"/>
+    </mesoscopic>
+
+</sumoConfiguration>
+-->
+
+<battery-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/battery_file.xsd">
+    <timestep time="0.00">
+        <vehicle id="untilFull" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="1.00">
+        <vehicle id="untilFull" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="2.00">
+        <vehicle id="untilFull" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="3.00">
+        <vehicle id="untilFull" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="4.00">
+        <vehicle id="untilFull" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="5.00">
+        <vehicle id="untilFull" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="6.00">
+        <vehicle id="untilFull" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="7.00">
+        <vehicle id="untilFull" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="8.00"/>
+    <timestep time="9.00"/>
+    <timestep time="10.00"/>
+    <timestep time="11.00"/>
+    <timestep time="12.00"/>
+    <timestep time="13.00"/>
+    <timestep time="14.00"/>
+    <timestep time="15.00"/>
+    <timestep time="16.00"/>
+    <timestep time="17.00"/>
+    <timestep time="18.00"/>
+    <timestep time="19.00"/>
+    <timestep time="20.00"/>
+    <timestep time="21.00"/>
+    <timestep time="22.00"/>
+    <timestep time="23.00"/>
+    <timestep time="24.00"/>
+    <timestep time="25.00"/>
+    <timestep time="26.00"/>
+    <timestep time="27.00"/>
+    <timestep time="28.00"/>
+    <timestep time="29.00"/>
+    <timestep time="30.00">
+        <vehicle id="minDuration" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="31.00">
+        <vehicle id="minDuration" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="32.00">
+        <vehicle id="minDuration" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="33.00">
+        <vehicle id="minDuration" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="34.00">
+        <vehicle id="minDuration" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="35.00">
+        <vehicle id="minDuration" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="36.00">
+        <vehicle id="minDuration" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="37.00">
+        <vehicle id="minDuration" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="38.00">
+        <vehicle id="minDuration" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="39.00">
+        <vehicle id="minDuration" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="40.00">
+        <vehicle id="minDuration" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="41.00">
+        <vehicle id="minDuration" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="42.00">
+        <vehicle id="minDuration" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="43.00">
+        <vehicle id="minDuration" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="44.00">
+        <vehicle id="minDuration" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="45.00">
+        <vehicle id="minDuration" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="46.00">
+        <vehicle id="minDuration" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="47.00">
+        <vehicle id="minDuration" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="48.00">
+        <vehicle id="minDuration" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="49.00">
+        <vehicle id="minDuration" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="50.00">
+        <vehicle id="minDuration" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="51.00">
+        <vehicle id="minDuration" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="52.00">
+        <vehicle id="minDuration" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="53.00">
+        <vehicle id="minDuration" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="54.00">
+        <vehicle id="minDuration" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="55.00">
+        <vehicle id="minDuration" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="56.00">
+        <vehicle id="minDuration" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="57.00">
+        <vehicle id="minDuration" energyConsumed="0.00" totalEnergyConsumed="0.00" totalEnergyRegenerated="0.00" actualBatteryCapacity="600.00" maximumBatteryCapacity="1000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="0.00" acceleration="0.00" x="-1000.00" y="995.05" edge="D2" posOnLane="0.00" timeStopped="0"/>
+    </timestep>
+    <timestep time="58.00"/>
+    <timestep time="59.00"/>
+    <timestep time="60.00"/>
+    <timestep time="61.00"/>
+    <timestep time="62.00"/>
+    <timestep time="63.00"/>
+    <timestep time="64.00"/>
+    <timestep time="65.00"/>
+    <timestep time="66.00"/>
+    <timestep time="67.00"/>
+    <timestep time="68.00"/>
+    <timestep time="69.00"/>
+    <timestep time="70.00"/>
+    <timestep time="71.00"/>
+    <timestep time="72.00"/>
+    <timestep time="73.00"/>
+    <timestep time="74.00"/>
+    <timestep time="75.00"/>
+    <timestep time="76.00"/>
+    <timestep time="77.00"/>
+    <timestep time="78.00"/>
+    <timestep time="79.00"/>
+    <timestep time="80.00"/>
+    <timestep time="81.00"/>
+    <timestep time="82.00"/>
+    <timestep time="83.00"/>
+</battery-export>

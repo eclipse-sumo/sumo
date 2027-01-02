@@ -281,6 +281,11 @@ MEVehicle::checkStop(SUMOTime time) {
         if (!stop.reached) {
             reachedStop = true;
             stop.reached = true;
+            if (stop.chargedTriggered) {
+                WRITE_WARNINGF(TL("Charged triggered stops are not available in meso yet (vehicle '%', segment '%')."),
+                               getID(), mySegment->getID());
+                stop.chargedTriggered = false;
+            }
             stop.pars.started = myLastEntryTime;
             stop.endBoarding = stop.pars.extension >= 0 ? time + stop.pars.extension : SUMOTime_MAX;
             if (MSStopOut::active()) {

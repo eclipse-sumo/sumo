@@ -60,6 +60,7 @@
 #include <microsim/devices/MSDevice_Friction.h>
 #include <microsim/devices/MSDevice_Taxi.h>
 #include <microsim/devices/MSDevice_Vehroutes.h>
+#include <microsim/devices/MSDevice_Battery.h>
 #include <microsim/devices/MSDevice_ElecHybrid.h>
 #include <microsim/devices/MSDevice_GLOSA.h>
 #include <microsim/output/MSStopOut.h>
@@ -1733,6 +1734,15 @@ MSVehicle::processNextStop(double currentVelocity) {
             }
         }
         boardTransportables(stop);
+        if (stop.chargedTriggered) {
+            const MSDevice_Battery* const battery = static_cast<MSDevice_Battery*>(getDevice(typeid(MSDevice_Battery)));
+            if (battery == nullptr) {
+                WRITE_WARNINGF(TL("Vehicle '%' ignores charged triggered stop on lane '%' because it has no battery device."), getID(), stop.lane->getID());
+                stop.chargedTriggered = false;
+            } else if (battery->getActualBatteryCapacity() >= battery->getMaximumBatteryCapacity() - NUMERICAL_EPS || time > stop.endBoarding) {
+                stop.chargedTriggered = false;
+            }
+        }
         if (time > stop.endBoarding) {
             // for taxi: cancel customers
             MSDevice_Taxi* taxiDevice = static_cast<MSDevice_Taxi*>(getDevice(typeid(MSDevice_Taxi)));

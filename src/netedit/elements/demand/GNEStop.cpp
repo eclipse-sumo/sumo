@@ -84,6 +84,9 @@ GNEStop::GNEStop(SumoXMLTag tag, GNEDemandElement* stopParent, GNEAdditional* st
     } else if (joinTriggered) {
         parametersSet |= STOP_TRIGGER_SET;
     }
+    if (chargedTriggered) {
+        parametersSet |= STOP_TRIGGER_SET;
+    }
     // set parking
     if (parametersSet & STOP_PARKING_SET) {
         parking = ParkingType::OFFROAD;
@@ -124,6 +127,9 @@ GNEStop::GNEStop(SumoXMLTag tag, GNEDemandElement* stopParent, GNELane* lane,
             parametersSet |= STOP_EXPECTED_CONTAINERS_SET;
         }
     } else if (joinTriggered) {
+        parametersSet |= STOP_TRIGGER_SET;
+    }
+    if (chargedTriggered) {
         parametersSet |= STOP_TRIGGER_SET;
     }
     // set parking
@@ -407,7 +413,7 @@ GNEStop::drawStopLabel(const GUIVisualizationSettings& s) const {
     } else {
         label += "stop";
     }
-    if (stop.triggered || stop.containerTriggered || stop.joinTriggered) {
+    if (stop.triggered || stop.containerTriggered || stop.joinTriggered || stop.chargedTriggered) {
         label += " triggered:";
         if (stop.triggered) {
             label += "person";
@@ -426,6 +432,9 @@ GNEStop::drawStopLabel(const GUIVisualizationSettings& s) const {
             if (stop.join != "") {
                 label += "(" + stop.join + ")";
             }
+        }
+        if (stop.chargedTriggered) {
+            label += "charged";
         }
     }
     if (stop.arrival >= 0) {
@@ -521,6 +530,8 @@ GNEStop::getAttribute(SumoXMLAttr key) const {
                 return "container";
             } else if (joinTriggered) {
                 return "join";
+            } else if (chargedTriggered) {
+                return "charged";
             } else {
                 return "false";
             }
@@ -1105,6 +1116,7 @@ GNEStop::setAttribute(SumoXMLAttr key, const std::string& value) {
             triggered = false;
             containerTriggered = false;
             joinTriggered = false;
+            chargedTriggered = false;
             // disable all flags
             parametersSet &= ~STOP_JOIN_SET;
             parametersSet &= ~STOP_TRIGGER_SET;
@@ -1128,6 +1140,9 @@ GNEStop::setAttribute(SumoXMLAttr key, const std::string& value) {
             } else if (value == "join") {
                 parametersSet |= STOP_TRIGGER_SET;
                 joinTriggered = true;
+            } else if (value == "charged") {
+                parametersSet |= STOP_TRIGGER_SET;
+                chargedTriggered = true;
             }
             break;
         case SUMO_ATTR_EXPECTED:

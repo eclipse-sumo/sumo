@@ -440,6 +440,7 @@ MSDevice_Taxi::dispatchShared(std::vector<const Reservation*> reservations) {
                 stop.triggered = false;
                 stop.containerTriggered = false;
                 stop.joinTriggered = false;
+                stop.chargedTriggered = false;
                 myHolder.unregisterWaiting();
             }
             // prevent unauthorized/premature entry

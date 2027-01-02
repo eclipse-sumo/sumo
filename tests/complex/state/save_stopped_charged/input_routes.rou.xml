@@ -1,0 +1,15 @@
+<routes>
+    <vType id="ev" emissionClass="Energy/unknown">
+        <param key="device.battery.capacity" value="1000"/>
+        <param key="device.battery.chargeLevel" value="600"/>
+    </vType>
+    <vehicle id="charging" type="ev" depart="0" departPos="45">
+        <param key="has.battery.device" value="true"/>
+        <route edges="middle end"/>
+        <stop chargingStation="cs" triggered="charged"/>
+    </vehicle>
+    <vehicle id="noBattery" type="ev" depart="0" departPos="35">
+        <route edges="middle end"/>
+        <stop chargingStation="cs" duration="20" triggered="charged"/>
+    </vehicle>
+</routes>

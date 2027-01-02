@@ -425,6 +425,9 @@ public:
         /// @brief whether an joined vehicle lets this vehicle continue
         bool joinTriggered = false;
 
+        /// @brief whether a full battery lets the vehicle continue
+        bool chargedTriggered = false;
+
         /// @brief whether the vehicle is removed from the net while stopping
         ParkingType parking = ParkingType::ONROAD;
 

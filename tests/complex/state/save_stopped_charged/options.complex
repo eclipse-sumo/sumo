@@ -1,0 +1,10 @@
+--no-step-log --no-duration-log --net-file=net.net.xml
+-r input_routes.rou.xml -a input_additional.add.xml
+--save-state.times 14 --save-state.files state.xml
+--stop-output stopinfos.xml
+:
+--no-step-log --no-duration-log --net-file=net.net.xml
+-a input_additional.add.xml --load-state state.xml
+--stop-output stopinfos2.xml
+--compare stopinfos
+tests/complex/state/runner.py

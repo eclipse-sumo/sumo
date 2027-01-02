@@ -1325,7 +1325,8 @@ MSBaseVehicle::isJumping() const {
 
 bool
 MSBaseVehicle::isStoppedTriggered() const {
-    return isStopped() && (myStops.begin()->triggered || myStops.begin()->containerTriggered || myStops.begin()->joinTriggered);
+    return isStopped() && (myStops.begin()->triggered || myStops.begin()->containerTriggered || myStops.begin()->joinTriggered
+                           || myStops.begin()->chargedTriggered);
 }
 
 
@@ -2012,6 +2013,7 @@ MSBaseVehicle::addTraciStop(SUMOVehicleParameter::Stop stop, std::string& errorM
                 iter->duration = stop.duration;
                 iter->triggered = stop.triggered;
                 iter->containerTriggered = stop.containerTriggered;
+                iter->chargedTriggered = stop.chargedTriggered;
                 const_cast<SUMOVehicleParameter::Stop&>(iter->pars).until = stop.until;
                 const_cast<SUMOVehicleParameter::Stop&>(iter->pars).parking = stop.parking;
             }

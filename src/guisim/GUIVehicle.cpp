@@ -776,6 +776,9 @@ GUIVehicle::getStopInfo() const {
     if (myStops.front().pars.containerTriggered) {
         result += ", containerTriggered";
     }
+    if (myStops.front().pars.chargedTriggered) {
+        result += ", chargedTriggered";
+    }
     if (myStops.front().pars.collision) {
         result += ", collision";
     }
