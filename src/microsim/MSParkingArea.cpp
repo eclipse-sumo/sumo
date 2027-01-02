@@ -374,6 +374,7 @@ MSParkingArea::enter(SUMOVehicle* veh, const bool /* parking */) {
     myMaxVehLength = MAX2(myMaxVehLength, veh->getLength());
     // current search ends here
     veh->setNumberParkingReroutes(0);
+    veh->setParkingSpeedFactor(1.0);
 }
 
 

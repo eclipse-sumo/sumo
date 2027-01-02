@@ -414,6 +414,8 @@ public:
     virtual void resetParkingAreaScores() = 0;
     virtual int getNumberParkingReroutes() const = 0;
     virtual void setNumberParkingReroutes(int value) = 0;
+    virtual double getParkingSpeedFactor() const = 0;
+    virtual void setParkingSpeedFactor(double factor) = 0;
 
     virtual void rememberBlockedChargingStation(const MSStoppingPlace* cs, bool local) = 0;
     virtual SUMOTime sawBlockedChargingStation(const MSStoppingPlace* cs, bool local) const = 0;

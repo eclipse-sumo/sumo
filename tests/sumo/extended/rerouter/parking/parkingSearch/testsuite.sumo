@@ -50,3 +50,12 @@ badges
 
 # restrict access to some parkingAreas but give vehicles the needed permissions
 badges_available
+
+# slow down while cruising locally for parking (refs #14894)
+speedFactor_local_and_far
+
+# do not slow down without parking.anywhere active (refs #14894)
+speedFactor_no_anywhere
+
+# slow down even for distant reroutes when maxDist is disabled (refs #14894)
+speedFactor_unlimited_dist

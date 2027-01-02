@@ -210,7 +210,7 @@ MSBaseVehicle::ignoreTransientPermissions() const {
 
 double
 MSBaseVehicle::getMaxSpeed() const {
-    return MIN2(myType->getMaxSpeed(), myType->getDesiredMaxSpeed() * myChosenSpeedFactor);
+    return MIN2(myType->getMaxSpeed(), myType->getDesiredMaxSpeed() * myChosenSpeedFactor * myParkingSpeedFactor);
 }
 
 
