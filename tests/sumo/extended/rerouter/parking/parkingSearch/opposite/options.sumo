@@ -10,3 +10,6 @@
 --stop-output.write-unfinished
 -e 1000
 -g settings.xml
+--fcd-output fcd.xml --fcd-output.attributes id,lane,pos,speed --fcd-output.skip-empty
+--device.fcd.explicit ego.20,ego.27 --device.fcd.begin 198
+--fcd-output.filter-edges.input-file input_selection.txt

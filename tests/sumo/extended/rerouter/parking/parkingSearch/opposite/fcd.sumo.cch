@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03T04:39:39.154573+00:00 by Eclipse SUMO sumo v1.28.0
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+        <additional-files value="input_additional.add.xml,input_additional2.add.xml,input_additional3.add.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <fcd-output value="fcd.xml"/>
+        <fcd-output.filter-edges.input-file value="input_selection.txt"/>
+        <fcd-output.attributes value="id,lane,pos,speed"/>
+        <fcd-output.skip-empty value="true"/>
+        <vehroute-output value="vehroutes.xml"/>
+        <vehroute-output.exit-times value="true"/>
+        <vehroute-output.cost value="true"/>
+        <vehroute-output.route-length value="true"/>
+        <vehroute-output.write-unfinished value="true"/>
+        <stop-output value="stopinfos.xml"/>
+        <stop-output.write-unfinished value="true"/>
+    </output>
+
+    <time>
+        <end value="1000"/>
+    </time>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <routing>
+        <routing-algorithm value="CCH"/>
+    </routing>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <fcd_device>
+        <device.fcd.explicit value="ego.20,ego.27"/>
+        <device.fcd.begin value="198"/>
+    </fcd_device>
+
+    <gui_only>
+        <gui-settings-file value="settings.xml"/>
+    </gui_only>
+
+</sumoConfiguration>
+-->
+
+<fcd-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/fcd_file.xsd">
+    <timestep time="557.00">
+        <vehicle id="ego.27" speed="9.12" pos="0.38" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="558.00">
+        <vehicle id="ego.27" speed="9.12" pos="9.50" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="559.00">
+        <vehicle id="ego.27" speed="9.12" pos="18.62" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="560.00">
+        <vehicle id="ego.27" speed="9.12" pos="27.74" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="561.00">
+        <vehicle id="ego.27" speed="9.12" pos="36.86" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="562.00">
+        <vehicle id="ego.27" speed="9.12" pos="45.98" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="563.00">
+        <vehicle id="ego.27" speed="9.12" pos="55.10" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="564.00">
+        <vehicle id="ego.27" speed="9.12" pos="64.21" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="565.00">
+        <vehicle id="ego.27" speed="9.12" pos="73.33" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="566.00">
+        <vehicle id="ego.27" speed="9.12" pos="82.45" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="567.00">
+        <vehicle id="ego.27" speed="9.12" pos="91.57" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="972.00">
+        <vehicle id="ego.27" speed="9.12" pos="0.38" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="973.00">
+        <vehicle id="ego.27" speed="9.12" pos="9.50" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="974.00">
+        <vehicle id="ego.27" speed="9.12" pos="18.62" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="975.00">
+        <vehicle id="ego.27" speed="9.12" pos="27.74" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="976.00">
+        <vehicle id="ego.27" speed="9.12" pos="36.86" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="977.00">
+        <vehicle id="ego.27" speed="9.12" pos="45.98" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="978.00">
+        <vehicle id="ego.27" speed="9.12" pos="55.10" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="979.00">
+        <vehicle id="ego.27" speed="9.12" pos="64.21" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="980.00">
+        <vehicle id="ego.27" speed="9.12" pos="73.33" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="981.00">
+        <vehicle id="ego.27" speed="8.00" pos="81.33" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="982.00">
+        <vehicle id="ego.27" speed="5.98" pos="87.31" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="983.00">
+        <vehicle id="ego.27" speed="8.58" pos="95.88" lane="A1A2_0"/>
+    </timestep>
+</fcd-export>
