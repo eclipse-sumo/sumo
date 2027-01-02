@@ -735,11 +735,8 @@ MSDevice_ToC::MRMExecutionStep(SUMOTime t) {
 
     // Induce slowdown with MRMDecel
     if (currentSpeed > SPEED_EPS) {
-        std::vector<std::pair<SUMOTime, double> > speedTimeLine;
         const double nextSpeed = MAX2(0., currentSpeed - ACCEL2SPEED(myMRMDecel));
-        speedTimeLine.push_back(std::make_pair(t, currentSpeed));
-        speedTimeLine.push_back(std::make_pair(t + DELTA_T, nextSpeed));
-        myHolderMS->getInfluencer().setSpeedTimeLine(speedTimeLine);
+        myHolderMS->getInfluencer().setSpeedTimeLine(t, currentSpeed, t + DELTA_T, nextSpeed);
     }
 
     if (myMRMKeepRight) {

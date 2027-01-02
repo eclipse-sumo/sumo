@@ -210,22 +210,13 @@ MSDevice_ElecHybrid::notifyMove(SUMOTrafficObject& tObject, double /* oldPos */,
        a halt (freewheel motion). It could still happen that some energy will
        be recovered in later steps due to regenerative braking. */
     if (isBatteryDischarged()) {
-        std::vector<std::pair<SUMOTime, double> > speedTimeLine;
         /// @todo modify equation for deceleration, getNoEnergyDecel
         /// @todo doublecheck this mode, we probably assume here that the acceleration is negative
         /// @todo check the value of myConsum here, it should be probably zero
         double accel = acceleration(veh, 0, veh.getSpeed());  // or use veh.getAcceleration() method???
         const double nextSpeed = MAX2(0., veh.getSpeed() + ACCEL2SPEED(accel));
-        speedTimeLine.push_back(
-            std::make_pair(
-                MSNet::getInstance()->getCurrentTimeStep(),
-                veh.getSpeed()));
-        speedTimeLine.push_back(
-            std::make_pair(
-                MSNet::getInstance()->getCurrentTimeStep() + DELTA_T,
-                nextSpeed));
-
-        static_cast<MSVehicle*>(&veh)->getInfluencer().setSpeedTimeLine(speedTimeLine);
+        const SUMOTime now = MSNet::getInstance()->getCurrentTimeStep();
+        static_cast<MSVehicle*>(&veh)->getInfluencer().setSpeedTimeLine(now, veh.getSpeed(), now + DELTA_T, nextSpeed);
     }
 
     /* Check if there is an overhead wire either over the lane where the vehicle is or over a

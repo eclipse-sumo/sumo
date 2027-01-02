@@ -1429,13 +1429,16 @@ public:
         /// @brief Static cleanup
         static void cleanup();
 
-        /** @brief Sets a new velocity timeline
-         * @param[in] speedTimeLine The time line of speeds to use
-         */
-        void setSpeedTimeLine(const std::vector<std::pair<SUMOTime, double> >& speedTimeLine);
+        /// @brief Set the start and end of the current speed command.
+        void setSpeedTimeLine(SUMOTime startTime, double startSpeed, SUMOTime endTime, double endSpeed);
+
+        /// @brief Release external speed control.
+        void clearSpeedTimeLine() {
+            mySpeedTimeLineActive = false;
+        }
 
         bool hasSpeedTimeLine(SUMOTime t) const {
-            return !mySpeedTimeLine.empty() && mySpeedTimeLine.front().first >= t;
+            return mySpeedTimeLineActive && mySpeedStartTime >= t;
         }
 
         /** @brief Activates the gap control with the given parameters, @see GapControlState
@@ -1622,8 +1625,11 @@ public:
         void init();
 
     private:
-        /// @brief The velocity time line to apply
-        std::vector<std::pair<SUMOTime, double> > mySpeedTimeLine;
+        /// @brief The start and end of the current speed command.
+        SUMOTime mySpeedStartTime = 0;
+        SUMOTime mySpeedEndTime = 0;
+        double mySpeedStart = 0;
+        double mySpeedEnd = 0;
 
         /// @brief The lane usage time line to apply
         std::vector<std::pair<SUMOTime, int> > myLaneTimeLine;
@@ -1637,8 +1643,8 @@ public:
         /// @brief The requested lateral change
         double myLatDist;
 
-        /// @brief Whether influencing the speed has already started
-        bool mySpeedAdaptationStarted;
+        /// @brief Whether a speed command is set.
+        bool mySpeedTimeLineActive = false;
 
         /// @brief Whether the safe velocity shall be regarded
         bool myConsiderSafeVelocity;
