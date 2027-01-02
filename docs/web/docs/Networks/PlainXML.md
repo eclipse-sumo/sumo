@@ -1184,6 +1184,7 @@ The attributes are described in the following.
 | **edges**      | ids (list of strings)                                                                                               | The (road) edges which are crossed                                                                                                                            |
 | priority       | bool                                                                                                                | Whether the pedestrians have priority over the vehicles (automatically set to true at tls-controlled intersections).                                          |
 | width          | real (m)                                                                                                            | The width of the crossings.                                                                                                                                   |
+| speed          | real (m/s)                                                                                                          | The speed limit of the crossing lane. By default (-1) the value of option **--default.crossing-speed** is used.                                               |
 | shape          | List of positions; each position is encoded in x,y or x,y,z in meters (do not separate the numbers with a space\!). | specifies a custom shape for this crossing. By default it is straight.<br><br>**Caution:** The shape must be defined in counter-clockwise direction around the intersection.                                                                                        |
 | linkIndex      | int                                                                                                                 | specifies a custom index within the signal plan (for the forward direction)                                                                                   |
 | linkIndex2     | int                                                                                                                 | specifies a custom index within the signal plan (for the backward direction)                                                                                  |
@@ -1199,6 +1200,9 @@ road traffic.
 
 !!! note
     When two edges that define a bidirectional road are separated (i.e. by a green verge) it is permitted to define a separate crossing for each of the edges. This will result in a so called *split crossing* with an in-between walkingArea.
+
+!!! note
+    When [netconvert](../netconvert.md) reads a *.net.xml* file, it keeps the speed of a crossing or walking area if it differs from the default. Setting **--default.crossing-speed** or **--default.walkingarea-speed** replaces the speeds of all crossings or walking areas. Networks older than version 1.16 always receive the default.
 
 # Walking Areas
 
@@ -1221,3 +1225,4 @@ The attributes are described in the following.
 | **edges**      | ids (list of strings)                                                                                               | The (road) edges which uniquely define the walking area. Usually a single edge with a side walk that connects to the walking area is sufficient. In case the walking area does not connect to any side walks but rather connects two pedestrian crossings, the edges that are being crossed by both crossings must be used. |
 | **shape**      | List of positions; each position is encoded in x,y or x,y,z in meters (do not separate the numbers with a space\!). | specifies a custom shape for this walking area.
 | width          | double | custom width for waiting/walking on this walking area |
+| speed          | real (m/s) | The speed limit of the walking area lane. By default the value of option **--default.walkingarea-speed** is used. |

@@ -150,6 +150,8 @@ public:
         double customWidth;
         /// @brief This crossing's width
         double width;
+        /// @brief This crossing's speed limit (unspecified if --default.crossing-speed applies)
+        double customSpeed;
         /// @brief the (edge)-id of this crossing
         std::string id;
         /// @brief the lane-id of the previous walkingArea
@@ -188,6 +190,8 @@ public:
         double width;
         /// @brief This lane's width
         double length = INVALID_DOUBLE;
+        /// @brief This lane's speed limit (unspecified if --default.walkingarea-speed applies)
+        double customSpeed = NBEdge::UNSPECIFIED_SPEED;
         /// @brief The polygonal shape
         PositionVector shape;
         /// @brief the lane-id of the next crossing(s)
@@ -212,6 +216,7 @@ public:
         std::set<const NBEdge*, ComparatorIdLess> edges;
         PositionVector shape;
         double width;
+        double speed;
     };
 
     /// @brief edge directions (for pedestrian related stuff)
@@ -741,8 +746,11 @@ public:
     NBNode::Crossing* addCrossing(EdgeVector edges, double width, bool priority, int tlIndex = -1, int tlIndex2 = -1,
                                   const PositionVector& customShape = PositionVector::EMPTY, bool fromSumoNet = false, const Parameterised* params = nullptr);
 
-    /// @brief add custom shape for walkingArea
-    void addWalkingAreaShape(EdgeVector edges, const PositionVector& shape, double width);
+    /// @brief add custom shape, width and speed for walkingArea
+    void addWalkingAreaShape(EdgeVector edges, const PositionVector& shape, double width, double speed);
+
+    /// @brief remove the custom attributes of walkingAreas that are identified by an edge that is about to be deleted
+    void removeWalkingAreaShapes(const NBEdge* edge);
 
     /// @brief remove a pedestrian crossing from this node (identified by its edges)
     void removeCrossing(const EdgeVector& edges);
@@ -769,9 +777,8 @@ public:
         return myWalkingAreas;
     }
 
-    const std::vector<WalkingAreaCustomShape>& getWalkingAreaCustomShapes() const {
-        return myWalkingAreaCustomShapes;
-    }
+    /// @brief return the custom attributes of walkingAreas for which all edges are connected to this node
+    std::vector<WalkingAreaCustomShape> getWalkingAreaCustomShapes() const;
 
     /// @brief return the crossing with the given id
     Crossing* getCrossing(const std::string& id) const;
@@ -884,8 +891,11 @@ private:
     /// @brief replace incoming connections prohibitions
     void replaceInConnectionProhibitions(NBEdge* which, NBEdge* by, int whichLaneOff, int byLaneOff);
 
-    /// @brief replace an edge in the crossings of this node
+    /// @brief replace an edge in the crossings and the custom walkingArea attributes of this node
     void replaceInCrossings(NBEdge* which, NBEdge* by);
+
+    /// @brief whether all edges that identify the walkingArea are connected to this node (except for the ignored edge)
+    bool hasWalkingAreaEdges(const WalkingAreaCustomShape& wacs, const NBEdge* ignored = nullptr) const;
 
     /// @brief remap removed
     void remapRemoved(NBTrafficLightLogicCont& tc, NBEdge* removed, const EdgeVector& incoming, const EdgeVector& outgoing);

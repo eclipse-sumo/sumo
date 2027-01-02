@@ -727,6 +727,7 @@ GNENet::deleteCrossing(GNECrossing* crossing, GNEUndoList* undoList) {
                       crossing->getNBCrossing()->customTLIndex,
                       crossing->getNBCrossing()->customTLIndex2,
                       crossing->getNBCrossing()->customShape,
+                      crossing->getNBCrossing()->customSpeed,
                       crossing->isAttributeCarrierSelected(),
                       false), true);
     // remove crossing requires always a recompute (due geometry and connections)
@@ -1758,7 +1759,7 @@ GNENet::joinSelectedJunctions(GNEUndoList* undoList) {
         if (keep) {
             undoList->add(new GNEChange_Crossing(joined, nbc.edges, nbc.width,
                                                  nbc.priority || joined->getNBNode()->isTLControlled(),
-                                                 nbc.customTLIndex, nbc.customTLIndex2, nbc.customShape,
+                                                 nbc.customTLIndex, nbc.customTLIndex2, nbc.customShape, nbc.customSpeed,
                                                  false, true), true);
         }
     }

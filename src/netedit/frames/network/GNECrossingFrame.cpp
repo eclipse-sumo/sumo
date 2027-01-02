@@ -473,6 +473,7 @@ GNECrossingFrame::CreateCrossing::onCmdCreateCrossing(FXObject*, FXSelector, voi
                     myCrossingFrameParent->myCrossingParameters->getCrossingPriority(),
                     -1, -1,
                     PositionVector::EMPTY,
+                    NBEdge::UNSPECIFIED_SPEED,
                     false, true), true);
             // clear selected edges
             myCrossingFrameParent->myEdgeSelector->onCmdClearSelection(0, 0, 0);

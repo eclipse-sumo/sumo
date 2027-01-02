@@ -1,0 +1,4 @@
+<edges>
+    <edge id="EC" from="E" to="C" sidewalkWidth="2" shape="200,8 100,8"/>
+    <edge id="CE" from="C" to="E" sidewalkWidth="2" shape="100,-8 200,-8"/>
+</edges>

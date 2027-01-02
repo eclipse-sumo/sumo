@@ -36,7 +36,7 @@ FXIMPLEMENT_ABSTRACT(GNEChange_Crossing, GNEChange, nullptr, 0)
 
 
 GNEChange_Crossing::GNEChange_Crossing(GNEJunction* junctionParent, const std::vector<NBEdge*>& edges,
-                                       double width, bool priority, int customTLIndex, int customTLIndex2, const PositionVector& customShape, bool selected, bool forward):
+                                       double width, bool priority, int customTLIndex, int customTLIndex2, const PositionVector& customShape, double customSpeed, bool selected, bool forward):
     GNEChange(Supermode::NETWORK, junctionParent, forward, selected),
     myJunctionParent(junctionParent),
     myEdges(edges),
@@ -44,7 +44,8 @@ GNEChange_Crossing::GNEChange_Crossing(GNEJunction* junctionParent, const std::v
     myPriority(priority),
     myCustomTLIndex(customTLIndex),
     myCustomTLIndex2(customTLIndex2),
-    myCustomShape(customShape) {
+    myCustomShape(customShape),
+    myCustomSpeed(customSpeed) {
 }
 
 
@@ -56,7 +57,8 @@ GNEChange_Crossing::GNEChange_Crossing(GNEJunction* junctionParent, const NBNode
     myPriority(crossing.priority),
     myCustomTLIndex(crossing.customTLIndex),
     myCustomTLIndex2(crossing.customTLIndex2),
-    myCustomShape(crossing.customShape) {
+    myCustomShape(crossing.customShape),
+    myCustomSpeed(crossing.customSpeed) {
 }
 
 
@@ -91,6 +93,7 @@ void GNEChange_Crossing::undo() {
     } else {
         // add crossing of NBNode
         NBNode::Crossing* c = myJunctionParent->getNBNode()->addCrossing(myEdges, myWidth, myPriority, myCustomTLIndex, myCustomTLIndex2, myCustomShape);
+        c->customSpeed = myCustomSpeed;
         // Check if Flag "haveNetworkCrossings" has to be enabled
         if (!myJunctionParent->getNet()->getNetBuilder()->haveNetworkCrossings() == false) {
             myJunctionParent->getNet()->getNetBuilder()->setHaveNetworkCrossings(true);
@@ -122,6 +125,7 @@ void GNEChange_Crossing::redo() {
     if (myForward) {
         // add crossing of NBNode and update geometry
         NBNode::Crossing* c = myJunctionParent->getNBNode()->addCrossing(myEdges, myWidth, myPriority, myCustomTLIndex, myCustomTLIndex2, myCustomShape);
+        c->customSpeed = myCustomSpeed;
         // Check if Flag "haveNetworkCrossings" has to be enabled
         if (myJunctionParent->getNet()->getNetBuilder()->haveNetworkCrossings() == false) {
             myJunctionParent->getNet()->getNetBuilder()->setHaveNetworkCrossings(true);

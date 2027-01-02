@@ -317,11 +317,13 @@ private:
      */
     struct Crossing : public Parameterised {
         Crossing(const std::string& _edgeID) :
-            edgeID(_edgeID), customTLIndex(-1), customTLIndex2(-1) {}
+            edgeID(_edgeID), customSpeed(NBEdge::UNSPECIFIED_SPEED), customTLIndex(-1), customTLIndex2(-1) {}
 
         std::string edgeID;
         std::vector<std::string> crossingEdges;
         double width;
+        /// @brief the speed limit if it differs from the default
+        double customSpeed;
         bool priority;
         PositionVector customShape;
         int customTLIndex;
@@ -338,7 +340,17 @@ private:
         std::vector<std::string> fromCrossed;
         std::vector<std::string> toCrossed;
         double width;
+        /// @brief the speed limit if it differs from the default
+        double customSpeed;
     };
+
+    /** @brief Returns the speed of a crossing or walkingarea lane if it must be kept
+     * @param[in] attrs The lane attributes
+     * @param[in] id The lane id
+     * @param[in] defaultOption The option which holds the default speed
+     * @return The lane speed or NBEdge::UNSPECIFIED_SPEED if the default applies
+     */
+    double getCustomPedestrianSpeed(const SUMOSAXAttributes& attrs, const std::string& id, const std::string& defaultOption) const;
 
     /** @struct JunctionAttrs
      * @brief Describes the values found in a junction

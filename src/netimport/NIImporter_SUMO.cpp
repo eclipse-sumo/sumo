@@ -21,6 +21,7 @@
 // Importer for networks stored in SUMO format
 /****************************************************************************/
 #include <config.h>
+#include <algorithm>
 #include <cmath>
 #include <string>
 #include <utils/common/UtilExceptions.h>
@@ -377,8 +378,9 @@ NIImporter_SUMO::_loadNetwork(OptionsCont& oc) {
                     }
                 }
                 if (!edges.empty()) {
-                    node->addCrossing(edges, crossing.width, crossing.priority,
-                                      crossing.customTLIndex, crossing.customTLIndex2, crossing.customShape, true, &crossing);
+                    NBNode::Crossing* c = node->addCrossing(edges, crossing.width, crossing.priority,
+                                                            crossing.customTLIndex, crossing.customTLIndex2, crossing.customShape, true, &crossing);
+                    c->customSpeed = crossing.customSpeed;
                 }
             }
         }
@@ -390,8 +392,14 @@ NIImporter_SUMO::_loadNetwork(OptionsCont& oc) {
             std::vector<std::string> edgeIDs;
             if (item.second.fromEdges.size() + item.second.toEdges.size() == 0) {
                 // must be a split crossing
-                assert(item.second.fromCrossed.size() > 0);
-                assert(item.second.toCrossed.size() > 0);
+                auto isKnown = [this](const std::string & edgeID) {
+                    return myNetBuilder.getEdgeCont().retrieve(edgeID) != nullptr;
+                };
+                if (std::none_of(item.second.fromCrossed.begin(), item.second.fromCrossed.end(), isKnown)
+                        || std::none_of(item.second.toCrossed.begin(), item.second.toCrossed.end(), isKnown)) {
+                    // without one of the crossings, the remaining edges would identify another walking area
+                    continue;
+                }
                 edgeIDs = item.second.fromCrossed;
                 edgeIDs.insert(edgeIDs.end(), item.second.toCrossed.begin(), item.second.toCrossed.end());
             } else if (item.second.fromEdges.size() > 0) {
@@ -408,7 +416,7 @@ NIImporter_SUMO::_loadNetwork(OptionsCont& oc) {
                 }
             }
             if (edges.size() > 0) {
-                node->addWalkingAreaShape(edges, item.second.shape, item.second.width);
+                node->addWalkingAreaShape(edges, item.second.shape, item.second.width, item.second.customSpeed);
             }
         }
     }
@@ -681,6 +689,7 @@ NIImporter_SUMO::addLane(const SUMOSAXAttributes& attrs) {
         std::vector<Crossing>& crossings = myPedestrianCrossings[SUMOXMLDefinitions::getJunctionIDFromInternalEdge(myCurrentEdge->id)];
         assert(crossings.size() > 0);
         crossings.back().width = attrs.get<double>(SUMO_ATTR_WIDTH, id.c_str(), ok);
+        crossings.back().customSpeed = getCustomPedestrianSpeed(attrs, id, "default.crossing-speed");
         myLastParameterised.pop_back();
         myLastParameterised.push_back(&crossings.back());
         if (myCurrentLane->customShape) {
@@ -688,12 +697,17 @@ NIImporter_SUMO::addLane(const SUMOSAXAttributes& attrs) {
             NBNetBuilder::transformCoordinates(crossings.back().customShape, true, myLocation);
         }
     } else if (myCurrentEdge->func == SumoXMLEdgeFunc::WALKINGAREA) {
-        // save custom shape if needed but don't do anything else
-        if (myCurrentLane->customShape) {
+        // save custom shape and speed if needed but don't do anything else
+        const double customSpeed = getCustomPedestrianSpeed(attrs, id, "default.walkingarea-speed");
+        if (myCurrentLane->customShape || customSpeed != NBEdge::UNSPECIFIED_SPEED) {
             WalkingAreaParsedCustomShape wacs;
-            wacs.shape = myCurrentLane->shape;
-            wacs.width = myCurrentLane->width;
-            NBNetBuilder::transformCoordinates(wacs.shape, true, myLocation);
+            wacs.width = NBEdge::UNSPECIFIED_WIDTH;
+            wacs.customSpeed = customSpeed;
+            if (myCurrentLane->customShape) {
+                wacs.shape = myCurrentLane->shape;
+                wacs.width = myCurrentLane->width;
+                NBNetBuilder::transformCoordinates(wacs.shape, true, myLocation);
+            }
             myWACustomShapes[myCurrentEdge->id] = wacs;
         }
         return;
@@ -1073,6 +1087,19 @@ NIImporter_SUMO::parseProhibitionConnection(const std::string& attr, std::string
         WRITE_ERRORF(TL("Unknown edge prohibition '%'"), to);
         ok = false;
     }
+}
+
+
+double
+NIImporter_SUMO::getCustomPedestrianSpeed(const SUMOSAXAttributes& attrs, const std::string& id, const std::string& defaultOption) const {
+    bool ok = true;
+    const double speed = attrs.getOpt<double>(SUMO_ATTR_SPEED, id.c_str(), ok, NBEdge::UNSPECIFIED_SPEED);
+    const OptionsCont& oc = OptionsCont::getOptions();
+    // networks before version 1.16 have a hard-coded speed of 1 and an explicitly set default replaces all loaded speeds
+    if (myNetworkVersion < MMVersion(1, 16) || !oc.isDefault(defaultOption) || speed == oc.getFloat(defaultOption)) {
+        return NBEdge::UNSPECIFIED_SPEED;
+    }
+    return speed;
 }
 
 
