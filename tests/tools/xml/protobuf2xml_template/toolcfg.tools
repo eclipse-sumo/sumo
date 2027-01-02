@@ -1,0 +1,6 @@
+<configuration>
+    <source value="None" type="data_file" help="the input protobuf file" category="input" required="true" positional="true"/>
+    <protodir value="." type="string" help="where to put and read .proto files" category="input"/>
+    <xsd value="None" type="string" help="xsd schema to use" category="processing" required="true"/>
+    <output value="None" type="data_file" help="name for generic output file" category="output"/>
+</configuration>
