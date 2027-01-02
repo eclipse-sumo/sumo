@@ -1,0 +1,10 @@
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="NC" from="N" to="C" numLanes="1" speed="13.89" priority="1"/>
+    <edge id="CN" from="C" to="N" numLanes="1" speed="13.89" priority="1"/>
+    <edge id="SC" from="S" to="C" numLanes="1" speed="13.89" priority="1"/>
+    <edge id="CS" from="C" to="S" numLanes="1" speed="13.89" priority="1"/>
+    <edge id="EC" from="E" to="C" numLanes="2" speed="13.89" priority="2"/>
+    <edge id="CE" from="C" to="E" numLanes="2" speed="13.89" priority="2"/>
+    <edge id="WC" from="W" to="C" numLanes="1" speed="13.89" priority="2"/>
+    <edge id="CW" from="C" to="W" numLanes="2" speed="13.89" priority="2"/>
+</edges>
