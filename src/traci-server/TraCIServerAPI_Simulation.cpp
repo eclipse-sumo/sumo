@@ -135,7 +135,7 @@ TraCIServerAPI_Simulation::processGet(TraCIServer& server, tcpip::Storage& input
         case libsumo::VAR_COLLISIONS: {
             std::vector<libsumo::TraCICollision> collisions = libsumo::Simulation::getCollisions();
             server.getWrapperStorage().writeUnsignedByte(libsumo::TYPE_COMPOUND);
-            const int cnt = 1 + (int)collisions.size() * 4;
+            const int cnt = 1 + (int)collisions.size() * 9; // collision count plus nine fields per collision
             server.getWrapperStorage().writeInt(cnt);
             server.getWrapperStorage().writeUnsignedByte(libsumo::TYPE_INTEGER);
             server.getWrapperStorage().writeInt((int)collisions.size());

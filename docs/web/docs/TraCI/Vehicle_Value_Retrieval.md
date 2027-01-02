@@ -74,7 +74,7 @@ next stops (0x73).
 | waiting time (0x7a) | double | Returns the consecutive time in where this vehicle was standing [s] (voluntary stopping is excluded) | [getWaitingTime](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getWaitingTime) |
 | accumulated waiting time (0x87) | double | Returns the accumulated waiting time [s] within the previous time interval of default length 100 s. (length is configurable per option <b>--waiting-time-memory</b> given to the main application) | [getAccumulatedWaitingTime](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getAccumulatedWaitingTime) |
 | next TLS (0x70) | complex | Returns upcoming traffic lights, along with distance and state | [getNextTLS](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getNextTLS) |
-| next stops (0x73) | complex | Returns the list of upcoming stops, each as compound (laneID, endPos, ID, flags, duration, until). If flag 1 is set (stop reached), duration encodes the remaining duration. Negative values indicate being blocked from re-entering traffic after a parking stop. This function is deprecated, use stops (0x74) instead. | [getNextStops](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getNextStops) |
+| next stops (0x73) | complex | Returns the list of upcoming stops, each with six typed fields (laneID, endPos, ID, flags, duration, until). If flag 1 is set (stop reached), duration encodes the remaining duration. Negative values indicate being blocked from re-entering traffic after a parking stop. This function is deprecated, use stops (0x74) instead. | [getNextStops](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getNextStops) |
 | person id list (0x1a) | stringList | Returns the list of persons which includes those defined using attribute 'personNumber' as well as <person>-objects which are riding in this vehicle. | [getPersonIDList](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getPersonIDList) |
 | speed mode (0xb3) | int bitset (see below) | Retrieves how the values set by speed (0x40) and slowdown (0x14) shall be treated. See the [set speedmode command](../TraCI/Change_Vehicle_State.md#speed_mode_0xb3) for details. | [getSpeedMode](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getSpeedMode) |
 | lane change mode (0xb6) | int bitset (see [below](../TraCI/Change_Vehicle_State.md#lane_change_mode_0xb6)) | Get information on how lane changing in general and lane changing requests by TraCI are performed. | [getLaneChangeMode](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getLaneChangeMode) |
@@ -94,7 +94,7 @@ next stops (0x73).
 | parameter (0x7e) | string | [Returns the value for the given string parameter](#device_and_lanechangemodel_parameter_retrieval_0x7e) | [getParameter](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getParameter) |
 | action step length (0x7d) | double | Returns the current action step length for the vehicle in s. | [getActionStepLength](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getActionStepLength) |
 | last action time (0x7f) | double | Returns the time of the last action step in s. | [getLastActionTime](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getLastActionTime) |
-| stops (0x74) | complex | Returns the list of the next or last n stops as StopData objects. | [getStops](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getStops) |
+| stops (0x74) | complex | Returns the next or last n stops as StopData objects. The response compound contains a typed stop count followed by sixteen typed fields per stop. | [getStops](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getStops) |
 | arrival position (0x75) | double | Returns the arrival position of the vehicle on the last edge of its route in m. | [getArrivalPos](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getArrivalPos) |
 | timeLoss (0x8c) | double | Returns the accumulated timeLoss of the vehicle in s | [getTimeLoss](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getTimeLoss) |
 | loaded list (0x24) | stringList | Returns a list of all loaded vehicle ids that have not yet arrived. This includes vehicles that are meant to depart in the future. | [getLoadedIDList](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getLoadedIDList) |
@@ -117,11 +117,7 @@ The respond to a **"Command Get Vehicle Variable"**.
 
 **next stops (0x73)**
 
-|         byte          |                 int                  |       ...        |
-| :-------------------: | :----------------------------------: | :--------------: |
-| value type *compound* | number of following stop information | stop information |
-
-Each stop information is:
+The response compound begins with a typed integer that gives the number of stops. Six typed fields follow for each stop, so the compound item count is `1 + 6 * numberOfStops`.
 
 |        byte         | string  |        byte         | double |        byte         |     string      |         byte         |                                           integer                                           |        byte         |       double        |        byte         |      double      |
 | :-----------------: | :-----: | :-----------------: | :----: | :-----------------: | :-------------: | :------------------: | :-----------------------------------------------------------------------------------------: | :-----------------: | :-----------------: | :-----------------: | :--------------: |

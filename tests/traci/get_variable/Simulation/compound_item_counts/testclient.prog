@@ -1,0 +1,8 @@
+getvariable 0xab 0x23 0
+simstep2 0
+getvariable 0xa4 0x73 leader
+getvariable_plus 0xa4 0x74 leader <int> 0
+setvalue 0xc4 0xb3 follower <int> 0
+setvalue 0xc4 0x40 follower <double> 20
+simstep2 0
+getvariable 0xab 0x23 0

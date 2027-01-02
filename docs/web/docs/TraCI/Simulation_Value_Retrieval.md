@@ -154,7 +154,7 @@ findRoute.
 
 ### Command 0x23: Get Collisions
 
-The response is a list of Collision objects:
+The response compound begins with a typed integer that gives the number of collisions. Nine typed fields follow for each collision, so the compound item count is `1 + 9 * numberOfCollisions`.
 
 | type + string | type + string | type + string | type + string |  type + double | type + double | type + string | type + string |type + double |
 | :-----------: | :-----------: | :-----------: | :-----------: | :------------: | :-----------: |:------------: |:------------: |:-----------: |
