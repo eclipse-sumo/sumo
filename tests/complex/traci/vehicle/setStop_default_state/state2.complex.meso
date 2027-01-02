@@ -38,7 +38,7 @@
     <delay number="1" begin="1" end="0" depart="0.00" time="0.00" speedFactor="1.06" decel="4.50"/>
     <vType id="car" sigma="0"/>
     <vehicle id="v" type="car" depart="0.00" departSpeed="avg" route="!v!var#1" distance="181.20 1" speedFactor="1.0600" reroute="1" state="262162 0 1 0 0 0 4611686018427393556 6791 9223372036854774807 1 0 0 2 4611686018427393556">
-        <stop lane="B1C1_0" startPos="0.90" endPos="1.00" duration="9223372036854773.76" started="6.79"/>
+        <stop lane="B1C1_0" startPos="0.90" endPos="1.00" duration="max" started="6.79"/>
         <device id="routing_v" state="0 0"/>
     </vehicle>
     <segment id=":B1_13:0">

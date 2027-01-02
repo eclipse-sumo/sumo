@@ -377,7 +377,7 @@ By default, all time values written by sumo are in seconds. All applications and
 Setting the option **--human-readable-time** also affects how some time values are formatted in sumo-gui dialogs (i.e. breakpoints).
 
 ## Input
-All time values in options and xml input may always be given as seconds or in "HH:MM:SS" or "DD:HH:MM:SS" format.
+All time values in options and xml input may always be given as seconds or in "HH:MM:SS" or "DD:HH:MM:SS" format. Use `max` for the largest representable simulation time. For example, `<stop lane="edge_0" duration="max"/>` schedules an indefinite stop. SUMO also writes this value as `max` in both time formats.
 
 # Using Python tools from the Command Line
 
