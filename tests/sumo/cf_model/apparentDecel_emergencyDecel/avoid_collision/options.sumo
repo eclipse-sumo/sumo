@@ -4,3 +4,6 @@
 --step-length=0.1
 --no-step-log
 --step-method.ballistic
+--end 2
+--fcd-output fcd.xml
+--fcd-output.attributes id,pos,speed
