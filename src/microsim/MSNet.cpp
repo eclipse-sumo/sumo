@@ -610,7 +610,10 @@ MSNet::generateStatistics(const SUMOTime start, const long now) {
         msg << MSDevice_Tripinfo::printStatistics();
     }
     std::string result = msg.str();
-    result.erase(result.end() - 1);
+    // msg is empty with --no-duration-log unless --duration-log.statistics is set
+    if (!result.empty()) {
+        result.pop_back();
+    }
     return result;
 }
 
@@ -807,6 +810,12 @@ MSNet::closeSimulation(SUMOTime start, const std::string& reason) {
 
 void
 MSNet::simulationStep(const bool onlyMove) {
+    if (myStatisticsRequested != 0) {
+        myStatisticsRequested = 0;
+        std::cout << "Step #" << myStep << std::endl;
+        std::cout << generateStatistics(string2time(OptionsCont::getOptions().getString("begin")),
+                                        SysUtils::getCurrentMillis()) << std::endl;
+    }
     if (myStepCompletionMissing) {
         postMoveStep();
         myStepCompletionMissing = false;

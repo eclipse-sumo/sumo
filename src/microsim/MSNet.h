@@ -28,6 +28,7 @@
 #include <config.h>
 
 #include <typeinfo>
+#include <csignal>
 #include <vector>
 #include <map>
 #include <mutex>
@@ -859,6 +860,11 @@ public:
         return myAmInterrupted;
     }
 
+    /// @brief print statistics at the begin of the next step (safe to call from a signal handler)
+    void requestStatistics() {
+        myStatisticsRequested = 1;
+    }
+
     /// @brief gui may prevent final meanData reset to keep live data visible
     virtual bool skipFinalReset() const {
         return false;
@@ -927,6 +933,9 @@ protected:
 
     /// @brief whether an interrupt occurred
     bool myAmInterrupted;
+
+    /// @brief whether statistics shall be printed at the begin of the next step
+    volatile std::sig_atomic_t myStatisticsRequested = 0;
 
 
 
