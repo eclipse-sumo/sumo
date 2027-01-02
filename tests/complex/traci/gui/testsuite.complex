@@ -16,5 +16,7 @@ b50
 # Color vehicles by time and distance since departure
 vehicle_trip_colors
 
+# Color short and long roads in microscopic and mesoscopic views
+edge_length_color
 # Draw POI and polygon names independently from IDs
 shape_names
