@@ -123,6 +123,9 @@ GUIMEInductLoop::MyWrapper::getParameterWindow(GUIMainWindow& app,
 
 void
 GUIMEInductLoop::MyWrapper::drawGL(const GUIVisualizationSettings& s) const {
+    if (!isShown()) {
+        return;
+    }
     GLHelper::pushName(getGlID());
     glPolygonOffset(0, -2);
     double width = (double) 2.0 * s.scale;

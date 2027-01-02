@@ -109,6 +109,9 @@ GUIInstantInductLoop::MyWrapper::getParameterWindow(GUIMainWindow& app,
 
 void
 GUIInstantInductLoop::MyWrapper::drawGL(const GUIVisualizationSettings& s) const {
+    if (!isShown()) {
+        return;
+    }
     GLHelper::pushName(getGlID());
     double width = (double) 2.0 * s.scale;
     glLineWidth(1.0);

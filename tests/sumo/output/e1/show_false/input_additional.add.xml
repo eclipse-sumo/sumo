@@ -1,0 +1,27 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <busStop id="busStop" lane="3/1to2/1_0" startPos="50" endPos="70" show="false"/>
+    <trainStop id="trainStop" lane="3/1to2/1_0" startPos="80" endPos="100" show="false"/>
+    <containerStop id="containerStop" lane="3/1to2/1_0" startPos="110" endPos="130" show="false"/>
+    <parkingArea id="parkingArea" lane="3/1to2/1_0" startPos="140" endPos="160" roadsideCapacity="2" show="false"/>
+    <chargingStation id="chargingStation" lane="3/1to2/1_0" startPos="170" endPos="190" show="false"/>
+    <e1Detector id="e1" lane="3/1to2/1_0" pos="200" period="100" file="detector.xml" show="false"/>
+    <instantInductionLoop id="instant" lane="3/1to2/1_0" pos="220" file="NUL" show="false"/>
+    <e3Detector id="e3" period="100" file="NUL" show="false">
+        <detEntry lane="3/1to2/1_0" pos="240"/>
+        <detExit lane="3/1to2/1_0" pos="260"/>
+    </e3Detector>
+    <variableSpeedSign id="vss" lanes="2/1to1/1_0" show="false">
+        <step time="0" speed="10"/>
+    </variableSpeedSign>
+    <calibrator id="calibrator" edge="2/1to1/1" pos="0" show="false"/>
+    <rerouter id="rerouter" edges="4/1to3/1" show="false">
+        <interval begin="0" end="100">
+            <destProbReroute id="keepDestination"/>
+        </interval>
+    </rerouter>
+    <overheadWireSegment id="wireA" lane="3/1to2/1_0" startPos="270" endPos="290" show="false"/>
+    <overheadWireSegment id="wireB" lane="2/1to1/1_0" startPos="10" endPos="30" show="false"/>
+    <tractionSubstation id="substation" voltage="600" currentLimit="400"/>
+    <overheadWireClamp id="clamp" substationId="substation" idSegmentStartClamp="wireA" idSegmentEndClamp="wireB" show="false"/>
+    <overheadWire substationId="substation" segments="wireA wireB" show="false"/>
+</additional>

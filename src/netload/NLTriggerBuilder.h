@@ -184,6 +184,18 @@ public:
     void addAccess(MSNet& net, const SUMOSAXAttributes& attrs);
 
 
+    /** @brief Marks an additional object as not to be drawn
+     *
+     * Must be called before the object is built. Only sumo-gui draws objects.
+     * @param[in] tag The type of the object
+     * @param[in] id The id of the object
+     */
+    virtual void hideAdditional(SumoXMLTag tag, const std::string& id) {
+        UNUSED_PARAMETER(tag);
+        UNUSED_PARAMETER(id);
+    }
+
+
     /** @brief Parses his values and builds a parking area
      *
      * @param[in] net The network the parking area belongs to
@@ -364,9 +376,10 @@ protected:
                  or the inner "frontConnection" lane with a regular lane, or the inner "frontConnection" lane with the inner "behindConnection" lane
     * @param[in] frontConnection The inner lane that connects a regular lane with the inner "connection" lane
     * @param[in] behindConnection The inner lane that connects the inner "connection" lane with a regular lane
+    * @param[in] show Whether sumo-gui shall draw the new segments
     * @exception InvalidArgument If the over can not be added to the net (is duplicate according to the id)
     */
-    void buildInnerOverheadWireSegments(MSNet& net, const MSLane* connection, const MSLane* frontConnection, const MSLane* behindConnection);
+    void buildInnerOverheadWireSegments(MSNet& net, const MSLane* connection, const MSLane* frontConnection, const MSLane* behindConnection, bool show);
 
     /** @brief Builds a traction substation
     *

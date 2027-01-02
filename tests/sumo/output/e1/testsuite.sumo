@@ -40,3 +40,6 @@ vTypeDist
 
 # freq is missing
 freq_missing
+
+# show="false" hides objects in sumo-gui and keeps their function
+show_false

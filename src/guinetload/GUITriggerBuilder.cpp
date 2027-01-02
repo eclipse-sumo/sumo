@@ -46,6 +46,55 @@ GUITriggerBuilder::GUITriggerBuilder() {}
 GUITriggerBuilder::~GUITriggerBuilder() {}
 
 
+void
+GUITriggerBuilder::hideAdditional(SumoXMLTag tag, const std::string& id) {
+    switch (tag) {
+        case SUMO_TAG_BUS_STOP:
+        case SUMO_TAG_TRAIN_STOP:
+            GUIGlObject_AbstractAdd::hide(GLO_BUS_STOP, id);
+            break;
+        case SUMO_TAG_CONTAINER_STOP:
+            GUIGlObject_AbstractAdd::hide(GLO_CONTAINER_STOP, id);
+            break;
+        case SUMO_TAG_PARKING_AREA:
+            GUIGlObject_AbstractAdd::hide(GLO_PARKING_AREA, id);
+            break;
+        case SUMO_TAG_CHARGING_STATION:
+            GUIGlObject_AbstractAdd::hide(GLO_CHARGING_STATION, id);
+            break;
+        case SUMO_TAG_OVERHEAD_WIRE_SEGMENT:
+            GUIGlObject_AbstractAdd::hide(GLO_OVERHEAD_WIRE_SEGMENT, id);
+            break;
+        case SUMO_TAG_OVERHEAD_WIRE_CLAMP:
+            GUIGlObject_AbstractAdd::hide(GLO_OVERHEAD_WIRE_SEGMENT, "clamp " + id);
+            break;
+        case SUMO_TAG_E1DETECTOR:
+        case SUMO_TAG_INDUCTION_LOOP:
+            GUIGlObject_AbstractAdd::hide(GLO_E1DETECTOR, id);
+            GUIGlObject_AbstractAdd::hide(GLO_E1DETECTOR_ME, id);
+            break;
+        case SUMO_TAG_INSTANT_INDUCTION_LOOP:
+            GUIGlObject_AbstractAdd::hide(GLO_E1DETECTOR_INSTANT, id);
+            break;
+        case SUMO_TAG_E3DETECTOR:
+        case SUMO_TAG_ENTRY_EXIT_DETECTOR:
+            GUIGlObject_AbstractAdd::hide(GLO_E3DETECTOR, id);
+            break;
+        case SUMO_TAG_VSS:
+            GUIGlObject_AbstractAdd::hide(GLO_VSS, id);
+            break;
+        case SUMO_TAG_CALIBRATOR:
+            GUIGlObject_AbstractAdd::hide(GLO_CALIBRATOR, id);
+            break;
+        case SUMO_TAG_REROUTER:
+            GUIGlObject_AbstractAdd::hide(GLO_REROUTER, id);
+            break;
+        default:
+            break;
+    }
+}
+
+
 MSLaneSpeedTrigger*
 GUITriggerBuilder::buildLaneSpeedTrigger(MSNet& net,
         const std::string& id, const std::vector<MSLane*>& destLanes,

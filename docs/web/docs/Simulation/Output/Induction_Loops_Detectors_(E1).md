@@ -49,6 +49,7 @@ The attributes:
 | detectPersons  | string   | [detect persons instead of vehicles (pedestrians or passengers)](../Pedestrians.md#detectors_for_pedestrians)  |
 | length         | float    | length of the detection zone downstream of **pos** (default *0*)                       |
 | mesoTLS        | bool     | If set to *true*, this inductionLoop will be usable by actuated traffic lights when running [meso](../Meso.md) |
+| show           | bool     | Whether [sumo-gui](../../sumo-gui.md) draws the detector (default *true*); the simulation is not affected |
 
 ## Generated Output
 

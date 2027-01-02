@@ -141,6 +141,7 @@ A charging station can be converted to a gas station by setting the **chargeType
 | **chargeDelay**     | float      | chargeDelay \> 0                                                                           | 0         | Time delay after the vehicles have reached / stopped on the charging station, before the energy transfer (charging) is starting |
 | chargeType | string | {normal, battery-exchange, fuel} | normal | Charging type  |
 | parkingArea         | string     | valid parkingArea id                                                                       |        | id of the parking the charging station should be positioned on (optional) - vehicles will only charge after reaching the parking
+| show | bool | true or false | true | Whether [sumo-gui](../sumo-gui.md) draws the charging station; the simulation is not affected |
 
 Charging stations are defined in additional using the following format:
 

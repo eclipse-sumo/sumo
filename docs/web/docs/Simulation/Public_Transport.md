@@ -31,12 +31,15 @@ stop is an area on a lane. The parameters have the following meanings:
 | lines          | string list | A list of names separated by spaces (' ')                                                    |             | meant to be the names of the bus lines that stop at this bus stop. This is only used for visualization purposes.           |
 | personCapacity  | int | >= 0 | min(6, (endPos-StartPos) * 2.4)  | larger numbers of persons trying to enter will create an upstream jam on the sidewalk.  |
 | parkingLength  | float | >= 0 | (endPos - startPos) | space available for parking vehicles  |
+| show | bool | *true,false* | *true* | Whether [sumo-gui](../sumo-gui.md) draws the stop; the simulation is not affected |
 
 !!! caution
     Please note that bus stops must be added to a config via the *--additional-files* parameter (see {{AdditionalFile}}).
 
 !!! note
     The alias `<trainStop>` may be used anywhere instead of `<busStop>` and has the exact same functionality.
+
+The attribute `show` is also supported by `<containerStop>`.
 
 The [generic parameters](GenericParameters.md) `<param key="waitingWidth" value="FLOAT"/>` and `<param key="waitingDepth" value="FLOAT"/>` can be used to define the visual spacing of waiting persons at the busStop.
 The generic parameter `<param key="allowOvertakeRight" value="false"/>` can be used to forbid overtaking on the right for an occupied stop on the second lane (or a tram stop in the middle of the road). By default it is allowed.

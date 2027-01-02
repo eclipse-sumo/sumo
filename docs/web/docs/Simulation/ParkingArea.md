@@ -62,6 +62,7 @@ The parkingArea supports the following attributes:
 | acceptedBadges   | string list |     |  | The set of keywords which give access to the parking area (an empty value means free access to all) |
 | reservable       | bool |               | *false* | Whether vehicles that are [cruising for parking](Rerouter.md#rerouting_to_an_alternative_parking_area) can reserve a parking space |
 | departPos        | float | [0, laneLength]   | undefined | When set, the vehicle will exit the parkingArea at that position instead of the location where it stopped |
+| show | bool | *true,false* | *true* | Whether [sumo-gui](../sumo-gui.md) draws the parking area; the simulation is not affected |
 
 ## Custom parking spaces
 

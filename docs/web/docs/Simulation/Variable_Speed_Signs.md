@@ -25,6 +25,7 @@ The following attributes are used within the `VariableSpeedSign` element:
 | **id**         | id (string) | The id of the Variable Speed Signal element (user choice)    |
 | **lanes**      | ids (string list) | The ids of the lanes of the simulation network that shall be affected                |
 | file           | string      | optional file in which the time and speed values are defined |
+| show           | bool        | Whether [sumo-gui](../sumo-gui.md) draws the sign (default *true*); the simulation is not affected |
 
 Each `step`-element is a combination of the time the next new speed shall be set
 and the speed to set itself and uses the following attributes:

@@ -62,6 +62,7 @@ The complete list of attributes is:
 | vTypes         | string      | space separated list of vehicle type ids to consider, "" means all; default "".       |
 | nextEdges      | stringList  | list of edge ids that must all be part of the future route of the vehicle to qualify for detection (default *empty*).  Instead of giving one or more "normal" edges it is permitted to give a single internal edge. In this case, the vehicle will be detected if it drives over that internal edge immediately after the detector edge.   |
 | detectPersons   | string            | [detect persons instead of vehicles (pedestrians or passengers)](../Pedestrians.md#detectors_for_pedestrians)       |
+| show           | bool        | Whether [sumo-gui](../../sumo-gui.md) draws the detector (default *true*); the simulation is not affected |
 
 ## Generated Output
 
