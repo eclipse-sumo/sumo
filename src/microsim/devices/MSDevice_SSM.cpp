@@ -2663,6 +2663,8 @@ MSDevice_SSM::classifyEncounter(const FoeInfo* foeInfo, EncounterApproachInfo& e
                 egoDistToConflictLane -= offset;
                 foeConflictLane = foeConflictLane->getFirstInternalInConnection(offset);
                 foeDistToConflictLane -= offset;
+                const MSLane* const egoFirstInternal = egoConflictLane;
+                const MSLane* const foeFirstInternal = foeConflictLane;
                 // find the distances to the conflict from the junction entry for both vehicles
                 // Here we also determine the real crossing lanes (before, the conflict lane is the first lane of the connection)
                 // for the ego
@@ -2674,23 +2676,15 @@ MSDevice_SSM::classifyEncounter(const FoeInfo* foeInfo, EncounterApproachInfo& e
                         egoDistToConflictFromJunctionEntry += 0.5 * (foeConflictLane->getWidth() - e->foe->getVehicleType().getWidth());
                         break;
                     }
-                    if (!foeConflictLane->getCanonicalSuccessorLane()->isInternal()) {
-                        // intersection has wierd geometry and the intersection was found
-                        egoDistToConflictFromJunctionEntry = 0;
-                        WRITE_WARNINGF(TL("Cannot compute SSM due to bad internal lane geometry at junction '%'. Crossing point between traffic from links % and % not found."),
-                                       egoEntryLink->getJunction()->getID(),
-                                       egoEntryLink->getIndex(),
-                                       foeEntryLink->getIndex());
+                    const MSLane* const nextFoe = foeConflictLane->getCanonicalSuccessorLane();
+                    if (nextFoe == nullptr || !nextFoe->isInternal()) {
                         break;
                     }
-                    foeConflictLane = foeConflictLane->getCanonicalSuccessorLane();
-                    assert(foeConflictLane != nullptr && foeConflictLane->isInternal()); // this loop should be ended by the break! Otherwise the lanes do not cross, which should be the case here.
+                    foeConflictLane = nextFoe;
                 }
-                assert(egoDistToConflictFromJunctionEntry != INVALID_DOUBLE);
 
                 // for the foe
                 double foeDistToConflictFromJunctionEntry = INVALID_DOUBLE;
-                foeDistToConflictFromJunctionEntry = INVALID_DOUBLE;
                 while (egoConflictLane != nullptr && egoConflictLane->isInternal()) {
                     foeDistToConflictFromJunctionEntry = foeEntryLink->getLengthsBeforeCrossing(egoConflictLane);
                     if (foeDistToConflictFromJunctionEntry != INVALID_DOUBLE) {
@@ -2698,18 +2692,47 @@ MSDevice_SSM::classifyEncounter(const FoeInfo* foeInfo, EncounterApproachInfo& e
                         foeDistToConflictFromJunctionEntry += 0.5 * (egoConflictLane->getWidth() - e->ego->getVehicleType().getWidth());
                         break;
                     }
-                    if (!egoConflictLane->getCanonicalSuccessorLane()->isInternal()) {
-                        // intersection has wierd geometry and the intersection was found
-                        foeDistToConflictFromJunctionEntry = 0;
-                        WRITE_WARNINGF(TL("Cannot compute SSM due to bad internal lane geometry at junction '%'. Crossing point between traffic from links % and % not found."),
-                                       foeEntryLink->getJunction()->getID(),
-                                       foeEntryLink->getIndex(),
-                                       egoEntryLink->getIndex());
+                    const MSLane* const nextEgo = egoConflictLane->getCanonicalSuccessorLane();
+                    if (nextEgo == nullptr || !nextEgo->isInternal()) {
                         break;
                     }
-                    egoConflictLane = egoConflictLane->getCanonicalSuccessorLane();
-                    assert(egoConflictLane != nullptr && egoConflictLane->isInternal()); // this loop should be ended by the break! Otherwise the lanes do not cross, which should be the case here.
+                    egoConflictLane = nextEgo;
                 }
+
+                if (egoDistToConflictFromJunctionEntry == INVALID_DOUBLE || foeDistToConflictFromJunctionEntry == INVALID_DOUBLE) {
+                    // Centerlines do not intersect (e.g. opposite left turns conflicting due to vehicle width).
+                    // Use the point of closest approach between the internal connection shapes as the conflict point.
+                    double egoClosestDist = INVALID_DOUBLE;
+                    double foeClosestDist = INVALID_DOUBLE;
+                    const MSLane* egoClosestLane = nullptr;
+                    const MSLane* foeClosestLane = nullptr;
+                    if (findClosestApproach(egoFirstInternal, foeFirstInternal, egoClosestDist, foeClosestDist, egoClosestLane, foeClosestLane)) {
+                        if (egoDistToConflictFromJunctionEntry == INVALID_DOUBLE) {
+                            egoDistToConflictFromJunctionEntry = MAX2(0., egoClosestDist - 0.5 * e->foe->getVehicleType().getWidth());
+                            foeConflictLane = foeClosestLane;
+                        }
+                        if (foeDistToConflictFromJunctionEntry == INVALID_DOUBLE) {
+                            foeDistToConflictFromJunctionEntry = MAX2(0., foeClosestDist - 0.5 * e->ego->getVehicleType().getWidth());
+                            egoConflictLane = egoClosestLane;
+                        }
+                    } else {
+                        if (egoDistToConflictFromJunctionEntry == INVALID_DOUBLE) {
+                            egoDistToConflictFromJunctionEntry = 0.;
+                            WRITE_WARNINGF(TL("Cannot compute SSM due to bad internal lane geometry at junction '%'. Crossing point between traffic from links % and % not found."),
+                                           egoEntryLink->getJunction()->getID(),
+                                           egoEntryLink->getIndex(),
+                                           foeEntryLink->getIndex());
+                        }
+                        if (foeDistToConflictFromJunctionEntry == INVALID_DOUBLE) {
+                            foeDistToConflictFromJunctionEntry = 0.;
+                            WRITE_WARNINGF(TL("Cannot compute SSM due to bad internal lane geometry at junction '%'. Crossing point between traffic from links % and % not found."),
+                                           foeEntryLink->getJunction()->getID(),
+                                           foeEntryLink->getIndex(),
+                                           egoEntryLink->getIndex());
+                        }
+                    }
+                }
+                assert(egoDistToConflictFromJunctionEntry != INVALID_DOUBLE);
                 assert(foeDistToConflictFromJunctionEntry != INVALID_DOUBLE);
 
                 // store conflict entry information in eInfo
@@ -2799,6 +2822,102 @@ MSDevice_SSM::classifyEncounter(const FoeInfo* foeInfo, EncounterApproachInfo& e
     return type;
 }
 
+
+bool
+MSDevice_SSM::findClosestApproach(const MSLane* egoFirstInternal, const MSLane* foeFirstInternal,
+                                  double& egoDist, double& foeDist,
+                                  const MSLane*& egoLane, const MSLane*& foeLane) {
+    double minDist = std::numeric_limits<double>::max();
+    double minEgoDist = INVALID_DOUBLE;
+    double maxEgoDist = INVALID_DOUBLE;
+    double minFoeDist = INVALID_DOUBLE;
+    double maxFoeDist = INVALID_DOUBLE;
+    egoLane = nullptr;
+    foeLane = nullptr;
+
+    const double distEps = 1e-9;
+    double egoBaseLen = 0.;
+    for (const MSLane* eLane = egoFirstInternal; eLane != nullptr && eLane->isInternal(); eLane = eLane->getCanonicalSuccessorLane()) {
+        const PositionVector& eShape = eLane->getShape();
+        if (eShape.empty()) {
+            egoBaseLen += eLane->getLength();
+            continue;
+        }
+        double foeBaseLen = 0.;
+        for (const MSLane* fLane = foeFirstInternal; fLane != nullptr && fLane->isInternal(); fLane = fLane->getCanonicalSuccessorLane()) {
+            const PositionVector& fShape = fLane->getShape();
+            if (fShape.empty()) {
+                foeBaseLen += fLane->getLength();
+                continue;
+            }
+            const auto recordCandidate = [&](double dist, double candEgoDist, double candFoeDist) {
+                if (dist < minDist - distEps) {
+                    minDist = dist;
+                    minEgoDist = maxEgoDist = candEgoDist;
+                    minFoeDist = maxFoeDist = candFoeDist;
+                    egoLane = eLane;
+                    foeLane = fLane;
+                } else if (fabs(dist - minDist) <= distEps) {
+                    minEgoDist = MIN2(minEgoDist, candEgoDist);
+                    maxEgoDist = MAX2(maxEgoDist, candEgoDist);
+                    minFoeDist = MIN2(minFoeDist, candFoeDist);
+                    maxFoeDist = MAX2(maxFoeDist, candFoeDist);
+                }
+            };
+            if (eShape.size() >= 2 && fShape.size() >= 2) {
+                const std::vector<double> eInts = eShape.intersectsAtLengths2D(fShape);
+                if (!eInts.empty()) {
+                    for (const double eGeomPos : eInts) {
+                        const Position crossPos = eShape.positionAtOffset2D(eGeomPos);
+                        const double fGeomPos = fShape.nearest_offset_to_point2D(crossPos, false);
+                        if (fGeomPos != GeomHelper::INVALID_OFFSET && fGeomPos != INVALID_DOUBLE) {
+                            recordCandidate(0.,
+                                            egoBaseLen + MIN2(eLane->getLength(), eLane->interpolateGeometryPosToLanePos(eGeomPos)),
+                                            foeBaseLen + MIN2(fLane->getLength(), fLane->interpolateGeometryPosToLanePos(fGeomPos)));
+                        }
+                    }
+                    foeBaseLen += fLane->getLength();
+                    continue;
+                }
+            }
+            // For non-intersecting 2D polylines, the closest approach occurs at a vertex of one shape projected onto the other.
+            double eGeomOffset = 0.;
+            for (int i = 0; i < (int)eShape.size(); ++i) {
+                if (i > 0) {
+                    eGeomOffset += eShape[i - 1].distanceTo2D(eShape[i]);
+                }
+                const double fGeomOffset = fShape.size() >= 2 ? fShape.nearest_offset_to_point2D(eShape[i], false) : 0.;
+                if (fGeomOffset != GeomHelper::INVALID_OFFSET && fGeomOffset != INVALID_DOUBLE) {
+                    const Position fPos = fShape.size() >= 2 ? fShape.positionAtOffset2D(fGeomOffset) : fShape.front();
+                    recordCandidate(eShape[i].distanceTo2D(fPos),
+                                    egoBaseLen + MIN2(eLane->getLength(), eLane->interpolateGeometryPosToLanePos(eGeomOffset)),
+                                    foeBaseLen + MIN2(fLane->getLength(), fLane->interpolateGeometryPosToLanePos(fGeomOffset)));
+                }
+            }
+            double fGeomOffset = 0.;
+            for (int j = 0; j < (int)fShape.size(); ++j) {
+                if (j > 0) {
+                    fGeomOffset += fShape[j - 1].distanceTo2D(fShape[j]);
+                }
+                const double eGeomOff = eShape.size() >= 2 ? eShape.nearest_offset_to_point2D(fShape[j], false) : 0.;
+                if (eGeomOff != GeomHelper::INVALID_OFFSET && eGeomOff != INVALID_DOUBLE) {
+                    const Position ePos = eShape.size() >= 2 ? eShape.positionAtOffset2D(eGeomOff) : eShape.front();
+                    recordCandidate(fShape[j].distanceTo2D(ePos),
+                                    egoBaseLen + MIN2(eLane->getLength(), eLane->interpolateGeometryPosToLanePos(eGeomOff)),
+                                    foeBaseLen + MIN2(fLane->getLength(), fLane->interpolateGeometryPosToLanePos(fGeomOffset)));
+                }
+            }
+            foeBaseLen += fLane->getLength();
+        }
+        egoBaseLen += eLane->getLength();
+    }
+    if (egoLane == nullptr || foeLane == nullptr) {
+        return false;
+    }
+    egoDist = 0.5 * (minEgoDist + maxEgoDist);
+    foeDist = 0.5 * (minFoeDist + maxFoeDist);
+    return true;
+}
 
 
 const MSLane*

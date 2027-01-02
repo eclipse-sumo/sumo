@@ -1,0 +1,1 @@
+--no-step-log -n net.net.xml -r input_routes.rou.xml --step-length=0.25 --step-method.ballistic --device.ssm.file ssm.xml --device.ssm.probability 1 --device.ssm.measures TTC,DRAC,PET --device.ssm.thresholds 10,0,10 --device.ssm.range 30
