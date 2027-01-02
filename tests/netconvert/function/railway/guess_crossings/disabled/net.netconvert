@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-04T08:43:44.489709+00:00 by Eclipse SUMO netconvert v1.28.0
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_plain.nod.xml"/>
+        <edge-files value="input_plain.edg.xml"/>
+        <connection-files value="input_plain.con.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+    </output>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <railway>
+        <railway.crossing.guess value="false"/>
+    </railway>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="100.00,100.00" convBoundary="0.00,0.00,2300.00,200.00" origBoundary="-100.00,-100.00,2200.00,100.00" projParameter="!"/>
+
+    <edge id=":automatic_0" function="internal">
+        <lane id=":automatic_0_0" index="0" allow="passenger" speed="13.89" length="6.20" shape="98.40,103.10 98.40,96.90"/>
+    </edge>
+    <edge id=":automatic_1" function="internal">
+        <lane id=":automatic_1_0" index="0" allow="passenger" speed="13.89" length="6.20" shape="101.60,96.90 101.60,103.10"/>
+    </edge>
+    <edge id=":automatic_2" function="internal">
+        <lane id=":automatic_2_0" index="0" allow="rail" speed="20.00" length="9.40" shape="95.30,100.00 104.70,100.00"/>
+    </edge>
+    <edge id=":blocked_0" function="internal">
+        <lane id=":blocked_0_0" index="0" allow="passenger" speed="13.89" length="6.20" shape="1298.40,103.10 1298.40,96.90"/>
+    </edge>
+    <edge id=":crossroads_0" function="internal">
+        <lane id=":crossroads_0_0" index="0" allow="passenger" speed="13.89" length="10.44" shape="2198.40,106.01 2198.40,95.57"/>
+    </edge>
+    <edge id=":crossroads_1" function="internal">
+        <lane id=":crossroads_1_0" index="0" allow="passenger" speed="13.89" length="12.72" shape="2202.54,103.97 2192.46,96.22"/>
+    </edge>
+    <edge id=":crossroads_2" function="internal">
+        <lane id=":crossroads_2_0" index="0" allow="rail" speed="20.00" length="12.41" shape="2191.17,100.00 2203.58,100.00"/>
+    </edge>
+    <edge id=":explicit_0" function="internal">
+        <lane id=":explicit_0_0" index="0" allow="passenger" speed="13.89" length="6.20" shape="398.40,103.10 398.40,96.90"/>
+    </edge>
+    <edge id=":explicit_1" function="internal">
+        <lane id=":explicit_1_0" index="0" allow="rail" speed="20.00" length="6.20" shape="395.30,100.00 401.50,100.00"/>
+    </edge>
+    <edge id=":fork_0" function="internal">
+        <lane id=":fork_0_0" index="0" allow="passenger" speed="13.89" length="7.10" shape="998.40,104.00 998.40,96.90"/>
+    </edge>
+    <edge id=":fork_1" function="internal">
+        <lane id=":fork_1_0" index="0" allow="passenger" speed="5.70" length="12.35" shape="998.40,104.00 998.73,99.94 999.70,98.53 1001.33,99.77 1003.62,103.66"/>
+    </edge>
+    <edge id=":fork_2" function="internal">
+        <lane id=":fork_2_0" index="0" allow="rail" speed="20.00" length="10.58" shape="995.30,100.00 1005.88,100.00"/>
+    </edge>
+    <edge id=":merge_0" function="internal">
+        <lane id=":merge_0_0" index="0" allow="passenger" speed="13.89" length="8.64" shape="1898.40,105.54 1898.40,96.90"/>
+    </edge>
+    <edge id=":merge_1" function="internal">
+        <lane id=":merge_1_0" index="0" allow="passenger" speed="8.57" length="2.31" shape="1902.29,103.78 1900.59,102.23"/>
+    </edge>
+    <edge id=":merge_3" function="internal">
+        <lane id=":merge_3_0" index="0" allow="passenger" speed="8.57" length="5.89" shape="1900.59,102.23 1899.37,100.56 1898.64,98.79 1898.40,96.90"/>
+    </edge>
+    <edge id=":merge_2" function="internal">
+        <lane id=":merge_2_0" index="0" allow="rail" speed="20.00" length="8.28" shape="1895.30,100.00 1903.58,100.00"/>
+    </edge>
+    <edge id=":shared_0" function="internal">
+        <lane id=":shared_0_0" index="0" allow="passenger tram" speed="13.89" length="6.20" shape="698.40,103.10 698.40,96.90"/>
+    </edge>
+    <edge id=":shared_1" function="internal">
+        <lane id=":shared_1_0" index="0" allow="rail" speed="20.00" length="6.20" shape="695.30,100.00 701.50,100.00"/>
+    </edge>
+    <edge id=":unrestricted_0" function="internal">
+        <lane id=":unrestricted_0_0" index="0" speed="13.89" length="6.20" shape="1598.40,103.10 1598.40,96.90"/>
+    </edge>
+    <edge id=":unrestricted_1" function="internal">
+        <lane id=":unrestricted_1_0" index="0" allow="rail" speed="5.04" length="5.00" shape="1598.40,103.10 1598.59,101.74 1599.18,100.78 1600.14,100.19 1601.50,100.00"/>
+    </edge>
+    <edge id=":unrestricted_2" function="internal">
+        <lane id=":unrestricted_2_0" index="0" allow="rail" speed="5.75" length="5.00" shape="1595.30,100.00 1596.66,99.81 1597.62,99.22 1598.21,98.26 1598.40,96.90"/>
+    </edge>
+    <edge id=":unrestricted_3" function="internal">
+        <lane id=":unrestricted_3_0" index="0" allow="rail" speed="20.00" length="6.20" shape="1595.30,100.00 1601.50,100.00"/>
+    </edge>
+
+    <edge id="-an" from="automatic" to="autoN" priority="-1">
+        <lane id="-an_0" index="0" allow="passenger" speed="13.89" length="96.90" shape="101.60,103.10 101.60,200.00"/>
+    </edge>
+    <edge id="-as" from="autoS" to="automatic" priority="-1">
+        <lane id="-as_0" index="0" allow="passenger" speed="13.89" length="96.90" shape="101.60,0.00 101.60,96.90"/>
+    </edge>
+    <edge id="ae" from="automatic" to="autoE" priority="-1" spreadType="center">
+        <lane id="ae_0" index="0" allow="rail" speed="20.00" length="95.30" shape="104.70,100.00 200.00,100.00"/>
+    </edge>
+    <edge id="an" from="autoN" to="automatic" priority="-1">
+        <lane id="an_0" index="0" allow="passenger" speed="13.89" length="96.90" shape="98.40,200.00 98.40,103.10"/>
+    </edge>
+    <edge id="as" from="automatic" to="autoS" priority="-1">
+        <lane id="as_0" index="0" allow="passenger" speed="13.89" length="96.90" shape="98.40,96.90 98.40,0.00"/>
+    </edge>
+    <edge id="aw" from="autoW" to="automatic" priority="-1" spreadType="center">
+        <lane id="aw_0" index="0" allow="rail" speed="20.00" length="95.30" shape="0.00,100.00 95.30,100.00"/>
+    </edge>
+    <edge id="be" from="blocked" to="blockedE" priority="-1" spreadType="center">
+        <lane id="be_0" index="0" allow="rail" speed="20.00" length="98.50" shape="1301.50,100.00 1400.00,100.00"/>
+    </edge>
+    <edge id="bn" from="blockedN" to="blocked" priority="-1">
+        <lane id="bn_0" index="0" allow="passenger" speed="13.89" length="96.90" shape="1298.40,200.00 1298.40,103.10"/>
+    </edge>
+    <edge id="bs" from="blocked" to="blockedS" priority="-1">
+        <lane id="bs_0" index="0" allow="passenger" speed="13.89" length="96.90" shape="1298.40,96.90 1298.40,0.00"/>
+    </edge>
+    <edge id="bw" from="blockedW" to="blocked" priority="-1" spreadType="center">
+        <lane id="bw_0" index="0" allow="rail" speed="20.00" length="95.30" shape="1200.00,100.00 1295.30,100.00"/>
+    </edge>
+    <edge id="ce" from="crossroads" to="crossroadsE" priority="-1" spreadType="center">
+        <lane id="ce_0" index="0" allow="rail" speed="20.00" length="96.42" shape="2203.58,100.00 2300.00,100.00"/>
+    </edge>
+    <edge id="cn" from="crossroadsN" to="crossroads" priority="-1">
+        <lane id="cn_0" index="0" allow="passenger" speed="13.89" length="93.99" shape="2198.40,200.00 2198.40,106.01"/>
+    </edge>
+    <edge id="cne" from="crossroadsNE" to="crossroads" priority="-1">
+        <lane id="cne_0" index="0" allow="passenger" speed="13.89" length="77.57" shape="2264.02,151.27 2202.54,103.97"/>
+    </edge>
+    <edge id="cs" from="crossroads" to="crossroadsS" priority="-1">
+        <lane id="cs_0" index="0" allow="passenger" speed="13.89" length="95.57" shape="2198.40,95.57 2198.40,0.00"/>
+    </edge>
+    <edge id="csw" from="crossroads" to="crossroadsSW" priority="-1">
+        <lane id="csw_0" index="0" allow="passenger" speed="13.89" length="73.72" shape="2192.46,96.22 2134.02,51.27"/>
+    </edge>
+    <edge id="cw" from="crossroadsW" to="crossroads" priority="-1" spreadType="center">
+        <lane id="cw_0" index="0" allow="rail" speed="20.00" length="91.17" shape="2100.00,100.00 2191.17,100.00"/>
+    </edge>
+    <edge id="ee" from="explicit" to="explicitE" priority="-1" spreadType="center">
+        <lane id="ee_0" index="0" allow="rail" speed="20.00" length="98.50" shape="401.50,100.00 500.00,100.00"/>
+    </edge>
+    <edge id="en" from="explicitN" to="explicit" priority="-1">
+        <lane id="en_0" index="0" allow="passenger" speed="13.89" length="96.90" shape="398.40,200.00 398.40,103.10"/>
+    </edge>
+    <edge id="es" from="explicit" to="explicitS" priority="-1">
+        <lane id="es_0" index="0" allow="passenger" speed="13.89" length="96.90" shape="398.40,96.90 398.40,0.00"/>
+    </edge>
+    <edge id="ew" from="explicitW" to="explicit" priority="-1" spreadType="center">
+        <lane id="ew_0" index="0" allow="rail" speed="20.00" length="95.30" shape="300.00,100.00 395.30,100.00"/>
+    </edge>
+    <edge id="fe" from="fork" to="forkE" priority="-1" spreadType="center">
+        <lane id="fe_0" index="0" allow="rail" speed="20.00" length="94.12" shape="1005.88,100.00 1100.00,100.00"/>
+    </edge>
+    <edge id="fn" from="forkN" to="fork" priority="-1">
+        <lane id="fn_0" index="0" allow="passenger" speed="13.89" length="96.00" shape="998.40,200.00 998.40,104.00"/>
+    </edge>
+    <edge id="fs" from="fork" to="forkS" priority="-1">
+        <lane id="fs_0" index="0" allow="passenger" speed="13.89" length="96.90" shape="998.40,96.90 998.40,0.00"/>
+    </edge>
+    <edge id="fw" from="forkW" to="fork" priority="-1" spreadType="center">
+        <lane id="fw_0" index="0" allow="rail" speed="20.00" length="95.30" shape="900.00,100.00 995.30,100.00"/>
+    </edge>
+    <edge id="me" from="merge" to="mergeE" priority="-1" spreadType="center">
+        <lane id="me_0" index="0" allow="rail" speed="20.00" length="96.42" shape="1903.58,100.00 2000.00,100.00"/>
+    </edge>
+    <edge id="mn" from="mergeN" to="merge" priority="-1">
+        <lane id="mn_0" index="0" allow="passenger" speed="13.89" length="94.46" shape="1898.40,200.00 1898.40,105.54"/>
+    </edge>
+    <edge id="ms" from="merge" to="mergeS" priority="-1">
+        <lane id="ms_0" index="0" allow="passenger" speed="13.89" length="96.90" shape="1898.40,96.90 1898.40,0.00"/>
+    </edge>
+    <edge id="mside" from="mergeSide" to="merge" priority="-1">
+        <lane id="mside_0" index="0" allow="passenger" speed="13.89" length="77.88" shape="1964.02,151.27 1902.29,103.78"/>
+    </edge>
+    <edge id="mw" from="mergeW" to="merge" priority="-1" spreadType="center">
+        <lane id="mw_0" index="0" allow="rail" speed="20.00" length="95.30" shape="1800.00,100.00 1895.30,100.00"/>
+    </edge>
+    <edge id="se" from="shared" to="sharedE" priority="-1" spreadType="center">
+        <lane id="se_0" index="0" allow="rail" speed="20.00" length="98.50" shape="701.50,100.00 800.00,100.00"/>
+    </edge>
+    <edge id="side" from="fork" to="forkSide" priority="-1">
+        <lane id="side_0" index="0" allow="passenger" speed="13.89" length="106.91" shape="1003.62,103.66 1051.43,199.28"/>
+    </edge>
+    <edge id="sn" from="sharedN" to="shared" priority="-1">
+        <lane id="sn_0" index="0" allow="passenger tram" speed="13.89" length="96.90" shape="698.40,200.00 698.40,103.10"/>
+    </edge>
+    <edge id="ss" from="shared" to="sharedS" priority="-1">
+        <lane id="ss_0" index="0" allow="passenger tram" speed="13.89" length="96.90" shape="698.40,96.90 698.40,0.00"/>
+    </edge>
+    <edge id="sw" from="sharedW" to="shared" priority="-1" spreadType="center">
+        <lane id="sw_0" index="0" allow="rail" speed="20.00" length="95.30" shape="600.00,100.00 695.30,100.00"/>
+    </edge>
+    <edge id="ue" from="unrestricted" to="unrestrictedE" priority="-1" spreadType="center">
+        <lane id="ue_0" index="0" allow="rail" speed="20.00" length="98.50" shape="1601.50,100.00 1700.00,100.00"/>
+    </edge>
+    <edge id="un" from="unrestrictedN" to="unrestricted" priority="-1">
+        <lane id="un_0" index="0" speed="13.89" length="96.90" shape="1598.40,200.00 1598.40,103.10"/>
+    </edge>
+    <edge id="us" from="unrestricted" to="unrestrictedS" priority="-1">
+        <lane id="us_0" index="0" speed="13.89" length="96.90" shape="1598.40,96.90 1598.40,0.00"/>
+    </edge>
+    <edge id="uw" from="unrestrictedW" to="unrestricted" priority="-1" spreadType="center">
+        <lane id="uw_0" index="0" allow="rail" speed="20.00" length="95.30" shape="1500.00,100.00 1595.30,100.00"/>
+    </edge>
+
+    <junction id="autoE" type="dead_end" x="200.00" y="100.00" incLanes="ae_0" intLanes="" shape="200.00,98.40 200.00,101.60"/>
+    <junction id="autoN" type="dead_end" x="100.00" y="200.00" incLanes="-an_0" intLanes="" shape="100.00,200.00 103.20,200.00 100.00,200.00"/>
+    <junction id="autoS" type="dead_end" x="100.00" y="0.00" incLanes="as_0" intLanes="" shape="100.00,0.00 96.80,0.00 100.00,0.00"/>
+    <junction id="autoW" type="dead_end" x="0.00" y="100.00" incLanes="" intLanes="" shape="0.00,101.60 0.00,98.40"/>
+    <junction id="automatic" type="priority" x="100.00" y="100.00" incLanes="an_0 -as_0 aw_0" intLanes=":automatic_0_0 :automatic_1_0 :automatic_2_0" shape="96.80,103.10 103.20,103.10 103.37,102.27 103.57,101.97 103.87,101.77 104.24,101.64 104.70,101.60 104.70,98.40 103.87,98.23 103.57,98.03 103.37,97.73 103.24,97.36 103.20,96.90 96.80,96.90 96.63,97.73 96.43,98.03 96.13,98.23 95.76,98.36 95.30,98.40 95.30,101.60 96.13,101.77 96.43,101.97 96.63,102.27 96.76,102.64">
+        <request index="0" response="100" foes="100" cont="0"/>
+        <request index="1" response="100" foes="100" cont="0"/>
+        <request index="2" response="000" foes="011" cont="0"/>
+    </junction>
+    <junction id="blocked" type="priority" x="1300.00" y="100.00" incLanes="bn_0 bw_0" intLanes=":blocked_0_0" shape="1296.80,103.10 1300.00,103.10 1300.17,102.27 1300.38,101.97 1300.67,101.77 1301.04,101.64 1301.50,101.60 1301.50,98.40 1300.67,98.23 1300.38,98.03 1300.17,97.73 1300.04,97.36 1300.00,96.90 1296.80,96.90 1296.63,97.73 1296.43,98.03 1296.13,98.23 1295.76,98.36 1295.30,98.40 1295.30,101.60 1296.13,101.77 1296.43,101.97 1296.63,102.27 1296.76,102.64">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="blockedE" type="dead_end" x="1400.00" y="100.00" incLanes="be_0" intLanes="" shape="1400.00,98.40 1400.00,101.60"/>
+    <junction id="blockedN" type="dead_end" x="1300.00" y="200.00" incLanes="" intLanes="" shape="1300.00,200.00 1296.80,200.00"/>
+    <junction id="blockedS" type="dead_end" x="1300.00" y="0.00" incLanes="bs_0" intLanes="" shape="1296.80,0.00 1300.00,0.00"/>
+    <junction id="blockedW" type="dead_end" x="1200.00" y="100.00" incLanes="" intLanes="" shape="1200.00,101.60 1200.00,98.40"/>
+    <junction id="crossroads" type="priority" x="2200.00" y="100.00" incLanes="cn_0 cne_0 cw_0" intLanes=":crossroads_0_0 :crossroads_1_0 :crossroads_2_0" shape="2196.80,106.01 2200.00,106.01 2200.17,105.05 2200.39,104.83 2200.69,104.79 2201.08,104.93 2201.56,105.24 2203.51,102.70 2202.88,102.09 2202.81,101.88 2202.91,101.72 2203.16,101.63 2203.58,101.60 2203.58,98.40 2201.59,98.09 2200.89,97.69 2200.40,97.14 2200.10,96.43 2200.00,95.57 2196.80,95.57 2196.43,96.38 2195.96,96.40 2195.30,96.17 2194.46,95.69 2193.43,94.95 2191.48,97.49 2191.98,97.99 2192.00,98.17 2191.87,98.30 2191.60,98.37 2191.17,98.40 2191.17,101.60 2194.30,102.09 2195.39,102.70 2196.17,103.56 2196.64,104.66">
+        <request index="0" response="110" foes="110" cont="0"/>
+        <request index="1" response="100" foes="101" cont="0"/>
+        <request index="2" response="000" foes="011" cont="0"/>
+    </junction>
+    <junction id="crossroadsE" type="dead_end" x="2300.00" y="100.00" incLanes="ce_0" intLanes="" shape="2300.00,98.40 2300.00,101.60"/>
+    <junction id="crossroadsN" type="dead_end" x="2200.00" y="200.00" incLanes="" intLanes="" shape="2200.00,200.00 2196.80,200.00"/>
+    <junction id="crossroadsNE" type="dead_end" x="2265.00" y="150.00" incLanes="" intLanes="" shape="2265.00,150.00 2263.05,152.54"/>
+    <junction id="crossroadsS" type="dead_end" x="2200.00" y="0.00" incLanes="cs_0" intLanes="" shape="2196.80,0.00 2200.00,0.00"/>
+    <junction id="crossroadsSW" type="dead_end" x="2135.00" y="50.00" incLanes="csw_0" intLanes="" shape="2133.05,52.54 2135.00,50.00"/>
+    <junction id="crossroadsW" type="dead_end" x="2100.00" y="100.00" incLanes="" intLanes="" shape="2100.00,101.60 2100.00,98.40"/>
+    <junction id="explicit" type="priority" x="400.00" y="100.00" incLanes="en_0 ew_0" intLanes=":explicit_0_0 :explicit_1_0" shape="396.80,103.10 400.00,103.10 400.17,102.27 400.38,101.97 400.67,101.77 401.04,101.64 401.50,101.60 401.50,98.40 400.67,98.23 400.38,98.03 400.17,97.73 400.04,97.36 400.00,96.90 396.80,96.90 396.63,97.73 396.42,98.03 396.13,98.23 395.76,98.36 395.30,98.40 395.30,101.60 396.13,101.77 396.42,101.97 396.63,102.27 396.76,102.64">
+        <request index="0" response="10" foes="10" cont="0"/>
+        <request index="1" response="00" foes="01" cont="0"/>
+    </junction>
+    <junction id="explicitE" type="dead_end" x="500.00" y="100.00" incLanes="ee_0" intLanes="" shape="500.00,98.40 500.00,101.60"/>
+    <junction id="explicitN" type="dead_end" x="400.00" y="200.00" incLanes="" intLanes="" shape="400.00,200.00 396.80,200.00"/>
+    <junction id="explicitS" type="dead_end" x="400.00" y="0.00" incLanes="es_0" intLanes="" shape="396.80,0.00 400.00,0.00"/>
+    <junction id="explicitW" type="dead_end" x="300.00" y="100.00" incLanes="" intLanes="" shape="300.00,101.60 300.00,98.40"/>
+    <junction id="fork" type="priority" x="1000.00" y="100.00" incLanes="fn_0 fw_0" intLanes=":fork_0_0 :fork_1_0 :fork_2_0" shape="996.80,104.00 1000.00,104.00 1002.19,104.37 1005.05,102.94 1004.84,102.20 1004.92,101.94 1005.12,101.75 1005.44,101.64 1005.88,101.60 1005.88,98.40 1002.61,98.23 1001.47,98.03 1000.65,97.73 1000.16,97.36 1000.00,96.90 996.80,96.90 996.63,97.73 996.42,98.03 996.13,98.23 995.76,98.36 995.30,98.40 995.30,101.60 996.13,101.87 996.42,102.20 996.63,102.67 996.76,103.27">
+        <request index="0" response="100" foes="100" cont="0"/>
+        <request index="1" response="000" foes="000" cont="0"/>
+        <request index="2" response="000" foes="001" cont="0"/>
+    </junction>
+    <junction id="forkE" type="dead_end" x="1100.00" y="100.00" incLanes="fe_0" intLanes="" shape="1100.00,98.40 1100.00,101.60"/>
+    <junction id="forkN" type="dead_end" x="1000.00" y="200.00" incLanes="" intLanes="" shape="1000.00,200.00 996.80,200.00"/>
+    <junction id="forkS" type="dead_end" x="1000.00" y="0.00" incLanes="fs_0" intLanes="" shape="996.80,0.00 1000.00,0.00"/>
+    <junction id="forkSide" type="dead_end" x="1050.00" y="200.00" incLanes="side_0" intLanes="" shape="1052.86,198.57 1050.00,200.00"/>
+    <junction id="forkW" type="dead_end" x="900.00" y="100.00" incLanes="" intLanes="" shape="900.00,101.60 900.00,98.40"/>
+    <junction id="merge" type="priority" x="1900.00" y="100.00" incLanes="mn_0 mside_0 mw_0" intLanes=":merge_0_0 :merge_3_0 :merge_2_0" shape="1896.80,105.54 1900.00,105.54 1900.15,104.82 1900.33,104.67 1900.59,104.65 1900.92,104.78 1901.32,105.05 1903.27,102.51 1902.78,102.01 1902.75,101.83 1902.88,101.70 1903.15,101.63 1903.58,101.60 1903.58,98.40 1901.59,98.23 1900.89,98.03 1900.40,97.73 1900.10,97.36 1900.00,96.90 1896.80,96.90 1896.63,97.73 1896.43,98.03 1896.13,98.23 1895.76,98.36 1895.30,98.40 1895.30,101.60 1896.13,102.04 1896.43,102.58 1896.63,103.35 1896.76,104.33">
+        <request index="0" response="110" foes="110" cont="0"/>
+        <request index="1" response="100" foes="101" cont="1"/>
+        <request index="2" response="000" foes="011" cont="0"/>
+    </junction>
+    <junction id="mergeE" type="dead_end" x="2000.00" y="100.00" incLanes="me_0" intLanes="" shape="2000.00,98.40 2000.00,101.60"/>
+    <junction id="mergeN" type="dead_end" x="1900.00" y="200.00" incLanes="" intLanes="" shape="1900.00,200.00 1896.80,200.00"/>
+    <junction id="mergeS" type="dead_end" x="1900.00" y="0.00" incLanes="ms_0" intLanes="" shape="1896.80,0.00 1900.00,0.00"/>
+    <junction id="mergeSide" type="dead_end" x="1965.00" y="150.00" incLanes="" intLanes="" shape="1965.00,150.00 1963.05,152.54"/>
+    <junction id="mergeW" type="dead_end" x="1800.00" y="100.00" incLanes="" intLanes="" shape="1800.00,101.60 1800.00,98.40"/>
+    <junction id="shared" type="priority" x="700.00" y="100.00" incLanes="sn_0 sw_0" intLanes=":shared_0_0 :shared_1_0" shape="696.80,103.10 700.00,103.10 700.17,102.27 700.38,101.97 700.67,101.77 701.04,101.64 701.50,101.60 701.50,98.40 700.67,98.23 700.38,98.03 700.17,97.73 700.04,97.36 700.00,96.90 696.80,96.90 696.63,97.73 696.42,98.03 696.13,98.23 695.76,98.36 695.30,98.40 695.30,101.60 696.13,101.77 696.42,101.97 696.63,102.27 696.76,102.64">
+        <request index="0" response="10" foes="10" cont="0"/>
+        <request index="1" response="00" foes="01" cont="0"/>
+    </junction>
+    <junction id="sharedE" type="dead_end" x="800.00" y="100.00" incLanes="se_0" intLanes="" shape="800.00,98.40 800.00,101.60"/>
+    <junction id="sharedN" type="dead_end" x="700.00" y="200.00" incLanes="" intLanes="" shape="700.00,200.00 696.80,200.00"/>
+    <junction id="sharedS" type="dead_end" x="700.00" y="0.00" incLanes="ss_0" intLanes="" shape="696.80,0.00 700.00,0.00"/>
+    <junction id="sharedW" type="dead_end" x="600.00" y="100.00" incLanes="" intLanes="" shape="600.00,101.60 600.00,98.40"/>
+    <junction id="unrestricted" type="priority" x="1600.00" y="100.00" incLanes="un_0 uw_0" intLanes=":unrestricted_0_0 :unrestricted_1_0 :unrestricted_2_0 :unrestricted_3_0" shape="1596.80,103.10 1600.00,103.10 1600.17,102.27 1600.38,101.97 1600.67,101.77 1601.04,101.64 1601.50,101.60 1601.50,98.40 1600.67,98.23 1600.38,98.03 1600.17,97.73 1600.04,97.36 1600.00,96.90 1596.80,96.90 1596.63,97.73 1596.43,98.03 1596.13,98.23 1595.76,98.36 1595.30,98.40 1595.30,101.60 1596.13,101.77 1596.43,101.97 1596.63,102.27 1596.76,102.64">
+        <request index="0" response="1100" foes="1100" cont="0"/>
+        <request index="1" response="1000" foes="1000" cont="0"/>
+        <request index="2" response="0000" foes="0001" cont="0"/>
+        <request index="3" response="0000" foes="0011" cont="0"/>
+    </junction>
+    <junction id="unrestrictedE" type="dead_end" x="1700.00" y="100.00" incLanes="ue_0" intLanes="" shape="1700.00,98.40 1700.00,101.60"/>
+    <junction id="unrestrictedN" type="dead_end" x="1600.00" y="200.00" incLanes="" intLanes="" shape="1600.00,200.00 1596.80,200.00"/>
+    <junction id="unrestrictedS" type="dead_end" x="1600.00" y="0.00" incLanes="us_0" intLanes="" shape="1596.80,0.00 1600.00,0.00"/>
+    <junction id="unrestrictedW" type="dead_end" x="1500.00" y="100.00" incLanes="" intLanes="" shape="1500.00,101.60 1500.00,98.40"/>
+
+    <junction id=":merge_3_0" type="internal" x="1900.59" y="102.23" incLanes=":merge_1_0 mw_0" intLanes=":merge_0_0 :merge_2_0"/>
+
+    <connection from="-as" to="-an" fromLane="0" toLane="0" via=":automatic_1_0" dir="s" state="m"/>
+    <connection from="an" to="as" fromLane="0" toLane="0" via=":automatic_0_0" dir="s" state="m"/>
+    <connection from="aw" to="ae" fromLane="0" toLane="0" via=":automatic_2_0" dir="s" state="M"/>
+    <connection from="bn" to="bs" fromLane="0" toLane="0" via=":blocked_0_0" dir="s" state="M"/>
+    <connection from="cn" to="cs" fromLane="0" toLane="0" via=":crossroads_0_0" dir="s" state="m"/>
+    <connection from="cne" to="csw" fromLane="0" toLane="0" via=":crossroads_1_0" dir="s" state="m"/>
+    <connection from="cw" to="ce" fromLane="0" toLane="0" via=":crossroads_2_0" dir="s" state="M"/>
+    <connection from="en" to="es" fromLane="0" toLane="0" via=":explicit_0_0" dir="s" state="m"/>
+    <connection from="ew" to="ee" fromLane="0" toLane="0" via=":explicit_1_0" dir="s" state="M"/>
+    <connection from="fn" to="fs" fromLane="0" toLane="0" via=":fork_0_0" dir="s" state="m"/>
+    <connection from="fn" to="side" fromLane="0" toLane="0" via=":fork_1_0" dir="l" state="M"/>
+    <connection from="fw" to="fe" fromLane="0" toLane="0" via=":fork_2_0" dir="s" state="M"/>
+    <connection from="mn" to="ms" fromLane="0" toLane="0" via=":merge_0_0" dir="s" state="m"/>
+    <connection from="mside" to="ms" fromLane="0" toLane="0" via=":merge_1_0" dir="l" state="m"/>
+    <connection from="mw" to="me" fromLane="0" toLane="0" via=":merge_2_0" dir="s" state="M"/>
+    <connection from="sn" to="ss" fromLane="0" toLane="0" via=":shared_0_0" dir="s" state="m"/>
+    <connection from="sw" to="se" fromLane="0" toLane="0" via=":shared_1_0" dir="s" state="M"/>
+    <connection from="un" to="us" fromLane="0" toLane="0" via=":unrestricted_0_0" dir="s" state="m"/>
+    <connection from="un" to="ue" fromLane="0" toLane="0" via=":unrestricted_1_0" dir="l" state="m"/>
+    <connection from="uw" to="us" fromLane="0" toLane="0" via=":unrestricted_2_0" dir="r" state="M"/>
+    <connection from="uw" to="ue" fromLane="0" toLane="0" via=":unrestricted_3_0" dir="s" state="M"/>
+
+    <connection from=":automatic_0" to="as" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":automatic_1" to="-an" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":automatic_2" to="ae" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":blocked_0" to="bs" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":crossroads_0" to="cs" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":crossroads_1" to="csw" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":crossroads_2" to="ce" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":explicit_0" to="es" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":explicit_1" to="ee" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":fork_0" to="fs" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":fork_1" to="side" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":fork_2" to="fe" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":merge_0" to="ms" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":merge_1" to="ms" fromLane="0" toLane="0" via=":merge_3_0" dir="l" state="m"/>
+    <connection from=":merge_3" to="ms" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":merge_2" to="me" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":shared_0" to="ss" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":shared_1" to="se" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":unrestricted_0" to="us" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":unrestricted_1" to="ue" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":unrestricted_2" to="us" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":unrestricted_3" to="ue" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>
