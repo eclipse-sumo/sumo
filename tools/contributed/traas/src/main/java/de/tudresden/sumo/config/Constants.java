@@ -1171,6 +1171,9 @@ public class Constants {
 
     public static final int VAR_BUS_STOP_ID_LIST = 0x9f;
 
+    // ids of loaded container stops (get: simulation)
+    public static final int VAR_CONTAINER_STOP_ID_LIST = 0xf0;
+
     // number of persons waiting at a defined bus stop (get: simulation)
     public static final int VAR_BUS_STOP_WAITING = 0x67;
 
