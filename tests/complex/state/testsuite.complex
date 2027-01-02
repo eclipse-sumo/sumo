@@ -101,6 +101,7 @@ save_parking_busStop
 # parking vehicle is blocked from re-entering the road
 save_parking_blocked
 save_rng
+explicit_seed
 
 # save extended rng state
 rngState
