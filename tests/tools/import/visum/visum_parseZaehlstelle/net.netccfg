@@ -1,0 +1,14 @@
+<netconvertConfiguration>
+    <input>
+        <visum-file value="data/visum.net"/>
+    </input>
+    <output>
+        <output-file value="net.net.xml"/>
+    </output>
+    <junctions>
+        <no-internal-links value="true"/>
+    </junctions>
+    <report>
+        <xml-validation value="never"/>
+    </report>
+</netconvertConfiguration>
