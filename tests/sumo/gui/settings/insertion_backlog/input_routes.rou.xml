@@ -1,0 +1,14 @@
+<routes>
+    <flow id="1fi" begin="0" end="1000" period="0.1"><route edges="1fi"/></flow>
+    <flow id="1o" begin="0" end="1000" period="0.1"><route edges="1o"/></flow>
+    <flow id="1si" begin="0" end="1000" period="0.1"><route edges="1si"/></flow>
+    <flow id="2fi" begin="0" end="1000" period="0.1"><route edges="2fi"/></flow>
+    <flow id="2o" begin="0" end="1000" period="0.1"><route edges="2o"/></flow>
+    <flow id="2si" begin="0" end="1000" period="0.1"><route edges="2si"/></flow>
+    <flow id="3fi" begin="0" end="1000" period="0.1"><route edges="3fi"/></flow>
+    <flow id="3o" begin="0" end="1000" period="0.1"><route edges="3o"/></flow>
+    <flow id="3si" begin="0" end="1000" period="0.1"><route edges="3si"/></flow>
+    <flow id="4fi" begin="0" end="1000" period="0.1"><route edges="4fi"/></flow>
+    <flow id="4o" begin="0" end="1000" period="0.1"><route edges="4o"/></flow>
+    <flow id="4si" begin="0" end="1000" period="0.1"><route edges="4si"/></flow>
+</routes>

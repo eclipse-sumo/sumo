@@ -43,6 +43,27 @@
 
 
 // ===========================================================================
+// local class definitions
+// ===========================================================================
+namespace {
+/// @brief holds the lock on the pending emits (read by the gui thread) until leaving the scope
+class PendingEmitsLocker {
+public:
+    PendingEmitsLocker() {
+        MSNet::getInstance()->lockPendingEmits();
+    }
+
+    ~PendingEmitsLocker() {
+        MSNet::getInstance()->unlockPendingEmits();
+    }
+
+    PendingEmitsLocker(const PendingEmitsLocker&) = delete;
+    PendingEmitsLocker& operator=(const PendingEmitsLocker&) = delete;
+};
+}
+
+
+// ===========================================================================
 // member method definitions
 // ===========================================================================
 MSInsertionControl::MSInsertionControl(MSVehicleControl& vc,
@@ -139,7 +160,7 @@ MSInsertionControl::emitVehicles(SUMOTime time) {
     MSVehicleContainer::VehicleVector refusedEmits;
 
     // go through the list of previously refused vehicles, first
-    MSNet::getInstance()->lockPendingEmits();
+    const PendingEmitsLocker lock;
     MSVehicleContainer::VehicleVector::const_iterator veh;
     for (veh = myPendingEmits.begin(); veh != myPendingEmits.end(); veh++) {
         if (havePreChecked && (myEmitCandidates.count(*veh) == 0)) {
@@ -150,7 +171,6 @@ MSInsertionControl::emitVehicles(SUMOTime time) {
     }
     myEmitCandidates.clear();
     myPendingEmits = refusedEmits;
-    MSNet::getInstance()->unlockPendingEmits();
     return numEmitted;
 }
 
@@ -193,22 +213,25 @@ MSInsertionControl::tryInsert(SUMOTime time, SUMOVehicle* veh,
 
 void
 MSInsertionControl::checkCandidates(SUMOTime time, const bool preCheck) {
-    if (myMaxDepartDelay >= 0) {
-        for (auto it = myPendingEmits.begin(); it != myPendingEmits.end();) {
-            SUMOVehicle* veh = *it;
-            if (time - veh->getParameter().depart > myMaxDepartDelay) {
-                // remove vehicles waiting too long for departure
-                myVehicleControl.deleteVehicle(veh, true);
-                it = myPendingEmits.erase(it);
-            } else {
-                it++;
+    {
+        const PendingEmitsLocker lock;
+        if (myMaxDepartDelay >= 0) {
+            for (auto it = myPendingEmits.begin(); it != myPendingEmits.end();) {
+                SUMOVehicle* veh = *it;
+                if (time - veh->getParameter().depart > myMaxDepartDelay) {
+                    // remove vehicles waiting too long for departure
+                    myVehicleControl.deleteVehicle(veh, true);
+                    it = myPendingEmits.erase(it);
+                } else {
+                    it++;
+                }
             }
         }
-    }
-    while (myAllVeh.anyWaitingBefore(time)) {
-        const MSVehicleContainer::VehicleVector& top = myAllVeh.top();
-        copy(top.begin(), top.end(), back_inserter(myPendingEmits));
-        myAllVeh.pop();
+        while (myAllVeh.anyWaitingBefore(time)) {
+            const MSVehicleContainer::VehicleVector& top = myAllVeh.top();
+            copy(top.begin(), top.end(), back_inserter(myPendingEmits));
+            myAllVeh.pop();
+        }
     }
     if (preCheck) {
         MSVehicleContainer::VehicleVector::const_iterator veh;
@@ -339,6 +362,7 @@ MSInsertionControl::retractDescheduleDeparture(const SUMOVehicle* veh) {
 
 void
 MSInsertionControl::alreadyDeparted(SUMOVehicle* veh) {
+    const PendingEmitsLocker lock;
     myPendingEmits.erase(std::remove(myPendingEmits.begin(), myPendingEmits.end(), veh), myPendingEmits.end());
     myAllVeh.remove(veh);
 }
@@ -347,6 +371,7 @@ MSInsertionControl::alreadyDeparted(SUMOVehicle* veh) {
 void
 MSInsertionControl::clearPendingVehicles(const std::string& route) {
     //clear out the refused vehicle list, deleting the vehicles entirely
+    const PendingEmitsLocker lock;
     MSVehicleContainer::VehicleVector::iterator veh;
     for (veh = myPendingEmits.begin(); veh != myPendingEmits.end();) {
         if ((*veh)->getRoute().getID() == route || route == "") {
@@ -361,9 +386,9 @@ MSInsertionControl::clearPendingVehicles(const std::string& route) {
 
 int
 MSInsertionControl::getPendingEmits(const MSLane* lane) {
-    const MSNet* net = MSNet::getInstance();
-    if (net->getCurrentTimeStep() != myPendingEmitsUpdateTime) {
-        net->lockPendingEmits();
+    // the gui thread (coloring) and the simulation thread (tracker) may both call this
+    const PendingEmitsLocker lock;
+    if (MSNet::getInstance()->getCurrentTimeStep() != myPendingEmitsUpdateTime) {
         // updated pending emits (only once per time step)
         myPendingEmitsForLane.clear();
         for (const SUMOVehicle* const veh : myPendingEmits) {
@@ -379,7 +404,6 @@ MSInsertionControl::getPendingEmits(const MSLane* lane) {
             }
         }
         myPendingEmitsUpdateTime = MSNet::getInstance()->getCurrentTimeStep();
-        net->unlockPendingEmits();
     }
     return myPendingEmitsForLane[lane];
 }
@@ -428,6 +452,7 @@ MSInsertionControl::clearState() {
     myFlows.clear();
     myFlowIDs.clear();
     myAllVeh.clearState();
+    const PendingEmitsLocker lock;
     myPendingEmits.clear();
     myEmitCandidates.clear();
     myAbortedEmits.clear();
