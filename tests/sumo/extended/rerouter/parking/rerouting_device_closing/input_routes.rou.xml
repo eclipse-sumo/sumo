@@ -1,0 +1,12 @@
+<routes>
+    <vType id="DEFAULT_VEHTYPE" sigma="0"/>
+
+    <vehicle id="searching" depart="0">
+        <route edges="beg middle end rend"/>
+        <param key="has.rerouting.device" value="true"/>
+        <param key="parking.anywhere" value="0"/>
+        <stop parkingArea="dest" duration="10"/>
+    </vehicle>
+    <!-- does not pass the rerouter and must still find the route across the closed edge -->
+    <trip id="other" depart="20" from="right" to="rend"/>
+</routes>

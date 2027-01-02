@@ -1,0 +1,12 @@
+<additional>
+    <parkingArea id="onTheWay" lane="beg_0" startPos="300" endPos="350" roadsideCapacity="1"/>
+    <parkingArea id="dest" lane="middle_0" startPos="100" endPos="150" roadsideCapacity="1"/>
+    <rerouter id="rerouter" edges="beg middle">
+        <interval begin="0" end="100">
+            <!-- there is no route from any parkingArea to the destination -->
+            <closingReroute id="end"/>
+            <parkingAreaReroute id="onTheWay" visible="true"/>
+            <parkingAreaReroute id="dest" visible="true"/>
+        </interval>
+    </rerouter>
+</additional>

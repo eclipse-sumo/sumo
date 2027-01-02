@@ -140,8 +140,8 @@ public:
      */
     void loadState(const SUMOSAXAttributes& attrs) override;
 
-    /// @brief initiate the rerouting, create router / thread pool on first use
-    void reroute(const SUMOTime currentTime, const bool onInit = false);
+    /// @brief initiate the rerouting, create router / thread pool on first use (without useThreads the calling thread computes the route)
+    void reroute(const SUMOTime currentTime, const bool onInit = false, const bool useThreads = true);
 
 
     /** @brief Labels the current time step as "unroutable".

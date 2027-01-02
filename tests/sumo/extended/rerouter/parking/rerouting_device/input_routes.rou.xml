@@ -1,0 +1,33 @@
+<routes>
+    <vType id="DEFAULT_VEHTYPE" sigma="0">
+        <param key="parking.distanceto.weight" value="0"/>
+    </vType>
+    <vType id="slow" maxSpeed="5" sigma="0"/>
+    <route id="route" edges="beg middle end rend"/>
+
+    <vehicle id="occupant" depart="0" departPos="stop">
+        <route edges="end rend"/>
+        <stop parkingArea="dest" duration="1000"/>
+    </vehicle>
+    <vehicle id="slow_middle" type="slow" depart="0" departSpeed="max">
+        <route edges="middle end rend"/>
+    </vehicle>
+    <vehicle id="slow_right" type="slow" depart="0" departSpeed="max">
+        <route edges="right right2end end rend"/>
+    </vehicle>
+
+    <vehicle id="no_device" depart="10" route="route">
+        <param key="parking.timeto.weight" value="1"/>
+        <stop parkingArea="dest" duration="10"/>
+    </vehicle>
+    <vehicle id="device_timeto" depart="15" route="route">
+        <param key="has.rerouting.device" value="true"/>
+        <param key="parking.timeto.weight" value="1"/>
+        <stop parkingArea="dest" duration="10"/>
+    </vehicle>
+    <vehicle id="device_timefrom" depart="20" route="route">
+        <param key="has.rerouting.device" value="true"/>
+        <param key="parking.timefrom.weight" value="1"/>
+        <stop parkingArea="dest" duration="10"/>
+    </vehicle>
+</routes>

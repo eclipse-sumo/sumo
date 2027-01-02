@@ -42,3 +42,6 @@ zeroPower
 
 # Vehicles charge if there is a charging station on the same lane as their original stop
 opportunistic
+
+# travel times to and from a charging station use the speeds of the rerouting device, also on partially used edges (#9651)
+rerouting_device

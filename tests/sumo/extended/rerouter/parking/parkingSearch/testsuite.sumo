@@ -50,3 +50,6 @@ badges
 
 # restrict access to some parkingAreas but give vehicles the needed permissions
 badges_available
+
+# routing threads must not interfere with the parking search when vehicles are rerouted at the end of a stop (#9651)
+rerouting_threads

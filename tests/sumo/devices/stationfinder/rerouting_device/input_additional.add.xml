@@ -1,0 +1,5 @@
+<additional>
+    <!-- the vehicle 'slow' drives with 10m/s on this edge -->
+    <chargingStation id="slowMiddle" lane="middle_0" startPos="450" endPos="500" power="50000"/>
+    <chargingStation id="freeLeft" lane="left_0" startPos="450" endPos="500" power="50000"/>
+</additional>
