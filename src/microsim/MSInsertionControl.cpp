@@ -467,6 +467,18 @@ MSInsertionControl::getFlowPars(const std::string& id) const {
     return nullptr;
 }
 
+std::vector<std::string>
+MSInsertionControl::getFlowRouteIDs(const std::set<std::string>& idsOrLines) const {
+    std::vector<std::string> result;
+    for (const Flow& f : myFlows) {
+        if (idsOrLines.count(f.pars->id) > 0 || idsOrLines.count(f.pars->line) > 0) {
+            result.push_back(f.pars->routeid);
+        }
+    }
+    return result;
+}
+
+
 SUMOVehicle*
 MSInsertionControl::getLastFlowVehicle(const std::string& id) const {
     const auto it = myFlowIDs.find(id);

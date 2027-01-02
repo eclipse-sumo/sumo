@@ -1,0 +1,8 @@
+<viewsettings>
+    <scheme name="person_plan">
+        <persons person_exaggeration="2"/>
+    </scheme>
+    <delay value="100"/>
+    <viewport zoom="85" x="100" y="50"/>
+    <breakpoint time="20"/>
+</viewsettings>

@@ -1214,6 +1214,7 @@ The [background images (decals)](#showing_background_images) support attribute `
 - To show the route of a person, right click and select *Show Current
   Route*. To show the trajectory on a walkingarea, select *Show
   Walkingarea Path*.
+- To show the whole plan of a person, right-click the person and select *Show All Routes*. This highlights the edges of all walks and the position of every stop, labelled with its duration and activity type. For every ride, it highlights the edges between the boarding edge and the destination on the route of each loaded vehicle or flow which matches the attribute `lines`. A ride is not shown if no matching vehicle or flow is loaded (e.g. after the vehicle has left the simulation or with `lines="ANY"`). A personTrip is not shown before it has been routed. *Show Current Route* highlights the current walk only.
 - To highlight an arbitrary set of edges in the simulation create a
   [selection file](#selecting_objects) and [color edges *by
   selection*](#edgelane_visualization_settings)

@@ -1,0 +1,14 @@
+<routes>
+    <vType id="bus" vClass="bus"/>
+    <person id="p0" depart="0">
+        <walk edges="A1A0 A0B0" busStop="start"/>
+        <stop busStop="start" duration="60" actType="shopping"/>
+        <ride busStop="end" lines="42"/>
+        <walk edges="C1B1 B1A1"/>
+    </person>
+    <flow id="busFlow" type="bus" line="42" begin="240" end="1000" period="300">
+        <route edges="A0B0 B0C0 C0C1 C1B1"/>
+        <stop busStop="start" duration="10"/>
+        <stop busStop="end" duration="10"/>
+    </flow>
+</routes>

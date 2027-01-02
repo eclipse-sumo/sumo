@@ -22,10 +22,15 @@
 #include <config.h>
 
 #include <gui/GUIApplicationWindow.h>
+#include <microsim/MSInsertionControl.h>
+#include <microsim/MSNet.h>
+#include <microsim/MSRoute.h>
 #include <microsim/MSStoppingPlace.h>
+#include <microsim/MSVehicleControl.h>
 #include <microsim/transportables/MSTransportableControl.h>
 #include <microsim/logging/FunctionBinding.h>
 #include <microsim/transportables/MSPModel_Striping.h>
+#include <microsim/transportables/MSStageDriving.h>
 #include <microsim/transportables/MSStageWaiting.h>
 #include <microsim/transportables/MSStageWalking.h>
 #include <utils/common/MsgHandler.h>
@@ -49,6 +54,8 @@
 FXDEFMAP(GUIPerson::GUIPersonPopupMenu) GUIPersonPopupMenuMap[] = {
     FXMAPFUNC(SEL_COMMAND, MID_SHOW_CURRENTROUTE,     GUIPerson::GUIPersonPopupMenu::onCmdShowCurrentRoute),
     FXMAPFUNC(SEL_COMMAND, MID_HIDE_CURRENTROUTE,     GUIPerson::GUIPersonPopupMenu::onCmdHideCurrentRoute),
+    FXMAPFUNC(SEL_COMMAND, MID_SHOW_ALLROUTES,        GUIPerson::GUIPersonPopupMenu::onCmdShowAllRoutes),
+    FXMAPFUNC(SEL_COMMAND, MID_HIDE_ALLROUTES,        GUIPerson::GUIPersonPopupMenu::onCmdHideAllRoutes),
     FXMAPFUNC(SEL_COMMAND, MID_SHOW_WALKINGAREA_PATH, GUIPerson::GUIPersonPopupMenu::onCmdShowWalkingareaPath),
     FXMAPFUNC(SEL_COMMAND, MID_HIDE_WALKINGAREA_PATH, GUIPerson::GUIPersonPopupMenu::onCmdHideWalkingareaPath),
     FXMAPFUNC(SEL_COMMAND, MID_SHOWPLAN,              GUIPerson::GUIPersonPopupMenu::onCmdShowPlan),
@@ -94,6 +101,22 @@ GUIPerson::GUIPersonPopupMenu::onCmdHideCurrentRoute(FXObject*, FXSelector, void
     return 1;
 }
 
+
+long
+GUIPerson::GUIPersonPopupMenu::onCmdShowAllRoutes(FXObject*, FXSelector, void*) {
+    assert(myObject->getType() == GLO_PERSON);
+    if (!static_cast<GUIPerson*>(myObject)->hasActiveAddVisualisation(myParent, VO_SHOW_ALL_ROUTES)) {
+        static_cast<GUIPerson*>(myObject)->addActiveAddVisualisation(myParent, VO_SHOW_ALL_ROUTES);
+    }
+    return 1;
+}
+
+long
+GUIPerson::GUIPersonPopupMenu::onCmdHideAllRoutes(FXObject*, FXSelector, void*) {
+    assert(myObject->getType() == GLO_PERSON);
+    static_cast<GUIPerson*>(myObject)->removeActiveAddVisualisation(myParent, VO_SHOW_ALL_ROUTES);
+    return 1;
+}
 
 long
 GUIPerson::GUIPersonPopupMenu::onCmdShowWalkingareaPath(FXObject*, FXSelector, void*) {
@@ -198,6 +221,11 @@ GUIPerson::getPopUpMenu(GUIMainWindow& app, GUISUMOAbstractView& parent) {
         GUIDesigns::buildFXMenuCommand(ret, "Hide Current Route", nullptr, ret, MID_HIDE_CURRENTROUTE);
     } else {
         GUIDesigns::buildFXMenuCommand(ret, "Show Current Route", nullptr, ret, MID_SHOW_CURRENTROUTE);
+    }
+    if (hasActiveAddVisualisation(&parent, VO_SHOW_ALL_ROUTES)) {
+        GUIDesigns::buildFXMenuCommand(ret, "Hide All Routes", nullptr, ret, MID_HIDE_ALLROUTES);
+    } else {
+        GUIDesigns::buildFXMenuCommand(ret, "Show All Routes", nullptr, ret, MID_SHOW_ALLROUTES);
     }
     if (hasActiveAddVisualisation(&parent, VO_SHOW_WALKINGAREA_PATH)) {
         GUIDesigns::buildFXMenuCommand(ret, "Hide Walkingarea Path", nullptr, ret, MID_HIDE_WALKINGAREA_PATH);
@@ -357,17 +385,151 @@ GUIPerson::drawGLAdditional(GUISUMOAbstractView* const parent, const GUIVisualiz
             GLHelper::setColor(darker);
             MSStageWalking* stage = dynamic_cast<MSStageWalking*>(getCurrentStage());
             assert(stage != 0);
-            const double exaggeration = getExaggeration(s);
-            const ConstMSEdgeVector& edges = stage->getRoute();
-            const bool s2 = s.secondaryShape;
-            for (ConstMSEdgeVector::const_iterator it = edges.begin(); it != edges.end(); ++it) {
-                GUILane* lane = static_cast<GUILane*>((*it)->getLanes()[0]);
-                GLHelper::drawBoxLines(lane->getShape(s2), lane->getShapeRotations(s2), lane->getShapeLengths(s2), exaggeration);
-            }
+            drawAction_drawEdges(s, stage->getRoute(), false);
         }
+    }
+    if (hasActiveAddVisualisation(parent, VO_SHOW_ALL_ROUTES)) {
+        drawAction_drawPlan(s);
     }
     GLHelper::popMatrix();
     GLHelper::popName();
+}
+
+
+void
+GUIPerson::drawAction_drawEdges(const GUIVisualizationSettings& s, const ConstMSEdgeVector& edges, const bool skipSidewalks) const {
+    const double exaggeration = getExaggeration(s);
+    const bool s2 = s.secondaryShape;
+    for (const MSEdge* const edge : edges) {
+        MSLane* drawn = edge->getLanes().front();
+        if (skipSidewalks) {
+            for (MSLane* const cand : edge->getLanes()) {
+                if (cand->getPermissions() != SVC_PEDESTRIAN) {
+                    drawn = cand;
+                    break;
+                }
+            }
+        }
+        GUILane* lane = static_cast<GUILane*>(drawn);
+        GLHelper::drawBoxLines(lane->getShape(s2), lane->getShapeRotations(s2), lane->getShapeLengths(s2), exaggeration);
+    }
+}
+
+
+void
+GUIPerson::drawAction_drawPlan(const GUIVisualizationSettings& s) const {
+    setColor(s);
+    const RGBColor current = GLHelper::getColor();
+    const RGBColor darker = current.changedBrightness(-51);
+    std::map<const MSLane*, int> labels; // count the stop labels per lane
+    for (int i = -getCurrentStageIndex(); i < getNumRemainingStages(); i++) {
+        switch (getNextStage(i)->getStageType()) {
+            case MSStageType::WALKING:
+                GLHelper::setColor(darker);
+                drawAction_drawEdges(s, static_cast<const MSStageWalking*>(getNextStage(i))->getRoute(), false);
+                break;
+            case MSStageType::DRIVING:
+                GLHelper::setColor(darker);
+                for (const ConstMSEdgeVector& edges : getRideEdges(i)) {
+                    drawAction_drawEdges(s, edges, true);
+                }
+                break;
+            case MSStageType::WAITING:
+                GLHelper::setColor(current);
+                drawAction_drawStop(s, i, labels);
+                break;
+            default:
+                break;
+        }
+    }
+}
+
+
+std::set<ConstMSEdgeVector>
+GUIPerson::getRideEdges(const int offset) const {
+    const MSStageDriving* const ride = static_cast<const MSStageDriving*>(getNextStage(offset));
+    const MSEdge* from = ride->getFromEdge();
+    if (offset > 0) {
+        // the boarding edge is only known after the ride has started (see MSStageDriving::proceed)
+        const MSStage* const previous = getNextStage(offset - 1);
+        const MSStoppingPlace* const stop = previous->getDestinationStop();
+        if (stop != nullptr && (from == nullptr || stop->getAccessPos(from) >= 0)) {
+            from = &stop->getLane().getEdge();
+        } else if (from == nullptr) {
+            from = previous->getDestination();
+        }
+    }
+    std::set<ConstMSEdgeVector> result;
+    const auto addRoute = [&](const ConstMSEdgeVector & route) {
+        const auto begin = std::find(route.begin(), route.end(), from);
+        const auto end = std::find(begin, route.end(), ride->getDestination());
+        if (end != route.end()) {
+            result.insert(ConstMSEdgeVector(begin, end + 1));
+        }
+    };
+    const std::set<std::string>& lines = ride->getLines();
+    const MSVehicleControl& vc = MSNet::getInstance()->getVehicleControl();
+    for (auto it = vc.loadedVehBegin(); it != vc.loadedVehEnd(); ++it) {
+        if (lines.count(it->first) > 0 || lines.count(it->second->getParameter().line) > 0) {
+            addRoute(it->second->getRoute().getEdges());
+        }
+    }
+    // flows which have not yet inserted all of their vehicles
+    for (const std::string& routeID : MSNet::getInstance()->getInsertionControl().getFlowRouteIDs(lines)) {
+        // do not sample from route distributions as this would change the simulation
+        const RandomDistributor<ConstMSRoutePtr>* const dist = MSRoute::distDictionary(routeID);
+        if (dist != nullptr) {
+            for (ConstMSRoutePtr route : dist->getVals()) {
+                addRoute(route->getEdges());
+            }
+        } else {
+            ConstMSRoutePtr route = MSRoute::dictionary(routeID);
+            if (route != nullptr) {
+                addRoute(route->getEdges());
+            }
+        }
+    }
+    return result;
+}
+
+
+void
+GUIPerson::drawAction_drawStop(const GUIVisualizationSettings& s, const int offset, std::map<const MSLane*, int>& labels) const {
+    const MSStageWaiting* const stage = static_cast<const MSStageWaiting*>(getNextStage(offset));
+    const MSStoppingPlace* const stop = stage->getDestinationStop();
+    const MSLane* const lane = stop != nullptr ? &stop->getLane() : stage->getDestination()->getLanes().front();
+    const PositionVector& laneShape = lane->getShape(s.secondaryShape);
+    const double lgf = lane->getLengthGeometryFactor(s.secondaryShape);
+    const double exaggeration = getExaggeration(s);
+    Position pos;
+    glTranslated(0, 0, .05); // draw on top of the routes
+    if (stop != nullptr) {
+        const PositionVector shape = laneShape.getSubpart(lgf * stop->getBeginLanePosition(), lgf * stop->getEndLanePosition());
+        GLHelper::drawBoxLines(shape, exaggeration);
+        pos = shape.positionAtOffset(shape.length() / 2);
+    } else {
+        // the position of a later stop may only be set when the stop starts (it is the previous arrival position)
+        double lanePos = stage->getArrivalPos();
+        for (int i = offset - 1; lanePos == MSStage::ARRIVALPOS_UNSPECIFIED && i >= -getCurrentStageIndex(); i--) {
+            lanePos = getNextStage(i)->getArrivalPos();
+        }
+        pos = laneShape.positionAtOffset(lgf * lanePos);
+        GLHelper::drawBoxLines(laneShape.getOrthogonal(pos, 10, true, lane->getWidth()), 0.5 * exaggeration);
+    }
+    glTranslated(0, 0, -.05);
+    std::string label = "stop";
+    if (stage->getUntil() > 0) {
+        label += " until:" + time2string(stage->getUntil());
+    }
+    if (stage->getPlannedDuration() >= 0) {
+        label += " duration:" + time2string(stage->getPlannedDuration());
+    }
+    if (stage->getActType() != "") {
+        label += " actType:" + stage->getActType();
+    }
+    // shift the labels of repeated stops on the same lane
+    const double shift = s.personValue.scaledSize(s.scale) * labels[lane]++;
+    GLHelper::drawTextSettings(s.personValue, label, pos - Position(0, shift), s.scale, s.angle, GLO_MAX - getType());
 }
 
 
