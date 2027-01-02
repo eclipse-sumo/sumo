@@ -1,0 +1,8 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <!-- the state is saved after this interval has started, so every vehicle on the edge was already checked -->
+    <rerouter id="rerouter" edges="0/0to1/0" probability="0.5">
+        <interval begin="0" end="1000">
+            <destProbReroute id="1/0to1/1" probability="1"/>
+        </interval>
+    </rerouter>
+</additional>
