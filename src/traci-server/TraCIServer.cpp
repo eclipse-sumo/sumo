@@ -576,7 +576,8 @@ TraCIServer::TraCIServer(const SUMOTime begin, const int port, const int numClie
         // set myCurrentSocket != mySockets.end() to indicate that this is the first step in processCommands()
         myCurrentSocket = mySockets.begin();
     } catch (tcpip::SocketException& e) {
-        throw ProcessError(e.what());
+        // failures after all clients have connected do not concern the server socket
+        throw ProcessError(e.what(), (int)mySockets.size() < numClients ? ProcessError::EXIT_TRACI_SOCKET : 1);
     }
 }
 

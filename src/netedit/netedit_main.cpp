@@ -125,7 +125,7 @@ main(int argc, char** argv) {
                             WRITE_ERROR(e.what());
                         }
                         MsgHandler::getErrorInstance()->inform("Quitting (on error).", false);
-                        ret = 1;
+                        ret = e.getExitCode();
                         // open crash dialog with the exception
                         GNECrashDialog(netedit, e);
                     }
@@ -136,6 +136,12 @@ main(int argc, char** argv) {
             delete tagPropertiesDatabase;
         }
 #ifndef _DEBUG
+    } catch (const ProcessError& e) {
+        if (std::string(e.what()).length() > 0) {
+            WRITE_ERROR(e.what());
+        }
+        MsgHandler::getErrorInstance()->inform("Quitting (on error).", false);
+        ret = e.getExitCode();
     } catch (const std::exception& e) {
         if (std::string(e.what()).length() > 0) {
             WRITE_ERROR(e.what());

@@ -430,7 +430,7 @@ main(int argc, char** argv) {
             WRITE_ERROR(e.what());
         }
         MsgHandler::getErrorInstance()->inform("Quitting (on error).", false);
-        ret = 1;
+        ret = e.getExitCode();
     }
 
     delete net;

@@ -38,11 +38,22 @@
 class ProcessError : public std::runtime_error {
 
 public:
+    /// @brief exit code of the applications for errors on command line parsing
+    static const int EXIT_COMMAND_LINE = 2;
+
+    /// @brief exit code of the applications for errors on creating the TraCI server socket
+    static const int EXIT_TRACI_SOCKET = 3;
+
     /// @brief constructor
     ProcessError();
 
     /// @brief parameter constructor
-    ProcessError(const std::string& msg);
+    ProcessError(const std::string& msg, const int exitCode = 1);
+
+    /// @brief get the exit code an application shall return for this error
+    int getExitCode() const {
+        return myExitCode;
+    }
 
     /// @brief get trace
     const std::string& getTrace() const;
@@ -50,6 +61,9 @@ public:
 private:
     /// @brief exception trace
     std::string myTrace;
+
+    /// @brief exit code of the application
+    const int myExitCode;
 
     /// @brief process trace
     void processTrace();

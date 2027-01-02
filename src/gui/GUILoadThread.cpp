@@ -91,6 +91,7 @@ GUILoadThread::run() {
         MsgHandler::getWarningInstance()->addRetriever(myWarningRetriever);
     }
 
+    myExitCode = 1;
     // try to load the given configuration
     OptionsCont& oc = OptionsCont::getOptions();
     try {
@@ -145,6 +146,7 @@ GUILoadThread::run() {
         if (std::string(e.what()) != std::string("Process Error") && std::string(e.what()) != std::string("")) {
             WRITE_ERROR(e.what());
         }
+        myExitCode = e.getExitCode();
         // the options are not valid but maybe we want to quit
         GUIGlobals::gQuitOnEnd = oc.getBool("quit-on-end");
         MsgHandler::getErrorInstance()->inform("Quitting (on error).", false);
@@ -221,6 +223,7 @@ GUILoadThread::run() {
             WRITE_ERROR(e.what());
         }
         MsgHandler::getErrorInstance()->inform("Quitting (on error).", false);
+        myExitCode = e.getExitCode();
         delete net;
         net = nullptr;
 #ifndef _DEBUG
