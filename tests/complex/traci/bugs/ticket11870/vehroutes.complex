@@ -30,7 +30,7 @@
             <route replacedOnEdge="CE" reason="traci:moveToXY" replacedAtTime="12.00" probability="0" edges="SC CN"/>
             <route edges="CE"/>
         </routeDistribution>
-        <stop lane="SC_0" startPos="59.90" endPos="60.00" duration="7.00"/>
+        <stop lane="SC_0" startPos="59.90" endPos="60.00" duration="0.00"/>
     </vehicle>
 
 </routes>
