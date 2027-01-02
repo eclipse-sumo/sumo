@@ -958,7 +958,8 @@ MSVehicle::Influencer::implicitSpeedRemote(const MSVehicle* veh, double oldSpeed
                              : (veh->getLane() != nullptr
                                 ? veh->getLane()->getVehicleMaxSpeed(veh)
                                 : veh->getMaxSpeed()));
-    return MIN2(maxSpeed, MAX2(minSpeed, DIST2SPEED(dist)));
+    const double implicitSpeed = dist > 0 ? MSCFModel::speedAfterTime(TS, oldSpeed, dist) : 0.;
+    return MIN2(maxSpeed, MAX2(MAX2(minSpeed, 0.), implicitSpeed));
 }
 
 
