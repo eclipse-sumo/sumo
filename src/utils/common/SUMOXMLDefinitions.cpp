@@ -873,6 +873,10 @@ SequentialStringBijection::Entry SUMOXMLDefinitions::attrs[] = {
     /// @name carFollow model attributes
     { "sigma",                  SUMO_ATTR_SIGMA },
     { "sigmaStep",              SUMO_ATTR_SIGMA_STEP },
+    { "sigmaAccel",             SUMO_ATTR_SIGMA_ACCEL },
+    { "sigmaCoast",             SUMO_ATTR_SIGMA_COAST },
+    { "sigmaBrake",             SUMO_ATTR_SIGMA_BRAKE },
+    { "sigmaCoastDecel",        SUMO_ATTR_SIGMA_COAST_DECEL },
     { "startupDelay",           SUMO_ATTR_STARTUP_DELAY },
     { "tau",                    SUMO_ATTR_TAU },
     { "tmp1",                   SUMO_ATTR_TMP1 },
