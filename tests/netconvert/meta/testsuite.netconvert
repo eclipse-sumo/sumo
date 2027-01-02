@@ -7,6 +7,9 @@ version
 # Tests no input
 noop
 
+# Tests that --language alone is treated like no input
+noop_language
+
 # Tests full template writing
 write_template_full
 

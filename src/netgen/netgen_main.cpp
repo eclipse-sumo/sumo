@@ -237,7 +237,7 @@ main(int argc, char** argv) {
         fillOptions();
         OptionsIO::setArgs(argc, argv);
         OptionsIO::getOptions();
-        if (oc.processMetaOptions(argc < 2)) {
+        if (oc.processMetaOptions(argc < 2 || oc.isLanguageOnly())) {
             SystemFrame::close();
             return 0;
         }

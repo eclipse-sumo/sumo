@@ -656,6 +656,19 @@ OptionsCont::splitLines(std::ostream& os, std::string what,
 
 
 bool
+OptionsCont::isLanguageOnly() const {
+    const Option* const language = getSecure("language");
+    for (const auto& address : myAddresses) {
+        // the language option must be set and all others must not
+        if (address.second->isDefault() == (address.second == language)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+
+bool
 OptionsCont::processMetaOptions(bool missingOptions) {
     MsgHandler::setupI18n(getString("language"));
     localizeDescriptions();
