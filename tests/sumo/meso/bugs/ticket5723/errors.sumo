@@ -1,3 +1,4 @@
+Warning: Option --meso-recheck delays checking entry to short edge '-gneE1' by 1.82s after its vehicle's scheduled exit.
 Warning: Teleporting vehicle '129'; waited too long, from edge 'EC':0, time=260.40.
 Warning: Vehicle '129' ends teleporting on edge '-gneE7':0, time=267.60.
 Warning: Teleporting vehicle '100'; waited too long, from edge 'NC':0, time=308.01.
