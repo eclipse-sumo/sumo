@@ -19,6 +19,7 @@
 /****************************************************************************/
 #pragma once
 #include <config.h>
+#include <cstdio>
 #include <string>
 
 // ===========================================================================
@@ -46,6 +47,10 @@ public:
 
     /// @brief run a shell command without popping up any windows (particuarly on win32)
     static unsigned long runHiddenCommand(const std::string& cmd);
+
+    /// @brief Open a shell command's combined stdout and stderr for reading.
+    /// Close the returned pipe with pclose (or _pclose on Windows).
+    static std::FILE* openCommandOutput(const std::string& command);
 
     /// @brie get modified time
     static long long getModifiedTime(const std::string& fname);

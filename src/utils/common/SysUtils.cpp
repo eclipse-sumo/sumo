@@ -103,6 +103,17 @@ SysUtils::runHiddenCommand(const std::string& cmd) {
 }
 
 
+std::FILE*
+SysUtils::openCommandOutput(const std::string& command) {
+#ifdef WIN32
+    // _popen calls cmd.exe /c, which strips the outer quotes when several arguments are quoted.
+    return _popen(StringUtils::transcodeLocal("\"" + command + " 2>&1\"", true).c_str(), "r");
+#else
+    return popen((command + " 2>&1").c_str(), "r");
+#endif
+}
+
+
 long long
 SysUtils::getModifiedTime(const std::string& fname) {
     struct stat result;
