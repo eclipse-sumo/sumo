@@ -63,7 +63,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <device id="vehroute_v1" state="0.81 0.00 -1.00 0"/>
     </vehicle>
     <segment id="beg:0">
-        <vehicles time="15630" blockTime="-9223372036854775808" value="v1"/>
+        <vehicles time="15630" blockTime="-9223372036854775808" value="v1" state="d8000 0"/>
     </segment>
     <segment id="middle:0">
         <vehicles time="-1" blockTime="8668" value="v0"/>

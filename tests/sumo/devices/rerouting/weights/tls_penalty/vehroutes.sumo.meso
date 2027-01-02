@@ -51,7 +51,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <vehicle id="t" depart="0.00" departPos="0.00" arrivalPos="0.00" arrival="16.00">
+    <vehicle id="t" depart="1.00" departPos="0.00" arrivalPos="0.00" arrival="16.00">
         <route cost="37.05" savings="0.00" edges="SC CS SC"/>
     </vehicle>
 

@@ -1,6 +1,9 @@
 # test state saving with persons
 persons
 
+# preserve departure headways in a congested mesoscopic queue
+meso_departure_headways
+
 # railway specific tests
 rail
 
