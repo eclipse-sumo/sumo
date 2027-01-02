@@ -24,7 +24,7 @@
         <osm-files value="" synonymes="osm" type="FILE" help="Reads pois from FILE assuming they&apos;re coded in OSM"/>
         <osm.keep-full-type value="false" type="BOOL" help="The type will be made of the key-value - pair"/>
         <osm.use-name value="false" type="BOOL" help="The id will be set from the given &apos;name&apos; attribute"/>
-        <osm.merge-relations value="-1" type="FLOAT" help="If FLOAT &gt;= 0, assemble one polygon from all ways of a relation if they all connect with gaps below FLOAT"/>
+        <osm.merge-relations value="-1" type="FLOAT" help="If FLOAT &gt;= 0, assemble outer rings from relation ways using a maximum gap of FLOAT"/>
         <geojson-files value="" type="FILE" help="Reads shapes from geojson FILE"/>
         <shapefile-prefixes value="" synonymes="shape-files shapefile shapefile-prefix" deprecated="shape-files" type="FILE" help="Reads shapes from shapefiles FILE"/>
         <shapefile.guess-projection value="false" synonymes="arcview.guess-projection" deprecated="arcview.guess-projection" type="BOOL" help="Guesses the shapefile&apos;s projection"/>

@@ -33,9 +33,8 @@ Input Options:
                                      pair
   --osm.use-name                    The id will be set from the given 'name'
                                      attribute
-  --osm.merge-relations FLOAT       If FLOAT >= 0, assemble one polygon from
-                                     all ways of a relation if they all connect
-                                     with gaps below FLOAT
+  --osm.merge-relations FLOAT       If FLOAT >= 0, assemble outer rings from
+                                     relation ways using a maximum gap of FLOAT
   --geojson-files FILE              Reads shapes from geojson FILE
   --shapefile-prefixes FILE         Reads shapes from shapefiles FILE
   --shapefile.guess-projection      Guesses the shapefile's projection
