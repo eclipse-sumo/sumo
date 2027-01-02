@@ -164,7 +164,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="3"  state="yyyyyGryrrrrrrrrr"/>
     </tlLogic>
 
-    <junction id="A0" type="priority" x="200.00" y="100.00" incLanes="A1A0_0 A1A0_1 B0A0_0 B0A0_1 bottom0A0_0 bottom0A0_1 bottom0A0_2 left0A0_0 left0A0_1" intLanes="" shape="195.80,107.20 204.20,107.20 204.89,105.53 205.75,104.95 206.96,104.53 208.51,104.28 210.40,104.20 210.40,95.80 208.73,95.47 208.15,95.05 207.73,94.47 207.48,93.72 207.40,92.80 192.60,92.80 192.27,94.47 191.85,95.05 191.27,95.47 190.52,95.72 189.60,95.80 189.60,104.20 193.04,104.53 194.25,104.95 195.11,105.53 195.63,106.28">
+    <junction id="A0" type="priority" x="200.00" y="100.00" incLanes="A1A0_0 A1A0_1 B0A0_0 B0A0_1 bottom0A0_0 bottom0A0_1 bottom0A0_2 left0A0_0 left0A0_1" shape="195.80,107.20 204.20,107.20 204.89,105.53 205.75,104.95 206.96,104.53 208.51,104.28 210.40,104.20 210.40,95.80 208.73,95.47 208.15,95.05 207.73,94.47 207.48,93.72 207.40,92.80 192.60,92.80 192.27,94.47 191.85,95.05 191.27,95.47 190.52,95.72 189.60,95.80 189.60,104.20 193.04,104.53 194.25,104.95 195.11,105.53 195.63,106.28">
         <request index="0"  response="0000000000000000000000000000" foes="0000000000010000000100000000"/>
         <request index="1"  response="0000000000000000000000000000" foes="0111111010010000101100001000"/>
         <request index="2"  response="0000000001101100000000010000" foes="0110110001101101101100011000"/>
@@ -194,7 +194,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="26" response="0000000011010000110100110110" foes="0000000011010000110101110110"/>
         <request index="27" response="0000000010000000100000001000" foes="0000000010000000100000001000"/>
     </junction>
-    <junction id="A1" type="traffic_light" x="200.00" y="200.00" incLanes="top0A1_0 top0A1_1 B1A1_0 B1A1_1 B1A1_2 A0A1_0 A0A1_1 left1A1_0 left1A1_1 left1A1_2" intLanes="" shape="195.80,210.40 204.20,210.40 204.53,208.73 204.95,208.15 205.53,207.73 206.28,207.48 207.20,207.40 207.20,195.80 205.53,195.11 204.95,194.25 204.53,193.04 204.28,191.49 204.20,189.60 195.80,189.60 195.47,191.27 195.05,191.85 194.47,192.27 193.72,192.52 192.80,192.60 192.80,207.40 194.47,207.73 195.05,208.15 195.47,208.73 195.72,209.48">
+    <junction id="A1" type="traffic_light" x="200.00" y="200.00" incLanes="top0A1_0 top0A1_1 B1A1_0 B1A1_1 B1A1_2 A0A1_0 A0A1_1 left1A1_0 left1A1_1 left1A1_2" shape="195.80,210.40 204.20,210.40 204.53,208.73 204.95,208.15 205.53,207.73 206.28,207.48 207.20,207.40 207.20,195.80 205.53,195.11 204.95,194.25 204.53,193.04 204.28,191.49 204.20,189.60 195.80,189.60 195.47,191.27 195.05,191.85 194.47,192.27 193.72,192.52 192.80,192.60 192.80,207.40 194.47,207.73 195.05,208.15 195.47,208.73 195.72,209.48">
         <request index="0"  response="00000000000000000000100000000" foes="00000000000100000000100000000"/>
         <request index="1"  response="01111110000000001101100000000" foes="01111110100100001101100001000"/>
         <request index="2"  response="01101100011011011101100010000" foes="01101100011011011101100011000"/>
@@ -225,13 +225,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="27" response="00000000000000001110100000000" foes="00000000110100001110101110110"/>
         <request index="28" response="00000000100000001100000000000" foes="00000000100000001100000000000"/>
     </junction>
-    <junction id="B0" type="priority" x="300.00" y="100.00" incLanes="right0B0_0 right0B0_1 A0B0_0 A0B0_1" intLanes="" shape="300.00,104.20 300.00,95.80 300.00,104.20">
+    <junction id="B0" type="priority" x="300.00" y="100.00" incLanes="right0B0_0 right0B0_1 A0B0_0 A0B0_1" shape="300.00,104.20 300.00,95.80 300.00,104.20">
         <request index="0" response="0000" foes="0000"/>
         <request index="1" response="0000" foes="0000"/>
         <request index="2" response="0000" foes="0000"/>
         <request index="3" response="0000" foes="0000"/>
     </junction>
-    <junction id="B1" type="traffic_light" x="300.00" y="200.00" incLanes="top1B1_0 top1B1_1 right1B1_0 right1B1_1 right1B1_2 A1B1_0 A1B1_1" intLanes="" shape="295.80,210.40 304.20,210.40 304.53,208.73 304.95,208.15 305.53,207.73 306.28,207.48 307.20,207.40 307.20,192.60 304.08,192.84 301.83,193.43 298.17,194.97 295.92,195.56 292.80,195.80 292.80,207.40 294.47,207.73 295.05,208.15 295.47,208.73 295.72,209.48">
+    <junction id="B1" type="traffic_light" x="300.00" y="200.00" incLanes="top1B1_0 top1B1_1 right1B1_0 right1B1_1 right1B1_2 A1B1_0 A1B1_1" shape="295.80,210.40 304.20,210.40 304.53,208.73 304.95,208.15 305.53,207.73 306.28,207.48 307.20,207.40 307.20,192.60 304.08,192.84 301.83,193.43 298.17,194.97 295.92,195.56 292.80,195.80 292.80,207.40 294.47,207.73 295.05,208.15 295.47,208.73 295.72,209.48">
         <request index="0"  response="00000000001000000" foes="00000000001000000"/>
         <request index="1"  response="01111101101000000" foes="01111101101000100"/>
         <request index="2"  response="00000001101000010" foes="00000001101000010"/>
@@ -250,43 +250,43 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="15" response="00000001111000000" foes="00000001111011010"/>
         <request index="16" response="00000001100000000" foes="00000001100000000"/>
     </junction>
-    <junction id="bottom0" type="priority" x="200.00" y="0.00" incLanes="A0bottom0_0 A0bottom0_1 A0bottom0_2" intLanes="" shape="200.00,0.00 192.60,0.00 200.00,0.00" fringe="outer">
+    <junction id="bottom0" type="priority" x="200.00" y="0.00" incLanes="A0bottom0_0 A0bottom0_1 A0bottom0_2" shape="200.00,0.00 192.60,0.00 200.00,0.00" fringe="outer">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="gneJ0" type="priority" x="400.00" y="0.00" incLanes="gneE0_0" intLanes="" shape="400.00,0.00 396.80,0.00 400.00,0.00">
+    <junction id="gneJ0" type="priority" x="400.00" y="0.00" incLanes="gneE0_0" shape="400.00,0.00 396.80,0.00 400.00,0.00">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="gneJ1" type="priority" x="0.00" y="100.00" incLanes="-gneE1_0" intLanes="" shape="0.00,100.00 0.00,103.20 0.00,100.00">
+    <junction id="gneJ1" type="priority" x="0.00" y="100.00" incLanes="-gneE1_0" shape="0.00,100.00 0.00,103.20 0.00,100.00">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="gneJ2" type="dead_end" x="200.00" y="400.00" incLanes="gneE2_0 gneE2_1" intLanes="" shape="204.20,400.00 200.00,400.00"/>
-    <junction id="gneJ3" type="dead_end" x="300.00" y="400.00" incLanes="" intLanes="" shape="300.00,400.00 295.80,400.00"/>
-    <junction id="gneJ4" type="dead_end" x="500.00" y="100.00" incLanes="" intLanes="" shape="500.00,100.00 500.00,103.20"/>
-    <junction id="left0" type="priority" x="100.00" y="100.00" incLanes="A0left0_0 A0left0_1 gneE1_0" intLanes="" shape="101.50,104.20 101.50,95.80 100.37,96.06 99.63,96.54 99.16,96.73 98.50,96.80 98.50,103.20 99.63,103.46 100.37,103.94 100.84,104.13" fringe="outer">
+    <junction id="gneJ2" type="dead_end" x="200.00" y="400.00" incLanes="gneE2_0 gneE2_1" shape="204.20,400.00 200.00,400.00"/>
+    <junction id="gneJ3" type="dead_end" x="300.00" y="400.00" incLanes="" shape="300.00,400.00 295.80,400.00"/>
+    <junction id="gneJ4" type="dead_end" x="500.00" y="100.00" incLanes="" shape="500.00,100.00 500.00,103.20"/>
+    <junction id="left0" type="priority" x="100.00" y="100.00" incLanes="A0left0_0 A0left0_1 gneE1_0" shape="101.50,104.20 101.50,95.80 100.37,96.06 99.63,96.54 99.16,96.73 98.50,96.80 98.50,103.20 99.63,103.46 100.37,103.94 100.84,104.13" fringe="outer">
         <request index="0" response="0000" foes="0000"/>
         <request index="1" response="1000" foes="1000"/>
         <request index="2" response="0000" foes="0000"/>
         <request index="3" response="0000" foes="0010"/>
     </junction>
-    <junction id="left1" type="priority" x="100.00" y="200.00" incLanes="A1left1_0 A1left1_1 A1left1_2" intLanes="" shape="100.00,200.00 100.00,207.40 100.00,200.00" fringe="outer">
+    <junction id="left1" type="priority" x="100.00" y="200.00" incLanes="A1left1_0 A1left1_1 A1left1_2" shape="100.00,200.00 100.00,207.40 100.00,200.00" fringe="outer">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="right0" type="priority" x="400.00" y="100.00" incLanes="gneE4_0 -gneE0_0 B0right0_0 B0right0_1" intLanes="" shape="404.70,103.20 404.70,100.00 403.87,99.37 403.58,98.58 403.37,97.47 403.24,96.04 403.20,94.30 396.80,94.30 396.63,95.13 396.42,95.42 396.13,95.63 395.76,95.76 395.30,95.80 395.30,104.20 397.31,104.13 398.79,103.94 401.21,103.46 402.69,103.27" fringe="outer">
+    <junction id="right0" type="priority" x="400.00" y="100.00" incLanes="gneE4_0 -gneE0_0 B0right0_0 B0right0_1" shape="404.70,103.20 404.70,100.00 403.87,99.37 403.58,98.58 403.37,97.47 403.24,96.04 403.20,94.30 396.80,94.30 396.63,95.13 396.42,95.42 396.13,95.63 395.76,95.76 395.30,95.80 395.30,104.20 397.31,104.13 398.79,103.94 401.21,103.46 402.69,103.27" fringe="outer">
         <request index="0" response="00000" foes="10000"/>
         <request index="1" response="01100" foes="01100"/>
         <request index="2" response="00000" foes="01010"/>
         <request index="3" response="00100" foes="00110"/>
         <request index="4" response="00001" foes="00001"/>
     </junction>
-    <junction id="right1" type="priority" x="400.00" y="200.00" incLanes="B1right1_0 B1right1_1 B1right1_2" intLanes="" shape="400.00,200.00 400.00,192.60 400.00,200.00" fringe="outer">
+    <junction id="right1" type="priority" x="400.00" y="200.00" incLanes="B1right1_0 B1right1_1 B1right1_2" shape="400.00,200.00 400.00,192.60 400.00,200.00" fringe="outer">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="top0" type="priority" x="200.00" y="300.00" incLanes="A1top0_0 A1top0_1" intLanes="" shape="200.00,301.50 204.20,301.50 204.20,298.50 195.80,298.50" fringe="outer">
+    <junction id="top0" type="priority" x="200.00" y="300.00" incLanes="A1top0_0 A1top0_1" shape="200.00,301.50 204.20,301.50 204.20,298.50 195.80,298.50" fringe="outer">
         <request index="0" response="000" foes="000"/>
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="top1" type="priority" x="300.00" y="300.00" incLanes="gneE3_0 gneE3_1 B1top1_0 B1top1_1" intLanes="" shape="295.80,301.50 300.00,301.50 304.20,298.50 295.80,298.50" fringe="outer">
+    <junction id="top1" type="priority" x="300.00" y="300.00" incLanes="gneE3_0 gneE3_1 B1top1_0 B1top1_1" shape="295.80,301.50 300.00,301.50 304.20,298.50 295.80,298.50" fringe="outer">
         <request index="0" response="000" foes="000"/>
         <request index="1" response="000" foes="100"/>
         <request index="2" response="010" foes="010"/>

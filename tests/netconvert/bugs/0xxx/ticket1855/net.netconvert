@@ -89,7 +89,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="339562208_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="129.57" shape="208.87,244.67 214.21,234.63 222.27,212.35 223.79,169.21 220.21,126.25"/>
     </edge>
 
-    <junction id="126212873" type="priority" x="206.84" y="251.87" incLanes="-28096700#1_0 -339562208_0 27490477_0 -339562209+329087275_0 -339562209+329087275_1" intLanes="" shape="214.56,259.50 217.52,253.82 213.10,246.92 207.45,243.91 199.47,244.05 196.27,249.60 197.84,255.17 209.14,261.18">
+    <junction id="126212873" type="priority" x="206.84" y="251.87" incLanes="-28096700#1_0 -339562208_0 27490477_0 -339562209+329087275_0 -339562209+329087275_1" shape="214.56,259.50 217.52,253.82 213.10,246.92 207.45,243.91 199.47,244.05 196.27,249.60 197.84,255.17 209.14,261.18">
         <request index="0"  response="00000000000011000000" foes="11000011000011000000"/>
         <request index="1"  response="00000000000011000000" foes="11000011000011000000"/>
         <request index="2"  response="00111000000111000000" foes="00111111000111000000"/>
@@ -111,19 +111,19 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="18" response="00000011000011000011" foes="00000011000011000011"/>
         <request index="19" response="00000011000011000011" foes="00000011000011000011"/>
     </junction>
-    <junction id="126212891" type="priority" x="221.80" y="126.12" incLanes="339562208_0" intLanes="" shape="221.80,126.12 218.61,126.39 221.80,126.12">
+    <junction id="126212891" type="priority" x="221.80" y="126.12" incLanes="339562208_0" shape="221.80,126.12 218.61,126.39 221.80,126.12">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="301802934" type="priority" x="564.98" y="37.71" incLanes="28096700#0_0" intLanes="" shape="564.98,37.71 567.88,36.37 564.98,37.71">
+    <junction id="301802934" type="priority" x="564.98" y="37.71" incLanes="28096700#0_0" shape="564.98,37.71 567.88,36.37 564.98,37.71">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="308623819" type="priority" x="0.00" y="65.63" incLanes="-27490477_0" intLanes="" shape="0.00,65.63 -3.20,65.74 0.00,65.63">
+    <junction id="308623819" type="priority" x="0.00" y="65.63" incLanes="-27490477_0" shape="0.00,65.63 -3.20,65.74 0.00,65.63">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="3129685130" type="priority" x="139.20" y="391.28" incLanes="-13691226_0" intLanes="" shape="139.20,391.28 142.09,392.64 139.20,391.28">
+    <junction id="3129685130" type="priority" x="139.20" y="391.28" incLanes="-13691226_0" shape="139.20,391.28 142.09,392.64 139.20,391.28">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="3359112058" type="priority" x="190.34" y="282.88" incLanes="-329087275+339562209_0 -329087275+339562209_1 13691226_0" intLanes="" shape="197.85,282.39 186.55,276.38 185.73,285.05 191.50,287.84">
+    <junction id="3359112058" type="priority" x="190.34" y="282.88" incLanes="-329087275+339562209_0 -329087275+339562209_1 13691226_0" shape="197.85,282.39 186.55,276.38 185.73,285.05 191.50,287.84">
         <request index="0" response="000000" foes="100000"/>
         <request index="1" response="011000" foes="011000"/>
         <request index="2" response="011000" foes="011000"/>

@@ -990,7 +990,7 @@ class NetReader(handler.ContentHandler):
             if attrs['id'][0] != ':':
                 intLanes = None
                 if self._withInternal:
-                    intLanes = attrs["intLanes"].split(" ")
+                    intLanes = attrs.get("intLanes", "").split(" ")
                 self._currentNode = self._net.addNode(attrs['id'], attrs['type'],
                                                       tuple(
                                                           map(float, [attrs['x'], attrs['y'],

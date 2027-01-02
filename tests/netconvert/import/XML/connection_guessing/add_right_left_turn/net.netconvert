@@ -60,17 +60,17 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="middle_3" index="3" speed="13.89" length="100.00" shape="104.00,98.40 192.80,98.40"/>
     </edge>
 
-    <junction id="C" type="priority" x="200.00" y="100.00" incLanes="middle_0 middle_1 middle_2 middle_3" intLanes="" shape="200.00,104.00 203.20,104.00 203.64,101.78 204.20,101.00 204.98,100.44 205.98,100.11 207.20,100.00 207.20,93.60 205.00,93.31 203.20,92.44 201.80,91.00 200.80,88.98 200.20,86.38 200.00,83.20 196.80,83.20 196.36,85.42 195.80,86.20 195.02,86.76 194.02,87.09 192.80,87.20 192.80,100.00 195.00,100.11 196.80,100.44 198.20,101.00 199.20,101.78 199.80,102.78">
+    <junction id="C" type="priority" x="200.00" y="100.00" incLanes="middle_0 middle_1 middle_2 middle_3" shape="200.00,104.00 203.20,104.00 203.64,101.78 204.20,101.00 204.98,100.44 205.98,100.11 207.20,100.00 207.20,93.60 205.00,93.31 203.20,92.44 201.80,91.00 200.80,88.98 200.20,86.38 200.00,83.20 196.80,83.20 196.36,85.42 195.80,86.20 195.02,86.76 194.02,87.09 192.80,87.20 192.80,100.00 195.00,100.11 196.80,100.44 198.20,101.00 199.20,101.78 199.80,102.78">
         <request index="0" response="0000" foes="0000"/>
         <request index="1" response="0000" foes="0000"/>
         <request index="2" response="0000" foes="0000"/>
         <request index="3" response="0000" foes="0000"/>
     </junction>
-    <junction id="E" type="dead_end" x="300.00" y="100.00" incLanes="end_0 end_1" intLanes="" shape="300.00,93.60 300.00,100.00"/>
-    <junction id="W" type="unregulated" x="100.00" y="100.00" incLanes="beg_0 beg_1" intLanes="" shape="104.00,100.00 104.00,87.20 101.98,87.67 100.79,88.86 99.21,91.94 98.02,93.13 96.00,93.60 96.00,100.00"/>
-    <junction id="gneJ0" type="dead_end" x="0.00" y="100.00" incLanes="" intLanes="" shape="0.00,100.00 0.00,93.60"/>
-    <junction id="gneJ2" type="dead_end" x="200.00" y="0.00" incLanes="gneE0_0" intLanes="" shape="196.80,0.00 200.00,0.00"/>
-    <junction id="gneJ4" type="dead_end" x="200.00" y="200.00" incLanes="gneE1_0" intLanes="" shape="203.20,200.00 200.00,200.00"/>
+    <junction id="E" type="dead_end" x="300.00" y="100.00" incLanes="end_0 end_1" shape="300.00,93.60 300.00,100.00"/>
+    <junction id="W" type="unregulated" x="100.00" y="100.00" incLanes="beg_0 beg_1" shape="104.00,100.00 104.00,87.20 101.98,87.67 100.79,88.86 99.21,91.94 98.02,93.13 96.00,93.60 96.00,100.00"/>
+    <junction id="gneJ0" type="dead_end" x="0.00" y="100.00" incLanes="" shape="0.00,100.00 0.00,93.60"/>
+    <junction id="gneJ2" type="dead_end" x="200.00" y="0.00" incLanes="gneE0_0" shape="196.80,0.00 200.00,0.00"/>
+    <junction id="gneJ4" type="dead_end" x="200.00" y="200.00" incLanes="gneE1_0" shape="203.20,200.00 200.00,200.00"/>
 
     <connection from="beg" to="middle" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="beg" to="middle" fromLane="0" toLane="1" dir="s" state="M"/>
