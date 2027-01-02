@@ -1,0 +1,4 @@
+copy_test_path:input_blocks.xml
+
+[collate_file]
+lengths:long-blocks.csv
