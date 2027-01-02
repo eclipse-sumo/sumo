@@ -54,3 +54,6 @@ noconflict_parkingArea
 # need to cross 2 opposite lanes.
 # stops is near the end of the route
 2lanes_opposite_late_arrivalLane_continuous
+
+# look-ahead speed is updated during a stop on the opposite side
+ticket4577

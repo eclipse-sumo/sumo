@@ -1,0 +1,14 @@
+<routes>
+    <vehicle id="stopOnLane" depart="0" departSpeed="max">
+        <route edges="WC CE"/>
+        <stop lane="WC_0" endPos="60" duration="60"/>
+    </vehicle>
+    <vehicle id="stopParking" depart="0" departSpeed="max">
+        <route edges="EC CW"/>
+        <stop lane="EC_0" endPos="60" duration="60" parking="true"/>
+    </vehicle>
+    <vehicle id="waypoint" depart="0" departSpeed="max">
+        <route edges="NC CS"/>
+        <stop lane="NC_0" startPos="40" endPos="80" speed="3"/>
+    </vehicle>
+</routes>

@@ -1,0 +1,2 @@
+--no-step-log --no-duration-log -n net.net.xml -r input_routes.rou.xml
+--fcd-output fcd.xml --fcd-output.attributes id,speed,lane --fcd-output.params laneChangeModel.lookAheadSpeed --lateral-resolution 0.8

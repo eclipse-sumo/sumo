@@ -112,6 +112,10 @@ MSVehicleTransfer::checkInsertions(SUMOTime time) {
                 }
                 desc.myVeh->processNextStop(1);
                 desc.myVeh->updateParkingState();
+                // parked vehicles do not pass through executeMove
+                if (desc.myVeh->isActionStep(time)) {
+                    desc.myVeh->getLaneChangeModel().updateLookAheadSpeed();
+                }
                 if (lane != nullptr) {
                     lane->releaseVehicles();
                 }

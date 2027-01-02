@@ -4922,6 +4922,11 @@ MSVehicle::executeMove() {
             myLaneChangeModel->updateShadowLane();
         }
     }
+    // the lane changer skips stopped vehicles (checked with the actual lane after transforming back).
+    // A moving vehicle at a waypoint keeps its value
+    if (myActionStep && isStoppedOnLane() && getSpeed() < SUMO_const_haltingSpeed) {
+        myLaneChangeModel->updateLookAheadSpeed();
+    }
     // myAngle was already updated. Update lastAngle so moveRemindes have consisent angleDiff (after finalizeSpeed because it uses the old angles)
     myLastAngle = myRawAngle;
     // store angle before lane changing

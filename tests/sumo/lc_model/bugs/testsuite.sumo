@@ -68,3 +68,6 @@ ticket16780
 
 # deadlock after stopping
 ticket18289
+
+# look-ahead speed is updated during a stop
+ticket4577

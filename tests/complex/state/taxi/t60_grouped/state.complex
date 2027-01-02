@@ -114,7 +114,7 @@
         <param key="device.taxi.parking" value="false"/>
         <param key="has.taxi.device" value="true"/>
     </vType>
-    <vehicle id="trip_0" type="taxi" depart="0.000" departSpeed="avg" route="!trip_0!var#1" distance="701.790000 3" speedFactor="1.030000" reroute="1" line="taxi" state="262162 0 3 5.100000 0 3.666801 59000 1 3000 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="4.993575 14.393575 0.000000" speed="0.000000 0.000000" angle="0.000000" posLat="0.000000" waitingTime="100000 0" lcStateBase="0.000000" lcState2="0 0 0 0 0">
+    <vehicle id="trip_0" type="taxi" depart="0.000" departSpeed="avg" route="!trip_0!var#1" distance="701.790000 3" speedFactor="1.030000" reroute="1" line="taxi" state="262162 0 3 5.100000 0 3.666801 59000 1 3000 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="4.993575 14.393575 0.000000" speed="0.000000 0.000000" angle="0.000000" posLat="0.000000" waitingTime="100000 0" lcStateBase="0.000000" lcState2="0 0 0 264517 0">
         <stop lane="C1C2_1" startPos="0.000000" endPos="5.000000" duration="3.000" parking="0" permitted="p0.0 p0.1 p0.2" actType="pickup p0.0 p0.1 p0.2 (0)" started="56.000"/>
         <stop lane="B0C0_1" startPos="285.600000" endPos="285.600000" duration="60.000" parking="0" actType="dropOff p0.0 p0.1 p0.2 (0)"/>
         <device id="vehroute_trip_0" state="1 0.000000 13.890000 5.100000 -1.000000 3 !NULL 0 !trip_0 device.rerouting -1 0 0 A0B0 0 !trip_0!var#1 taxi:prepare_dispatch 0 0 1 A0B0 0 !trip_0!var#2 taxi:dispatch 0 0 0"/>

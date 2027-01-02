@@ -1118,6 +1118,22 @@ MSLCM_LC2013::resetState() {
 }
 
 
+void
+MSLCM_LC2013::updateLookAheadSpeed() {
+    // we do not want the lookahead distance to change all the time so we let it decay slowly
+    // (in contrast, growth is applied instantaneously)
+    if (myVehicle.getSpeed() > myLookAheadSpeed) {
+        myLookAheadSpeed = myVehicle.getSpeed();
+    } else {
+        // memory decay factor for this action step
+        const double memoryFactor = 1. - (1. - LOOK_AHEAD_SPEED_MEMORY) * myVehicle.getActionStepLengthSecs();
+        assert(memoryFactor > 0.);
+        myLookAheadSpeed = MAX2(LOOK_AHEAD_MIN_SPEED,
+                                (memoryFactor * myLookAheadSpeed + (1 - memoryFactor) * myVehicle.getSpeed()));
+    }
+}
+
+
 int
 MSLCM_LC2013::_wantsChange(
     int laneOffset,
@@ -1257,17 +1273,7 @@ MSLCM_LC2013::_wantsChange(
     // this rule forces our vehicle to change the lane if a lane changing is necessary soon
 
 
-    // we do not want the lookahead distance to change all the time so we let it decay slowly
-    // (in contrast, growth is applied instantaneously)
-    if (myVehicle.getSpeed() > myLookAheadSpeed) {
-        myLookAheadSpeed = myVehicle.getSpeed();
-    } else {
-        // memory decay factor for this action step
-        const double memoryFactor = 1. - (1. - LOOK_AHEAD_SPEED_MEMORY) * myVehicle.getActionStepLengthSecs();
-        assert(memoryFactor > 0.);
-        myLookAheadSpeed = MAX2(LOOK_AHEAD_MIN_SPEED,
-                                (memoryFactor * myLookAheadSpeed + (1 - memoryFactor) * myVehicle.getSpeed()));
-    }
+    updateLookAheadSpeed();
     double laDist = myLookAheadSpeed * LOOK_FORWARD * myStrategicParam * (right ? 1 : myLookaheadLeft);
     laDist += myVehicle.getVehicleType().getLengthWithGap() *  2.;
     const bool hasStoppedLeader = leader.first != 0 && leader.first->isStopped() && leader.second < (currentDist - posOnLane);

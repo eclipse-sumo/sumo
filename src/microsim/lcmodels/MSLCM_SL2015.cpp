@@ -1063,6 +1063,18 @@ MSLCM_SL2015::resetState() {
 }
 
 
+void
+MSLCM_SL2015::updateLookAheadSpeed() {
+    if (myVehicle.getSpeed() > myLookAheadSpeed) {
+        myLookAheadSpeed = myVehicle.getSpeed();
+    } else {
+        // FIXME: This strongly dependent on the value of TS, see LC2013 for the fix (l.1153, currently)
+        myLookAheadSpeed = MAX2(LOOK_AHEAD_MIN_SPEED,
+                                (LOOK_AHEAD_SPEED_MEMORY * myLookAheadSpeed + (1 - LOOK_AHEAD_SPEED_MEMORY) * myVehicle.getSpeed()));
+    }
+}
+
+
 int
 MSLCM_SL2015::_wantsChangeSublane(
     int laneOffset,
@@ -1231,13 +1243,7 @@ MSLCM_SL2015::_wantsChangeSublane(
     // we do not want the lookahead distance to change all the time so we discrectize the speed a bit
 
     // VARIANT_18 (laHyst)
-    if (myVehicle.getSpeed() > myLookAheadSpeed) {
-        myLookAheadSpeed = myVehicle.getSpeed();
-    } else {
-        // FIXME: This strongly dependent on the value of TS, see LC2013 for the fix (l.1153, currently)
-        myLookAheadSpeed = MAX2(LOOK_AHEAD_MIN_SPEED,
-                                (LOOK_AHEAD_SPEED_MEMORY * myLookAheadSpeed + (1 - LOOK_AHEAD_SPEED_MEMORY) * myVehicle.getSpeed()));
-    }
+    updateLookAheadSpeed();
     //myLookAheadSpeed = myVehicle.getLane()->getVehicleMaxSpeed(&myVehicle);
 
     //double laDist = laSpeed > LOOK_FORWARD_SPEED_DIVIDER
