@@ -440,6 +440,8 @@ In the same way, a custom jam-threshold or detector-length may be set:
    <param key="detector-length:LANE_ID" value="2.5"/>
 ```
 
+For actuated controllers with alternative next phases, use a microscopic detector that reaches the stop line to distinguish cleared vehicles from later requests. The controller uses the end of green for these detectors. Upstream detectors retain requests from green to account for vehicles stopped between the detector and the stop line.
+
 ### Coordination
 
 Actuated phases (minDur != maxDur) can be coordinated by adding attributes 'earliestEnd' and 'latestEnd'.
