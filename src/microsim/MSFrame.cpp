@@ -411,6 +411,9 @@ MSFrame::fillOptions() {
     oc.doRegister("ignore-route-errors", new Option_Bool(false));
     oc.addDescription("ignore-route-errors", "Processing", TL("Do not check whether routes are connected"));
 
+    oc.doRegister("ignore-route-errors.discard", new Option_Bool(false));
+    oc.addDescription("ignore-route-errors.discard", "Processing", TL("Discard vehicles with an invalid route on insertion (implies ignore-route-errors)"));
+
     oc.doRegister("ignore-accidents", new Option_Bool(false));
     oc.addDescription("ignore-accidents", "Processing", TL("Do not check whether accidents occur"));
 
@@ -488,6 +491,9 @@ MSFrame::fillOptions() {
 
     oc.doRegister("max-depart-delay", new Option_String("-1", "TIME"));
     oc.addDescription("max-depart-delay", "Processing", TL("How long vehicles wait for departure before being skipped, defaults to -1 which means vehicles are never skipped"));
+
+    oc.doRegister("max-depart-delay.invalid", new Option_String("0", "TIME"));
+    oc.addDescription("max-depart-delay.invalid", "Processing", TL("How long vehicles which are not permitted on their departure edge or lane wait before being discarded"));
 
     oc.doRegister("sloppy-insert", new Option_Bool(false));
     oc.addDescription("sloppy-insert", "Processing", TL("Whether insertion on an edge shall not be repeated in same step once failed"));
@@ -992,6 +998,17 @@ MSFrame::checkOptions() {
         }
         oc.setDefault("meso-junction-control", "true");
     }
+    if (oc.getBool("ignore-route-errors.discard") && !oc.getBool("ignore-route-errors")) {
+        if (!oc.isDefault("ignore-route-errors")) {
+            WRITE_WARNING(TL("The option 'ignore-route-errors.discard' implies 'ignore-route-errors'."));
+            oc.resetWritable("ignore-route-errors");
+        }
+        oc.setDefault("ignore-route-errors", "true");
+    }
+    if (string2time(oc.getString("max-depart-delay.invalid")) < 0) {
+        WRITE_ERROR(TL("The value for max-depart-delay.invalid must not be negative."));
+        ok = false;
+    }
     if (oc.getBool("meso-ltm") && oc.isDefault("mesosim")) {
         oc.setDefault("mesosim", "true");
     }
@@ -1203,6 +1220,7 @@ MSFrame::setMSGlobals(OptionsCont& oc) {
     MSGlobals::gRemoveGridlocked = oc.getBool("time-to-teleport.remove");
     MSGlobals::gCheck4Accidents = !oc.getBool("ignore-accidents");
     MSGlobals::gCheckRoutes = !oc.getBool("ignore-route-errors");
+    MSGlobals::gDiscardInvalidRoutes = oc.getBool("ignore-route-errors.discard");
     MSGlobals::gEmergencyInsert = oc.getBool("emergency-insert");
     MSGlobals::gLowerDepartSpeed = oc.getBool("lower-departspeed");
     MSGlobals::gWeightsSeparateTurns = oc.getFloat("weights.separate-turns");

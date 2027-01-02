@@ -1,0 +1,7 @@
+Warning: Vehicle 'disconnected' has no valid route. No connection between edge 'beg' and edge 'end'.
+Warning: Vehicle 'departEdge' is not allowed to depart on any lane of edge 'beg'.
+Warning: Vehicle 'viaEdge' is not allowed on any lane of via edge 'beg'.
+Warning: No connection between edge 'end' and edge 'beg' found.
+Warning: No route for vehicle 'noRoute' found.
+Warning: No connection between edge 'middle' and edge 'left' found.
+Warning: Vehicle 'unreachableStop' has no valid route from edge 'middle' to stop edge 'left'.

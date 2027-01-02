@@ -45,6 +45,7 @@ SUMOTime MSGlobals::gTimeToImpatience;
 bool MSGlobals::gCheck4Accidents;
 
 bool MSGlobals::gCheckRoutes;
+bool MSGlobals::gDiscardInvalidRoutes(false);
 bool MSGlobals::gEmergencyInsert;
 bool MSGlobals::gLowerDepartSpeed(false);
 

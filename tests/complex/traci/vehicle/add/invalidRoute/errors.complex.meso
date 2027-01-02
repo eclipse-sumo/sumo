@@ -1,0 +1,8 @@
+Warning: Invalid route replacement for vehicle 'changedRoute'. No connection between edge 'SC' and edge 'WC'.
+Error: Answered with error to command 0xc4: Vehicle 'closed' has no valid route (Vehicle 'closed' is not allowed to depart on any lane of edge 'WC'.). 
+Error: Answered with error to command 0xc4: Vehicle 'disconnected' has no valid route (No connection between edge 'SC' and edge 'WC'.). 
+Warning: Vehicle 'closedLater' has no valid route. No connection between edge 'CW' and edge 'WC'.
+Warning: Invalid route replacement for vehicle 'changedRoute'. No connection between edge 'SC' and edge 'WC'.
+Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'changedRoute' (No connection between edge 'SC' and edge 'WC'.).
+Error: Answered with error to command 0xc4: Vehicle 'closed' is not allowed to depart on any lane of edge 'WC'.
+Error: Answered with error to command 0xc4: Vehicle 'disconnected' has no valid route. No connection between edge 'SC' and edge 'WC'.

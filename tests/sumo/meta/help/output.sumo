@@ -261,6 +261,9 @@ Processing Options:
                                         SECONDS (-1 means never ignore)
   --ignore-route-errors                Do not check whether routes are
                                         connected
+  --ignore-route-errors.discard        Discard vehicles with an invalid route
+                                        on insertion (implies
+                                        ignore-route-errors)
   --ignore-accidents                   Do not check whether accidents occur
   --collision.action STR               How to deal with collisions:
                                         [none,warn,teleport,remove]
@@ -325,6 +328,9 @@ Processing Options:
   --max-depart-delay TIME              How long vehicles wait for departure
                                         before being skipped, defaults to -1
                                         which means vehicles are never skipped
+  --max-depart-delay.invalid TIME      How long vehicles which are not
+                                        permitted on their departure edge or
+                                        lane wait before being discarded
   --sloppy-insert                      Whether insertion on an edge shall not
                                         be repeated in same step once failed
   --eager-insert                       Whether each vehicle is checked

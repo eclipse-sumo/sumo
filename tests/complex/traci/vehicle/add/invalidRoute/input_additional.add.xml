@@ -1,0 +1,7 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <rerouter id="rr" edges="CS">
+        <interval begin="0" end="100">
+            <closingReroute id="WC" disallow="all"/>
+        </interval>
+    </rerouter>
+</additional>

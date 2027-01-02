@@ -1,0 +1,10 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="DEFAULT_VEHTYPE" sigma="0"/>
+    <vType id="bus" vClass="bus" sigma="0"/>
+    <!-- departs when the edge is opened -->
+    <trip id="waiting" depart="0" from="beg" to="end2"/>
+    <!-- not affected by the closing and not blocked by the waiting vehicle -->
+    <trip id="bus" type="bus" depart="0" from="beg" to="end2"/>
+    <!-- discarded after 20s -->
+    <trip id="discarded" depart="0" from="left" to="end2"/>
+</routes>

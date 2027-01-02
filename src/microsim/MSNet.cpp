@@ -245,7 +245,7 @@ MSNet::MSNet(MSVehicleControl* vc, MSEventControl* beginOfTimestepEvents,
     myLogStepNumber = !oc.getBool("no-step-log");
     myLogStepPeriod = oc.getInt("step-log.period");
     myInserter = new MSInsertionControl(*vc, string2time(oc.getString("max-depart-delay")), oc.getBool("eager-insert"), oc.getInt("max-num-vehicles"),
-                                        string2time(oc.getString("random-depart-offset")));
+                                        string2time(oc.getString("random-depart-offset")), string2time(oc.getString("max-depart-delay.invalid")));
     myVehicleControl = vc;
     myDetectorControl = new MSDetectorControl();
     myEdges = nullptr;

@@ -288,6 +288,12 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
             sink = myRoute->getLastEdge();
         }
     }
+    // failing to find a route before departure is not an error because the vehicle can be discarded on insertion
+    const bool discardInvalid = MSGlobals::gDiscardInvalidRoutes && onInit && info == "device.rerouting";
+    if (discardInvalid) {
+        // without a new route, a trip has no valid route at all whereas a loaded route is checked on insertion
+        myRouteValidity = myParameter->wasSet(VEHPARS_FORCE_REROUTE) ? ROUTE_INVALID : ROUTE_UNCHECKED;
+    }
     // on insertion, the new route is compared against the complete loaded route
     ConstMSEdgeVector oldEdgesRemaining(onInit ? myRoute->begin() : (source == *myCurrEdge ? myCurrEdge : myCurrEdge + 1), myRoute->end());
     ConstMSEdgeVector edges;
@@ -360,7 +366,12 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
             }
             assert(viaEdge != 0);
             if (!viaEdge->isTazConnector() && viaEdge->allowedLanes(getVClass()) == nullptr) {
-                throw ProcessError(TLF("Vehicle '%' is not allowed on any lane of via edge '%'.", getID(), viaEdge->getID()));
+                const std::string error = TLF("Vehicle '%' is not allowed on any lane of via edge '%'.", getID(), viaEdge->getID());
+                if (discardInvalid) {
+                    WRITE_WARNING(error);
+                    return false;
+                }
+                throw ProcessError(error);
             }
             auto itsov = stopsOnVia.find(viaEdge);
             const double priority = (itsov == stopsOnVia.end() ? -1 : itsov->second.priority);
@@ -479,6 +490,9 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
                     throw ProcessError(error);
                 } else {
                     WRITE_WARNING(error);
+                    if (discardInvalid) {
+                        return false;
+                    }
                     edges.push_back(source);
                     source = stopEdge;
                 }
@@ -548,6 +562,9 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
                 MSNet::getInstance()->getInsertionControl().descheduleDeparture(this);
                 return false;
             }
+        } else if (discardInvalid) {
+            // the new route may be the same as before
+            myRouteValidity = ROUTE_UNCHECKED;
         }
         setDepartAndArrivalEdge();
         calculateArrivalParams(onInit);
@@ -671,6 +688,10 @@ MSBaseVehicle::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info, b
     // assign new route
     checkRouteRemoval();
     myRoute = newRoute;
+    if (MSGlobals::gDiscardInvalidRoutes) {
+        // the new route must be checked on insertion
+        myRouteValidity = ROUTE_UNCHECKED;
+    }
     // update arrival definition
     calculateArrivalParams(onInit);
     // save information that the vehicle was rerouted
@@ -1020,7 +1041,8 @@ MSBaseVehicle::getRouteValidity(bool update, bool silent, std::string* msgReturn
     }
     // insertion check must be done in any case
     std::string msg;
-    if (!hasValidRouteStart(msg)) {
+    const bool validStart = hasValidRouteStart(msg);
+    if (!validStart) {
         if (MSGlobals::gCheckRoutes) {
             throw ProcessError(msg);
         } else if (!silent) {
@@ -1030,10 +1052,26 @@ MSBaseVehicle::getRouteValidity(bool update, bool silent, std::string* msgReturn
             *msgReturn = msg;
         }
     }
-    if ((MSGlobals::gCheckRoutes || myRoute->getFirstEdge()->isInternal())
-            && (myRouteValidity & ROUTE_UNCHECKED) != 0
-            // we could check after the first rerouting
-            && (!myParameter->wasSet(VEHPARS_FORCE_REROUTE))) {
+    if (MSGlobals::gDiscardInvalidRoutes) {
+        // a vehicle added by TraCI is checked at once unless its route is computed before departure
+        const bool checkRoute = !silent || (msgReturn != nullptr && !myParameter->wasSet(VEHPARS_FORCE_REROUTE));
+        if (checkRoute && validStart && (myRouteValidity & ROUTE_UNCHECKED) != 0 && !hasValidRoute(msg, myRoute)) {
+            // vehicle will be discarded
+            myRouteValidity |= ROUTE_INVALID;
+            if (silent) {
+                *msgReturn = msg;
+            } else {
+                WRITE_WARNINGF(TL("Vehicle '%' has no valid route. %"), getID(), msg);
+            }
+        }
+        if (silent) {
+            // the route must still be checked on insertion
+            return myRouteValidity & ~ROUTE_UNCHECKED;
+        }
+    } else if ((MSGlobals::gCheckRoutes || myRoute->getFirstEdge()->isInternal())
+               && (myRouteValidity & ROUTE_UNCHECKED) != 0
+               // we could check after the first rerouting
+               && (!myParameter->wasSet(VEHPARS_FORCE_REROUTE))) {
         if (!hasValidRoute(msg, myRoute)) {
             myRouteValidity |= ROUTE_INVALID;
             throw ProcessError(TLF("Vehicle '%' has no valid route. %", getID(), msg));

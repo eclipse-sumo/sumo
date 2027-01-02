@@ -24,3 +24,6 @@ attributes
 
 # check optional arguments of vehicle.add
 optionalArgs
+
+# add vehicles with an invalid route while such vehicles are discarded or wait on insertion (#7083)
+invalidRoute

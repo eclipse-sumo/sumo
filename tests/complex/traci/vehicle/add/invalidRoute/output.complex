@@ -1,0 +1,23 @@
+ Retrying in 1 seconds
+--ignore-route-errors.discard
+  added closedLater
+  added valid
+  added changedRoute
+  departed valid ('SC', 'CN')
+  route changed
+  added trip
+  not added: Vehicle 'closed' has no valid route (Vehicle 'closed' is not allowed to depart on any lane of edge 'WC'.). 
+  not added: Vehicle 'disconnected' has no valid route (No connection between edge 'SC' and edge 'WC'.). 
+  departed trip ('EC', 'CN', 'NC')
+--max-depart-delay.invalid 20
+  added closedLater
+  added valid
+  added changedRoute
+  departed valid ('SC', 'CN')
+  route not changed: Route replacement failed for vehicle 'changedRoute' (No connection between edge 'SC' and edge 'WC'.).
+  added trip
+  not added: Vehicle 'closed' is not allowed to depart on any lane of edge 'WC'.
+  not added: Vehicle 'disconnected' has no valid route. No connection between edge 'SC' and edge 'WC'.
+  departed trip ('EC', 'CN', 'NC')
+  departed changedRoute ('SC', 'CN')
+  departed closedLater ('EC', 'CW', 'WC', 'CE')

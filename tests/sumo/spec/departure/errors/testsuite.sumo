@@ -34,3 +34,6 @@ slow_lane_ahead
 # checks using fast insertion before a slow lane
 slow_lane_ahead_ignore
 depart_unsorted
+
+# the given departLane is closed for the first 10s or does not exist
+lane_closed

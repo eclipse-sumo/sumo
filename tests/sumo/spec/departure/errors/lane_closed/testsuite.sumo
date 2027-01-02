@@ -1,0 +1,5 @@
+# all vehicles are discarded at once
+default
+
+# option --max-depart-delay.invalid: the vehicle on the closed lane waits for the permission, the vehicles on missing lanes are discarded at once (#7083)
+delay_invalid

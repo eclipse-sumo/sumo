@@ -1,0 +1,6 @@
+Warning: Vehicle 'departEdge' is not allowed to depart on any lane of edge 'beg'.
+Warning: Vehicle 'viaEdge' is not allowed on any lane of via edge 'beg'.
+Warning: Vehicle 'unreachableStop' has no valid route from edge 'middle' to stop edge 'left'.
+Warning: 2 total messages of type: No connection between edge '%' and edge '%' found.
+Warning: 1 total messages of type: No route for vehicle '%' found.
+Warning: 1 total messages of type: Vehicle '%' has no valid route. %

@@ -7,3 +7,6 @@ vehicle_departLane_default
 vehicle_departLane_best
 vehicle_departLane_default_ignore
 vehicle_departLane_default_ignoreMode
+
+# vehicles wait for the permission to depart with option --max-depart-delay.invalid (#7083)
+max_depart_delay_invalid

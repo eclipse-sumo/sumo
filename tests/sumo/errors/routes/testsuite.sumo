@@ -54,6 +54,9 @@ disconnected_off_customTeleport
 # disconnected routes with check switched off, special time-to-teleport.disconnected for this use case
 disconnected_off_customTeleport0
 
+# invalid routes of vehicles and trips with option --ignore-route-errors.discard (#7083)
+invalid_discard
+
 # route file with empty person
 emptyperson
 

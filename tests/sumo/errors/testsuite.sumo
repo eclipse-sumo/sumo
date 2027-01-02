@@ -41,6 +41,9 @@ begin_negative
 # the value for --end is negative
 end_negative
 
+# the value for --max-depart-delay.invalid is negative
+max_depart_delay_invalid_negative
+
 # the value for --verbose is not a propper bool
 invalid_float
 
