@@ -69,7 +69,7 @@ public:
 
     /// @brief record tripinfo data for rides and transports
     static void addRideTransportData(const bool isPerson, const double distance, const SUMOTime duration,
-                                     const SUMOVehicleClass vClass, const std::string& line, const SUMOTime waitingTime);
+                                     const SUMOVehicleClass rideMode, const SUMOTime waitingTime);
 
     /// @brief get statistics for printing to stdout
     static std::string printStatistics();

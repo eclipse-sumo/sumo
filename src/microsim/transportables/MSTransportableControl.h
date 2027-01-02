@@ -244,6 +244,9 @@ public:
      */
     int getRidingNumber() const;
 
+    /// @brief Returns the number of boarded transportables by travel mode
+    std::map<SUMOVehicleClass, int> getRidingModes() const;
+
     /** @brief Returns the number of transportables that exited the simulation
      */
     int getEndedNumber() const {

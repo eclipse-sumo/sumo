@@ -12,26 +12,17 @@ You can force the simulation to generate this output using **--person-summary-ou
 
 ## Generated Output
 
-The information containing all those values is computed for each time
-step and the output file looks like following:
+SUMO writes one record for each reported simulation step. This example shows five passengers traveling by five different modes.
 
 ```xml
-<summary>
-    <step time="<SIMULATION_TIME>" \
-            loaded="<LOADED_PERSON_NUMBER>" \
-            inserted="<INSERTED_PERSON_NUMBER>" \
-            walking="<RUNNING_PERSON_NUMBER>" \
-            waiting="<NUMBER_OF_PERSONS_WAITING_FOR_INSERTION>" \
-            ended="<ENDED_PERSON_NUMBER>" \
-
-    ... further time steps ...
-
-</summary>
+<personSummary>
+    <step time="0.00" loaded="5" inserted="5" walking="0" waitingForRide="0" riding="5"
+          bus="1" train="1" taxi="1" car="1" bike="1" stopping="0" jammed="0" ended="0"
+          arrived="0" teleports="0" discarded="0"/>
+</personSummary>
 ```
 
-Please note, that in contrary to the example above, for each time step,
-all those values are reported in one line. A description of the values
-is given in the table below.
+The ride counts use the same travel modes as the trip statistics. A bicycle counts as a bike regardless of its line. Other vehicles without a line count as cars. Among vehicles with a line, rail vehicles count as trains, taxis count as taxis, and other vehicles count as buses.
 
 | Name              | Type                 | Description                                                                                                                                                             |
 | ----------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -40,7 +31,12 @@ is given in the table below.
 | inserted          | \#                   | Number of persons inserted so far (including reported time step)                                                                                                       |
 | walking           | \#                   | Number of persons that are walking within the reported time step                                                                                                      |
 | waitingForRide    | \#                   | Number of persons which are waiting for a vehicle ride within the reported step
-| riding            | \#                   | Number of persons which are riding a vehicle ride within the reported step
+| riding            | \#                   | Number of persons riding vehicles in this step
+| bus               | \#                   | Number riding buses or other scheduled road vehicles
+| train             | \#                   | Number riding rail vehicles with a line
+| taxi              | \#                   | Number riding taxis with a line
+| car               | \#                   | Number riding private vehicles
+| bike              | \#                   | Number riding bicycles
 | stopping          | \#                   | Number of persons which are stopped for a specified duration within the reported step
 | jammed            | \#                   | The number of persons that were jammed since the start of the simulation
 | ended             | \#                   | Number of persons that have reached their destination so far or that were otherwise removed from the simulation (including reported time step)                         |

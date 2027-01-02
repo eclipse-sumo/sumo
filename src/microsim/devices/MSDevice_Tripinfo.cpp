@@ -463,24 +463,21 @@ MSDevice_Tripinfo::addPedestrianData(double walkLength, SUMOTime walkDuration, S
 
 void
 MSDevice_Tripinfo::addRideTransportData(const bool isPerson, const double distance, const SUMOTime duration,
-                                        const SUMOVehicleClass vClass, const std::string& line, const SUMOTime waitingTime) {
+                                    const SUMOVehicleClass rideMode, const SUMOTime waitingTime) {
     const int index = isPerson ? 0 : 1;
     myRideCount[index]++;
     if (duration > 0) {
         myTotalRideWaitingTime[index] += waitingTime;
         myTotalRideRouteLength[index] += distance;
         myTotalRideDuration[index] += duration;
-        if (vClass == SVC_BICYCLE) {
+        if (rideMode == SVC_BICYCLE) {
             myRideBikeCount[index]++;
-        } else if (!line.empty()) {
-            if (isRailway(vClass)) {
-                myRideRailCount[index]++;
-            } else if (vClass == SVC_TAXI) {
-                myRideTaxiCount[index]++;
-            } else {
-                // some kind of road vehicle
-                myRideBusCount[index]++;
-            }
+        } else if (rideMode == SVC_RAIL) {
+            myRideRailCount[index]++;
+        } else if (rideMode == SVC_TAXI) {
+            myRideTaxiCount[index]++;
+        } else if (rideMode == SVC_BUS) {
+            myRideBusCount[index]++;
         }
     } else {
         myRideAbortCount[index]++;

@@ -1,0 +1,2 @@
+--net-file net2.net.xml --routes input_routes.rou.xml --person-summary-output summary.xml
+--no-step-log --duration-log.disable --end 5
