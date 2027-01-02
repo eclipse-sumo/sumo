@@ -526,13 +526,14 @@ NLTriggerBuilder::parseAndBuildStoppingPlace(MSNet& net, const SUMOSAXAttributes
 
 void
 NLTriggerBuilder::addAccess(MSNet& /* net */, const SUMOSAXAttributes& attrs) {
-    if (myCurrentStop == nullptr) {
+    MSStoppingPlace* const stop = getCurrentStop();
+    if (stop == nullptr) {
         throw InvalidArgument("Could not add access outside a stopping place.");
     }
     // get the lane
-    MSLane* lane = getLane(attrs, "access", myCurrentStop->getID());
+    MSLane* lane = getLane(attrs, "access", stop->getID());
     if (!lane->allowsVehicleClass(SVC_PEDESTRIAN)) {
-        WRITE_WARNINGF(TL("Ignoring invalid access from non-pedestrian lane '%' in busStop '%'."), lane->getID(), myCurrentStop->getID());
+        WRITE_WARNINGF(TL("Ignoring invalid access from non-pedestrian lane '%' in % '%'."), lane->getID(), toString(stop->getElement()), stop->getID());
         return;
     }
     // get the positions
@@ -550,11 +551,10 @@ NLTriggerBuilder::addAccess(MSNet& /* net */, const SUMOSAXAttributes& attrs) {
     const double length = attrs.getOpt<double>(SUMO_ATTR_LENGTH, "access", ok, -1);
     const bool friendlyPos = attrs.getOpt<bool>(SUMO_ATTR_FRIENDLY_POS, "access", ok, false);
     if (!ok || (myHandler->checkStopPos(startPos, endPos, lane->getLength(), 0, friendlyPos) != SUMORouteHandler::StopPos::STOPPOS_VALID)) {
-        throw InvalidArgument("Invalid position " + attrs.getString(SUMO_ATTR_POSITION) + " for access on lane '" + lane->getID() + "' in stop '" + myCurrentStop->getID() + "'.");
+        throw InvalidArgument("Invalid position " + attrs.getString(SUMO_ATTR_POSITION) + " for access on lane '" + lane->getID() + "' in stop '" + stop->getID() + "'.");
     }
-    // add bus stop access
-    if (!myCurrentStop->addAccess(lane, startPos, endPos, length, exit)) {
-        throw InvalidArgument("Duplicate access on lane '" + lane->getID() + "' for stop '" + myCurrentStop->getID() + "'");
+    if (!stop->addAccess(lane, startPos, endPos, length, exit)) {
+        throw InvalidArgument("Duplicate access on lane '" + lane->getID() + "' for stop '" + stop->getID() + "'");
     }
 }
 

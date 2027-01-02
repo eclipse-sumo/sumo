@@ -1,0 +1,18 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <person id="parking" depart="0" departPos="5">
+        <personTrip from="walk" parkingArea="parking"/>
+    </person>
+    <person id="container" depart="1" departPos="5">
+        <personTrip from="walk" containerStop="container"/>
+    </person>
+    <person id="charging" depart="2" departPos="5">
+        <personTrip from="walk" chargingStation="charging"/>
+    </person>
+    <person id="bus" depart="3" departPos="5">
+        <personTrip from="walk" busStop="bus"/>
+    </person>
+    <person id="train" depart="4" departPos="5">
+        <personTrip from="walk" trainStop="train"/>
+    </person>
+</routes>

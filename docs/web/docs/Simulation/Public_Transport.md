@@ -43,9 +43,9 @@ The generic parameter `<param key="allowOvertakeRight" value="false"/>` can be u
 
 ## Access Lanes
 
-Each bus or train stop may have additional child elements to model access from
-other parts of the network (e.g. road access to a stop on the rail
-network). This takes the following form:
+Access lanes connect pedestrians to bus stops, train stops, container stops, parking areas, and charging stations.
+Add an access element to a stopping place to reach it from a different lane.
+For example, pedestrians can reach a rail stop from a nearby road:
 
 ```xml
 <busStop id="myStop" lane="A_0" startPos="230" endPos="250">

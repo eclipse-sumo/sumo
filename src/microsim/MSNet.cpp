@@ -1781,14 +1781,12 @@ MSNet::adaptIntermodalRouter(MSTransportableRouter& router) {
             const MSEdge* const edge = &i.second->getLane().getEdge();
             router.getNetwork()->addAccess(i.first, edge, i.second->getBeginLanePosition(), i.second->getEndLanePosition(),
                                            0., element, false, taxiWait);
-            if (element == SUMO_TAG_BUS_STOP) {
-                // add access to all public transport stops
-                for (const auto& a : i.second->getAllAccessPos()) {
-                    router.getNetwork()->addAccess(i.first, &a.lane->getEdge(), a.startPos, a.endPos, a.length, element, true, taxiWait);
-                }
-                if (external != nullptr) {
-                    external->addStop(router.getNetwork()->getStopEdge(i.first)->getNumericalID(), *i.second);
-                }
+            for (const auto& access : i.second->getAllAccessPos()) {
+                router.getNetwork()->addAccess(i.first, &access.lane->getEdge(),
+                                               access.startPos, access.endPos, access.length, element, true, taxiWait);
+            }
+            if (element == SUMO_TAG_BUS_STOP && external != nullptr) {
+                external->addStop(router.getNetwork()->getStopEdge(i.first)->getNumericalID(), *i.second);
             }
         }
     }

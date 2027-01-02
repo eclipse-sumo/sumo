@@ -917,12 +917,9 @@ RONet::adaptIntermodalRouter(ROIntermodalRouter& router) {
         for (const auto& stop : stopType.second) {
             router.getNetwork()->addAccess(stop.first, myInstance->getEdgeForLaneID(stop.second->lane),
                                            stop.second->startPos, stop.second->endPos, 0., element, false, taxiWait);
-            // add access to all public transport stops
-            if (element == SUMO_TAG_BUS_STOP) {
-                for (const auto& a : stop.second->accessPos) {
-                    router.getNetwork()->addAccess(stop.first, myInstance->getEdgeForLaneID(std::get<0>(a)),
-                                                   std::get<1>(a), std::get<1>(a), std::get<2>(a), SUMO_TAG_BUS_STOP, true, taxiWait);
-                }
+            for (const auto& access : stop.second->accessPos) {
+                router.getNetwork()->addAccess(stop.first, myInstance->getEdgeForLaneID(std::get<0>(access)),
+                                               std::get<1>(access), std::get<1>(access), std::get<2>(access), element, true, taxiWait);
             }
         }
     }
