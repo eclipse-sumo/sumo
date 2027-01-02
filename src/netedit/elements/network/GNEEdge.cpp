@@ -2217,7 +2217,9 @@ GNEEdge::addConnection(NBEdge::Connection nbCon, bool selectAfterCreation) {
     // If a new connection was successfully created
     if (myNBEdge->setConnection(nbCon.fromLane, nbCon.toEdge, nbCon.toLane, NBEdge::Lane2LaneInfoType::USER, true, nbCon.mayDefinitelyPass,
                                 nbCon.keepClear, nbCon.contPos, nbCon.visibility,
-                                nbCon.speed, nbCon.friction, nbCon.customLength, nbCon.customShape, nbCon.uncontrolled)) {
+                                nbCon.speed, nbCon.friction, nbCon.customLength, nbCon.customShape, nbCon.uncontrolled,
+                                nbCon.permissions, nbCon.indirectLeft, nbCon.edgeType, nbCon.changeLeft, nbCon.changeRight)) {
+        myNBEdge->getConnectionRef(nbCon.fromLane, nbCon.toEdge, nbCon.toLane).updateParameters(nbCon.getParametersMap());
         // Create or retrieve existent GNEConnection
         GNEConnection* con = retrieveGNEConnection(nbCon.fromLane, nbCon.toEdge, nbCon.toLane);
         // add it to GNEConnection container

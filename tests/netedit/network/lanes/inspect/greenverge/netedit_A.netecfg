@@ -1,0 +1,29 @@
+<neteditConfiguration>
+    <input>
+        <node-files value="input_netconvert_A.nod.xml"/>
+        <edge-files value="input_netconvert_A.edg.xml"/>
+    </input>
+    <output>
+        <output-file value="netedit_A.net.xml"/>
+    </output>
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+    <processing>
+        <offset.disable-normalization value="true"/>
+    </processing>
+    <netedit>
+        <ignore-supermode-question value="true"/>
+        <force-saving value="true"/>
+    </netedit>
+    <visualization>
+        <gui-settings-file value="input_guisettings.xml"/>
+        <window-size value="1280, 720"/>
+        <window-pos value="50,50"/>
+        <gui-testing value="true"/>
+    </visualization>
+    <report>
+        <no-warnings value="true"/>
+        <error-log value="log.txt"/>
+    </report>
+</neteditConfiguration>

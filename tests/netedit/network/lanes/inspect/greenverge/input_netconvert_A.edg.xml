@@ -1,0 +1,6 @@
+<edges>
+    <edge id="E0" from="J0" to="J1" numLanes="4"/>
+    <edge id="E1" from="J1" to="J2" numLanes="4"/>
+    <edge id="EdgeExternBot" from="JunctionExtern0" to="JunctionExtern1" shape="-60,0 -45,0 -45,-25 -40,-30 40,-30 45,-25 45,0 60,0"/>
+    <edge id="EdgeExternTop" from="JunctionExtern1" to="JunctionExtern0" shape="60,0 45,0 45,25 40,30 -40,30 -45,25 -45,0 -60,0"/>
+</edges>

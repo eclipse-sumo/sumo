@@ -1,0 +1,7 @@
+<nodes>
+    <node id="JunctionExtern0" x="-60" y="0"/>
+    <node id="JunctionExtern1" x="60" y="0"/>
+    <node id="J0" x="-40" y="0"/>
+    <node id="J1" x="10" y="0"/>
+    <node id="J2" x="40" y="0"/>
+</nodes>

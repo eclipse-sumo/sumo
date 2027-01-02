@@ -59,8 +59,8 @@ netedit.undo(referencePosition, 3)
 # check redos
 netedit.redo(referencePosition, 3)
 
-# save Netedit config
-netedit.saveExistentFile("neteditConfig")
+# save Netedit config and remove the trips which lost their connections
+netedit.fixRoute("removeRouteInvalids")
 
 # quit netedit
 netedit.quit(neteditProcess)

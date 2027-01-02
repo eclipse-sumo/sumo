@@ -22,6 +22,7 @@
 
 #include <netbuild/NBEdgeCont.h>
 #include <netedit/changes/GNEChange_Attribute.h>
+#include <netedit/changes/GNEChange_Connection.h>
 #include <netedit/elements/moving/GNEMoveElementLane.h>
 #include <netedit/frames/common/GNEDeleteFrame.h>
 #include <netedit/frames/common/GNEInspectorFrame.h>
@@ -32,6 +33,7 @@
 #include <netedit/frames/network/GNEAdditionalFrame.h>
 #include <netedit/frames/network/GNETLSEditorFrame.h>
 #include <netedit/GNENet.h>
+#include <netedit/GNEUndoList.h>
 #include <netedit/GNEViewParent.h>
 #include <utils/gui/div/GLHelper.h>
 #include <utils/gui/div/GUIDesigns.h>
@@ -782,9 +784,25 @@ GNELane::setAttribute(SumoXMLAttr key, const std::string& value, GNEUndoList* un
     switch (key) {
         case SUMO_ATTR_ID:
             throw InvalidArgument("Modifying attribute '" + toString(key) + "' of " + getTagStr() + " isn't allowed");
-        case SUMO_ATTR_SPEED:
         case SUMO_ATTR_ALLOW:
-        case SUMO_ATTR_DISALLOW:
+        case SUMO_ATTR_DISALLOW: {
+            undoList->begin(this, "change " + getTagStr() + " attribute");
+            GNEChange_Attribute::changeAttribute(this, key, value, undoList);
+            NBEdge* const nbEdge = getParentEdge()->getNBEdge();
+            if ((nbEdge->getPermissions(myIndex) & ~SVC_PEDESTRIAN) == 0) {
+                // remove connections that have become invalid (pedestrians are
+                // connected via walkingareas somewhere else). Use the NBEdge connections
+                // because the GNEConnections of a loaded network may not exist yet
+                for (const auto& c : nbEdge->getConnectionsFromLane(myIndex)) {
+                    // replace a loaded traffic light program before removing the link, so that undo restores it
+                    getParentEdge()->getToJunction()->invalidateTLS(undoList, NBConnection(nbEdge, c.fromLane, c.toEdge, c.toLane));
+                    undoList->add(new GNEChange_Connection(getParentEdge(), c, false, false), true);
+                }
+            }
+            undoList->end();
+            break;
+        }
+        case SUMO_ATTR_SPEED:
         case SUMO_ATTR_CHANGE_LEFT:
         case SUMO_ATTR_CHANGE_RIGHT:
         case SUMO_ATTR_WIDTH:
