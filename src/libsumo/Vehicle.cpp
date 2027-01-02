@@ -2256,6 +2256,48 @@ Vehicle::setSignals(const std::string& vehID, int signals) {
 }
 
 
+// Replace a negative position with the corresponding lane and position along the route.
+// routeIt must point to the route edge of the lane (or to the edge before an internal lane).
+// If several lanes lead to the lane, those that permit the vehicle class are tried first.
+// deadEnds holds the highest position that could not be resolved for each route index and lane.
+// Returns false if the route or the lane connections end first.
+static bool
+resolveNegativePosition(const MSVehicle* veh, MSRouteIterator& routeIt, MSLane*& lane, double& pos,
+                        std::map<std::pair<int, const MSLane*>, double>& deadEnds) {
+    if (pos >= -NUMERICAL_EPS) {
+        return true;
+    }
+    const MSRouteIterator begin = veh->getRoute().begin();
+    if (!lane->isInternal() && routeIt == begin) {
+        return false;
+    }
+    const std::pair<int, const MSLane*> key((int)(routeIt - begin), lane);
+    const auto deadEnd = deadEnds.find(key);
+    if (deadEnd != deadEnds.end() && pos <= deadEnd->second) {
+        return false;
+    }
+    const MSRouteIterator prevIt = lane->isInternal() ? routeIt : routeIt - 1;
+    for (const bool permitted : {true, false}) {
+        for (const MSLane::IncomingLaneInfo& cand : lane->getIncomingLanes()) {
+            if (cand.lane->getEdge().getNormalBefore() == *prevIt
+                    && cand.lane->allowsVehicleClass(veh->getVClass()) == permitted) {
+                MSRouteIterator candIt = prevIt;
+                MSLane* candLane = cand.lane;
+                double candPos = pos + candLane->getLength();
+                if (resolveNegativePosition(veh, candIt, candLane, candPos, deadEnds)) {
+                    routeIt = candIt;
+                    lane = candLane;
+                    pos = candPos;
+                    return true;
+                }
+            }
+        }
+    }
+    deadEnds[key] = pos;
+    return false;
+}
+
+
 void
 Vehicle::moveTo(const std::string& vehID, const std::string& laneID, double pos, int reason) {
     MSBaseVehicle* vehicle = Helper::getVehicle(vehID);
@@ -2269,8 +2311,23 @@ Vehicle::moveTo(const std::string& vehID, const std::string& laneID, double pos,
     if (l == nullptr) {
         throw TraCIException("Unknown lane '" + laneID + "'.");
     }
-    if (veh->getLane() == l) {
+    const MSLane* const requestedLane = l;
+    // positions beyond the end of the lane are resolved by the next movement step
+    const bool beforeLane = pos < -NUMERICAL_EPS;
+    // the vehicle must plan its way from the new position before the next movement, regardless of its action step length
+    const bool outsideLane = beforeLane || pos > l->getLength() + NUMERICAL_EPS;
+    // stops on passed edges must not influence the lane choice. Restore it if an earlier call in the same step moved the vehicle beyond its lane
+    const bool rebuildBestLanes = outsideLane
+                                  || (veh->getLane() != nullptr && veh->getPositionOnLane() > veh->getLane()->getLength() + NUMERICAL_EPS);
+    // the route cannot be used to resolve positions while driving on the opposite side
+    if (veh->getLane() == l && (!beforeLane || veh->getLaneChangeModel().isOpposite())) {
         veh->setTentativeLaneAndPosition(l, pos, veh->getLateralPositionOnLane());
+        if (outsideLane) {
+            veh->resetActionOffset();
+        }
+        if (rebuildBestLanes) {
+            veh->updateBestLanes(true);
+        }
         return;
     }
     MSEdge* destinationEdge = &l->getEdge();
@@ -2293,6 +2350,21 @@ Vehicle::moveTo(const std::string& vehID, const std::string& laneID, double pos,
               || l->getNextNormal() != *(it + 1)))) {
         throw TraCIException("Lane '" + laneID + "' is not on the route of vehicle '" + vehID + "'.");
     }
+    const double requestedPos = pos;
+    if (beforeLane) {
+        std::map<std::pair<int, const MSLane*>, double> deadEnds;
+        if (!resolveNegativePosition(veh, it, l, pos, deadEnds)) {
+            throw TraCIException("Position " + toString(requestedPos) + " relative to lane '" + laneID
+                                 + "' is not reachable along the route of vehicle '" + vehID + "'.");
+        }
+        if (veh->getLane() == l && it == veh->getCurrentRouteEdge()) {
+            veh->setTentativeLaneAndPosition(l, pos, veh->getLateralPositionOnLane());
+            veh->resetActionOffset();
+            veh->updateBestLanes(true);
+            return;
+        }
+    }
+    const bool movedBack = beforeLane && veh->getLane() == requestedLane;
     Position oldPos = vehicle->getPosition();
     veh->onRemovalFromNet(MSMoveReminder::NOTIFICATION_TELEPORT);
     if (veh->getLane() != nullptr) {
@@ -2304,7 +2376,10 @@ Vehicle::moveTo(const std::string& vehID, const std::string& laneID, double pos,
     }
     const int oldRouteIndex = veh->getRoutePosition();
     const int newRouteIndex = (int)(it - veh->getRoute().begin());
-    if (oldRouteIndex > newRouteIndex) {
+    if (movedBack) {
+        // the vehicle moved back over the lanes between the old and the new lane
+        veh->addToOdometer(requestedPos - pos);
+    } else if (oldRouteIndex > newRouteIndex) {
         // more odometer correction needed
         veh->addToOdometer(-l->getLength());
     }
@@ -2334,6 +2409,14 @@ Vehicle::moveTo(const std::string& vehID, const std::string& laneID, double pos,
         moveReminderReason = MSMoveReminder::NOTIFICATION_DEPARTED;
     }
     l->forceVehicleInsertion(veh, pos, moveReminderReason);
+    if (outsideLane) {
+        // the insertion schedules the first action after the next movement
+        veh->resetActionOffset();
+    }
+    if (rebuildBestLanes) {
+        // the insertion computes the lane choice before it sets the new position
+        veh->updateBestLanes(true);
+    }
     if (veh->getLaneChangeModel().isOpposite()) {
         veh->getLaneChangeModel().changedToOpposite();
     }

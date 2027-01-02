@@ -2596,7 +2596,8 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
             const MSStop& stop = *stopIt;
             const bool isFirstStop = stopIt == myStops.begin();
             stopIt++;
-            if (!stop.reached || (stop.getSpeed() > 0 && keepStopping())) {
+            // the vehicle has already passed the lane if seen < 0 (after traci moveTo)
+            if (seen > -NUMERICAL_EPS && (!stop.reached || (stop.getSpeed() > 0 && keepStopping()))) {
                 // we are approaching a stop on the edge; must not drive further
                 bool isWaypoint = stop.getSpeed() > 0;
                 double endPos = stop.getEndPos(*this) + NUMERICAL_EPS;
@@ -3096,7 +3097,8 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
         }
 #endif
         // we need to look ahead far enough to see available space for checkRewindLinkLanes
-        if ((!setRequest || v <= 0 || seen > dist) && hadNonInternal && seenNonInternal > MAX2(vehicleLength * CRLL_LOOK_AHEAD, vehicleLength + seenInternal) && foundRailSignal) {
+        // and to reach the current position if it is beyond the end of the lane (seen < 0 after traci moveTo)
+        if (seen > -NUMERICAL_EPS && (!setRequest || v <= 0 || seen > dist) && hadNonInternal && seenNonInternal > MAX2(vehicleLength * CRLL_LOOK_AHEAD, vehicleLength + seenInternal) && foundRailSignal) {
             break;
         }
         // get the following lane
@@ -6180,8 +6182,23 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
     MSRouteIterator nextStopEdge = myRoute->end();
     const MSLane* nextStopLane = nullptr;
     double nextStopPos = 0;
-    if (!myStops.empty()) {
-        const MSStop& nextStop = myStops.front();
+    std::list<MSStop>::const_iterator nextStopIt = myStops.begin();
+    if (nextStopIt != myStops.end() && myLane != nullptr && myState.myPos > myLane->getLength() + NUMERICAL_EPS) {
+        // the vehicle has already passed its lane (after traci moveTo). Ignore the stops on all edges that it has passed
+        double seen = myLane->getLength() - myState.myPos;
+        const MSEdge* passed = &myLane->getEdge();
+        for (MSRouteIterator it = myCurrEdge; seen < 0; passed = *it) {
+            while (nextStopIt != myStops.end() && nextStopIt->edge == it) {
+                nextStopIt++;
+            }
+            if (++it == myRoute->end()) {
+                break;
+            }
+            seen += passed->getInternalFollowingLengthTo(*it, getVClass()) + (*it)->getLength();
+        }
+    }
+    if (nextStopIt != myStops.end()) {
+        const MSStop& nextStop = *nextStopIt;
         nextStopLane = nextStop.lane;
         if (nextStop.isOpposite) {
             // target leftmost lane in forward direction

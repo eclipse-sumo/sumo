@@ -1,0 +1,91 @@
+ Retrying in 1 seconds
+v0 turn
+ moveTo WC_1 91.95
+  lane=WC_1 pos=91.95 routeIndex=0 distance=41.95
+v1 turn
+ moveTo CN_1 0.00
+  lane=CN_1 pos=0.00 routeIndex=1 distance=-50.00
+v2 turn
+ moveTo WC_1 96.95
+  lane=:C_18_0 pos=5.00 routeIndex=0 distance=46.95
+v3 turn
+ moveTo WC_1 101.95
+  lane=:C_26_0 pos=3.59 routeIndex=0 distance=51.95
+v4 turn
+ moveTo WC_1 121.95
+  lane=CN_1 pos=14.36 routeIndex=1 distance=71.95
+v5 turn
+ moveTo :C_18_0 10.00
+  lane=:C_26_0 pos=3.59 routeIndex=0 distance=-40.00
+v6 turn
+ moveTo CN_1 0.00
+  lane=CN_1 pos=0.00 routeIndex=1 distance=-50.00
+ moveTo CN_1 -5.00
+  lane=:C_26_0 pos=4.23 routeIndex=0 distance=-55.00
+v7 turn
+ moveTo CN_1 0.00
+  lane=CN_1 pos=0.00 routeIndex=1 distance=-50.00
+ moveTo CN_1 -20.00
+  lane=WC_1 pos=87.59 routeIndex=0 distance=-70.00
+v8 turn
+ moveTo :C_26_0 -2.00
+  lane=:C_18_0 pos=4.41 routeIndex=0 distance=-45.59
+v9 turn
+ moveTo WC_1 -1.00
+  Position -1.00 relative to lane 'WC_1' is not reachable along the route of vehicle 'v9'.
+  lane=WC_1 pos=50.00 routeIndex=0 distance=0.00
+v10 turn
+ moveTo CN_1 100.00
+  not on the road
+v11 turn
+ moveTo WC_0 100.00
+  lane=WC_1 pos=91.95 routeIndex=0 distance=41.95
+v12 turn
+ moveTo CN_0 -5.00
+  Position -5.00 relative to lane 'CN_0' is not reachable along the route of vehicle 'v12'.
+  lane=WC_1 pos=50.00 routeIndex=0 distance=0.00
+v13 loop
+ moveTo WC_1 459.64
+  lane=WC_1 pos=50.00 routeIndex=4 distance=409.64
+v14 loop
+ moveTo CW_1 111.95
+  lane=WC_1 pos=15.18 routeIndex=4 distance=61.95
+ moveTo WC_1 -20.00
+  lane=CW_1 pos=76.77 routeIndex=3 distance=26.77
+v15 turn
+ moveTo WC_1 121.95
+  lane=CN_1 pos=16.96 routeIndex=1 distance=2.60
+v16 turn
+ moveTo WC_1 121.95
+  lane=CN_1 pos=17.56 routeIndex=1 distance=75.15
+v17 loop
+ moveTo EC_1 -0.50
+  lane=EC_1 pos=2.79 routeIndex=2 distance=-42.39
+v18 loop
+ moveTo CE_1 121.95
+  lane=EC_1 pos=28.46 routeIndex=2 distance=75.23
+v19 turn
+ moveTo WC_1 121.95
+  lane=CN_1 pos=14.36 routeIndex=1 distance=71.95
+v20 turn
+ moveTo WC_1 121.95
+  lane=CN_1 pos=14.36 routeIndex=1 distance=71.95
+v21 loop
+ moveTo WC_1 221.95
+  lane=EC_1 pos=17.13 routeIndex=2 distance=171.95
+v22 loop
+ moveTo CE_1 121.95
+  lane=EC_1 pos=25.18 routeIndex=2 distance=71.95
+v23 turn
+ moveTo WC_1 91.95
+  lane=WC_1 pos=91.95 routeIndex=0 distance=41.95
+v24 turn
+ moveTo WC_1 121.95
+  lane=WC_1 pos=121.95 routeIndex=0 distance=71.95
+ moveTo WC_1 20.00
+  lane=WC_0 pos=23.90 routeIndex=0 distance=-26.10
+v25 loop
+ moveTo WC_1 121.95
+  lane=WC_1 pos=121.95 routeIndex=0 distance=71.95
+ moveTo CE_1 -60.00
+  lane=WC_0 pos=51.95 routeIndex=0 distance=1.95

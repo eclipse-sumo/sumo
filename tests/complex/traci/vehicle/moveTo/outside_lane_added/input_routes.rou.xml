@@ -1,0 +1,7 @@
+<routes>
+    <vType id="truck" vClass="truck" sigma="0"/>
+    <vType id="car" sigma="0"/>
+    <route id="r" edges="A B C"/>
+    <vehicle id="truck" type="truck" route="r" depart="0" departPos="50" departSpeed="0"/>
+    <vehicle id="car" type="car" route="r" depart="0" departPos="20" departSpeed="0"/>
+</routes>
