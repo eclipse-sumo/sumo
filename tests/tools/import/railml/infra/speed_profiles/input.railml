@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+    <infrastructure id="network">
+        <tracks>
+            <track id="rail" type="mainTrack">
+                <trackTopology>
+                    <trackBegin id="begin" pos="0" absPos="0"><bufferStop id="bufferBegin"/></trackBegin>
+                    <trackEnd id="end" pos="120" absPos="120"><bufferStop id="bufferEnd"/></trackEnd>
+                </trackTopology>
+                <trackElements>
+                    <speedChanges>
+                        <speedChange id="capUp" dir="up" pos="0" profileRef="restricted" vMax="54"/>
+                        <speedChange id="baseUp" dir="up" pos="0" profileRef="base" vMax="90"/>
+                        <speedChange id="capUpEnd" dir="up" pos="70" profileRef="restricted" vMax="end"/>
+                        <speedChange id="capDown" dir="down" pos="120" profileRef="restricted" vMax="72"/>
+                        <speedChange id="baseDown" dir="down" pos="120" profileRef="base" vMax="108"/>
+                        <speedChange id="capDownEnd" dir="down" pos="60" profileRef="restricted" vMax="end"/>
+                    </speedChanges>
+                </trackElements>
+            </track>
+            <track id="withoutBase" type="mainTrack">
+                <trackTopology>
+                    <trackBegin id="begin2" pos="0" absPos="200"><bufferStop id="bufferBegin2"/></trackBegin>
+                    <trackEnd id="end2" pos="120" absPos="320"><bufferStop id="bufferEnd2"/></trackEnd>
+                </trackTopology>
+                <trackElements>
+                    <speedChanges>
+                        <speedChange id="onlyRestriction" dir="up" pos="0" profileRef="restricted" vMax="54"/>
+                        <speedChange id="onlyRestrictionEnd" dir="up" pos="60" profileRef="restricted" vMax="999.9"/>
+                        <speedChange id="otherCategory" dir="down" pos="120" profileRef="other" vMax="72"/>
+                    </speedChanges>
+                </trackElements>
+            </track>
+        </tracks>
+        <speedProfiles>
+            <speedProfile id="restricted" influence="decreasing" etcsTrainCategory="5"/>
+            <speedProfile id="base" influence="increasing" basicSpeedProfile="true"/>
+            <speedProfile id="other" influence="decreasing" etcsTrainCategory="6"/>
+        </speedProfiles>
+    </infrastructure>
+</railml>

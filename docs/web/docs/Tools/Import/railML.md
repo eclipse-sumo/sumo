@@ -71,6 +71,8 @@ Tunnel polygons preserve `crossSection` and resistance factor attributes as para
 
 When multiple infrastructure visualizations are available, the importer warns and uses the first one for the abstract layout. Use `--visualization ID` to select a different visualization. This option is also available in the combined importer.
 
+The infrastructure importer uses a declared basic speed profile when available. For files without that marker, it can use unrestricted increasing profiles as the base. Use **--speed-profile ID** to apply one additional profile or **--train-category CATEGORY** to select profiles for an ETCS train category. An applicable increasing profile can raise the base speed. An applicable decreasing profile limits the resulting speed.
+
 ## Build train demand
 
 Use `railml_importTimetable.py` to generate trips. Pass `--write-routes` to run [duarouter](../../duarouter.md) and write complete routes. This option requires the network and the stops file.

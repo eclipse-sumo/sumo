@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<net version="1.20" spreadType="center" junctionCornerDetail="5" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,320.00,200.00" origBoundary="0.00,0.00,320.00,200.00" projParameter="!"/>
+
+    <edge id=":begin_0" function="internal">
+        <lane id=":begin_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="0.00,0.00 0.00,0.00"/>
+    </edge>
+    <edge id=":begin2_0" function="internal">
+        <lane id=":begin2_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="200.00,200.00 200.00,200.00"/>
+    </edge>
+    <edge id=":end_0" function="internal">
+        <lane id=":end_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="120.00,0.00 120.00,0.00"/>
+    </edge>
+    <edge id=":end2_0" function="internal">
+        <lane id=":end2_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="320.00,200.00 320.00,200.00"/>
+    </edge>
+
+    <edge id="-rail" from="end" to="begin" priority="-1" type="mainTrack" routingType="2" length="120.00" bidi="rail" distance="-120.00">
+        <lane id="-rail_0" index="0" allow="rail" speed="30.00" length="120.00" shape="120.00,0.00 0.00,0.00"/>
+    </edge>
+    <edge id="-withoutBase" from="end2" to="begin2" priority="-1" type="mainTrack" routingType="2" length="120.00" bidi="withoutBase" distance="-320.00">
+        <lane id="-withoutBase_0" index="0" allow="rail" speed="13.89" length="120.00" shape="320.00,200.00 200.00,200.00"/>
+    </edge>
+    <edge id="rail" from="begin" to="end" priority="-1" type="mainTrack" routingType="2" length="120.00" bidi="-rail">
+        <lane id="rail_0" index="0" allow="rail" speed="25.00" length="120.00" shape="0.00,0.00 120.00,0.00"/>
+    </edge>
+    <edge id="withoutBase" from="begin2" to="end2" priority="-1" type="mainTrack" routingType="2" length="120.00" bidi="-withoutBase" distance="200.00">
+        <lane id="withoutBase_0" index="0" allow="rail" speed="13.89" length="120.00" shape="200.00,200.00 320.00,200.00"/>
+    </edge>
+
+    <junction id="begin" type="priority" x="0.00" y="0.00" incLanes="-rail_0" intLanes=":begin_0_0" shape="0.00,1.60 0.00,-1.60 0.00,1.60 0.00,-1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="begin2" type="priority" x="200.00" y="200.00" incLanes="-withoutBase_0" intLanes=":begin2_0_0" shape="200.00,201.60 200.00,198.40 200.00,201.60 200.00,198.40">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="end" type="priority" x="120.00" y="0.00" incLanes="rail_0" intLanes=":end_0_0" shape="120.00,-1.60 120.00,1.60 120.00,-1.60 120.00,1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="end2" type="priority" x="320.00" y="200.00" incLanes="withoutBase_0" intLanes=":end2_0_0" shape="320.00,198.40 320.00,201.60 320.00,198.40 320.00,201.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+
+    <connection from="-rail" to="rail" fromLane="0" toLane="0" speed="0.10" via=":begin_0_0" dir="t" state="M"/>
+    <connection from="-withoutBase" to="withoutBase" fromLane="0" toLane="0" speed="0.10" via=":begin2_0_0" dir="t" state="M"/>
+    <connection from="rail" to="-rail" fromLane="0" toLane="0" speed="0.10" via=":end_0_0" dir="t" state="M"/>
+    <connection from="withoutBase" to="-withoutBase" fromLane="0" toLane="0" speed="0.10" via=":end2_0_0" dir="t" state="M"/>
+
+    <connection from=":begin_0" to="rail" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":begin2_0" to="withoutBase" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":end_0" to="-rail" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":end2_0" to="-withoutBase" fromLane="0" toLane="0" dir="t" state="M"/>
+
+</net>
