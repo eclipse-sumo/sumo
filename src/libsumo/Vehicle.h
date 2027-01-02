@@ -112,6 +112,7 @@ public:
     static std::vector<std::pair<std::string, double> > getNeighbors(const std::string& vehID, const int mode);
     static double getFollowSpeed(const std::string& vehID, double speed, double gap, double leaderSpeed, double leaderMaxDecel, const std::string& leaderID = "");
     static double getSecureGap(const std::string& vehID, double speed, double leaderSpeed, double leaderMaxDecel, const std::string& leaderID = "");
+    static double getBrakeGap(const std::string& vehID, double speed);
     static double getStopSpeed(const std::string& vehID, double speed, double gap);
     static double getStopDelay(const std::string& vehID);
     static double getStopArrivalDelay(const std::string& vehID);
