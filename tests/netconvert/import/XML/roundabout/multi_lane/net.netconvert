@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-23T10:14:44.988127+01:00 by Eclipse SUMO netconvert v1_29_0+0822-17dc583f9fae
+<!-- generated on 2026-12-26T18:39:57.012926+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -43,13 +43,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":524_1_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="13.89" length="27.43" width="3.50" shape="108.67,139.93 101.64,142.00 96.75,146.10 91.85,150.22 84.84,152.34"/>
     </edge>
     <edge id=":524_2" function="internal">
-        <lane id=":524_2_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="13.05" length="18.57" width="3.50" shape="108.52,136.44 100.34,138.10 94.92,142.21 93.30,145.23"/>
+        <lane id=":524_2_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="13.05" length="4.42" width="3.50" shape="108.52,136.44 104.18,137.32"/>
     </edge>
     <edge id=":524_3" function="internal">
         <lane id=":524_3_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="13.89" length="27.46" width="3.50" shape="108.52,136.44 101.48,138.51 96.58,142.61 91.68,146.72 84.66,148.84"/>
     </edge>
     <edge id=":524_8" function="internal">
-        <lane id=":524_8_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="13.05" length="13.21" width="3.50" shape="93.30,145.23 91.43,148.74 89.02,157.65"/>
+        <lane id=":524_8_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="13.05" length="27.36" width="3.50" shape="104.18,137.32 100.34,138.10 94.92,142.21 91.43,148.74 89.02,157.65"/>
     </edge>
     <edge id=":524_4" function="internal">
         <lane id=":524_4_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="13.89" length="28.37" width="3.50" shape="103.02,132.34 101.56,139.84 98.52,145.50 95.08,151.09 92.45,158.38"/>
@@ -249,7 +249,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="5" response="000000" foes="000100" cont="0"/>
     </junction>
 
-    <junction id=":524_8_0" type="internal" x="93.30" y="145.23" incLanes=":524_2_0 -11_0 -11_1 -8_0" intLanes=":524_1_0 :524_4_0 :524_6_0"/>
+    <junction id=":524_8_0" type="internal" x="104.18" y="137.32" incLanes=":524_2_0 -11_0 -11_1 -8_0" intLanes=":524_1_0 :524_4_0 :524_6_0"/>
     <junction id=":594_4_0" type="internal" x="99.87" y="126.45" incLanes=":594_2_0 -10_0" intLanes=":594_1_0"/>
     <junction id=":685_4_0" type="internal" x="73.24" y="116.96" incLanes=":685_2_0 -14_0" intLanes=":685_1_0"/>
 

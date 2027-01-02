@@ -1806,6 +1806,10 @@ NBEdge::buildInnerEdges(const NBNode& n, int noInternalNoSplits, int& linkIndex,
             std::vector<PositionVector> otherShapes;
             const double width1 = MIN2(interalJunctionVehicleWidth / 2, getLaneWidth(con.fromLane) / 2);
             const double width1OppositeLeft = 0; // using width1 changes a lot of curves even though they are rarely responsible for collisions
+            // whether a right turn needs an internal junction because of another connection from this edge
+            bool rightTurnCont = false;
+            // shapes and widths of the connections from other edges to which an uncontrolled right turn must yield
+            std::vector<std::pair<PositionVector, double> > yieldShapes;
             for (const NBEdge* i2 : n.getIncomingEdges()) {
                 for (const Connection& k2 : i2->getConnections()) {
                     if (k2.toEdge == nullptr) {
@@ -1885,6 +1889,7 @@ NBEdge::buildInnerEdges(const NBNode& n, int noInternalNoSplits, int& linkIndex,
                     const bool mergeConflict = myTo->mergeConflict(this, con, i2, k2, true);
                     const bool mergeResponse = myTo->mergeConflict(this, con, i2, k2, false);
                     const bool bidiConflict = myTo->bidiConflict(this, con, i2, k2, true);
+                    rightTurnCont |= needsCont && rightTurnConflict;
                     // compute foe internal lanes
                     if (foes || rightTurnConflict || oppositeLeftIntersect || mergeConflict || indirectTurnConflit || bidiConflict) {
                         foeInternalLinks.push_back(index);
@@ -1907,6 +1912,9 @@ NBEdge::buildInnerEdges(const NBNode& n, int noInternalNoSplits, int& linkIndex,
                             && (needsCont || dir == LinkDirection::TURN || (!signalised && this != i2 && !con.indirectLeft))) {
                         tmpFoeIncomingLanes.insert(i2->getID() + "_" + toString(k2.fromLane));
                     }
+                    if (isRightTurn && con.tlID == "" && i2 != this && n.forbids(i2, k2.toEdge, this, con.toEdge, signalised)) {
+                        yieldShapes.emplace_back(n.computeInternalLaneShape(i2, k2, numPoints, 0, shapeFlag), width2);
+                    }
                     if (bothPrio && oppositeLeftIntersect && getID() < i2->getID()) {
                         //std::cout << " c1=" << con.getDescription(this) << " c2=" << k2.getDescription(i2) << " bothPrio=" << bothPrio << " oppositeLeftIntersect=" << oppositeLeftIntersect << "\n";
                         // break symmetry using edge id
@@ -1914,6 +1922,16 @@ NBEdge::buildInnerEdges(const NBNode& n, int noInternalNoSplits, int& linkIndex,
                         tmpFoeIncomingLanes.insert(":" + toString(index));
                     }
                     index++;
+                }
+            }
+            if (rightTurnCont && crossingPositions.first >= 0) {
+                // the vehicle must not wait within a connection to which it yields, so it waits before the first one
+                for (const auto& foe : yieldShapes) {
+                    const double minDV = firstIntersection(shape, foe.first, width1, foe.second,
+                                                           "Could not compute intersection of conflicting internal lanes at node '" + myTo->getID() + "'");
+                    if (minDV < shape.length() - POSITION_EPS && minDV > POSITION_EPS) {
+                        crossingPositions.first = MIN2(crossingPositions.first, minDV);
+                    }
                 }
             }
             if (dir == LinkDirection::TURN && crossingPositions.first < 0 && crossingPositions.second.size() != 0 && shape.length() > 2. * POSITION_EPS) {
