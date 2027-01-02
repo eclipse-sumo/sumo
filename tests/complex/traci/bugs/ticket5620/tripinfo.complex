@@ -24,7 +24,7 @@
 -->
 
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
-    <personinfo id="person" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.06" duration="23.00" waitingTime="0.00" timeLoss="1.45" traveltime="13.00">
+    <personinfo id="person" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.06" duration="23.00" waitingTime="0.00" timeLoss="1.45" traveltime="13.00" routeLength="17.01" modes="walk">
         <walk depart="0.00" departPos="0.00" arrival="13.00" arrivalPos="17.01" duration="13.00" routeLength="17.01" timeLoss="1.45" maxSpeed="1.47" waitingTime="0.00"/>
         <stop duration="10.00" arrival="23.00" arrivalPos="17.01" actType="waiting"/>
     </personinfo>

@@ -25,11 +25,11 @@
 -->
 
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
-    <personinfo id="p0" depart="10.00" type="DEFAULT_PEDTYPE" speedFactor="1.06" duration="119.00" waitingTime="29.00" timeLoss="16.02" traveltime="90.00">
+    <personinfo id="p0" depart="10.00" type="DEFAULT_PEDTYPE" speedFactor="1.06" duration="119.00" waitingTime="29.00" timeLoss="16.02" traveltime="90.00" routeLength="309.70" modes="car walk">
         <walk depart="10.00" departPos="0.00" arrival="73.00" arrivalPos="35.00" duration="63.00" routeLength="82.97" timeLoss="6.64" maxSpeed="1.47" waitingTime="0.00"/>
         <ride waitingTime="29.00" vehicle="v_0" depart="102.00" arrival="129.00" arrivalPos="47.97" duration="27.00" routeLength="226.73" timeLoss="9.38"/>
     </personinfo>
-    <personinfo id="p1" depart="30.00" type="DEFAULT_PEDTYPE" speedFactor="0.94" duration="99.00" waitingTime="1.00" timeLoss="16.71" traveltime="98.00">
+    <personinfo id="p1" depart="30.00" type="DEFAULT_PEDTYPE" speedFactor="0.94" duration="99.00" waitingTime="1.00" timeLoss="16.71" traveltime="98.00" routeLength="309.70" modes="car walk">
         <walk depart="30.00" departPos="0.00" arrival="101.00" arrivalPos="35.00" duration="71.00" routeLength="82.97" timeLoss="7.33" maxSpeed="1.30" waitingTime="0.00"/>
         <ride waitingTime="1.00" vehicle="v_0" depart="102.00" arrival="129.00" arrivalPos="47.97" duration="27.00" routeLength="226.73" timeLoss="9.38"/>
     </personinfo>

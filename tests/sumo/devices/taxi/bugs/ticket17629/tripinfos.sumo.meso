@@ -38,7 +38,7 @@
 -->
 
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
-    <personinfo id="p0" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.01" duration="45.00" waitingTime="8.00" timeLoss="0.00" traveltime="37.00">
+    <personinfo id="p0" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.01" duration="45.00" waitingTime="8.00" timeLoss="0.00" traveltime="37.00" routeLength="761.60" modes="taxi">
         <ride waitingTime="8.00" vehicle="v1" depart="8.00" arrival="45.00" arrivalPos="190.40" duration="37.00" routeLength="761.60" timeLoss="0.00"/>
     </personinfo>
     <tripinfo id="v0" depart="0.00" departLane="C0C1_1" departPos="0.00" departSpeed="14.31" departDelay="0.00" arrival="-1.00" arrivalLane="" arrivalPos="-1.00" arrivalSpeed="-1.00" duration="1000.00" routeLength="14203.42" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.32" rerouteNo="66" devices="vehroute_v0 tripinfo_v0 routing_v0 taxi_v0" vType="taxi" speedFactor="1.03" vaporized="end">

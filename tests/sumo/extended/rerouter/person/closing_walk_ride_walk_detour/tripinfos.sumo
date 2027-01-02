@@ -44,7 +44,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
-    <personinfo id="p" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="238.00" waitingTime="0.00" timeLoss="-149.54" traveltime="238.00">
+    <personinfo id="p" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="238.00" waitingTime="0.00" timeLoss="-149.54" traveltime="238.00" routeLength="538.25" modes="walk">
         <walk depart="0.00" departPos="0.00" arrival="80.00" arrivalPos="48.66" duration="80.00" routeLength="335.11" timeLoss="-161.28" maxSpeed="1.39" waitingTime="0.00"/>
         <walk depart="80.00" departPos="1.12" arrival="238.00" arrivalPos="99.25" duration="158.00" routeLength="203.14" timeLoss="11.74" maxSpeed="1.39" waitingTime="0.00"/>
     </personinfo>

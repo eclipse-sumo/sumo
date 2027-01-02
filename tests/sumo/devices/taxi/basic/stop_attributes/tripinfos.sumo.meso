@@ -49,16 +49,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
-    <personinfo id="p.0" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="158.00" waitingTime="65.15" timeLoss="0.00" traveltime="92.86">
+    <personinfo id="p.0" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="158.00" waitingTime="65.15" timeLoss="0.00" traveltime="92.86" routeLength="2251.73" modes="taxi">
         <ride waitingTime="65.15" vehicle="trip_0" depart="65.15" arrival="158.00" arrivalPos="191.73" duration="92.86" routeLength="2251.73" timeLoss="0.00"/>
     </personinfo>
-    <personinfo id="p.1" depart="8.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="333.00" waitingTime="241.15" timeLoss="0.00" traveltime="91.86">
+    <personinfo id="p.1" depart="8.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="333.00" waitingTime="241.15" timeLoss="0.00" traveltime="91.86" routeLength="2251.73" modes="taxi">
         <ride waitingTime="241.15" vehicle="trip_0" depart="249.15" arrival="341.00" arrivalPos="191.73" duration="91.86" routeLength="2251.73" timeLoss="0.00"/>
     </personinfo>
-    <personinfo id="p.2" depart="15.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="510.00" waitingTime="417.15" timeLoss="0.00" traveltime="92.86">
+    <personinfo id="p.2" depart="15.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="510.00" waitingTime="417.15" timeLoss="0.00" traveltime="92.86" routeLength="2251.73" modes="taxi">
         <ride waitingTime="417.15" vehicle="trip_0" depart="432.15" arrival="525.00" arrivalPos="191.73" duration="92.86" routeLength="2251.73" timeLoss="0.00"/>
     </personinfo>
-    <personinfo id="p.3" depart="23.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="685.00" waitingTime="593.15" timeLoss="0.00" traveltime="91.86">
+    <personinfo id="p.3" depart="23.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="685.00" waitingTime="593.15" timeLoss="0.00" traveltime="91.86" routeLength="2251.73" modes="taxi">
         <ride waitingTime="593.15" vehicle="trip_0" depart="616.15" arrival="708.00" arrivalPos="191.73" duration="91.86" routeLength="2251.73" timeLoss="0.00"/>
     </personinfo>
 </tripinfos>
