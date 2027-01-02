@@ -466,7 +466,7 @@ MSFrame::fillOptions() {
     oc.addDescription("time-to-teleport.disconnected", "Processing", TL("The waiting time after which vehicles with a disconnected route are teleported. Negative values disable teleporting"));
 
     oc.doRegister("time-to-teleport.remove", new Option_Bool(false));
-    oc.addDescription("time-to-teleport.remove", "Processing", TL("Whether vehicles shall be removed after waiting too long instead of being teleported"));
+    oc.addDescription("time-to-teleport.remove", "Processing", TL("Remove gridlocked vehicles. The disconnected-route timeout still triggers teleportation"));
 
     oc.doRegister("time-to-teleport.remove-constraint", new Option_Bool(false));
     oc.addDescription("time-to-teleport.remove-constraint", "Processing", TL("Whether rail-signal-constraint based deadlocks shall be cleared by removing a constraint"));
