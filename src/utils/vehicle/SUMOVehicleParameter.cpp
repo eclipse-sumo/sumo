@@ -919,6 +919,14 @@ SUMOVehicleParameter::Stop::getTriggers() const {
     return triggers;
 }
 
+
+bool
+SUMOVehicleParameter::Stop::isInRange(const double pos, const double tolerance) const {
+    return (startPos - tolerance <= pos && endPos + tolerance >= pos)
+           || (givenEndPos >= 0 && givenStartPos - tolerance <= pos && givenEndPos + tolerance >= pos);
+}
+
+
 int
 SUMOVehicleParameter::Stop::getFlags() const {
     return (((parking == ParkingType::OFFROAD) ? 1 : 0) +

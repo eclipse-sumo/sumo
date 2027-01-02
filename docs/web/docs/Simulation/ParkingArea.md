@@ -100,6 +100,26 @@ For a complete list of attributes for the "stop"-element of a vehicle
 see
 [Definition_of_Vehicles,_Vehicle_Types,_and_Routes\#Stops](../Definition_of_Vehicles,_Vehicle_Types,_and_Routes.md#stops_and_waypoints).
 
+## Opportunistic parking
+
+A stop which is defined by `lane` or `edge` may set `parking="opportunistic"`:
+
+```xml
+<stop lane="a_0" endPos="100" duration="60" parking="opportunistic"/>
+```
+
+Once the vehicle drives on the stop lane, it looks for a parkingArea on this lane which
+
+- [admits the vehicle](#restricting_the_access_to_the_parking_area),
+- has a space which is neither occupied nor needed by another vehicle on the stop edge (with **--threads** above 1 only on the stop lane) or reserved,
+- can be reached with normal braking,
+- does not extend beyond the next stop of the vehicle on this edge,
+- does not have `onRoad="true"`.
+
+If there is one, the stop becomes a stop at this parkingArea with the same `duration` and `until`. If there are several, the one whose `endPos` is closest to the `endPos` of the stop is used. Persons and containers waiting at the given stop position can still board. Those with an `arrivalPos` at the given stop position leave the vehicle at the parkingArea.
+
+Otherwise the vehicle stops on the road at the given position and [stop-output](Output/StopOutput.md) reports `parking="0"`. If another vehicle takes the last space before the vehicle arrives, the vehicle waits on the road in front of the parkingArea unless it is [rerouted to an alternative parkingArea](Rerouter.md#rerouting_to_an_alternative_parking_area). The value has no effect on stops at a busStop, containerStop, chargingStation or parkingArea, on waypoints and in the mesoscopic model.
+
 # Modeling Maneuvering Times when Entering and Leaving the Parking Space
 
 When setting the (boolean) option **--parking.maneuver**, vehicles will spend extra time on the road when leaving and entering a parkingArea. This time depends on the angle of the parking lot relative to the road lane and can be configured with the vType attribute *maneuverAngleTimes*. This is a comma-separated list of number-triplets of the form *ANGLE ENTERINGTIME LEAVINGTIME*:

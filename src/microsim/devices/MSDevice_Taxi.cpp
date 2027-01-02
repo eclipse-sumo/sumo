@@ -726,15 +726,11 @@ MSDevice_Taxi::addCustomer(const MSTransportable* t, const Reservation* res) {
         SUMOVehicleParameter::Stop& pars = const_cast<SUMOVehicleParameter::Stop&>(stop.pars);
         //std::cout << " sE=" << (*stop.edge)->getID() << " sStart=" << pars.startPos << " sEnd=" << pars.endPos << " rFrom=" <<
         //    res->from->getID() << " rTo=" << res->to->getID() << " rFromPos=" << res->fromPos << " resToPos=" << res->toPos << "\n";
-        if (*stop.edge == res->from
-                && pars.startPos <= res->fromPos
-                && pars.endPos >= res->fromPos) {
+        if (*stop.edge == res->from && pars.isInRange(res->fromPos, 0)) {
             pars.awaitedPersons.insert(t->getID());
             pars.permitted.insert(t->getID());
             pars.actType += " +" + t->getID();
-        } else if (*stop.edge == res->to
-                && pars.startPos <= res->toPos
-                && pars.endPos >= res->toPos) {
+        } else if (*stop.edge == res->to && pars.isInRange(res->toPos, 0)) {
             pars.actType += " +" + t->getID();
             break;
         }

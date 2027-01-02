@@ -1247,7 +1247,7 @@ Stops can be children of vehicles, routes, persons or containers.
 | expected           | string            | list of person IDs                                                                           |                    | list of persons that must board the vehicle before it may continue (only takes effect for triggered stops)             |
 | expectedContainers | string            | list of container IDs                                                                        |                    | list of containers that must be loaded onto the vehicle before it may continue (only takes effect for triggered stops) |
 | permitted | string            | list of person and container IDs                                                                        |                    | list of transportables that are permitted to enter the vehicle at this stop |
-| parking            | bool              | true,false                                                                                   | value of triggered | whether the vehicle stops on the road or beside                                                                        |
+| parking            | bool or string    | true,false,opportunistic                                                                     | value of triggered | whether the vehicle stops on the road or beside, see [opportunistic parking](Simulation/ParkingArea.md#opportunistic_parking) |
 | actType            | string            | arbitrary |  | activity description in GUI and output files  |
 | tripId             | string            | arbitrary |  | parameter to be applied to the vehicle to track the trip id within a cyclical public transport route  |
 | line               | string            | arbitrary |  | new line attribute to be set on the vehicle when reaching this stop (for cyclical public transport route)  |
@@ -1268,6 +1268,7 @@ Stops can be children of vehicles, routes, persons or containers.
 - If neither "duration" nor "until" are given, "triggered" defaults to true. If "triggered" is set to false explicitly the vehicle will stop forever.
 - if "duration" or "until" are given along with "triggered", then the vehicle will stop until the given duration/until is reached **and** a person has boarded
 - If "parking" is set to true. The vehicle stops besides the road without blocking other vehicles.
+- If "parking" is set to "opportunistic", the vehicle uses a free [parkingArea on the stop lane](Simulation/ParkingArea.md#opportunistic_parking) and stops on the road otherwise.
 
 !!! caution
     If *triggered* is true then *parking* will also be set to true by default. If you then set *parking* to false you may create deadlocks which prevent the simulation from terminating

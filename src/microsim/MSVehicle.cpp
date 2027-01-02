@@ -1841,8 +1841,19 @@ MSVehicle::processNextStop(double currentVelocity) {
                 updateBestLanes(true);
             }
         }
+        // parking="opportunistic" applies to stops which do not name a stopping place
+        const bool opportunistic = stop.pars.parking == ParkingType::OPPORTUNISTIC && stop.getSpeed() <= 0
+                                   && stop.busstop == nullptr && stop.containerstop == nullptr
+                                   && stop.parkingarea == nullptr && stop.chargingStation == nullptr;
         // is the next stop on the current lane?
         if (stop.edge == myCurrEdge) {
+            if (opportunistic && myLane == stop.lane && !stop.isOpposite && !stop.skipOnDemand
+                    && useOpportunisticParking(stop, currentVelocity)) {
+                // the stop position has changed
+                updateBestLanes(true);
+                // approach the parking space from the next step on
+                return currentVelocity;
+            }
             // get the stopping position
             bool useStoppingPlace = stop.busstop != nullptr || stop.containerstop != nullptr || stop.parkingarea != nullptr;
             bool fitsOnStoppingPlace = true;
@@ -1899,6 +1910,10 @@ MSVehicle::processNextStop(double currentVelocity) {
             if (fitsOnStoppingPlace && posReached && (!MSGlobals::gModelParkingManoeuver || myManoeuvre.entryManoeuvreIsComplete(this))) {
                 // ok, we may stop (have reached the stop)  and either we are not modelling maneuvering or have completed entry
                 stop.reached = true;
+                if (opportunistic) {
+                    // no parking space was available, so the vehicle stops on the road
+                    const_cast<SUMOVehicleParameter::Stop&>(stop.pars).parking = ParkingType::ONROAD;
+                }
                 if (!stop.startedFromState) {
                     stop.pars.started = time;
                 }
@@ -7506,6 +7521,79 @@ MSVehicle::handleCollisionStop(MSStop& stop, const double distToStop) {
                 }
             }
         }
+    }
+    return true;
+}
+
+
+bool
+MSVehicle::useOpportunisticParking(MSStop& stop, const double currentVelocity) {
+    // the vehicle cannot react to the new stop position before its next action step
+    const double reactionTime = getActionStepLengthSecs();
+    const double maxSpeed = currentVelocity + MAX2(0., SPEED2ACCEL(currentVelocity - getSpeed()) * (reactionTime - TS));
+    const double brakePos = myState.myPos + getCarFollowModel().brakeGap(maxSpeed, getCarFollowModel().getMaxDecel(), reactionTime);
+    // a following stop on this edge must remain downstream of this stop
+    double maxPos = std::numeric_limits<double>::max();
+    const auto next = std::next(myStops.begin());
+    if (next != myStops.end() && next->edge == stop.edge) {
+        maxPos = next->pars.endPos;
+    }
+    MSParkingArea* best = nullptr;
+    for (const auto& item : MSNet::getInstance()->getStoppingPlaces(SUMO_TAG_PARKING_AREA)) {
+        MSParkingArea* const pa = static_cast<MSParkingArea*>(item.second);
+        // on-road parkingAreas do not let the vehicle leave the road
+        if (&pa->getLane() != myLane || pa->parkOnRoad() || pa->getEndLanePosition() > maxPos || !pa->accepts(this)) {
+            continue;
+        }
+        // vehicles which are on the way to this parkingArea will need a space as well
+        int approaching = 0;
+        for (const MSLane* const lane : myLane->getEdge().getLanes()) {
+            if (lane != myLane && MSGlobals::gNumSimThreads > 1) {
+                // another thread may be moving the vehicles on this lane
+                continue;
+            }
+            for (const MSVehicle* const veh : lane->getVehiclesSecure()) {
+                if (veh != this && veh->hasStops() && veh->getNextStop().parkingarea == pa
+                        && !veh->getNextStop().reached && veh->getNextStop().edge == veh->myCurrEdge) {
+                    approaching++;
+                }
+            }
+            lane->releaseVehicles();
+        }
+        // the approaching vehicles may take the spaces ahead and this vehicle cannot return to a space which it has passed
+        int reachable = 0;
+        for (const auto& lsd : pa->getSpaceOccupancies()) {
+            if (lsd.vehicle == nullptr && lsd.endPos > brakePos) {
+                reachable++;
+            }
+        }
+        if (reachable <= approaching || pa->getOccupancyIncludingRemoteReservations(this) >= pa->getCapacity()) {
+            continue;
+        }
+        // if spaces are reserved, planMove targets the begin of the parkingArea until the vehicle is close to it
+        if (brakePos > pa->getBeginLanePosition() && myState.myPos < pa->getBeginLanePosition() - getVehicleType().getMinGap()) {
+            continue;
+        }
+        if (best == nullptr || fabs(pa->getEndLanePosition() - stop.pars.endPos) < fabs(best->getEndLanePosition() - stop.pars.endPos)) {
+            best = pa;
+        }
+    }
+    if (best == nullptr) {
+        return false;
+    }
+    SUMOVehicleParameter::Stop& pars = const_cast<SUMOVehicleParameter::Stop&>(stop.pars);
+    pars.parkingarea = best->getID();
+    pars.parking = ParkingType::OFFROAD;
+    // persons and containers which wait at the given position can still board
+    pars.givenStartPos = pars.startPos;
+    pars.givenEndPos = pars.endPos;
+    pars.startPos = best->getBeginLanePosition();
+    pars.endPos = best->getEndLanePosition();
+    // the vehicle must halt at the parking space instead of the given position
+    pars.parametersSet &= ~(STOP_START_SET | STOP_END_SET);
+    stop.parkingarea = best;
+    if (best->isReservable()) {
+        best->addSpaceReservation(this);
     }
     return true;
 }

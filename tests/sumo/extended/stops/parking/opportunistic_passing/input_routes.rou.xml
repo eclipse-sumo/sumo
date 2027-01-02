@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <vType id="normal" sigma="0" speedDev="0"/>
+    <vType id="slowReaction" sigma="0" speedDev="0" actionStepLength="3"/>
+    <route id="route0" edges="a"/>
+    <!-- the parking vehicles leave when it is too late for the following ones to stop in time -->
+    <flow id="parked0" type="normal" route="route0" begin="0" end="10" number="5" departPos="150" departSpeed="max">
+        <stop parkingArea="pa0" until="28"/>
+    </flow>
+    <vehicle id="parked1" type="normal" depart="0" departLane="1" departPos="200" departSpeed="max" route="route0">
+        <stop parkingArea="pa1" until="22"/>
+    </vehicle>
+    <vehicle id="passing0" type="normal" depart="10" departPos="7" departSpeed="max" route="route0">
+        <stop lane="a_0" endPos="300" duration="5" parking="opportunistic"/>
+    </vehicle>
+    <vehicle id="passing1" type="slowReaction" depart="10" departLane="1" departPos="13" departSpeed="max" route="route0">
+        <stop lane="a_1" endPos="300" duration="5" parking="opportunistic"/>
+    </vehicle>
+    <!-- the last free space ahead is taken by the vehicle in front -->
+    <flow id="parked2" type="normal" route="route0" begin="100" period="2" number="5" departPos="110" departSpeed="max">
+        <stop parkingArea="pa0" until="120"/>
+    </flow>
+    <vehicle id="passing2" type="normal" depart="110" departPos="45" departSpeed="max" route="route0">
+        <stop lane="a_0" endPos="300" duration="5" parking="opportunistic"/>
+    </vehicle>
+</routes>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<additional>
+    <parkingArea id="pa" lane="a_0" startPos="500" endPos="600" roadsideCapacity="10"/>
+</additional>

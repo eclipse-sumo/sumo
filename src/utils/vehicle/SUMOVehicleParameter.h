@@ -370,6 +370,9 @@ public:
         /// @brief return list of stopping place ids
         std::vector<std::string> getStoppingPlaceIDs() const;
 
+        /// @brief whether the position lies within the stopping range or within the range that was given for an opportunistic stop
+        bool isInRange(const double pos, const double tolerance) const;
+
         /// @brief write trigger attribute
         std::vector<std::string> getTriggers() const;
 
@@ -399,6 +402,10 @@ public:
 
         /// @brief The stopping position end
         double endPos = 0.;
+
+        /// @brief The given position range of an opportunistic stop which was moved to a parkingArea (-1: not moved)
+        double givenStartPos = -1.;
+        double givenEndPos = -1.;
 
         /// @brief The (expected) time at which the vehicle reaches the stop
         SUMOTime arrival = -1;

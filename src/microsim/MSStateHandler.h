@@ -96,6 +96,9 @@ protected:
     /// Ends the processing of a vehicle
     void closeVehicle();
 
+    /// @brief Processing of a stop, restores the given position of an opportunistic stop
+    Parameterised* addStop(const SUMOSAXAttributes& attrs) override;
+
 private:
     /// @brief offset
     const SUMOTime myOffset;

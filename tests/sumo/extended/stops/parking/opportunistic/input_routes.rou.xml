@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <route id="route0" edges="a">
+        <stop lane="a_0" endPos="100" duration="60" until="100" parking="opportunistic"/>
+    </route>
+    <vehicle id="first" depart="0" route="route0"/>
+    <vehicle id="second" depart="5" route="route0"/>
+</routes>

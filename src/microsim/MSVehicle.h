@@ -1874,6 +1874,14 @@ protected:
     /// @brief get the change in angle from the last simulation step
     double getAngleDiff() const;
 
+    /** @brief Turns a stop with parking="opportunistic" into a stop at a parkingArea
+     * on the current lane if one of them has a free space which can still be reached
+     * @param[in] stop The next stop of the vehicle
+     * @param[in] currentVelocity The speed of the vehicle in the current step
+     * @return Whether the stop was changed
+     */
+    bool useOpportunisticParking(MSStop& stop, const double currentVelocity);
+
 protected:
 
     /// @brief The time the vehicle waits (is not faster than 0.1m/s) in seconds
