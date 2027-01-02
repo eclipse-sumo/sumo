@@ -83,6 +83,9 @@ protected:
     GNEJunction* myJunction = nullptr;
 
 private:
+    /// @brief snap a moved point of the custom shape to an edge corner or to the active grid
+    Position snapGeometryPoint(const GNEViewNet* viewNet, const Position& pos, const GNEMoveOffset& offset) const override;
+
     /// @brief set move shape
     void setMoveShape(const GNEMoveResult& moveResult) override;
 

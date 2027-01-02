@@ -47,3 +47,9 @@ class movements:
         down = 180
         left = 0
         right = 0
+
+    class snapToCorner:
+        up = 0
+        down = 0
+        left = -43
+        right = -43

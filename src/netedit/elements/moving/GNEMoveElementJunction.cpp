@@ -19,11 +19,14 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <netbuild/NBEdge.h>
+#include <netbuild/NBNode.h>
 #include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/frames/common/GNEMoveFrame.h>
 #include <netedit/GNENet.h>
 #include <netedit/GNEUndoList.h>
 #include <netedit/GNEViewParent.h>
+#include <utils/options/OptionsCont.h>
 
 #include "GNEMoveElementJunction.h"
 
@@ -124,6 +127,44 @@ GNEMoveElementJunction::removeGeometryPoint(const Position clickedPosition, GNEU
             }
         }
     }
+}
+
+
+Position
+GNEMoveElementJunction::snapGeometryPoint(const GNEViewNet* viewNet, const Position& pos, const GNEMoveOffset& offset) const {
+    // a click or an elevation change must not move the point away from a corner
+    const bool movedXY = (offset.x != 0) || (offset.y != 0);
+    const bool lefthand = OptionsCont::getOptions().getBool("lefthand");
+    const NBNode* const node = myJunction->getNBNode();
+    // maximum distance between point and corner in m
+    double minDist = movedXY ? 0.75 : POSITION_EPS;
+    Position result = Position::INVALID;
+    const int sides[] = {-1, 1};
+    for (const NBEdge* const edge : node->getEdges()) {
+        // check the right (-1) and the left (1) border of the edge in driving direction
+        for (const int side : sides) {
+            // lane 0 is the rightmost lane (the leftmost one in lefthand networks)
+            const int lane = (side < 0) != lefthand ? 0 : edge->getNumLanes() - 1;
+            const PositionVector& shape = edge->getLaneShape(lane);
+            if (shape.size() < 2) {
+                continue;
+            }
+            // use the end of the lane at this junction
+            const int begin = edge->getToNode() == node ? (int)shape.size() - 2 : 0;
+            Position corner = edge->getToNode() == node ? shape.back() : shape.front();
+            corner.add(PositionVector::sideOffset(shape[begin], shape[begin + 1], side * edge->getLaneWidth(lane) / 2));
+            const double dist = pos.distanceTo2D(corner);
+            if (dist <= minDist) {
+                minDist = dist;
+                result = corner;
+            }
+        }
+    }
+    if (result != Position::INVALID) {
+        // the elevation of the point is kept
+        return movedXY ? Position(result.x(), result.y(), pos.z()) : pos;
+    }
+    return GNEMoveElement::snapGeometryPoint(viewNet, pos, offset);
 }
 
 

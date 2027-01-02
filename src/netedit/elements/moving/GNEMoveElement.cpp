@@ -144,8 +144,8 @@ GNEMoveElement::moveElement(const GNEViewNet* viewNet, GNEMoveOperation* moveOpe
             if (moveResult.shapeToUpdate[geometryPointIndex] != Position::INVALID) {
                 // add offset
                 moveResult.shapeToUpdate[geometryPointIndex].add(offset.x, offset.y, offset.z);
-                // apply snap to active grid
-                moveResult.shapeToUpdate[geometryPointIndex] = viewNet->snapToActiveGrid(moveResult.shapeToUpdate[geometryPointIndex]);
+                // apply snap (by default to active grid)
+                moveResult.shapeToUpdate[geometryPointIndex] = moveOperation->moveElement->snapGeometryPoint(viewNet, moveResult.shapeToUpdate[geometryPointIndex], offset);
             } else {
                 throw ProcessError("trying to move an invalid position");
             }
@@ -240,8 +240,8 @@ GNEMoveElement::commitMove(const GNEViewNet* viewNet, GNEMoveOperation* moveOper
                 if (moveResult.shapeToUpdate[geometryPointIndex] != Position::INVALID) {
                     // add offset
                     moveResult.shapeToUpdate[geometryPointIndex].add(offset.x, offset.y, offset.z);
-                    // apply snap to active grid
-                    moveResult.shapeToUpdate[geometryPointIndex] = viewNet->snapToActiveGrid(moveResult.shapeToUpdate[geometryPointIndex]);
+                    // apply snap (by default to active grid)
+                    moveResult.shapeToUpdate[geometryPointIndex] = moveOperation->moveElement->snapGeometryPoint(viewNet, moveResult.shapeToUpdate[geometryPointIndex], offset);
                 } else {
                     throw ProcessError("trying to move an invalid position");
                 }
@@ -273,6 +273,12 @@ GNEMoveElement::commitMove(const GNEViewNet* viewNet, GNEMoveOperation* moveOper
     }
     // commit move shape
     moveOperation->moveElement->commitMoveShape(moveResult, undoList);
+}
+
+
+Position
+GNEMoveElement::snapGeometryPoint(const GNEViewNet* viewNet, const Position& pos, const GNEMoveOffset& /*offset*/) const {
+    return viewNet->snapToActiveGrid(pos);
 }
 
 

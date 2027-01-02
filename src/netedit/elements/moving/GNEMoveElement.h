@@ -95,6 +95,9 @@ protected:
     /// @brief pointer to element
     GNEAttributeCarrier* myMovedElement = nullptr;
 
+    /// @brief get the final position of a moved geometry point (by default snapped to the active grid)
+    virtual Position snapGeometryPoint(const GNEViewNet* viewNet, const Position& pos, const GNEMoveOffset& offset) const;
+
     /// @brief calculate move shape operation
     GNEMoveOperation* getEditShapeOperation(const GUIGlObject* obj, const PositionVector originalShape, const bool maintainShapeClosed);
 

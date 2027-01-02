@@ -123,7 +123,9 @@ netedit.positions.network.edge.top 497 150
 netedit.positions.network.edge.topLeft 460 130
 netedit.positions.network.edge.topRight 520 130
 netedit.positions.network.junction.cross.center 498 236
+netedit.positions.network.junction.cross.cornerTopRight 544 171
 netedit.positions.network.junction.cross.down 495 441
+netedit.positions.network.junction.cross.insideTopRight 547 187
 netedit.positions.network.junction.cross.left 278 237
 netedit.positions.network.junction.cross.right 706 232
 netedit.positions.network.junction.cross.up 495 23
