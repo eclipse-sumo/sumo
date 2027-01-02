@@ -4,6 +4,14 @@
 
 set -e
 
+export SUMO_HOME=/usr/share/sumo
+for schema in additional_file.xsd net_file.xsd routes_file.xsd; do
+    if [ ! -r "$SUMO_HOME/data/xsd/$schema" ]; then
+        printf 'Missing installed schema: %s\n' "$SUMO_HOME/data/xsd/$schema" >&2
+        exit 1
+    fi
+done
+
 export OMPI_MCA_orte_rsh_agent=/bin/false
 
 WORKDIR=$(mktemp -d)
@@ -11,6 +19,7 @@ trap "rm -rf $WORKDIR" 0 INT QUIT ABRT PIPE TERM
 cp docs/examples/sumo/visualization/parade/* $WORKDIR/
 cd $WORKDIR
  
-sumo -b 0 -e 10000 -n net.net.xml -r input_routes.rou.xml -c parade.sumocfg --summary-output sum.out
+sumo -b 0 -e 10000 -n net.net.xml -r input_routes.rou.xml -c parade.sumocfg \
+    --xml-validation.net local --xml-validation.routes local --summary-output sum.out
 cat sum.out
 echo "run: OK"
