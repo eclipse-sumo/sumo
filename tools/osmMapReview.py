@@ -25,6 +25,7 @@ import xml.etree.ElementTree as ET
 from xml.sax import SAXException
 
 import sumolib
+from sumolib.files import selection
 
 
 OSM_URL = "https://www.openstreetmap.org"
@@ -79,6 +80,7 @@ def from_network(net, selected):
     origins = defaultdict(set)
     locations = []
     unresolved = []
+    editable = defaultdict(list)
     for kind in ("edge", "lane", "junction"):
         for identifier in selected[kind]:
             try:
@@ -86,6 +88,8 @@ def from_network(net, selected):
                     raise KeyError(identifier)
                 if kind == "junction":
                     junction = net.getNode(identifier)
+                    if not identifier.startswith(":"):
+                        editable[kind].append(identifier)
                     locations.append(junction.getCoord())
                     junction_origins = original_ids(junction)
                     if junction_origins:
@@ -101,6 +105,9 @@ def from_network(net, selected):
                     continue
                 lane = net.getLane(identifier) if kind == "lane" else None
                 edge = lane.getEdge() if lane is not None else net.getEdge(identifier)
+                if (edge.getFunction() not in ("internal", "crossing", "walkingarea")
+                        and (lane is None or lane.getID() == identifier)):
+                    editable[kind].append(identifier)
                 shape = lane.getShape() if lane is not None else edge.getShape()
                 locations.append(sumolib.geomhelper.positionAtShapeOffset(
                     shape, sumolib.geomhelper.polyLength(shape) / 2))
@@ -128,7 +135,7 @@ def from_network(net, selected):
                 origins[kind, identifier].add("selected OSM ID")
             else:
                 unresolved.append((kind, identifier))
-    return origins, locations, unresolved
+    return origins, locations, unresolved, editable
 
 
 def read_osm(files, wanted):
@@ -201,7 +208,7 @@ def report(options):
             net = sumolib.net.readNet(str(options.net_file), withInternal=True, withConnections=False, withFoes=False)
         except (OSError, KeyError, IndexError, SyntaxError, ValueError, SAXException) as error:
             raise ValueError("Could not read the SUMO network %s: %s" % (options.net_file, error)) from error
-    origins, locations, unresolved = from_network(net, selected)
+    origins, locations, unresolved, editable = from_network(net, selected)
     found = read_osm(options.osm_file, origins)
     pin = review_location(options, net, list(dict.fromkeys(locations)), found)
     lines = ["# OpenStreetMap review", "", "Review category is **%s**." % options.category,
@@ -244,7 +251,7 @@ def report(options):
     lines.extend(["", "Check for duplicate notes. If current evidence confirms a map issue, "
                   "make a manual correction or write a concise note for a mapper.",
                   "", "Source map data © [OpenStreetMap contributors](%s/copyright)." % OSM_URL])
-    return "\n".join(lines) + "\n"
+    return "\n".join(lines) + "\n", editable
 
 
 def main():
@@ -265,7 +272,11 @@ def main():
     parser.add_argument("--evidence", help="What you verified and the source you used (optional)")
     parser.add_argument("-o", "--output-file", type=Path, required=True,
                         help="Write the local Markdown report to this file")
+    parser.add_argument("--selection-output", type=Path,
+                        help="Write the editable network elements as a Netedit selection")
     options = parser.parse_args()
+    if options.selection_output is not None and options.net_file is None:
+        parser.error("--selection-output requires --net-file.")
     if (options.latitude is None) != (options.longitude is None) or (
             options.latitude is not None and not valid_location(options.latitude, options.longitude)):
         parser.error("Supply both a valid latitude and longitude.")
@@ -277,10 +288,18 @@ def main():
     inputs = options.osm_file + [path for path in (options.net_file, options.log_file) if path is not None]
     if any(not path.is_file() for path in inputs):
         parser.error("Each input must be a readable local file.")
-    if options.output_file.resolve() in {path.resolve() for path in inputs}:
+    output = options.output_file.resolve()
+    input_paths = {path.resolve() for path in inputs}
+    if output in input_paths:
         parser.error("Choose an output file different from the inputs.")
+    if options.selection_output is not None and options.selection_output.resolve() in input_paths | {output}:
+        parser.error("Choose a selection file different from the report and inputs.")
     try:
-        options.output_file.write_text(report(options), encoding="utf-8")
+        markdown, editable = report(options)
+        if options.selection_output is not None:
+            with options.selection_output.open("w", encoding="utf-8") as fdo:
+                selection.write(fdo, editable)
+        options.output_file.write_text(markdown, encoding="utf-8")
     except (OSError, ValueError, SyntaxError) as error:
         parser.error(str(error))
 
