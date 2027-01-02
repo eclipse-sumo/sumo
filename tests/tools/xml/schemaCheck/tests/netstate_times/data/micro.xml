@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<netstate xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netstate_file.xsd">
+    <timestep time="00:00:00.50">
+        <edge id="4/1to3/1">
+            <lane id="4/1to3/1_0">
+                <vehicle id="0" pos="105.00" speed="10.00"/>
+            </lane>
+        </edge>
+    </timestep>
+</netstate>

@@ -4,6 +4,9 @@ cfgs
 # Testing netconvert input files
 netconvert
 
+# Testing formatted netstate timestamps
+netstate_times
+
 # Testing network files
 nets
 
