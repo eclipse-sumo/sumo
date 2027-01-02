@@ -7300,6 +7300,39 @@ MSVehicle::unsafeLinkAhead(const MSLane* lane, double zipperDist) const {
 }
 
 
+bool
+MSVehicle::unsafeZipperChange(const MSLane* targetLane, int state, bool stoppedLeader) {
+    if (myLaneChangeModel->getShadowLane() == targetLane || (influenceChangeDecision(state) & LCA_TRACI) != 0) {
+        // do not interrupt a sublane maneuver or a TraCI request
+        return false;
+    }
+    if (&targetLane->getEdge() != &myLane->getEdge() || stoppedLeader || (state & LCA_STRATEGIC) != 0
+            || getBestLaneOffset() * (targetLane->getIndex() - myLane->getIndex()) > 0) {
+        // links of the opposite direction are unrelated
+        // changes that are needed for the route or for passing a stopped vehicle must not be delayed
+        return false;
+    }
+    const MSLink* link = nullptr;
+    const MSLink* targetLink = nullptr;
+    if (myLane->isInternal()) {
+        // changing within the junction would bypass the zipper merge
+        link = myLane->getEntryLink();
+        targetLink = targetLane->getEntryLink();
+    } else if (!hasStops() || getNextStop().edge != myCurrEdge) {
+        std::vector<MSLink*>::const_iterator it = MSLane::succLinkSec(*this, 1, *myLane, getBestLanesContinuation(myLane));
+        std::vector<MSLink*>::const_iterator targetIt = MSLane::succLinkSec(*this, 1, *targetLane, getBestLanesContinuation(targetLane));
+        if (!myLane->isLinkEnd(it) && !targetLane->isLinkEnd(targetIt)) {
+            link = *it;
+            targetLink = *targetIt;
+        }
+    }
+    return link != nullptr && targetLink != nullptr
+           && link->havePriority() && link->getState() != LINKSTATE_ZIPPER
+           && targetLink->getState() == LINKSTATE_ZIPPER
+           && (myLane->isInternal() || myLane->getLength() - getPositionOnLane() < targetLink->getFoeVisibilityDistance());
+}
+
+
 PositionVector
 MSVehicle::getBoundingBox(double offset) const {
     PositionVector centerLine;
