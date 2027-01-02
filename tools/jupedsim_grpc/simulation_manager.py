@@ -149,6 +149,7 @@ class SimulationManager:
         self._geometries = {}  # geometry_id -> jps.Geometry (shapely.Polygon for JuPedSim 1.x)
         self._bounds = {}  # geometry_id -> (width, height) of the boundary
         self._simulations = {}  # sim_id -> jps.Simulation
+        self._agent_defaults = {}  # sim_id -> CollisionFreeSpeedModel repulsion parameters
         self._agents = {}  # agent_id -> simulation_id
         self._routes = {}  # (simulation_id, journey_id) -> list of stage ids
         self._waiting_sets = {}  # simulation_id -> {stage_id -> _WaitingSet}
@@ -200,17 +201,23 @@ class SimulationManager:
         return None, f"switching geometries is not supported by JuPedSim {jps.__version__}"
 
     def _adapt_model_parameters(self, model_class, param_dict):
-        """Map the (JuPedSim 1.x) model parameters sent by SUMO to the current model classes."""
+        """Separate the model parameters and per-agent defaults sent by SUMO."""
+        agent_defaults = {}
         if model_class == 'GeneralizedCentrifugalForceModel':
             if (geometry_repulsion := param_dict.pop("strength_geometry_repulsion", None)) is not None:
                 param_dict["strength_wall_repulsion"] = geometry_repulsion
         elif model_class == 'CollisionFreeSpeedModel':
-            # TODO model names and parameters changed
-            #  the old CollisionFreeSpeedModel is now CollisionFreeSpeedModelTordeux2016
-            #  and the new CollisionFreeSpeedModel has all parameters per agent
-            #  maybe we should store the parameters here and reuse them at agent creation
+            # JuPedSim 2 sets the repulsion parameters on individual agents.
+            agent_defaults = {
+                name: param_dict[name]
+                for name in (
+                    "strength_neighbor_repulsion", "range_neighbor_repulsion",
+                    "strength_geometry_repulsion", "range_geometry_repulsion",
+                )
+                if name in param_dict
+            }
             param_dict = {}
-        return param_dict
+        return param_dict, agent_defaults
 
     def create_simulation(
         self, geometry_id, model_class, delta_t, parameters=None
@@ -226,7 +233,7 @@ class SimulationManager:
         param_dict = {}
         if parameters is not None:
             param_dict = json_format.MessageToDict(parameters)
-        param_dict = self._adapt_model_parameters(model_class, param_dict)
+        param_dict, agent_defaults = self._adapt_model_parameters(model_class, param_dict)
         # The model class is a dataclass; unset parameters keep their defaults.
         try:
             jps_model_cls(**param_dict)
@@ -246,6 +253,8 @@ class SimulationManager:
         except Exception as e:  # noqa: BLE001 the error is reported to the client
             return None, str(e)
         self._simulations[simulation_id] = simulation
+        if agent_defaults:
+            self._agent_defaults[simulation_id] = agent_defaults
         if self._debug:
             script_file = self._debug
             if self._scripts:
@@ -313,6 +322,9 @@ class SimulationManager:
         param_dict = {}
         if parameters is not None:
             param_dict = json_format.MessageToDict(parameters)
+
+        if agent_model_class == "CollisionFreeSpeedModel" and (defaults := self._agent_defaults.get(simulation_id)):
+            param_dict = defaults | param_dict
 
         # Convert float values back to int where needed for native constructors
         for key in ("journey_id", "stage_id"):
