@@ -309,7 +309,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="-F_K2_0" to="F_K2_0" fromLane="0" toLane="1" via=":2075862255_0_0" dir="t" state="M"/>
     <connection from="-F_K3_0" to="F_K3_0" fromLane="1" toLane="3" via=":G_0_0" dir="t" state="M"/>
     <connection from="-F_K5_0" to="F_K5_0" fromLane="1" toLane="2" via=":246825177_0_0" dir="t" state="M"/>
-    <connection from="249043170#2" to="F_N_0" fromLane="0" toLane="0" via=":F_12_0" tl="F" linkIndex="12" dir="s" state="O"/>
+    <connection from="249043170#2" to="F_N_0" fromLane="0" toLane="0" via=":F_12_0" tl="F" linkIndex="12" dir="s" state="o"/>
     <connection from="E_N_0" to="F_K1_1" fromLane="2" toLane="1" via=":E_0_0" dir="t" state="M"/>
     <connection from="F_K1L_0" to="-F_K5_0" fromLane="0" toLane="1" via=":F_22_0" tl="F" linkIndex="22" dir="r" state="o"/>
     <connection from="F_K1L_0" to="-F_K3_0" fromLane="0" toLane="1" via=":F_23_0" tl="F" linkIndex="23" dir="s" state="o"/>

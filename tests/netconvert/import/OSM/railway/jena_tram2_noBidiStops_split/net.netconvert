@@ -131,13 +131,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="-47069119" to="-194083396" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="-47069121#0" to="-239198955" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="-47069121#1" to="-47069121#0" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from="194083390" to="-47069119" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="194083390" to="-47069119" fromLane="0" toLane="0" dir="s" state="m"/>
     <connection from="194083396" to="47069119" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="239198955" to="47069121#0" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="24906633#0" to="24906633#1" fromLane="0" toLane="0" dir="s" state="m"/>
     <connection from="47069119" to="47069122" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="47069121#0" to="47069121#1" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="47069121#1" to="-47069121#1" fromLane="0" toLane="0" speed="0.10" dir="t" state="M"/>
-    <connection from="47069122" to="239198955" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="47069122" to="239198955" fromLane="0" toLane="0" dir="s" state="m"/>
 
 </net>

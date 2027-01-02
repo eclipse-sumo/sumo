@@ -1,0 +1,6 @@
+<edges>
+    <edge id="in" from="A" to="J" type="tram" spreadType="center" shape="-100,5 0,0"/>
+    <edge id="out" from="J" to="D" type="tram" spreadType="center" shape="0,0 -100,-5"/>
+    <edge id="s" from="J" to="C" type="tram" spreadType="center" shape="0,0 100,0"/>
+    <edge id="-s" from="C" to="J" type="tram" spreadType="center" shape="100,0 0,0"/>
+</edges>
