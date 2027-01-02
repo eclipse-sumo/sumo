@@ -1,0 +1,6 @@
+--no-step-log --net-file=net2.net.xml
+--route-files input_routes.rou.xml
+--duration-log.statistics
+--duration-log.interval 30
+--statistic-output statistic.xml
+--end 75

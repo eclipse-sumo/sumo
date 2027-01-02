@@ -286,9 +286,18 @@ public:
 
     /** @brief Writes performance output and running vehicle stats
      *
-     * @param[in] start The step the simulation was started with
+     * @param[in] start The step the simulation or reporting interval started with
+     * @param[in] now The current wall-clock time in milliseconds
+     * @param[in] interval Whether to report interval performance and trip statistics
      */
-    const std::string generateStatistics(const SUMOTime start, const long now);
+    const std::string generateStatistics(const SUMOTime start, const long now, const bool interval = false);
+
+    /** @brief Writes repeated duration-log output when the configured interval has elapsed
+     *
+     * @param[in] prependNewline Whether to start a new console line before printing
+     * @return Whether an interval output was triggered
+     */
+    bool checkDurationLogInterval(const bool prependNewline = false);
 
     /// @brief write collision output to (xml) file
     void writeCollisions() const;
@@ -343,6 +352,7 @@ public:
      */
     inline void setCurrentTimeStep(const SUMOTime step) {
         myStep = step;
+        myDurationLogLastStep = step;
     }
 
 
@@ -973,19 +983,30 @@ protected:
     bool myLogStepNumber;
     /// @brief Period between successive step-log outputs
     int myLogStepPeriod;
+    /// @brief Interval between repeated duration-log outputs
+    SUMOTime myDurationLogInterval;
+    /// @brief Simulation step of the last duration-log output
+    SUMOTime myDurationLogLastStep;
 
     /// @brief The last simulation step duration
     long myTraCIStepDuration = 0, mySimStepDuration = 0;
 
     /// @brief The overall simulation duration
     long mySimBeginMillis;
+    /// @brief The wall-clock start of the current duration-log interval
+    long myDurationLogBeginMillis = 0;
 
     /// @brief The overall time spent waiting for traci operations including
     long myTraCIMillis;
+    /// @brief The TraCI time recorded at the start of the current duration-log interval
+    long myDurationLogBeginTraCIMillis = 0;
 
     /// @brief The overall number of vehicle movements
     long long int myVehiclesMoved;
     long long int myPersonsMoved;
+    /// @brief The vehicle and person movements recorded at the start of the current duration-log interval
+    long long int myDurationLogBeginVehiclesMoved = 0;
+    long long int myDurationLogBeginPersonsMoved = 0;
     //}
 
 

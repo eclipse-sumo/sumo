@@ -222,6 +222,9 @@ GUIRunThread::makeStep() {
         e = nullptr;
         MSNet::SimulationState state = myNet->adaptToState(myNet->simulationState(mySimEndTime), myAmLibsumo);
         switch (state) {
+            case MSNet::SIMSTATE_RUNNING:
+                myNet->checkDurationLogInterval();
+                break;
             case MSNet::SIMSTATE_LOADING:
             case MSNet::SIMSTATE_END_STEP_REACHED:
             case MSNet::SIMSTATE_NO_FURTHER_VEHICLES:

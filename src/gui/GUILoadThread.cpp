@@ -127,7 +127,7 @@ GUILoadThread::run() {
             MsgHandler::getErrorInstance()->removeRetriever(&OutputDevice::getDevice("stderr"));
         }
         // do this once again to get parsed options
-        if (oc.getBool("duration-log.statistics") && oc.isDefault("verbose")) {
+        if ((oc.getBool("duration-log.statistics") || string2time(oc.getString("duration-log.interval")) > 0) && oc.isDefault("verbose")) {
             // must be done before calling initOutputOptions (which checks option "verbose")
             // but initOutputOptions must come before checkOptions (so that warnings are printed)
             oc.setDefault("verbose", "true");

@@ -765,6 +765,9 @@ MSFrame::fillOptions() {
     oc.doRegister("duration-log.statistics", 't', new Option_Bool(false));
     oc.addDescription("duration-log.statistics", "Report", TL("Enable statistics on vehicle trips"));
 
+    oc.doRegister("duration-log.interval", new Option_String("-1", "TIME"));
+    oc.addDescription("duration-log.interval", "Report", TL("Print duration-log output repeatedly after the given TIME interval"));
+
     oc.doRegister("no-step-log", new Option_Bool(false));
     oc.addDescription("no-step-log", "Report", TL("Disable console output of current simulation step"));
 
@@ -1035,6 +1038,10 @@ MSFrame::checkOptions() {
     if (statePeriod > 0) {
         checkStepLengthMultiple(statePeriod, " for save-state.period", deltaT);
     }
+    const SUMOTime durationLogInterval = string2time(oc.getString("duration-log.interval"));
+    if (durationLogInterval > 0) {
+        checkStepLengthMultiple(durationLogInterval, " for duration-log.interval", deltaT);
+    }
     for (const std::string& timeStr : oc.getStringVector("save-state.times")) {
         try {
             const SUMOTime saveT = string2time(timeStr);
@@ -1069,7 +1076,7 @@ MSFrame::checkOptions() {
     if (oc.getBool("ignore-accidents")) {
         WRITE_WARNING(TL("The option 'ignore-accidents' is deprecated. Use 'collision.action none' instead."));
     }
-    if (oc.getBool("duration-log.statistics") && oc.isDefault("verbose")) {
+    if ((oc.getBool("duration-log.statistics") || durationLogInterval > 0) && oc.isDefault("verbose")) {
         oc.setDefault("verbose", "true");
     }
     if (oc.isDefault("precision") && string2time(oc.getString("step-length")) % 10 != 0) {

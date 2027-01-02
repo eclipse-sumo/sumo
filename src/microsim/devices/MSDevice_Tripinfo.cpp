@@ -44,37 +44,8 @@
 // ===========================================================================
 std::set<const MSDevice_Tripinfo*, ComparatorNumericalIdLess> MSDevice_Tripinfo::myPendingOutput;
 
-int MSDevice_Tripinfo::myVehicleCount(0);
-int MSDevice_Tripinfo::myUndepartedVehicleCount(0);
-double MSDevice_Tripinfo::myTotalRouteLength(0);
-double MSDevice_Tripinfo::myTotalSpeed(0);
-SUMOTime MSDevice_Tripinfo::myTotalDuration(0);
-SUMOTime MSDevice_Tripinfo::myTotalWaitingTime(0);
-SUMOTime MSDevice_Tripinfo::myTotalTimeLoss(0);
-SUMOTime MSDevice_Tripinfo::myTotalDepartDelay(0);
-SUMOTime MSDevice_Tripinfo::myWaitingDepartDelay(-1);
-
-int MSDevice_Tripinfo::myBikeCount(0);
-double MSDevice_Tripinfo::myTotalBikeRouteLength(0);
-double MSDevice_Tripinfo::myTotalBikeSpeed(0);
-SUMOTime MSDevice_Tripinfo::myTotalBikeDuration(0);
-SUMOTime MSDevice_Tripinfo::myTotalBikeWaitingTime(0);
-SUMOTime MSDevice_Tripinfo::myTotalBikeTimeLoss(0);
-SUMOTime MSDevice_Tripinfo::myTotalBikeDepartDelay(0);
-
-int MSDevice_Tripinfo::myWalkCount(0);
-double MSDevice_Tripinfo::myTotalWalkRouteLength(0);
-SUMOTime MSDevice_Tripinfo::myTotalWalkDuration(0);
-SUMOTime MSDevice_Tripinfo::myTotalWalkTimeLoss(0);
-std::vector<int> MSDevice_Tripinfo::myRideCount({0, 0});
-std::vector<int> MSDevice_Tripinfo::myRideBusCount({0, 0});
-std::vector<int> MSDevice_Tripinfo::myRideRailCount({0, 0});
-std::vector<int> MSDevice_Tripinfo::myRideTaxiCount({0, 0});
-std::vector<int> MSDevice_Tripinfo::myRideBikeCount({0, 0});
-std::vector<int> MSDevice_Tripinfo::myRideAbortCount({0, 0});
-std::vector<SUMOTime> MSDevice_Tripinfo::myTotalRideWaitingTime({0, 0});
-std::vector<double> MSDevice_Tripinfo::myTotalRideRouteLength({0., 0.});
-std::vector<SUMOTime> MSDevice_Tripinfo::myTotalRideDuration({0, 0});
+MSDevice_Tripinfo::Statistics MSDevice_Tripinfo::myGlobalStats;
+MSDevice_Tripinfo::Statistics MSDevice_Tripinfo::myIntervalStats;
 
 // ===========================================================================
 // method definitions
@@ -132,37 +103,74 @@ MSDevice_Tripinfo::~MSDevice_Tripinfo() {
 
 void
 MSDevice_Tripinfo::cleanup() {
-    myVehicleCount = 0;
-    myTotalRouteLength = 0;
-    myTotalSpeed = 0;
-    myTotalDuration = 0;
-    myTotalWaitingTime = 0;
-    myTotalTimeLoss = 0;
-    myTotalDepartDelay = 0;
-    myWaitingDepartDelay = -1;
+    myGlobalStats.reset();
+    myIntervalStats.reset();
+}
 
-    myBikeCount = 0;
-    myTotalBikeRouteLength = 0;
-    myTotalBikeSpeed = 0;
-    myTotalBikeDuration = 0;
-    myTotalBikeWaitingTime = 0;
-    myTotalBikeTimeLoss = 0;
-    myTotalBikeDepartDelay = 0;
 
-    myWalkCount = 0;
-    myTotalWalkRouteLength = 0;
-    myTotalWalkDuration = 0;
-    myTotalWalkTimeLoss = 0;
+void
+MSDevice_Tripinfo::resetIntervalStatistics() {
+    myIntervalStats.reset();
+}
 
-    myRideCount = {0, 0};
-    myRideBusCount = {0, 0};
-    myRideRailCount = {0, 0};
-    myRideTaxiCount = {0, 0};
-    myRideBikeCount = {0, 0};
-    myRideAbortCount = {0, 0};
-    myTotalRideWaitingTime = {0, 0};
-    myTotalRideRouteLength = {0., 0.};
-    myTotalRideDuration = {0, 0};
+
+void
+MSDevice_Tripinfo::Statistics::addVehicle(const bool isBike, const double routeLength, const double speed,
+        const SUMOTime duration, const SUMOTime waitingTime,
+        const SUMOTime timeLoss, const SUMOTime departDelay) {
+    if (isBike) {
+        bikeCount++;
+        totalBikeRouteLength += routeLength;
+        totalBikeSpeed += speed;
+        totalBikeDuration += duration;
+        totalBikeWaitingTime += waitingTime;
+        totalBikeTimeLoss += timeLoss;
+        totalBikeDepartDelay += departDelay;
+    } else {
+        vehicleCount++;
+        totalRouteLength += routeLength;
+        totalSpeed += speed;
+        totalDuration += duration;
+        totalWaitingTime += waitingTime;
+        totalTimeLoss += timeLoss;
+        totalDepartDelay += departDelay;
+    }
+}
+
+
+void
+MSDevice_Tripinfo::Statistics::addPedestrian(const double walkLength, const SUMOTime walkDuration, const SUMOTime walkTimeLoss) {
+    walkCount++;
+    totalWalkRouteLength += walkLength;
+    totalWalkDuration += walkDuration;
+    totalWalkTimeLoss += walkTimeLoss;
+}
+
+
+void
+MSDevice_Tripinfo::Statistics::addRideTransport(const bool isPerson, const double distance, const SUMOTime duration,
+        const SUMOVehicleClass vClass, const std::string& line, const SUMOTime waitingTime) {
+    const int index = isPerson ? 0 : 1;
+    rideCount[index]++;
+    if (duration > 0) {
+        totalRideWaitingTime[index] += waitingTime;
+        totalRideRouteLength[index] += distance;
+        totalRideDuration[index] += duration;
+        if (vClass == SVC_BICYCLE) {
+            rideBikeCount[index]++;
+        } else if (!line.empty()) {
+            if (isRailway(vClass)) {
+                rideRailCount[index]++;
+            } else if (vClass == SVC_TAXI) {
+                rideTaxiCount[index]++;
+            } else {
+                // some kind of road vehicle
+                rideBusCount[index]++;
+            }
+        }
+    } else {
+        rideAbortCount[index]++;
+    }
 }
 
 bool
@@ -318,23 +326,9 @@ MSDevice_Tripinfo::generateOutput(OutputDevice* tripinfoOut) const {
         duration = (myArrivalTime == NOT_ARRIVED ? SIMSTEP : myArrivalTime) - myHolder.getDeparture();
         const SUMOTime drivingDuration = duration - myStoppingTime;
         const double speed = drivingDuration > 0 ? routeLength / STEPS2TIME(drivingDuration) : 0;
-        if (myHolder.getVClass() == SVC_BICYCLE) {
-            myBikeCount++;
-            myTotalBikeRouteLength += routeLength;
-            myTotalBikeSpeed += speed;
-            myTotalBikeDuration += duration;
-            myTotalBikeWaitingTime += myWaitingTime;
-            myTotalBikeTimeLoss += timeLoss;
-            myTotalBikeDepartDelay += myHolder.getDepartDelay();
-        } else {
-            myVehicleCount++;
-            myTotalRouteLength += routeLength;
-            myTotalSpeed += speed;
-            myTotalDuration += duration;
-            myTotalWaitingTime += myWaitingTime;
-            myTotalTimeLoss += timeLoss;
-            myTotalDepartDelay += myHolder.getDepartDelay();
-        }
+        const bool isBike = myHolder.getVClass() == SVC_BICYCLE;
+        myGlobalStats.addVehicle(isBike, routeLength, speed, duration, myWaitingTime, timeLoss, myHolder.getDepartDelay());
+        myIntervalStats.addVehicle(isBike, routeLength, speed, duration, myWaitingTime, timeLoss, myHolder.getDepartDelay());
     }
 
     myPendingOutput.erase(this);
@@ -415,8 +409,10 @@ MSDevice_Tripinfo::generateOutputForUnfinished() {
     MSNet* net = MSNet::getInstance();
     OutputDevice* tripinfoOut = (OptionsCont::getOptions().isSet("tripinfo-output") ?
                                  &OptionsCont::getDeviceByOption("tripinfo-output") : nullptr);
-    myWaitingDepartDelay = 0;
-    myUndepartedVehicleCount = 0;
+    myGlobalStats.waitingDepartDelay = 0;
+    myGlobalStats.undepartedVehicleCount = 0;
+    myIntervalStats.waitingDepartDelay = 0;
+    myIntervalStats.undepartedVehicleCount = 0;
     const bool writeUndeparted = OptionsCont::getOptions().getBool("tripinfo-output.write-undeparted");
     const SUMOTime t = net->getCurrentTimeStep();
     while (myPendingOutput.size() > 0) {
@@ -424,8 +420,11 @@ MSDevice_Tripinfo::generateOutputForUnfinished() {
         const bool departed = d->myHolder.hasDeparted();
         const bool departDelayed = d->myHolder.getParameter().depart <= t;
         if (!departed && departDelayed) {
-            myUndepartedVehicleCount++;
-            myWaitingDepartDelay += (t - d->myHolder.getParameter().depart);
+            const SUMOTime delay = t - d->myHolder.getParameter().depart;
+            myGlobalStats.undepartedVehicleCount++;
+            myGlobalStats.waitingDepartDelay += delay;
+            myIntervalStats.undepartedVehicleCount++;
+            myIntervalStats.waitingDepartDelay += delay;
         }
         if (departed || (writeUndeparted && departDelayed)) {
             const_cast<MSDevice_Tripinfo*>(d)->updateParkingStopTime();
@@ -454,101 +453,81 @@ MSDevice_Tripinfo::generateOutputForUnfinished() {
 
 void
 MSDevice_Tripinfo::addPedestrianData(double walkLength, SUMOTime walkDuration, SUMOTime walkTimeLoss) {
-    myWalkCount++;
-    myTotalWalkRouteLength += walkLength;
-    myTotalWalkDuration += walkDuration;
-    myTotalWalkTimeLoss += walkTimeLoss;
+    myGlobalStats.addPedestrian(walkLength, walkDuration, walkTimeLoss);
+    myIntervalStats.addPedestrian(walkLength, walkDuration, walkTimeLoss);
 }
 
 
 void
 MSDevice_Tripinfo::addRideTransportData(const bool isPerson, const double distance, const SUMOTime duration,
                                         const SUMOVehicleClass vClass, const std::string& line, const SUMOTime waitingTime) {
-    const int index = isPerson ? 0 : 1;
-    myRideCount[index]++;
-    if (duration > 0) {
-        myTotalRideWaitingTime[index] += waitingTime;
-        myTotalRideRouteLength[index] += distance;
-        myTotalRideDuration[index] += duration;
-        if (vClass == SVC_BICYCLE) {
-            myRideBikeCount[index]++;
-        } else if (!line.empty()) {
-            if (isRailway(vClass)) {
-                myRideRailCount[index]++;
-            } else if (vClass == SVC_TAXI) {
-                myRideTaxiCount[index]++;
-            } else {
-                // some kind of road vehicle
-                myRideBusCount[index]++;
-            }
-        }
-    } else {
-        myRideAbortCount[index]++;
-    }
+    myGlobalStats.addRideTransport(isPerson, distance, duration, vClass, line, waitingTime);
+    myIntervalStats.addRideTransport(isPerson, distance, duration, vClass, line, waitingTime);
 }
 
 
 std::string
-MSDevice_Tripinfo::printStatistics() {
+MSDevice_Tripinfo::printStatistics(const bool interval) {
+    const Statistics& stats = interval ? myIntervalStats : myGlobalStats;
     std::ostringstream msg;
     msg.setf(msg.fixed);
     msg.precision(gPrecision);
-    if (myBikeCount == 0 || myVehicleCount > 0) {
-        msg << "Statistics (avg of " << myVehicleCount << "):\n";
-        msg << " RouteLength: " << getAvgRouteLength() << "\n"
-            << " Speed: " << getAvgTripSpeed() << "\n"
-            << " Duration: " << getAvgDuration() << "\n"
-            << " WaitingTime: " << getAvgWaitingTime() << "\n"
-            << " TimeLoss: " << getAvgTimeLoss() << "\n"
-            << " DepartDelay: " << getAvgDepartDelay() << "\n";
+    if (stats.bikeCount == 0 || stats.vehicleCount > 0) {
+        msg << "Statistics (avg of " << stats.vehicleCount << "):\n";
+        msg << " RouteLength: " << stats.getAvgRouteLength() << "\n"
+            << " Speed: " << stats.getAvgTripSpeed() << "\n"
+            << " Duration: " << stats.getAvgDuration() << "\n"
+            << " WaitingTime: " << stats.getAvgWaitingTime() << "\n"
+            << " TimeLoss: " << stats.getAvgTimeLoss() << "\n"
+            << " DepartDelay: " << stats.getAvgDepartDelay() << "\n";
     }
-    if (myBikeCount > 0) {
-        msg << "Bike Statistics (avg of " << myBikeCount << "):\n"
-            << " RouteLength: " << getAvgBikeRouteLength() << "\n"
-            << " Speed: " << getAvgBikeTripSpeed() << "\n"
-            << " Duration: " << getAvgBikeDuration() << "\n"
-            << " WaitingTime: " << getAvgBikeWaitingTime() << "\n"
-            << " TimeLoss: " << getAvgBikeTimeLoss() << "\n"
-            << " DepartDelay: " << getAvgBikeDepartDelay() << "\n";
-        if (myVehicleCount > 0 && myWaitingDepartDelay >= 0) {
-            msg << "Statistics (avg of " << (myVehicleCount + myBikeCount) << "):\n";
+    if (stats.bikeCount > 0) {
+        msg << "Bike Statistics (avg of " << stats.bikeCount << "):\n"
+            << " RouteLength: " << stats.getAvgBikeRouteLength() << "\n"
+            << " Speed: " << stats.getAvgBikeTripSpeed() << "\n"
+            << " Duration: " << stats.getAvgBikeDuration() << "\n"
+            << " WaitingTime: " << stats.getAvgBikeWaitingTime() << "\n"
+            << " TimeLoss: " << stats.getAvgBikeTimeLoss() << "\n"
+            << " DepartDelay: " << stats.getAvgBikeDepartDelay() << "\n";
+        if (stats.vehicleCount > 0 && stats.waitingDepartDelay >= 0) {
+            msg << "Statistics (avg of " << (stats.vehicleCount + stats.bikeCount) << "):\n";
         }
     }
-    if (myWaitingDepartDelay >= 0) {
-        msg << " DepartDelayWaiting: " << getAvgDepartDelayWaiting() << "\n";
+    if (stats.waitingDepartDelay >= 0) {
+        msg << " DepartDelayWaiting: " << stats.getAvgDepartDelayWaiting() << "\n";
     }
-    if (myWalkCount > 0) {
-        msg << "Pedestrian Statistics (avg of " << myWalkCount << " walks):\n"
-            << " RouteLength: " << getAvgWalkRouteLength() << "\n"
-            << " Duration: " << getAvgWalkDuration() << "\n"
-            << " TimeLoss: " << getAvgWalkTimeLoss() << "\n";
+    if (stats.walkCount > 0) {
+        msg << "Pedestrian Statistics (avg of " << stats.walkCount << " walks):\n"
+            << " RouteLength: " << stats.getAvgWalkRouteLength() << "\n"
+            << " Duration: " << stats.getAvgWalkDuration() << "\n"
+            << " TimeLoss: " << stats.getAvgWalkTimeLoss() << "\n";
     }
-    printRideStatistics(msg, "Ride", "rides", 0);
-    printRideStatistics(msg, "Transport", "transports", 1);
+    printRideStatistics(msg, "Ride", "rides", 0, stats);
+    printRideStatistics(msg, "Transport", "transports", 1, stats);
     return msg.str();
 }
 
 void
-MSDevice_Tripinfo::printRideStatistics(std::ostringstream& msg, const std::string& category, const std::string& modeName, const int index) {
-    if (myRideCount[index] > 0) {
-        msg << category << " Statistics (avg of " << myRideCount[index] << " " << modeName << "):\n";
-        msg << " WaitingTime: " << STEPS2TIME(myTotalRideWaitingTime[index] / myRideCount[index]) << "\n";
-        msg << " RouteLength: " << myTotalRideRouteLength[index] / myRideCount[index] << "\n";
-        msg << " Duration: " << STEPS2TIME(myTotalRideDuration[index] / myRideCount[index]) << "\n";
-        if (myRideBusCount[index] > 0) {
-            msg << " Bus: " << myRideBusCount[index] << "\n";
+MSDevice_Tripinfo::printRideStatistics(std::ostringstream& msg, const std::string& category, const std::string& modeName, const int index, const Statistics& stats) {
+    if (stats.rideCount[index] > 0) {
+        msg << category << " Statistics (avg of " << stats.rideCount[index] << " " << modeName << "):\n";
+        msg << " WaitingTime: " << STEPS2TIME(stats.totalRideWaitingTime[index] / stats.rideCount[index]) << "\n";
+        msg << " RouteLength: " << stats.totalRideRouteLength[index] / stats.rideCount[index] << "\n";
+        msg << " Duration: " << STEPS2TIME(stats.totalRideDuration[index] / stats.rideCount[index]) << "\n";
+        if (stats.rideBusCount[index] > 0) {
+            msg << " Bus: " << stats.rideBusCount[index] << "\n";
         }
-        if (myRideRailCount[index] > 0) {
-            msg << " Train: " << myRideRailCount[index] << "\n";
+        if (stats.rideRailCount[index] > 0) {
+            msg << " Train: " << stats.rideRailCount[index] << "\n";
         }
-        if (myRideTaxiCount[index] > 0) {
-            msg << " Taxi: " << myRideTaxiCount[index] << "\n";
+        if (stats.rideTaxiCount[index] > 0) {
+            msg << " Taxi: " << stats.rideTaxiCount[index] << "\n";
         }
-        if (myRideBikeCount[index] > 0) {
-            msg << " Bike: " << myRideBikeCount[index] << "\n";
+        if (stats.rideBikeCount[index] > 0) {
+            msg << " Bike: " << stats.rideBikeCount[index] << "\n";
         }
-        if (myRideAbortCount[index] > 0) {
-            msg << " Aborted: " << myRideAbortCount[index] << "\n";
+        if (stats.rideAbortCount[index] > 0) {
+            msg << " Aborted: " << stats.rideAbortCount[index] << "\n";
         }
     }
 
@@ -559,7 +538,7 @@ void
 MSDevice_Tripinfo::writeStatistics(OutputDevice& od) {
     od.setPrecision(gPrecision);
     od.openTag("vehicleTripStatistics");
-    od.writeAttr("count", myVehicleCount);
+    od.writeAttr("count", myGlobalStats.vehicleCount);
     od.writeAttr("routeLength", getAvgRouteLength());
     od.writeAttr("speed", getAvgTripSpeed());
     od.writeAttr("duration", getAvgDuration());
@@ -567,23 +546,23 @@ MSDevice_Tripinfo::writeStatistics(OutputDevice& od) {
     od.writeAttr("timeLoss", getAvgTimeLoss());
     od.writeAttr("departDelay", getAvgDepartDelay());
     od.writeAttr("departDelayWaiting", getAvgDepartDelayWaiting());
-    od.writeAttr("totalTravelTime", time2string(myTotalDuration));
+    od.writeAttr("totalTravelTime", time2string(myGlobalStats.totalDuration));
     od.writeAttr("totalDepartDelay", time2string(TIME2STEPS(getTotalDepartDelay() + getTotalBikeDepartDelay())));
     od.closeTag();
-    if (myBikeCount > 0) {
+    if (myGlobalStats.bikeCount > 0) {
         od.openTag("bikeTripStatistics");
-        od.writeAttr("count", myBikeCount);
+        od.writeAttr("count", myGlobalStats.bikeCount);
         od.writeAttr("routeLength", getAvgBikeRouteLength());
         od.writeAttr("speed", getAvgBikeTripSpeed());
         od.writeAttr("duration", getAvgBikeDuration());
         od.writeAttr("waitingTime", getAvgBikeWaitingTime());
         od.writeAttr("timeLoss", getAvgBikeTimeLoss());
         od.writeAttr("departDelay", getAvgBikeDepartDelay());
-        od.writeAttr("totalTravelTime", time2string(myTotalBikeDuration));
+        od.writeAttr("totalTravelTime", time2string(myGlobalStats.totalBikeDuration));
         od.closeTag();
     }
     od.openTag("pedestrianStatistics");
-    od.writeAttr("number", myWalkCount);
+    od.writeAttr("number", myGlobalStats.walkCount);
     od.writeAttr("routeLength", getAvgWalkRouteLength());
     od.writeAttr("duration", getAvgWalkDuration());
     od.writeAttr("timeLoss", getAvgWalkTimeLoss());
@@ -595,207 +574,230 @@ MSDevice_Tripinfo::writeStatistics(OutputDevice& od) {
 void
 MSDevice_Tripinfo::writeRideStatistics(OutputDevice& od, const std::string& category, const int index) {
     od.openTag(category);
-    od.writeAttr("number", myRideCount[index]);
-    if (myRideCount[index] > 0) {
-        od.writeAttr("waitingTime", STEPS2TIME(myTotalRideWaitingTime[index] / myRideCount[index]));
-        od.writeAttr("routeLength", myTotalRideRouteLength[index] / myRideCount[index]);
-        od.writeAttr("duration", STEPS2TIME(myTotalRideDuration[index] / myRideCount[index]));
-        od.writeAttr("bus", myRideBusCount[index]);
-        od.writeAttr("train", myRideRailCount[index]);
-        od.writeAttr("taxi", myRideTaxiCount[index]);
-        od.writeAttr("bike", myRideBikeCount[index]);
-        od.writeAttr("aborted", myRideAbortCount[index]);
+    od.writeAttr("number", myGlobalStats.rideCount[index]);
+    if (myGlobalStats.rideCount[index] > 0) {
+        od.writeAttr("waitingTime", STEPS2TIME(myGlobalStats.totalRideWaitingTime[index] / myGlobalStats.rideCount[index]));
+        od.writeAttr("routeLength", myGlobalStats.totalRideRouteLength[index] / myGlobalStats.rideCount[index]);
+        od.writeAttr("duration", STEPS2TIME(myGlobalStats.totalRideDuration[index] / myGlobalStats.rideCount[index]));
+        od.writeAttr("bus", myGlobalStats.rideBusCount[index]);
+        od.writeAttr("train", myGlobalStats.rideRailCount[index]);
+        od.writeAttr("taxi", myGlobalStats.rideTaxiCount[index]);
+        od.writeAttr("bike", myGlobalStats.rideBikeCount[index]);
+        od.writeAttr("aborted", myGlobalStats.rideAbortCount[index]);
     }
     od.closeTag();
 }
 
 
 double
+MSDevice_Tripinfo::Statistics::getAvgRouteLength() const {
+    return vehicleCount > 0 ? totalRouteLength / vehicleCount : 0;
+}
+
+double
+MSDevice_Tripinfo::Statistics::getAvgTripSpeed() const {
+    return vehicleCount > 0 ? totalSpeed / vehicleCount : 0;
+}
+
+double
+MSDevice_Tripinfo::Statistics::getAvgDuration() const {
+    return vehicleCount > 0 ? STEPS2TIME(totalDuration / vehicleCount) : 0;
+}
+
+double
+MSDevice_Tripinfo::Statistics::getAvgWaitingTime() const {
+    return vehicleCount > 0 ? STEPS2TIME(totalWaitingTime / vehicleCount) : 0;
+}
+
+double
+MSDevice_Tripinfo::Statistics::getAvgTimeLoss() const {
+    return vehicleCount > 0 ? STEPS2TIME(totalTimeLoss / vehicleCount) : 0;
+}
+
+double
+MSDevice_Tripinfo::Statistics::getAvgDepartDelay() const {
+    return vehicleCount > 0 ? STEPS2TIME(totalDepartDelay / vehicleCount) : 0;
+}
+
+double
+MSDevice_Tripinfo::Statistics::getAvgDepartDelayWaiting() const {
+    return waitingDepartDelay >= 0 ? STEPS2TIME(waitingDepartDelay / MAX2(1, undepartedVehicleCount)) : -1;
+}
+
+double
+MSDevice_Tripinfo::Statistics::getTotalDepartDelay() const {
+    return STEPS2TIME(totalDepartDelay + MAX2((SUMOTime)0, waitingDepartDelay));
+}
+
+double
+MSDevice_Tripinfo::Statistics::getAvgBikeRouteLength() const {
+    return bikeCount > 0 ? totalBikeRouteLength / bikeCount : 0;
+}
+
+double
+MSDevice_Tripinfo::Statistics::getAvgBikeTripSpeed() const {
+    return bikeCount > 0 ? totalBikeSpeed / bikeCount : 0;
+}
+
+double
+MSDevice_Tripinfo::Statistics::getAvgBikeDuration() const {
+    return bikeCount > 0 ? STEPS2TIME(totalBikeDuration / bikeCount) : 0;
+}
+
+double
+MSDevice_Tripinfo::Statistics::getAvgBikeWaitingTime() const {
+    return bikeCount > 0 ? STEPS2TIME(totalBikeWaitingTime / bikeCount) : 0;
+}
+
+double
+MSDevice_Tripinfo::Statistics::getAvgBikeTimeLoss() const {
+    return bikeCount > 0 ? STEPS2TIME(totalBikeTimeLoss / bikeCount) : 0;
+}
+
+double
+MSDevice_Tripinfo::Statistics::getAvgBikeDepartDelay() const {
+    return bikeCount > 0 ? STEPS2TIME(totalBikeDepartDelay / bikeCount) : 0;
+}
+
+double
+MSDevice_Tripinfo::Statistics::getTotalBikeDepartDelay() const {
+    return STEPS2TIME(totalBikeDepartDelay);
+}
+
+double
+MSDevice_Tripinfo::Statistics::getAvgWalkRouteLength() const {
+    return walkCount > 0 ? totalWalkRouteLength / walkCount : 0;
+}
+
+double
+MSDevice_Tripinfo::Statistics::getAvgWalkDuration() const {
+    return walkCount > 0 ? STEPS2TIME(totalWalkDuration / walkCount) : 0;
+}
+
+double
+MSDevice_Tripinfo::Statistics::getAvgWalkTimeLoss() const {
+    return walkCount > 0 ? STEPS2TIME(totalWalkTimeLoss / walkCount) : 0;
+}
+
+double
+MSDevice_Tripinfo::Statistics::getAvgRideDuration() const {
+    return rideCount[0] > 0 ? STEPS2TIME(totalRideDuration[0] / rideCount[0]) : 0;
+}
+
+double
+MSDevice_Tripinfo::Statistics::getAvgRideWaitingTime() const {
+    return rideCount[0] > 0 ? STEPS2TIME(totalRideWaitingTime[0] / rideCount[0]) : 0;
+}
+
+double
+MSDevice_Tripinfo::Statistics::getAvgRideRouteLength() const {
+    return rideCount[0] > 0 ? totalRideRouteLength[0] / rideCount[0] : 0;
+}
+
+
+double
 MSDevice_Tripinfo::getAvgRouteLength() {
-    if (myVehicleCount > 0) {
-        return myTotalRouteLength / myVehicleCount;
-    } else {
-        return 0;
-    }
+    return myGlobalStats.getAvgRouteLength();
 }
 
 double
 MSDevice_Tripinfo::getAvgTripSpeed() {
-    if (myVehicleCount > 0) {
-        return myTotalSpeed / myVehicleCount;
-    } else {
-        return 0;
-    }
+    return myGlobalStats.getAvgTripSpeed();
 }
 
 double
 MSDevice_Tripinfo::getAvgDuration() {
-    if (myVehicleCount > 0) {
-        return STEPS2TIME(myTotalDuration / myVehicleCount);
-    } else {
-        return 0;
-    }
+    return myGlobalStats.getAvgDuration();
 }
 
 double
 MSDevice_Tripinfo::getAvgWaitingTime() {
-    if (myVehicleCount > 0) {
-        return STEPS2TIME(myTotalWaitingTime / myVehicleCount);
-    } else {
-        return 0;
-    }
+    return myGlobalStats.getAvgWaitingTime();
 }
-
 
 double
 MSDevice_Tripinfo::getAvgTimeLoss() {
-    if (myVehicleCount > 0) {
-        return STEPS2TIME(myTotalTimeLoss / myVehicleCount);
-    } else {
-        return 0;
-    }
+    return myGlobalStats.getAvgTimeLoss();
 }
-
 
 double
 MSDevice_Tripinfo::getAvgDepartDelay() {
-    if (myVehicleCount > 0) {
-        return STEPS2TIME(myTotalDepartDelay / myVehicleCount);
-    } else {
-        return 0;
-    }
+    return myGlobalStats.getAvgDepartDelay();
 }
 
 double
 MSDevice_Tripinfo::getAvgDepartDelayWaiting() {
-    if (myWaitingDepartDelay >= 0) {
-        return STEPS2TIME(myWaitingDepartDelay / MAX2(1, myUndepartedVehicleCount));
-    } else {
-        return -1;
-    }
+    return myGlobalStats.getAvgDepartDelayWaiting();
 }
-
 
 double
 MSDevice_Tripinfo::getTotalDepartDelay() {
-    return STEPS2TIME(myTotalDepartDelay + MAX2((SUMOTime)0, myWaitingDepartDelay));
+    return myGlobalStats.getTotalDepartDelay();
 }
 
 double
 MSDevice_Tripinfo::getAvgBikeRouteLength() {
-    if (myBikeCount > 0) {
-        return myTotalBikeRouteLength / myBikeCount;
-    } else {
-        return 0;
-    }
+    return myGlobalStats.getAvgBikeRouteLength();
 }
 
 double
 MSDevice_Tripinfo::getAvgBikeTripSpeed() {
-    if (myBikeCount > 0) {
-        return myTotalBikeSpeed / myBikeCount;
-    } else {
-        return 0;
-    }
+    return myGlobalStats.getAvgBikeTripSpeed();
 }
 
 double
 MSDevice_Tripinfo::getAvgBikeDuration() {
-    if (myBikeCount > 0) {
-        return STEPS2TIME(myTotalBikeDuration / myBikeCount);
-    } else {
-        return 0;
-    }
+    return myGlobalStats.getAvgBikeDuration();
 }
 
 double
 MSDevice_Tripinfo::getAvgBikeWaitingTime() {
-    if (myBikeCount > 0) {
-        return STEPS2TIME(myTotalBikeWaitingTime / myBikeCount);
-    } else {
-        return 0;
-    }
+    return myGlobalStats.getAvgBikeWaitingTime();
 }
-
 
 double
 MSDevice_Tripinfo::getAvgBikeTimeLoss() {
-    if (myBikeCount > 0) {
-        return STEPS2TIME(myTotalBikeTimeLoss / myBikeCount);
-    } else {
-        return 0;
-    }
+    return myGlobalStats.getAvgBikeTimeLoss();
 }
 
 double
 MSDevice_Tripinfo::getAvgBikeDepartDelay() {
-    if (myBikeCount > 0) {
-        return STEPS2TIME(myTotalBikeDepartDelay / myBikeCount);
-    } else {
-        return 0;
-    }
+    return myGlobalStats.getAvgBikeDepartDelay();
 }
-
 
 double
 MSDevice_Tripinfo::getTotalBikeDepartDelay() {
-    return STEPS2TIME(myTotalBikeDepartDelay);
+    return myGlobalStats.getTotalBikeDepartDelay();
 }
 
 double
 MSDevice_Tripinfo::getAvgWalkRouteLength() {
-    if (myWalkCount > 0) {
-        return myTotalWalkRouteLength / myWalkCount;
-    } else {
-        return 0;
-    }
+    return myGlobalStats.getAvgWalkRouteLength();
 }
 
 double
 MSDevice_Tripinfo::getAvgWalkDuration() {
-    if (myWalkCount > 0) {
-        return STEPS2TIME(myTotalWalkDuration / myWalkCount);
-    } else {
-        return 0;
-    }
+    return myGlobalStats.getAvgWalkDuration();
 }
-
 
 double
 MSDevice_Tripinfo::getAvgWalkTimeLoss() {
-    if (myWalkCount > 0) {
-        return STEPS2TIME(myTotalWalkTimeLoss / myWalkCount);
-    } else {
-        return 0;
-    }
+    return myGlobalStats.getAvgWalkTimeLoss();
 }
-
 
 double
 MSDevice_Tripinfo::getAvgRideDuration() {
-    if (myRideCount[0] > 0) {
-        return STEPS2TIME(myTotalRideDuration[0] / myRideCount[0]);
-    } else {
-        return 0;
-    }
+    return myGlobalStats.getAvgRideDuration();
 }
 
 double
 MSDevice_Tripinfo::getAvgRideWaitingTime() {
-    if (myRideCount[0] > 0) {
-        return STEPS2TIME(myTotalRideWaitingTime[0] / myRideCount[0]);
-    } else {
-        return 0;
-    }
+    return myGlobalStats.getAvgRideWaitingTime();
 }
 
 double
 MSDevice_Tripinfo::getAvgRideRouteLength() {
-    if (myRideCount[0] > 0) {
-        return myTotalRideRouteLength[0] / myRideCount[0];
-    } else {
-        return 0;
-    }
+    return myGlobalStats.getAvgRideRouteLength();
 }
 
 
@@ -853,7 +855,7 @@ MSDevice_Tripinfo::getGlobalParameter(const std::string& prefixedKey) {
     } else if (StringUtils::startsWith(key, "bikeTripStatistics.")) {
         key = prefixedKey.substr(19);
         if (key == toString(SUMO_ATTR_COUNT)) {
-            return toString(myBikeCount);
+            return toString(myGlobalStats.bikeCount);
         } else if (key == "routeLength") {
             return toString(getAvgBikeRouteLength());
         } else if (key == toString(SUMO_ATTR_SPEED)) {
@@ -868,14 +870,14 @@ MSDevice_Tripinfo::getGlobalParameter(const std::string& prefixedKey) {
             return toString(getAvgBikeDepartDelay());
         } else if (key == "totalTravelTime") {
             // avoid human readable output
-            return toString(STEPS2TIME((myTotalBikeDuration)));
+            return toString(STEPS2TIME((myGlobalStats.totalBikeDuration)));
         }
         throw InvalidArgument(err);
 
     } else if (StringUtils::startsWith(key, "pedestrianStatistics.")) {
         key = prefixedKey.substr(21);
         if (key == toString(SUMO_ATTR_NUMBER) || key == toString(SUMO_ATTR_COUNT)) {
-            return toString(myWalkCount);
+            return toString(myGlobalStats.walkCount);
         } else if (key == "routeLength") {
             return toString(getAvgWalkRouteLength());
         } else if (key == toString(SUMO_ATTR_DURATION)) {
@@ -895,29 +897,29 @@ MSDevice_Tripinfo::getGlobalParameter(const std::string& prefixedKey) {
             key = prefixedKey.substr(20);
         }
         if (key == toString(SUMO_ATTR_NUMBER) || key == toString(SUMO_ATTR_COUNT)) {
-            return toString(myRideCount[index]);
+            return toString(myGlobalStats.rideCount[index]);
         } else if (key == toString(SUMO_ATTR_WAITINGTIME)) {
-            return toString(STEPS2TIME(myTotalRideWaitingTime[index] / MAX2(1, myRideCount[index])));
+            return toString(STEPS2TIME(myGlobalStats.totalRideWaitingTime[index] / MAX2(1, myGlobalStats.rideCount[index])));
         } else if (key == "routeLength") {
-            return toString(myTotalRideRouteLength[index] / MAX2(1, myRideCount[index]));
+            return toString(myGlobalStats.totalRideRouteLength[index] / MAX2(1, myGlobalStats.rideCount[index]));
         } else if (key == toString(SUMO_ATTR_DURATION)) {
-            return toString(myTotalRideRouteLength[index] / MAX2(1, myRideCount[index]));
+            return toString(myGlobalStats.totalRideRouteLength[index] / MAX2(1, myGlobalStats.rideCount[index]));
         } else if (key == "bus") {
-            return toString(myRideBusCount[index]);
+            return toString(myGlobalStats.rideBusCount[index]);
         } else if (key == "train") {
-            return toString(myRideRailCount[index]);
+            return toString(myGlobalStats.rideRailCount[index]);
         } else if (key == "taxi") {
-            return toString(myRideTaxiCount[index]);
+            return toString(myGlobalStats.rideTaxiCount[index]);
         } else if (key == "bike") {
-            return toString(myRideBikeCount[index]);
+            return toString(myGlobalStats.rideBikeCount[index]);
         } else if (key == "aborted") {
-            return toString(myRideAbortCount[index]);
+            return toString(myGlobalStats.rideAbortCount[index]);
         }
         throw InvalidArgument(err);
     }
     // vehicleTripStatistics
     if (key == toString(SUMO_ATTR_COUNT)) {
-        return toString(myVehicleCount);
+        return toString(myGlobalStats.vehicleCount);
     } else if (key == "routeLength") {
         return toString(getAvgRouteLength());
     } else if (key == toString(SUMO_ATTR_SPEED)) {
@@ -934,7 +936,7 @@ MSDevice_Tripinfo::getGlobalParameter(const std::string& prefixedKey) {
         return toString(getAvgDepartDelayWaiting());
     } else if (key == "totalTravelTime") {
         // avoid human readable output
-        return toString(STEPS2TIME((myTotalDuration)));
+        return toString(STEPS2TIME((myGlobalStats.totalDuration)));
     } else if (key == "totalDepartDelay") {
         return toString(getTotalDepartDelay());
     }
