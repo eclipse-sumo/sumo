@@ -1,0 +1,9 @@
+[collate_file]
+diff_xml:diff.xml.gz
+
+[collate_script]
+diff_xml:$SUMO_HOME/tests/unzip.py
+
+[run_dependent_text]
+errors:.*netdumpdiff.py:[0-9]+: ResourceWarning: unclosed file .*{REPLACE ResourceWarning: unclosed output file}
+errors:ResourceWarning: Enable tracemalloc
