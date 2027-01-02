@@ -93,13 +93,7 @@ def parseBusRoute(br, stops):
 
 
 def sorter(idx):
-    def t(i, j):
-        if i[idx] < j[idx]:
-            return -1
-        elif i[idx] > j[idx]:
-            return 1
-        else:
-            return 0
+    return lambda item: item[idx]
 
 
 # MAIN
@@ -112,37 +106,41 @@ if __name__ == '__main__':
     args = op.parse_args()
 
     print("Parsing Vissim input...")
-    fd = open(args.vissimNet)
     haveStop = False
     haveRoute = False
     currentItem = ""
     stopsL = []
     routesL = []
-    for line in fd:
-        # process bus stops ("HALTESTELLE")
-        if line.find("HALTESTELLE") == 0:
+    with sumolib.openz(args.vissimNet, encoding='latin1') as fd:
+        for line in fd:
+            # process bus stops ("HALTESTELLE")
+            if line.find("HALTESTELLE") == 0:
+                if haveStop:
+                    stopsL.append(" ".join(currentItem.split()))
+                haveStop = True
+                currentItem = ""
+            elif line[0] != ' ':
+                if haveStop:
+                    stopsL.append(" ".join(currentItem.split()))
+                haveStop = False
             if haveStop:
-                stopsL.append(" ".join(currentItem.split()))
-            haveStop = True
-            currentItem = ""
-        elif line[0] != ' ':
-            if haveStop:
-                stopsL.append(" ".join(currentItem.split()))
-            haveStop = False
-        if haveStop:
-            currentItem = currentItem + line
-        # process bus routes ("LINIE")
-        if line.find(" LINIE") == 0:
+                currentItem = currentItem + line
+            # process bus routes ("LINIE")
+            if line.find(" LINIE") == 0:
+                if haveRoute:
+                    routesL.append(" ".join(currentItem.split()))
+                haveRoute = True
+                currentItem = ""
+            elif len(line) > 2 and line[0] != ' ' and line[1] != ' ':
+                if haveRoute:
+                    routesL.append(" ".join(currentItem.split()))
+                haveRoute = False
             if haveRoute:
-                routesL.append(" ".join(currentItem.split()))
-            haveRoute = True
-            currentItem = ""
-        elif len(line) > 2 and line[0] != ' ' and line[1] != ' ':
-            if haveRoute:
-                routesL.append(" ".join(currentItem.split()))
-            haveRoute = False
-        if haveRoute:
-            currentItem = currentItem + line
+                currentItem = currentItem + line
+    if haveStop:
+        stopsL.append(" ".join(currentItem.split()))
+    if haveRoute:
+        routesL.append(" ".join(currentItem.split()))
 
     # build stops map
     sm = {}
@@ -171,29 +169,28 @@ if __name__ == '__main__':
 
     # sort emissions
     print("Sorting routes...")
-    emissions.sort(sorter(0))
+    emissions.sort(key=sorter(0))
     # write routes
     print("Writing bus routes...")
-    fdo = open(args.outputPrefix + "_busses.rou.xml", "w")
-    fdo.write("<routes>\n")
-    for emission in emissions:
-        if len(emission[2]) < 2:
-            continue
-        fdo.write('    <vehicle id="' + emission[1] + '" depart="' + str(emission[
-                  0]) + '" type="bus" color="0,1,0"><route>' + " ".join(emission[2]) + '</route>\n')
-        for s in emission[3]:
-            fdo.write(
-                '        <stop bus_stop="' + str(s) + '_0" duration="20"/>\n')
-        fdo.write('    </vehicle>\n')
-    fdo.write("</routes>\n")
+    with open(args.outputPrefix + "_busses.rou.xml", "w", encoding="utf8") as fdo:
+        fdo.write("<routes>\n")
+        for emission in emissions:
+            if len(emission[2]) < 2:
+                continue
+            fdo.write('    <vehicle id="' + emission[1] + '" depart="' + str(emission[
+                      0]) + '" type="bus" color="0,1,0"><route>' + " ".join(emission[2]) + '</route>\n')
+            for s in emission[3]:
+                fdo.write(
+                    '        <stop bus_stop="' + str(s) + '_0" duration="20"/>\n')
+            fdo.write('    </vehicle>\n')
+        fdo.write("</routes>\n")
 
     # process bus stops
     print("Writing bus stops...")
-    fdo = open(args.outputPrefix + "_stops.add.xml", "w")
-    fdo.write("<add>\n")
-    for bs in stopsL:
-        (id, name, strecke, spur, von, bis) = parseBusStop(bs)
-        fdo.write('    <busStop id="' + str(id) + '" lane="' + strecke + "_" +
-                  str(spur) + '" from="' + str(von) + '" to="' + str(bis) + '" lines="--"/>\n')
-    fdo.write("</add>\n")
-    fdo.close()
+    with open(args.outputPrefix + "_stops.add.xml", "w", encoding="utf8") as fdo:
+        fdo.write("<add>\n")
+        for bs in stopsL:
+            (id, name, strecke, spur, von, bis) = parseBusStop(bs)
+            fdo.write('    <busStop id="' + str(id) + '" lane="' + strecke + "_" +
+                      str(spur) + '" from="' + str(von) + '" to="' + str(bis) + '" lines="--"/>\n')
+        fdo.write("</add>\n")

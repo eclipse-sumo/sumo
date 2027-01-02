@@ -1,0 +1,6 @@
+<add>
+    <busStop id="2" lane="190_0" from="15.0" to="35.0" lines="--"/>
+    <busStop id="5" lane="190_1" from="60.0" to="85.5" lines="--"/>
+    <busStop id="8" lane="114_0" from="10.0" to="30.0" lines="--"/>
+    <busStop id="9" lane="55_0" from="5.0" to="20.0" lines="--"/>
+</add>
