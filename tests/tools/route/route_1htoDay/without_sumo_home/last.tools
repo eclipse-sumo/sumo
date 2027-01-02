@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03 21:12:41.357421 by Eclipse SUMO route_1htoDay.py v1_29_0+0009-299cfcb12896
+<configuration>
+    <input-file value="input_routes.rou.xml"/>
+    <output-file value="input_routes_23.rou.xml"/>
+    <depart-offset value="82800.0"/>
+    <modify-ids value="True"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <trip id="probe_82800" depart="82823" from="a" to="b"/>
+</routes>
