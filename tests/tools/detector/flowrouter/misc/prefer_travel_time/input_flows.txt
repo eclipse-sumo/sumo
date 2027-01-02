@@ -1,0 +1,3 @@
+Detector;Time;qPKW
+begin;0;6
+end;0;6
