@@ -1173,7 +1173,7 @@ Vehicle::setStop(const std::string& vehID,
                  double until) {
     MSBaseVehicle* vehicle = Helper::getVehicle(vehID);
     SUMOVehicleParameter::Stop stopPars = Helper::buildStopParameters(edgeID,
-                                          pos, laneIndex, startPos, flags, duration, until);
+                                          pos, laneIndex, startPos, flags, duration, until, true);
     std::string error;
     if (!vehicle->addTraciStop(stopPars, error)) {
         throw TraCIException(error);

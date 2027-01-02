@@ -28,6 +28,7 @@
 #include <microsim/MSVehicleControl.h>
 #include <microsim/MSEdgeControl.h>
 #include <microsim/MSInsertionControl.h>
+#include <microsim/MSGlobals.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSLink.h>
@@ -587,7 +588,8 @@ Helper::getStoppingPlace(const std::string& id, const SumoXMLTag type) {
 
 SUMOVehicleParameter::Stop
 Helper::buildStopParameters(const std::string& edgeOrStoppingPlaceID,
-                            double pos, int laneIndex, double startPos, int flags, double duration, double until) {
+                            double pos, int laneIndex, double startPos, int flags, double duration, double until,
+                            bool allowOpposite) {
     SUMOVehicleParameter::Stop newStop;
     try {
         checkTimeBounds(duration);
@@ -678,11 +680,18 @@ Helper::buildStopParameters(const std::string& edgeOrStoppingPlaceID,
             throw TraCIException("Edge '" + edgeOrStoppingPlaceID + "' is not known.");
         }
         const std::vector<MSLane*>& allLanes = road->getLanes();
-        if ((laneIndex < 0) || laneIndex >= (int)(allLanes.size())) {
-            throw TraCIException("No lane with index '" + toString(laneIndex) + "' on edge '" + edgeOrStoppingPlaceID + "'.");
+        newStop.edge = road->getID();
+        if (laneIndex >= 0 && laneIndex < road->getNumLanes()) {
+            newStop.lane = allLanes[laneIndex]->getID();
+        } else {
+            // Use the same lane ID as an opposite-direction stop defined in a route file.
+            newStop.lane = newStop.edge + "_" + toString(laneIndex);
+            const MSLane* oppositeLane = allowOpposite && !MSGlobals::gUseMesoSim && laneIndex >= 0
+                                         ? MSBaseVehicle::interpretOppositeStop(newStop) : nullptr;
+            if (oppositeLane == nullptr || oppositeLane->getEdge().getOppositeEdge() != road) {
+                throw TraCIException("No lane with index '" + toString(laneIndex) + "' on edge '" + edgeOrStoppingPlaceID + "'.");
+            }
         }
-        newStop.lane = allLanes[laneIndex]->getID();
-        newStop.edge = allLanes[laneIndex]->getEdge().getID();
         newStop.endPos = pos;
         newStop.startPos = startPos;
         newStop.parametersSet |= STOP_START_SET | STOP_END_SET;

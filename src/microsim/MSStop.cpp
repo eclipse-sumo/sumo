@@ -64,6 +64,12 @@ MSStop::getEdge() const {
     return nullptr;
 }
 
+const MSEdge*
+MSStop::getRouteEdge() const {
+    return isOpposite ? MSEdge::dictionary(pars.edge) : getEdge();
+}
+
+
 double
 MSStop::getReachedThreshold() const {
     return isOpposite ? lane->getOppositePos(pars.endPos) - (pars.endPos - pars.startPos) : pars.startPos;
