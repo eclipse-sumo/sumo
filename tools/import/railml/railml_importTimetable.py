@@ -22,7 +22,7 @@ from __future__ import absolute_import
 import os
 import sys
 import subprocess
-from collections import defaultdict
+from collections import defaultdict, namedtuple
 import glob
 from datetime import datetime, timedelta
 import re
@@ -31,6 +31,7 @@ if 'SUMO_HOME' in os.environ:
     sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
 import sumolib  # noqa
 import railml_common
+import railml_rostering
 from railml_rollingstock import RollingStock
 from sumolib.xml import parse, quoteattr
 
@@ -77,6 +78,8 @@ def get_parser(output_required=True, date_default=None, **kwargs):
                     default=False, help="also import trains that only run on request")
     op.add_argument("--include-canceled", action="store_true", dest="includeCanceled",
                     default=False, help="also import canceled trains and train parts")
+    op.add_argument("--use-rostering", action="store_true", dest="useRostering",
+                    help="link operational trains that use the same rolling stock in the railML rostering")
     return op
 
 
@@ -509,6 +512,123 @@ def collectTrains(options, trains, trainParts, stops):
     return trainList, nSkipped
 
 
+RosterStop = namedtuple('RosterStop', 'ocp day departure duration trip line',
+                        defaults=(None, 0, None, None))
+
+
+def scheduledTime(ocp, names, day):
+    for name in names:
+        times = ocp.timesDict['scheduled']
+        value = getattr(times, name)
+        if value:
+            return railml_rostering.seconds(value, day + int(getattr(times, name + 'Day') or 0))
+    return None
+
+
+def routeTime(ocp, name, day, roster):
+    if not roster:
+        return dayTime(getattr(ocp.timesDict['scheduled'], name), day)
+    value = scheduledTime(ocp, (name,), day)
+    return '' if value is None else ('%.12g' % value)
+
+
+def trainDeparture(day, trainEntry, chained):
+    depart, _, _, ocps = trainEntry
+    if not chained:
+        return dayTime(depart, day)
+    start = next(ocp for ocp in ocps if ocp.active)
+    return routeTime(start, 'arrival', day, True) or routeTime(start, 'departure', day, True)
+
+
+def stopDuration(options, ocp):
+    minimalTime, operationalReserve, additionalReserve = getStopTimes(ocp)
+    duration = options.minStopTime if minimalTime is None else minimalTime
+    return duration + (additionalReserve or 0), operationalReserve, additionalReserve
+
+
+def applyRostering(options, periods, stops, rosterTrains, partRuns):
+    endpoints = {}
+    runTimes = {}
+    hasLine = set()
+    for key, (_, _, _, ocps) in rosterTrains.items():
+        active = [ocp for ocp in ocps if ocp.active]
+        if len(active) < 2 or not active[0].exists or not active[-1].exists:
+            continue
+        first, last = active[0], active[-1]
+        if any(ocp.line for ocp in active if ocp.exists):
+            hasLine.add(key)
+        depart = scheduledTime(first, ('departure', 'arrival'), key[0])
+        arrival = scheduledTime(last, ('arrival', 'departure'), key[0])
+        if depart is not None and arrival is not None and arrival >= depart:
+            endpoints[key] = first, last
+            runTimes[key] = depart, arrival
+
+    outgoing = defaultdict(dict)
+    incoming = defaultdict(set)
+    for handoff, stations in railml_rostering.read_handoffs(
+            options, periods, partRuns, runTimes, dateMatch, parseDuration):
+        source, target = handoff.source, handoff.target
+        depart_from, arrive_from = runTimes[source]
+        depart_to, _ = runTimes[target]
+        first = endpoints[target][0]
+        last = endpoints[source][1]
+        if (depart_to <= depart_from or depart_to < arrive_from or last.ocpRef != first.ocpRef
+                or stations - {last.ocpRef} or last.isWaypoint or first.isWaypoint
+                or (not first.line and source in hasLine)):
+            continue
+        if last.stopID != first.stopID:
+            if options.net is None:
+                continue
+            from_stop, to_stop = stops[last.stopID], stops[first.stopID]
+            path, _ = options.net.getFastestPath(getStopEdge(options, from_stop), getStopEdge(options, to_stop),
+                                                 vClass="rail", fromPos=float(from_stop.endPos),
+                                                 toPos=float(to_stop.endPos))
+            if not path:
+                continue
+        if target not in outgoing[source] or (handoff.begin, handoff.duration) > (
+                outgoing[source][target].begin, outgoing[source][target].duration):
+            outgoing[source][target] = handoff
+        incoming[target].add(source)
+
+    links = {}
+    linked = set()
+    for source, targets in outgoing.items():
+        for target, handoff in targets.items():
+            if len(targets) == 1 and len(incoming[target]) == 1:
+                links[source] = handoff
+                linked.add(target)
+            else:
+                print("Warning: Ambiguous railML rostering between '%s' and '%s'."
+                      % (source[1], target[1]), file=sys.stderr)
+    return links, linked
+
+
+def rosterStops(options, day, trainID, ocps, rosterTrains, links):
+    result = [RosterStop(ocp, day) for ocp in ocps]
+    key = (day, trainID)
+    while key in links:
+        handoff = links[key]
+        otherDay, otherID = handoff.target
+        _, _, _, otherOCPs = rosterTrains[handoff.target]
+        stops = [RosterStop(ocp, otherDay) for ocp in otherOCPs]
+        end = max(i for i, stop in enumerate(result) if stop.ocp.active and stop.ocp.exists)
+        start = next(i for i, stop in enumerate(stops) if stop.ocp.active and stop.ocp.exists)
+        terminal, departure = result[end], stops[start]
+        tripID = otherID + date2suffix(options, otherDay)
+        until = '%.12g' % handoff.begin
+        if terminal.ocp.stopID == departure.ocp.stopID:
+            originDuration, _, _ = stopDuration(options, departure.ocp)
+            result[end] = terminal._replace(departure=until, duration=max(originDuration, handoff.duration),
+                                             trip=tripID, line=departure.ocp.line)
+            del stops[start]
+        else:
+            result[end] = terminal._replace(duration=handoff.duration)
+            stops[start] = departure._replace(departure=until, trip=tripID, line=departure.ocp.line)
+        result.extend(stops)
+        key = handoff.target
+    return result
+
+
 def writeTrains(options, periods, stops, ocpInfos, rollingStock):
     nSkipped = 0
     nUnconnected = 0
@@ -516,22 +636,49 @@ def writeTrains(options, periods, stops, ocpInfos, rollingStock):
     categories = rollingStock.categories
     rollingStock.used_ids.update(categories.values())
     rollingStock.used_ids.add(options.vtype)
+    useRostering = getattr(options, 'useRostering', False)
     outfileName = options.trips if options.writeRoutes else options.output
     with sumolib.openz(outfileName, 'w') as fout:
         sumolib.writeXMLHeader(fout, "$Id$", "routes", options=options)
         for vType in sorted(set(categories.values()) - set([options.vtype])):
             fout.write('    <vType id="%s" vClass="rail"/>\n' % vType)
+        rosterTrains = {}
+        partRuns = {}
         for day, date in enumerate(options.dates):
-            # the ocp objects are modified in place so each day has to be written before reading the next
             options.date = date
             trainParts = readTrainParts(options, periods)
             trains, canceledTrains = readTrains(options, trainParts)
             trainList, skipped = collectTrains(options, trains, trainParts, stops)
             nSkipped += skipped
-            unconnected, tooSlow = writeDay(
-                options, fout, day, trainList, trainParts, stops, ocpInfos, categories, rollingStock)
-            nUnconnected += unconnected
-            nTooSlow += tooSlow
+            if useRostering:
+                for entry in trainList:
+                    _, trainID, train, _ = entry
+                    run = (day, trainID)
+                    rosterTrains[run] = entry
+                    sequences = [[ref.ref for ref in seq.trainPartRef if trainParts[ref.ref].dateOK]
+                                 for seq in sorted(train.trainPartSequence, key=lambda seq: int(seq.sequence))]
+                    if all(len(refs) <= 1 for refs in sequences):
+                        refs = [refs[0] for refs in sequences if refs]
+                        for i, ref in enumerate(refs):
+                            part = day, ref
+                            partRuns[part] = (run, i == 0, i == len(refs) - 1) if part not in partRuns else None
+            else:
+                unconnected, tooSlow = writeDay(
+                    options, fout, day, trainList, trainParts, stops, ocpInfos, categories, rollingStock)
+                nUnconnected += unconnected
+                nTooSlow += tooSlow
+        if useRostering:
+            links, linked = applyRostering(options, periods, stops, rosterTrains, partRuns)
+            roster = rosterTrains, links
+            toWrite = sorted((run for run in rosterTrains if run not in linked),
+                             key=lambda run: sumolib.miscutils.parseTime(
+                                 trainDeparture(run[0], rosterTrains[run], run in links)))
+            for run in toWrite:
+                unconnected, tooSlow = writeDay(
+                    options, fout, run[0], [rosterTrains[run]], trainParts, stops, ocpInfos,
+                    categories, rollingStock, roster)
+                nUnconnected += unconnected
+                nTooSlow += tooSlow
         for trainID in canceledTrains:
             fout.write('    <!-- canceled train %s -->\n' % railml_common.comment(trainID))
         fout.write('</routes>\n')
@@ -546,35 +693,41 @@ def writeTrains(options, periods, stops, ocpInfos, rollingStock):
               file=sys.stderr)
 
 
-def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categories, rollingStock=None):
+def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categories, rollingStock=None, roster=None):
     nUnconnected = 0
     nTooSlow = 0
     suffix = date2suffix(options, day)
-    for depart, trainID, t, ocps in trainList:
+    for entry in trainList:
+        _, trainID, t, ocps = entry
         line = next((ocp.line for ocp in ocps if ocp.active and ocp.exists), None)
         lineAttr = ' line=%s' % quoteattr(line) if line else ''
+        chained = roster is not None and (day, trainID) in roster[1]
+        departTime = trainDeparture(day, entry, chained)
         typeID = getTrainType(options, t, trainParts, categories)
         if rollingStock is not None:
             typeID = rollingStock.train_type(fout, typeID, t, trainParts)
         fout.write('    <trip id="%s%s" depart="%s" departPos="stop" type=%s%s>\n' % (
-            trainID, suffix, dayTime(depart, day), quoteattr(typeID), lineAttr))
+            trainID, suffix, departTime, quoteattr(typeID), lineAttr))
 
-        for i, ocp in enumerate(ocps):
+        plannedStops = ([RosterStop(ocp, day) for ocp in ocps] if not chained else
+                        rosterStops(options, day, trainID, ocps, roster[0], roster[1]))
+        for i, plan in enumerate(plannedStops):
+            ocp, stopDay = plan.ocp, plan.day
             actual = ''
             if 'actual' in ocp.timesDict:
-                started = dayTime(ocp.timesDict['actual'].arrival, day)
+                started = dayTime(ocp.timesDict['actual'].arrival, stopDay)
                 if started:
                     actual += ' started="%s"' % started
-                ended = dayTime(ocp.timesDict['actual'].departure, day)
+                ended = None if plan.departure else dayTime(ocp.timesDict['actual'].departure, stopDay)
                 if ended:
                     actual += ' ended="%s"' % ended
-            arrival = dayTime(ocp.timesDict['scheduled'].arrival, day)
+            arrival = routeTime(ocp, 'arrival', stopDay, chained)
             if arrival:
                 arrival = ' arrival="%s"' % arrival
             else:
                 arrival = ''
             stopParams = []
-            until = dayTime(ocp.timesDict['scheduled'].departure, day)
+            until = plan.departure or routeTime(ocp, 'departure', stopDay, chained)
             if until:
                 if ocp.isWaypoint and not options.enforceWaypointTime:
                     # do not enforce passing time
@@ -585,14 +738,12 @@ def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categor
             else:
                 until = ''
 
-            minimalTime, operationalReserve, additionalReserve = getStopTimes(ocp)
-            duration = options.minStopTime if minimalTime is None else minimalTime
-            if additionalReserve is not None:
-                duration += additionalReserve
+            duration, operationalReserve, additionalReserve = stopDuration(options, ocp)
             if operationalReserve is not None:
                 stopParams.append(("operationalReserve", "%s" % operationalReserve))
             if additionalReserve is not None:
                 stopParams.append(("additionalReserve", "%s" % additionalReserve))
+            duration = max(duration, plan.duration)
             if duration > 0 and not ocp.isWaypoint:
                 until += ' duration="%s"' % duration
 
@@ -600,10 +751,13 @@ def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categor
             if ocp.isWaypoint:
                 speed = ' speed="999"'
             lineAttr = ''
-            if ocp.active and ocp.exists and ocp.line != line:
-                line = ocp.line
+            stopLine = ocp.line if plan.line is None else plan.line
+            if ocp.active and ocp.exists and stopLine != line:
+                line = stopLine
                 if line:
                     lineAttr = ' line=%s' % quoteattr(line)
+            if plan.trip:
+                lineAttr += ' tripId=%s' % quoteattr(plan.trip)
 
             commentStart = ''
             commentEnd = ''
@@ -618,7 +772,8 @@ def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categor
             if options.net and ocp.exists and ocp.active:
                 # find next valid stop (that is not commented out) and check connectivity
                 ocpID2 = None
-                for ocp2 in ocps[i + 1:]:
+                for plan2 in plannedStops[i + 1:]:
+                    ocp2 = plan2.ocp
                     if ocp2.exists and ocp2.active:
                         ocpID2 = ocp2.stopID
                         break
@@ -637,7 +792,13 @@ def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categor
                             trainID, ocp.stopID, ocpID2, "" if options.addJumps else
                             " (use --add-jumps to bridge the gap)"), file=sys.stderr)
                     else:
-                        available = getAvailableTime(ocp, ocp2)
+                        if not chained:
+                            available = getAvailableTime(ocp, ocp2)
+                        else:
+                            leave = (float(plan.departure) if plan.departure else
+                                     scheduledTime(ocp, ('departure', 'arrival'), stopDay))
+                            arrive = scheduledTime(ocp2, ('arrival', 'departure'), plan2.day)
+                            available = arrive - leave if arrive is not None and leave is not None else None
                         if available is not None:
                             # the reversal penalty only serves route choice and is not part of the travel time
                             cost = options.net.getFastestPath(fromEdge, toEdge, vClass="rail", reversalPenalty=0,
@@ -651,15 +812,16 @@ def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categor
             stopDescription = ocp.stopDescription[0] if ocp.stopDescription else None
             nonCommercial = stopDescription is not None and stopDescription.commercial in ("false", "0")
             onDemand = ''
-            if stopDescription is not None and not nonCommercial and stopDescription.stopOnRequest == "true":
+            if (not plan.trip and not plan.duration and stopDescription is not None
+                    and not nonCommercial and stopDescription.stopOnRequest == "true"):
                 onDemand = ' onDemand="true"'
 
             if 'published' in ocp.timesDict:
                 published = ocp.timesDict['published']
                 if published.arrival:
-                    stopParams.append(("published.arrival", dayTime(published.arrival, day)))
+                    stopParams.append(("published.arrival", dayTime(published.arrival, stopDay)))
                 if published.departure:
-                    stopParams.append(("published.departure", dayTime(published.departure, day)))
+                    stopParams.append(("published.departure", dayTime(published.departure, stopDay)))
 
             passengerAccess = ''
             if nonCommercial:
