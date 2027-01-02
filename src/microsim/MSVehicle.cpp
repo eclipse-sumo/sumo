@@ -2191,7 +2191,6 @@ MSVehicle::planMove(const SUMOTime t, const MSLeaderInfo& ahead, const double le
             std::cout << STEPS2TIME(t) << " vehicle '" << getID() << "' skips action." << std::endl;
         }
 #endif
-        removePassedDriveItems();
         return;
     } else {
 #ifdef DEBUG_ACTIONSTEPS
@@ -4632,7 +4631,7 @@ MSVehicle::processLaneAdvances(std::vector<MSLane*>& passedLanes, std::string& e
                     passedLanes.push_back(approachedLane);
                 }
             }
-            // Passed drive items are unregistered in the next step's planMove().
+            // The next simulation step unregisters passed drive items before movement.
 
 #ifdef DEBUG_ACTIONSTEPS
             if (DEBUG_COND && myNextDriveItem != 0) {
@@ -5520,6 +5519,8 @@ MSVehicle::checkRewindLinkLanes(const double lengthsInFront, DriveItemVector& lf
 void
 MSVehicle::setApproachingForAllLinks() {
     if (!myActionStep) {
+        // Remove passed approaches after all vehicles have planned their movements.
+        removePassedDriveItems();
         return;
     }
     // links approached in both steps are updated in place, the others are removed
