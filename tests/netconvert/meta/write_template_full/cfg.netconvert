@@ -349,6 +349,7 @@
         <osm.lane-access value="false" type="BOOL" help="Import lane-specific access restrictions"/>
         <osm.bike-access value="false" synonymes="osm.bike-lanes" type="BOOL" help="Import bike lanes and fix directions and permissions on bike paths"/>
         <osm.sidewalks value="false" type="BOOL" help="Import sidewalks"/>
+        <osm.service-road-connectors value="false" type="BOOL" help="Allow passenger cars on unrestricted service ways connecting roads at both ends"/>
         <osm.oneway-reverse-sidewalk value="false" type="BOOL" help="Default to building two sidewalks on oneway streets (may affect divided roads)"/>
         <osm.crossings value="false" type="BOOL" help="Import crossings"/>
         <osm.turn-lanes value="false" type="BOOL" help="Import turning arrows from OSM to help with connection building"/>

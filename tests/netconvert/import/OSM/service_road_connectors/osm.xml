@@ -1,0 +1,219 @@
+<osm version="0.6">
+    <node id="100" lat="51.01" lon="13.0" />
+    <node id="101" lat="51.01" lon="13.002" />
+    <node id="102" lat="51.01" lon="13.004" />
+    <node id="103" lat="51.01" lon="13.006" />
+    <node id="104" lat="51.01" lon="13.008" />
+    <node id="105" lat="51.012" lon="13.002" />
+    <node id="200" lat="51.02" lon="13.0" />
+    <node id="201" lat="51.02" lon="13.002" />
+    <node id="202" lat="51.02" lon="13.004" />
+    <node id="203" lat="51.02" lon="13.006" />
+    <node id="204" lat="51.02" lon="13.008" />
+    <node id="205" lat="51.022" lon="13.002" />
+    <node id="400" lat="51.04" lon="13.0" />
+    <node id="401" lat="51.04" lon="13.002" />
+    <node id="402" lat="51.04" lon="13.004" />
+    <node id="403" lat="51.04" lon="13.006" />
+    <node id="404" lat="51.04" lon="13.008" />
+    <node id="405" lat="51.042" lon="13.002" />
+    <node id="500" lat="51.05" lon="13.0" />
+    <node id="501" lat="51.05" lon="13.002" />
+    <node id="502" lat="51.05" lon="13.004" />
+    <node id="503" lat="51.05" lon="13.006" />
+    <node id="504" lat="51.05" lon="13.008" />
+    <node id="505" lat="51.052" lon="13.002" />
+    <node id="600" lat="51.06" lon="13.0" />
+    <node id="601" lat="51.06" lon="13.002" />
+    <node id="602" lat="51.06" lon="13.004" />
+    <node id="603" lat="51.06" lon="13.006" />
+    <node id="604" lat="51.06" lon="13.008" />
+    <node id="605" lat="51.062" lon="13.002" />
+    <node id="700" lat="51.07" lon="13.0" />
+    <node id="701" lat="51.07" lon="13.002" />
+    <node id="702" lat="51.07" lon="13.004">
+        <tag k="barrier" v="gate" />
+    </node>
+    <node id="703" lat="51.07" lon="13.006" />
+    <node id="704" lat="51.07" lon="13.008" />
+    <node id="705" lat="51.072" lon="13.002" />
+    <node id="900" lat="51.09" lon="13.0" />
+    <node id="901" lat="51.09" lon="13.002" />
+    <node id="902" lat="51.09" lon="13.004" />
+    <node id="903" lat="51.09" lon="13.006" />
+    <node id="904" lat="51.09" lon="13.008" />
+    <node id="905" lat="51.092" lon="13.002" />
+    <node id="1000" lat="51.1" lon="13.0" />
+    <node id="1001" lat="51.1" lon="13.002" />
+    <node id="1002" lat="51.1" lon="13.004" />
+    <node id="1003" lat="51.1" lon="13.006" />
+    <node id="1004" lat="51.1" lon="13.008" />
+    <node id="1005" lat="51.102" lon="13.002" />
+    <node id="1100" lat="51.11" lon="13.0" />
+    <node id="1101" lat="51.11" lon="13.002" />
+    <node id="1102" lat="51.11" lon="13.004" />
+    <node id="1103" lat="51.11" lon="13.006" />
+    <node id="1104" lat="51.11" lon="13.008" />
+    <node id="1105" lat="51.112" lon="13.002" />
+    <way id="11">
+        <nd ref="100" />
+        <nd ref="101" />
+        <nd ref="105" />
+        <tag k="highway" v="residential" />
+    </way>
+    <way id="13">
+        <nd ref="103" />
+        <nd ref="104" />
+        <tag k="highway" v="residential" />
+    </way>
+    <way id="12">
+        <nd ref="101" />
+        <nd ref="102" />
+        <nd ref="103" />
+        <tag k="highway" v="service" />
+    </way>
+    <way id="21">
+        <nd ref="200" />
+        <nd ref="201" />
+        <nd ref="205" />
+        <tag k="highway" v="residential" />
+    </way>
+    <way id="22">
+        <nd ref="201" />
+        <nd ref="202" />
+        <nd ref="203" />
+        <tag k="highway" v="service" />
+    </way>
+    <way id="41">
+        <nd ref="400" />
+        <nd ref="401" />
+        <nd ref="405" />
+        <tag k="highway" v="residential" />
+    </way>
+    <way id="43">
+        <nd ref="403" />
+        <nd ref="404" />
+        <tag k="highway" v="residential" />
+    </way>
+    <way id="42">
+        <nd ref="401" />
+        <nd ref="402" />
+        <nd ref="403" />
+        <tag k="highway" v="service" />
+        <tag k="access" v="private" />
+    </way>
+    <way id="51">
+        <nd ref="500" />
+        <nd ref="501" />
+        <nd ref="505" />
+        <tag k="highway" v="residential" />
+    </way>
+    <way id="53">
+        <nd ref="503" />
+        <nd ref="504" />
+        <tag k="highway" v="residential" />
+    </way>
+    <way id="52">
+        <nd ref="501" />
+        <nd ref="502" />
+        <nd ref="503" />
+        <tag k="highway" v="service" />
+        <tag k="motor_vehicle" v="no" />
+    </way>
+    <way id="61">
+        <nd ref="600" />
+        <nd ref="601" />
+        <nd ref="605" />
+        <tag k="highway" v="residential" />
+    </way>
+    <way id="63">
+        <nd ref="603" />
+        <nd ref="604" />
+        <tag k="highway" v="residential" />
+    </way>
+    <way id="62">
+        <nd ref="601" />
+        <nd ref="602" />
+        <nd ref="603" />
+        <tag k="highway" v="service" />
+        <tag k="motorcar:conditional" v="no @ (Sa-Su)" />
+    </way>
+    <way id="71">
+        <nd ref="700" />
+        <nd ref="701" />
+        <nd ref="705" />
+        <tag k="highway" v="residential" />
+    </way>
+    <way id="73">
+        <nd ref="703" />
+        <nd ref="704" />
+        <tag k="highway" v="residential" />
+    </way>
+    <way id="72">
+        <nd ref="701" />
+        <nd ref="702" />
+        <nd ref="703" />
+        <tag k="highway" v="service" />
+    </way>
+    <way id="91">
+        <nd ref="900" />
+        <nd ref="901" />
+        <nd ref="905" />
+        <tag k="highway" v="residential" />
+    </way>
+    <way id="93">
+        <nd ref="903" />
+        <nd ref="904" />
+        <tag k="highway" v="residential" />
+    </way>
+    <way id="92">
+        <nd ref="901" />
+        <nd ref="902" />
+        <nd ref="903" />
+        <tag k="highway" v="service" />
+        <tag k="oneway" v="yes" />
+        <tag k="access" v="permissive" />
+    </way>
+    <way id="101">
+        <nd ref="1000" />
+        <nd ref="1001" />
+        <nd ref="1005" />
+        <tag k="highway" v="residential" />
+    </way>
+    <way id="103">
+        <nd ref="1003" />
+        <nd ref="1004" />
+        <tag k="highway" v="residential" />
+    </way>
+    <way id="102">
+        <nd ref="1001" />
+        <nd ref="1002" />
+        <nd ref="1003" />
+        <tag k="highway" v="service" />
+    </way>
+    <way id="104">
+        <nd ref="1001" />
+        <nd ref="1002" />
+        <nd ref="1003" />
+        <tag k="highway" v="service" />
+        <tag k="vehicle" v="private" />
+    </way>
+    <way id="111">
+        <nd ref="1100" />
+        <nd ref="1101" />
+        <nd ref="1105" />
+        <tag k="highway" v="residential" />
+    </way>
+    <way id="113">
+        <nd ref="1103" />
+        <nd ref="1104" />
+        <tag k="highway" v="residential" />
+    </way>
+    <way id="112">
+        <nd ref="1101" />
+        <nd ref="1102" />
+        <nd ref="1103" />
+        <tag k="highway" v="service" />
+        <tag k="service" v="parking_aisle" />
+    </way>
+</osm>

@@ -951,6 +951,9 @@
         <!-- Import sidewalks -->
         <osm.sidewalks value="false" type="BOOL"/>
 
+        <!-- Allow passenger cars on unrestricted service ways connecting roads at both ends -->
+        <osm.service-road-connectors value="false" type="BOOL"/>
+
         <!-- Default to building two sidewalks on oneway streets (may affect divided roads) -->
         <osm.oneway-reverse-sidewalk value="false" type="BOOL"/>
 

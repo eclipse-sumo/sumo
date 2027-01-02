@@ -1,0 +1,1 @@
+--osm-files osm.xml --no-turnarounds --no-internal-links --osm.service-road-connectors -o net.net.xml

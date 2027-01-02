@@ -115,6 +115,8 @@ protected:
         const double lon;
         /// @brief The latitude the node is located at
         const double lat;
+        /// @brief Explicit restrictions prevent expanding service-road permissions at this node.
+        bool myBlocksServiceConnector = false;
         /// @brief The elevation of this node
         double ele;
         /// @brief Whether this is a tls controlled junction
@@ -225,6 +227,8 @@ protected:
 
         /// @brief The edge's id
         const long long int id;
+        /// @brief Explicit restrictions prevent expanding the service-road permissions of this way.
+        bool myBlocksServiceConnector = false;
         /// @brief The edge's street name
         std::string streetName;
         /// @brief The edge's track name
@@ -365,6 +369,9 @@ private:
 
     /// @brief import sidewalks
     bool myOnewayDualSidewalk;
+
+    /// @brief Add passenger permission to unrestricted service ways between motor roads.
+    void allowServiceRoadConnectors(const NBTypeCont& tc);
 
     /// @brief import bike path specific permissions and directions
     bool myImportBikeAccess;
@@ -572,6 +579,9 @@ protected:
         /// @brief whether elevation data should be imported
         const bool myImportElevation;
 
+        /// @brief Whether to track access restrictions for service-road connectors.
+        const bool myImportServiceConnectors;
+
         /// @brief custom requirements for rail signal tagging
         StringVector myRailSignalRules;
 
@@ -613,7 +623,7 @@ protected:
          */
         EdgesHandler(const std::map<long long int, NIOSMNode*>& osmNodes,
                      std::map<long long int, Edge*>& toFill, std::map<long long int, Edge*>& platformShapes,
-                     const NBTypeCont& tc,
+                     const NBTypeCont& tc, bool importServiceConnectors,
                      int constructionDate = 0);
 
 
@@ -697,6 +707,9 @@ protected:
         std::map<std::string, double> mySpeedMap;
 
         const NBTypeCont& myTypeCont;
+
+        /// @brief Whether to track access restrictions for service-road connectors.
+        const bool myImportServiceConnectors;
 
         /// @brief target construction readiness date (YYYYMMDD), or 0 if --construction-date is unset
         const int myConstructionDate;

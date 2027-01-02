@@ -400,6 +400,7 @@
             <xsd:element name="osm.lane-access" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="osm.bike-access" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="osm.sidewalks" type="boolOptionType" minOccurs="0"/>
+        <xsd:element name="osm.service-road-connectors" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="osm.oneway-reverse-sidewalk" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="osm.crossings" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="osm.turn-lanes" type="boolOptionType" minOccurs="0"/>

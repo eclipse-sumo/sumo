@@ -650,6 +650,9 @@ Formats Options:
   --osm.bike-access                    Import bike lanes and fix directions and
                                         permissions on bike paths
   --osm.sidewalks                      Import sidewalks
+  --osm.service-road-connectors        Allow passenger cars on unrestricted
+                                        service ways connecting roads at both
+                                        ends
   --osm.oneway-reverse-sidewalk        Default to building two sidewalks on
                                         oneway streets (may affect divided
                                         roads)
