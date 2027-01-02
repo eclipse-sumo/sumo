@@ -19,6 +19,9 @@ source_vclass_pedestrian
 # find edges that can reach the given destination
 destination
 
+# check the lane counts of connected edges
+lane_counts
+
 # write weakly connected components to an edge selection
 components
 

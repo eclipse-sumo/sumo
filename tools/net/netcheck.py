@@ -27,6 +27,7 @@ It needs one parameter, the SUMO net (.net.xml).
 - if option --right-of-way is set, it checks for problems with right of way rules
 - if option --short-tls-edges is set, a selection file for short edges (< 15m)
   incoming to a traffic light is written (see #16014)
+- if option --lane-counts is set, it checks lanes at incoming and outgoing connections
 - by default it tests whether the network is (weakly) connected.
 """
 from __future__ import absolute_import
@@ -67,6 +68,8 @@ def parse_args():
     op.add_argument("-t", "--print-types", action="store_true", default=False,
                     help="Print edge types used in the component")
 
+    op.add_argument("--lane-counts", action="store_true",
+                    help="Find edges with more lanes than their incoming or outgoing connections reach")
     options = op.parse_args()
     return options
 
@@ -148,6 +151,29 @@ def checkRightOfWay(net, options):
         print('\n'.join([lane.getID() for lane in lanes]))
 
 
+def checkLaneCounts(net, options):
+    turnDirections = (sumolib.net.Connection.LINKDIR_TURN,
+                      sumolib.net.Connection.LINKDIR_TURN_LEFTHAND)
+    flagged = set()
+    for edge in net.getEdges(False):
+        laneCount = sum(lane.allows(options.vclass) for lane in edge.getLanes())
+        for direction, connections, getLane in (
+                ("incoming", edge.getAllowedIncoming(options.vclass), sumolib.net.Connection.getFromLane),
+                ("outgoing", edge.getAllowedOutgoing(options.vclass), sumolib.net.Connection.getToLane)):
+            connected = {getLane(connection)
+                         for group in connections.values() for connection in group
+                         if connection.getDirection() not in turnDirections}
+            if 0 < len(connected) < laneCount:
+                print("Edge '%s' has %s lanes, exceeding its connected %s lane count of %s." % (
+                    edge.getID(), laneCount, direction, len(connected)))
+                flagged.add(edge.getID())
+
+    if options.selection_output:
+        with open(options.selection_output, 'w') as f:
+            for edgeID in sorted(flagged):
+                f.write("edge:%s\n" % edgeID)
+
+
 def checkShortTLSEdges(net, options):
     SHORT_EDGE = 15
     short = []
@@ -175,6 +201,8 @@ if __name__ == "__main__":
         getReachable(net, options.source, options)
     elif options.destination:
         getReachable(net, options.destination, options, True)
+    elif options.lane_counts:
+        checkLaneCounts(net, options)
     elif options.checkRightOfWay:
         checkRightOfWay(net, options)
     elif options.shortTlsEdges:
