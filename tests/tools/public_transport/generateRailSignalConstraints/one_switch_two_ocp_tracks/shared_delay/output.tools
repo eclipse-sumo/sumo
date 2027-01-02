@@ -1,0 +1,9 @@
+read 4 busStops on 4 edges
+read 2 routes (2 unique) and 2 stops at 2 busStops
+Shifted stop times at 1@OCP by 150.0
+processed 2 routes across 7 edges with 1 merging switches
+Found 2 stops after merging switches and 2 signals that guard switches
+Found 1 conflicts
+findFoeInsertionConflicts at stop 1@OCP
+findInsertionConflicts at stop 1@OCP
+Found 0 insertion conflicts
