@@ -1,0 +1,6 @@
+<additional>
+    <route id="r" edges="beg middle end rend"/>
+    <calibrator id="remove" lane="beg_0" pos="0">
+        <flow begin="0" end="3" route="r" vehsPerHour="0"/>
+    </calibrator>
+</additional>
