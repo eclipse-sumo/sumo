@@ -1,0 +1,1 @@
+-c input.toolcfg tools/import/vissim/vissim2poly.py

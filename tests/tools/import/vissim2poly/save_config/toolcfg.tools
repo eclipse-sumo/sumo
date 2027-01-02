@@ -1,0 +1,4 @@
+<configuration>
+    <vissimNet value="data/vissim.inpx"/>
+    <outputFile value="out.add.xml"/>
+</configuration>
