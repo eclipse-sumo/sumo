@@ -175,13 +175,14 @@ GUIPerson::GUIPerson(const SUMOVehicleParameter* pars, MSVehicleType* vtype, MST
 
 
 GUIPerson::~GUIPerson() {
-    myLock.lock();
+    // must not hold myLock because a view needs it while it draws its additional objects
     for (std::map<GUISUMOAbstractView*, int>::iterator i = myAdditionalVisualizations.begin(); i != myAdditionalVisualizations.end(); ++i) {
         if (i->first->getTrackedID() == getGlID()) {
             i->first->stopTrack();
         }
         while (i->first->removeAdditionalGLVisualisation(this));
     }
+    myLock.lock();
     gSelected.deselect(GLO_PERSON, getGlID());
     myLock.unlock();
 }
@@ -343,6 +344,10 @@ GUIPerson::drawAction_drawWalkingareaPath(const GUIVisualizationSettings& s) con
 
 void
 GUIPerson::drawGLAdditional(GUISUMOAbstractView* const parent, const GUIVisualizationSettings& s) const {
+    if (hasActiveAddVisualisation(parent, VO_DRAW_OUTSIDE_NETWORK)
+            && s.scale * s.personSize.getExaggeration(s, nullptr) > s.personSize.minSize) {
+        drawGL(s);
+    }
     GLHelper::pushName(getGlID());
     GLHelper::pushMatrix();
     glTranslated(0, 0, (double)getType() - .1); // don't draw on top of other cars
@@ -681,6 +686,8 @@ GUIPerson::getStageArrivalPos() const {
 
 bool
 GUIPerson::proceed(MSNet* net, SUMOTime time, const bool vehicleArrived) {
+    // the stage ends. Must be done before locking the person because a view locks the person while it draws it
+    drawOutsideNetwork(false);
     // acquire lock before locking the person to avoid mutual deadlock (#9468)
     ScopedLocker<const MSEdge, true> edgeLocker(*getEdge());
     FXMutexLock locker(myLock);
@@ -709,9 +716,38 @@ GUIPerson::addActiveAddVisualisation(GUISUMOAbstractView* const parent, int whic
 
 void
 GUIPerson::removeActiveAddVisualisation(GUISUMOAbstractView* const parent, int which) {
-    myAdditionalVisualizations[parent] &= ~which;
+    // end the drawing first because it reads myAdditionalVisualizations
     parent->removeAdditionalGLVisualisation(this);
+    myAdditionalVisualizations[parent] &= ~which;
+    if (myAdditionalVisualizations[parent] == 0) {
+        // the view may be closed before the person is deleted
+        myAdditionalVisualizations.erase(parent);
+    }
 }
+
+
+void
+GUIPerson::drawOutsideNetwork(bool add) {
+    // a view counts the registrations, so every person is added and removed only once
+    // the simulation thread must not call update() of a view, the next simulation step redraws it
+    if (add) {
+        GUISUMOAbstractView* const view = GUIMainWindow::getInstance()->getActiveView();
+        if (view != nullptr && !hasActiveAddVisualisation(view, VO_DRAW_OUTSIDE_NETWORK)) {
+            myAdditionalVisualizations[view] |= VO_DRAW_OUTSIDE_NETWORK;
+            view->addAdditionalGLVisualisation(this, false);
+        }
+    } else {
+        // the active view may have changed since the registration
+        for (auto it = myAdditionalVisualizations.begin(); it != myAdditionalVisualizations.end();) {
+            if ((it->second & VO_DRAW_OUTSIDE_NETWORK) != 0) {
+                it->first->removeAdditionalGLVisualisation(this, false);
+                it->second &= ~VO_DRAW_OUTSIDE_NETWORK;
+            }
+            it = it->second == 0 ? myAdditionalVisualizations.erase(it) : std::next(it);
+        }
+    }
+}
+
 
 bool
 GUIPerson::isSelected() const {

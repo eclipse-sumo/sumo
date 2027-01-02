@@ -330,17 +330,19 @@ public:
 
     /** @brief Adds an object to call its additional visualisation method
      * @param[in] which The object to add
+     * @param[in] redraw Whether the view is redrawn at once (only allowed in the GUI thread)
      * @return Always true
      * @see GUIGlObject::drawGLAdditional
      */
-    bool addAdditionalGLVisualisation(GUIGlObject* const which);
+    bool addAdditionalGLVisualisation(GUIGlObject* const which, bool redraw = true);
 
     /** @brief Removes an object from the list of objects that show additional things
      * @param[in] which The object to remove
+     * @param[in] redraw Whether the view is redrawn at once (only allowed in the GUI thread)
      * @return True if the object was known, false otherwise
      * @see GUIGlObject::drawGLAdditional
      */
-    bool removeAdditionalGLVisualisation(GUIGlObject* const which);
+    bool removeAdditionalGLVisualisation(GUIGlObject* const which, bool redraw = true);
 
     /** @brief Check if an object is added in the additional GL visualitation
      * @param[in] which The object to check
@@ -642,6 +644,9 @@ protected:
 
     /// @brief List of objects for which GUIGlObject::drawGLAdditional is called
     std::map<GUIGlObject*, int> myAdditionallyDrawn;
+
+    /// @brief lock for myAdditionallyDrawn (libsumo changes it without holding the lock of the net)
+    mutable FXMutex myAdditionallyDrawnLock;
 
     /// @brief counter for measuring rendering time
     long myFrameDrawTime = 0;

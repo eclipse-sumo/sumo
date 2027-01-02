@@ -234,6 +234,9 @@ public:
     /// @brief sets position outside the road network
     void setRemoteState(Position xyPos);
 
+    /// @brief register the person for additional drawing while it is outside the network (only used by the GUI)
+    virtual void drawOutsideNetwork(bool /*add*/) {}
+
 private:
     /// @brief An instance of a speed/position influencing instance; built in "getInfluencer"
     Influencer* myInfluencer;

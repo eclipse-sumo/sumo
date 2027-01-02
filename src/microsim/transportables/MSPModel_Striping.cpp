@@ -2347,6 +2347,7 @@ MSPModel_Striping::PState::moveToXY(MSPerson* p, Position pos, MSLane* lane, dou
     if (lane != nullptr &&
             fabs(lanePosLat) < (0.5 * (lane->getWidth() + p->getVehicleType().getWidth()) + SIDEWALK_OFFSET)) {
         myRemoteXYPos = Position::INVALID;
+        p->drawOutsideNetwork(false);
         const MSEdge* old = myStage->getEdge();
         const MSLane* oldLane = myLane;
         if (lane != myLane) {
@@ -2439,6 +2440,8 @@ MSPModel_Striping::PState::moveToXY(MSPerson* p, Position pos, MSLane* lane, dou
     } else {
         // map outside the network
         myRemoteXYPos = pos;
+        // the edge that draws the person may be far away
+        p->drawOutsideNetwork(true);
         mySpeed = DIST2SPEED(oldPos.distanceTo2D(pos));
     }
 

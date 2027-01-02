@@ -242,8 +242,13 @@ public:
         /// @brief show persons's current route
         VO_SHOW_ROUTE = 2,
         /// @brief track person
-        VO_TRACKED = 8
+        VO_TRACKED = 8,
+        /// @brief draw person outside the road network
+        VO_DRAW_OUTSIDE_NETWORK = 16
     };
+
+    /// @brief register the person for drawing in the active view or unregister it from all views
+    void drawOutsideNetwork(bool add) override;
 
     /// @name Additional visualisations
     /// @{
