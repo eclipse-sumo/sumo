@@ -1425,4 +1425,4 @@ defining them for the vehicle or the vehicle type in the following way:
 ```
 
 !!! note
-    The `<param>` of a vehicle has precedence over the `<param>` of the vehicle's type. Both have precedence over the assignment by options.
+    The `<param>` of a vehicle has precedence over the `<param>` of the vehicle's type. Both have precedence over the assignment by options. Numeric device parameters configured via `<param key="device.<DEVICENAME>.<PARAM>" value="..."/>` also accept [distribution strings](Simulation/Randomness.md#specifying_distributed_input_values) such as `norm(mean,dev)` or `normc(mean,dev,min,max)` sampled per equipped vehicle.

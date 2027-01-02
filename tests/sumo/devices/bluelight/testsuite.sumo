@@ -4,6 +4,9 @@ reactiondist
 
 # change probability of reacting
 reactprob
+
+# change probability of reacting using distribution parameters
+reactprob_dist
 short_edge
 
 # blocking vehicle just finished a turnaround and is standing on a short edge

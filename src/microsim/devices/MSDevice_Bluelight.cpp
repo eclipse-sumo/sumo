@@ -71,7 +71,10 @@ MSDevice_Bluelight::buildVehicleDevices(SUMOVehicle& v, std::vector<MSVehicleDev
         } else {
             MSDevice_Bluelight* device = new MSDevice_Bluelight(v, "bluelight_" + v.getID(),
                     v.getFloatParam("device.bluelight.reactiondist"),
-                    v.getFloatParam("device.bluelight.mingapfactor"));
+                    v.getFloatParam("device.bluelight.mingapfactor"),
+                    v.getFloatParam("device.bluelight.near-dist", false, 12.5),
+                    v.getFloatParam("device.bluelight.reaction-prob-near", false, 0.577),
+                    v.getFloatParam("device.bluelight.reaction-prob-far", false, 0.189));
             into.push_back(device);
         }
     }
@@ -82,10 +85,14 @@ MSDevice_Bluelight::buildVehicleDevices(SUMOVehicle& v, std::vector<MSVehicleDev
 // MSDevice_Bluelight-methods
 // ---------------------------------------------------------------------------
 MSDevice_Bluelight::MSDevice_Bluelight(SUMOVehicle& holder, const std::string& id,
-                                       const double reactionDist, const double minGapFactor) :
+                                       const double reactionDist, const double minGapFactor,
+                                       const double nearDist, const double reactionProbNear, const double reactionProbFar) :
     MSVehicleDevice(holder, id),
     myReactionDist(reactionDist),
-    myMinGapFactor(minGapFactor) {
+    myMinGapFactor(minGapFactor),
+    myNearDist(nearDist),
+    myReactionProbNear(reactionProbNear),
+    myReactionProbFar(reactionProbFar) {
 #ifdef DEBUG_BLUELIGHT
     std::cout << SIMTIME << " initialized device '" << id << "' with myReactionDist=" << myReactionDist << "\n";
 #endif
@@ -222,10 +229,7 @@ MSDevice_Bluelight::notifyMove(SUMOTrafficObject& veh, double /* oldPos */,
                 //other vehicle should not use the rescue lane so they should not make any lane changes
                 lanechange.setLaneChangeMode(1605);//todo change lane back
                 // the vehicles should react according to the distance to the emergency vehicle taken from real world data
-                double reactionProb = (
-                                          distanceDelta < myHolder.getFloatParam("device.bluelight.near-dist", false, 12.5)
-                                          ? myHolder.getFloatParam("device.bluelight.reaction-prob-near", false, 0.577)
-                                          : myHolder.getFloatParam("device.bluelight.reaction-prob-far", false, 0.189));
+                double reactionProb = distanceDelta < myNearDist ? myReactionProbNear : myReactionProbFar;
                 // todo works only for one second steps
                 //std::cout << SIMTIME << " veh2=" << veh2->getID() << " distanceDelta=" << distanceDelta << " reaction=" << reaction << " reactionProb=" << reactionProb << "\n";
                 if (veh2->isActionStep(SIMSTEP) && reaction < reactionProb * veh2->getActionStepLengthSecs()) {

@@ -137,7 +137,8 @@ private:
      * @param[in] holder The vehicle that holds this device
      * @param[in] id The ID of the device
      */
-    MSDevice_Bluelight(SUMOVehicle& holder, const std::string& id, const double reactionDist, const double minGapFactor);
+    MSDevice_Bluelight(SUMOVehicle& holder, const std::string& id, const double reactionDist, const double minGapFactor,
+                       const double nearDist, const double reactionProbNear, const double reactionProbFar);
 
     /// @brief restore type of influenced vehicle
     void resetVehicle(MSVehicle* veh2, const std::string& targetTypeID);
@@ -155,6 +156,15 @@ private:
 
     /// @brief min gap reduction of other vehicles
     double myMinGapFactor;
+
+    /// @brief distance threshold for distinguishing near and far reaction probabilities
+    double myNearDist;
+
+    /// @brief probability per second for surrounding vehicles to react within myNearDist
+    double myReactionProbNear;
+
+    /// @brief probability per second for surrounding vehicles to react beyond myNearDist
+    double myReactionProbFar;
 
 private:
     /// @brief Invalidated copy constructor.
