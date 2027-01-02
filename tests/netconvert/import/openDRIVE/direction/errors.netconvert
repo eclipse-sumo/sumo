@@ -1,0 +1,7 @@
+Warning: Ignoring invalid direction value 'invalid' for lane '1' of road 'r6'.
+Warning: Connection 'r4#0_0->-r4#0_0' is only 0.00m short.
+Warning: Connection '-r4#1_0->r4#1_0' is only 0.00m short.
+Warning: Connection 'r5_1->-r5_1' is only 0.00m short.
+Warning: Connection '-r5_1->r5_1' is only 0.00m short.
+Warning: Connection 'r6_1->-r6_0' is only 0.00m short.
+Warning: 8 total messages of type: Connection '%_%->%_%' is only %m short.
