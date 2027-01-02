@@ -125,6 +125,9 @@ jobs:
         env:
           CIBW_ENVIRONMENT_LINUX: CCACHE_DIR=/host/home/runner/work/sumo/sumo/.ccache LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib64:$LD_LIBRARY_PATH
           CIBW_ENVIRONMENT_MACOS: SUDO=sudo
+          # the libs are collected and moved to sumo-data by tools/build_config/relocate.py below,
+          # local builds without that step still need the default repair
+          CIBW_REPAIR_WHEEL_COMMAND_MACOS: ""
           CIBW_ENVIRONMENT_WINDOWS: >-
             CMAKE_GENERATOR=Ninja PATH="D:\\a\\sumo\\sumo\\bin;$PATH"
             ${{ steps.ccache.outcome == 'failure' && 'SKBUILD_CMAKE_ARGS=-DCCACHE_SUPPORT=OFF' || '' }}
