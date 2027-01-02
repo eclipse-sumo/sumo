@@ -66,19 +66,20 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":j72_4_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="11.45" length="29.32" width="4.41" shape="109.09,54.93 112.23,61.87 117.19,65.57 123.96,66.49 132.53,65.09"/>
     </edge>
     <edge id=":j72_5" function="internal">
-        <lane id=":j72_5_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="39.66" width="5.19" shape="104.74,56.04 116.63,93.88"/>
-    </edge>
-    <edge id=":j72_6" function="internal">
-        <lane id=":j72_6_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="11.83" length="5.80" width="6.09" shape="104.74,56.04 105.56,61.78"/>
-    </edge>
-    <edge id=":j72_9" function="internal">
-        <lane id=":j72_9_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="11.83" length="26.44" width="6.09" shape="105.56,61.78 106.04,65.20 104.52,72.38 99.92,77.63 91.94,81.02"/>
+        <lane id=":j72_5_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="39.67" width="5.19" shape="109.09,54.93 116.63,93.88"/>
+        <lane id=":j72_5_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="39.67" width="5.19" shape="104.74,56.04 116.63,93.88"/>
     </edge>
     <edge id=":j72_7" function="internal">
-        <lane id=":j72_7_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="10.46" length="24.56" width="4.83" shape="90.63,75.86 96.80,73.29 100.44,69.35 101.71,63.96 100.79,57.05"/>
+        <lane id=":j72_7_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="11.83" length="5.80" width="6.09" shape="104.74,56.04 105.56,61.78"/>
+    </edge>
+    <edge id=":j72_10" function="internal">
+        <lane id=":j72_10_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="11.83" length="26.44" width="6.09" shape="105.56,61.78 106.04,65.20 104.52,72.38 99.92,77.63 91.94,81.02"/>
     </edge>
     <edge id=":j72_8" function="internal">
-        <lane id=":j72_8_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="43.26" width="4.41" shape="90.63,75.86 132.53,65.09"/>
+        <lane id=":j72_8_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="10.46" length="24.56" width="4.83" shape="90.63,75.86 96.80,73.29 100.44,69.35 101.71,63.96 100.79,57.05"/>
+    </edge>
+    <edge id=":j72_9" function="internal">
+        <lane id=":j72_9_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="43.26" width="4.41" shape="90.63,75.86 132.53,65.09"/>
     </edge>
     <edge id=":j74_0" function="internal">
         <lane id=":j74_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="7.78" length="12.92" width="8.03" shape="64.54,97.20 63.11,93.89 61.07,91.85 58.32,91.06 54.78,91.47"/>
@@ -170,16 +171,17 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="2" response="1001" foes="1001" cont="0"/>
         <request index="3" response="0000" foes="0110" cont="0"/>
     </junction>
-    <junction id="j72" type="priority" x="112.13" y="75.06" incLanes="-r0_0 r20_0 -r8_0 -r8_1 -r4_0" intLanes=":j72_0_0 :j72_1_0 :j72_2_0 :j72_3_0 :j72_4_0 :j72_5_0 :j72_9_0 :j72_7_0 :j72_8_0" shape="108.89,95.89 119.14,93.22 118.36,88.04 118.91,83.50 120.76,79.61 123.93,76.35 128.42,73.74 134.23,71.78 131.98,62.95 126.75,63.90 122.26,63.89 118.52,62.91 115.54,60.98 113.30,58.08 111.82,54.23 98.45,57.65 99.14,61.71 99.00,65.21 98.02,68.16 96.20,70.54 93.55,72.37 90.07,73.64 92.69,83.97 96.55,83.44 99.95,83.91 102.88,85.39 105.35,87.88 107.35,91.38">
-        <request index="0" response="000000000" foes="001001000" cont="0"/>
-        <request index="1" response="000000000" foes="111001000" cont="0"/>
-        <request index="2" response="000100000" foes="000100000" cont="0"/>
-        <request index="3" response="001100011" foes="001100011" cont="0"/>
-        <request index="4" response="000000000" foes="100000000" cont="0"/>
-        <request index="5" response="000000000" foes="100001100" cont="0"/>
-        <request index="6" response="000000011" foes="100001011" cont="1"/>
-        <request index="7" response="000000010" foes="000000010" cont="0"/>
-        <request index="8" response="001110010" foes="001110010" cont="0"/>
+    <junction id="j72" type="priority" x="112.13" y="75.06" incLanes="-r0_0 r20_0 -r8_0 -r8_1 -r4_0" intLanes=":j72_0_0 :j72_1_0 :j72_2_0 :j72_3_0 :j72_4_0 :j72_5_0 :j72_5_1 :j72_10_0 :j72_8_0 :j72_9_0" shape="108.89,95.89 119.14,93.22 118.36,88.04 118.91,83.50 120.76,79.61 123.93,76.35 128.42,73.74 134.23,71.78 131.98,62.95 126.75,63.90 122.26,63.89 118.52,62.91 115.54,60.98 113.30,58.08 111.82,54.23 98.45,57.65 99.14,61.71 99.00,65.21 98.02,68.16 96.20,70.54 93.55,72.37 90.07,73.64 92.69,83.97 96.55,83.44 99.95,83.91 102.88,85.39 105.35,87.88 107.35,91.38">
+        <request index="0" response="0000000000" foes="0010001000" cont="0"/>
+        <request index="1" response="0000000000" foes="1110001000" cont="0"/>
+        <request index="2" response="0001100000" foes="0001100000" cont="0"/>
+        <request index="3" response="0011100011" foes="0011100011" cont="0"/>
+        <request index="4" response="0000000000" foes="1000000000" cont="0"/>
+        <request index="5" response="0001000000" foes="1001001100" cont="0"/>
+        <request index="6" response="0000000000" foes="1000101100" cont="0"/>
+        <request index="7" response="0000000011" foes="1000001011" cont="1"/>
+        <request index="8" response="0000000010" foes="0000000010" cont="0"/>
+        <request index="9" response="0011110010" foes="0011110010" cont="0"/>
     </junction>
     <junction id="j74" type="priority" x="62.03" y="88.93" incLanes="-r18_0 r4_0 -r16_0" intLanes=":j74_0_0 :j74_1_0 :j74_2_0 :j74_3_0 :j74_4_0 :j74_6_0" shape="62.86,97.69 70.41,95.49 69.95,92.35 70.18,91.15 70.72,90.20 71.55,89.50 72.69,89.05 70.07,78.72 52.71,83.34 55.77,95.37 59.21,94.95 60.53,95.19 61.57,95.72 62.35,96.56">
         <request index="0" response="001000" foes="001000" cont="0"/>
@@ -206,7 +208,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 
-    <junction id=":j72_9_0" type="internal" x="105.56" y="61.78" incLanes=":j72_6_0 -r0_0" intLanes=":j72_0_0 :j72_1_0 :j72_3_0 :j72_8_0"/>
+    <junction id=":j72_10_0" type="internal" x="105.56" y="61.78" incLanes=":j72_7_0 -r0_0" intLanes=":j72_0_0 :j72_1_0 :j72_3_0 :j72_9_0"/>
     <junction id=":j74_6_0" type="internal" x="58.79" y="84.98" incLanes=":j74_5_0 r4_0" intLanes=":j74_1_0 :j74_2_0 :j74_3_0"/>
 
     <connection from="-r0" to="r4" fromLane="0" toLane="0" via=":j72_0_0" dir="r" state="M"/>
@@ -219,11 +221,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="-r20" to="-r14" fromLane="0" toLane="0" via=":j70_3_0" dir="s" state="M"/>
     <connection from="-r24" to="-r14" fromLane="0" toLane="0" via=":j70_1_0" dir="r" state="m"/>
     <connection from="-r24" to="r20" fromLane="0" toLane="0" via=":j70_2_0" dir="l" state="m"/>
-    <connection from="-r4" to="r8" fromLane="0" toLane="0" via=":j72_7_0" dir="r" state="m"/>
-    <connection from="-r4" to="-r20" fromLane="0" toLane="0" via=":j72_8_0" dir="s" state="m"/>
+    <connection from="-r4" to="r8" fromLane="0" toLane="0" via=":j72_8_0" dir="r" state="m"/>
+    <connection from="-r4" to="-r20" fromLane="0" toLane="0" via=":j72_9_0" dir="s" state="m"/>
     <connection from="-r8" to="-r20" fromLane="0" toLane="0" via=":j72_4_0" dir="r" state="M"/>
-    <connection from="-r8" to="r0" fromLane="1" toLane="0" via=":j72_5_0" dir="s" state="M"/>
-    <connection from="-r8" to="r4" fromLane="1" toLane="0" via=":j72_6_0" dir="l" state="m"/>
+    <connection from="-r8" to="r0" fromLane="0" toLane="0" via=":j72_5_0" dir="s" state="m"/>
+    <connection from="-r8" to="r0" fromLane="1" toLane="0" via=":j72_5_1" dir="s" state="M"/>
+    <connection from="-r8" to="r4" fromLane="1" toLane="0" via=":j72_7_0" dir="l" state="m"/>
     <connection from="r0" to="-r0" fromLane="0" toLane="0" via=":r0.begin_0_0" dir="t" state="M"/>
     <connection from="r14" to="r20" fromLane="0" toLane="0" via=":j70_0_0" dir="s" state="M"/>
     <connection from="r16" to="-r16" fromLane="0" toLane="0" via=":r16.begin_0_0" dir="t" state="M"/>
@@ -244,10 +247,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from=":j72_3" to="r4" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":j72_4" to="-r20" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from=":j72_5" to="r0" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from=":j72_6" to="r4" fromLane="0" toLane="0" via=":j72_9_0" dir="l" state="m"/>
-    <connection from=":j72_9" to="r4" fromLane="0" toLane="0" dir="l" state="M"/>
-    <connection from=":j72_7" to="r8" fromLane="0" toLane="0" dir="r" state="M"/>
-    <connection from=":j72_8" to="-r20" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":j72_5" to="r0" fromLane="1" toLane="0" dir="s" state="M"/>
+    <connection from=":j72_7" to="r4" fromLane="0" toLane="0" via=":j72_10_0" dir="l" state="m"/>
+    <connection from=":j72_10" to="r4" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":j72_8" to="r8" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":j72_9" to="-r20" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":j74_0" to="r16" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from=":j74_1" to="-r4" fromLane="0" toLane="0" dir="l" state="M"/>
     <connection from=":j74_2" to="r18" fromLane="0" toLane="0" dir="r" state="M"/>
