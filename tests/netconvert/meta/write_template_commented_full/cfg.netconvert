@@ -945,6 +945,9 @@
         <!-- Import lane-specific access restrictions -->
         <osm.lane-access value="false" type="BOOL"/>
 
+        <!-- Import fixed bollards with default access restrictions -->
+        <osm.bollards value="false" type="BOOL"/>
+
         <!-- Import bike lanes and fix directions and permissions on bike paths -->
         <osm.bike-access value="false" synonymes="osm.bike-lanes" type="BOOL"/>
 

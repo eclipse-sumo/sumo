@@ -203,6 +203,9 @@ NIFrame::fillOptions(OptionsCont& oc, bool forNetedit) {
     oc.doRegister("osm.lane-access", new Option_Bool(false));
     oc.addDescription("osm.lane-access", "Formats", TL("Import lane-specific access restrictions"));
 
+    oc.doRegister("osm.bollards", new Option_Bool(false));
+    oc.addDescription("osm.bollards", "Formats", TL("Import fixed bollards with default access restrictions"));
+
     oc.doRegister("osm.bike-access", new Option_Bool(false));
     oc.addSynonyme("osm.bike-access", "osm.bike-lanes");
     oc.addDescription("osm.bike-access", "Formats", TL("Import bike lanes and fix directions and permissions on bike paths"));
