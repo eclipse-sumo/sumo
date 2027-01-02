@@ -240,8 +240,16 @@ protected:
 
     std::pair<MSVehicle* const, double> getRealLeader(const ChangerIt& target) const;
 
-    /// @brief whether changing to the lane in the given direction should be considered
-    bool mayChange(int direction) const;
+    /** @brief whether changing to the lane in the given direction should be considered
+     * @param[in] direction The direction of the change (-1: right, 1: left)
+     * @param[in] ignoreMinorGreen Whether to disregard the temporary ban due to minor green
+     */
+    bool mayChange(int direction, bool ignoreMinorGreen = false) const;
+
+    /** @brief whether the candidate may not change to a sibling lane because
+     * it is on a junction and the link by which it entered currently shows
+     * minor green */
+    bool isBlockedByMinorGreen() const;
 
     /// @brief return the closer follower of ego
     static MSVehicle* getCloserFollower(const double maxPos, MSVehicle* follow1, MSVehicle* follow2);

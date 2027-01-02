@@ -198,7 +198,7 @@ MSLaneChangerSublane::change() {
 
     if (myChangeToOpposite && (
                 // cannot overtake since there is only one usable lane (or emergency)
-                ((!mayChange(-1) && !mayChange(1)) || vehicle->getVClass() == SVC_EMERGENCY)
+                ((!mayChange(-1, true) && !mayChange(1, true)) || vehicle->getVClass() == SVC_EMERGENCY)
                 || traciRequestOpposite
                 || stopOpposite
                 // can alway come back from the opposite side

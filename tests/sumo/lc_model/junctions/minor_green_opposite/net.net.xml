@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-26T07:52:35.687524+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="o.nod.xml"/>
+        <edge-files value="o.edg.xml"/>
+        <tllogic-files value="o.tll.xml"/>
+    </input>
+
+    <output>
+        <output-file value="o2.net.xml"/>
+    </output>
+
+    <processing>
+        <opposites.guess value="true"/>
+    </processing>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="100.00,300.00" convBoundary="0.00,0.00,100.00,600.00" origBoundary="-100.00,-300.00,0.00,300.00" projParameter="!"/>
+
+    <edge id=":c_0" function="internal">
+        <lane id=":c_0_0" index="0" allow="bicycle" speed="13.89" length="11.20" shape="95.20,304.00 95.20,292.80"/>
+        <lane id=":c_0_1" index="1" speed="13.89" length="11.20" shape="98.40,304.00 98.40,292.80">
+            <neigh lane=":c_2_1"/>
+        </lane>
+    </edge>
+    <edge id=":c_2" function="internal">
+        <lane id=":c_2_0" index="0" speed="13.89" length="11.20" shape="104.80,292.80 104.80,304.00"/>
+        <lane id=":c_2_1" index="1" speed="13.89" length="11.20" shape="101.60,292.80 101.60,304.00">
+            <neigh lane=":c_0_1"/>
+        </lane>
+    </edge>
+    <edge id=":c_4" function="internal">
+        <lane id=":c_4_0" index="0" allow="bicycle" speed="6.53" length="9.09" shape="89.60,298.40 92.11,298.07 93.85,297.05 94.87,295.31 95.20,292.80"/>
+    </edge>
+    <edge id=":c_5" function="internal">
+        <lane id=":c_5_0" index="0" speed="8.22" length="3.98" shape="89.60,298.40 93.58,298.47"/>
+    </edge>
+    <edge id=":c_6" function="internal">
+        <lane id=":c_6_0" index="0" speed="8.22" length="11.05" shape="93.58,298.47 94.48,298.49 98.27,299.10 100.73,300.76 101.60,304.00"/>
+    </edge>
+
+    <edge id="cn" from="c" to="n" priority="-1">
+        <lane id="cn_0" index="0" speed="13.89" length="296.00" shape="104.80,304.00 104.80,600.00"/>
+        <lane id="cn_1" index="1" speed="13.89" length="296.00" shape="101.60,304.00 101.60,600.00">
+            <neigh lane="nc_1"/>
+        </lane>
+    </edge>
+    <edge id="cs" from="c" to="s" priority="-1">
+        <lane id="cs_0" index="0" allow="bicycle" speed="13.89" length="292.80" shape="95.20,292.80 95.20,0.00"/>
+        <lane id="cs_1" index="1" speed="13.89" length="292.80" shape="98.40,292.80 98.40,0.00">
+            <neigh lane="sc_1"/>
+        </lane>
+    </edge>
+    <edge id="nc" from="n" to="c" priority="-1">
+        <lane id="nc_0" index="0" allow="bicycle" speed="13.89" length="296.00" shape="95.20,600.00 95.20,304.00"/>
+        <lane id="nc_1" index="1" speed="13.89" length="296.00" shape="98.40,600.00 98.40,304.00">
+            <neigh lane="cn_1"/>
+        </lane>
+    </edge>
+    <edge id="sc" from="s" to="c" priority="-1">
+        <lane id="sc_0" index="0" speed="13.89" length="292.80" shape="104.80,0.00 104.80,292.80"/>
+        <lane id="sc_1" index="1" speed="13.89" length="292.80" shape="101.60,0.00 101.60,292.80">
+            <neigh lane="cs_1"/>
+        </lane>
+    </edge>
+    <edge id="wc" from="w" to="c" priority="-1">
+        <lane id="wc_0" index="0" speed="13.89" length="89.60" shape="0.00,298.40 89.60,298.40"/>
+    </edge>
+
+    <tlLogic id="c" type="static" programID="0" offset="0">
+        <phase duration="100" state="gggggg"/>
+    </tlLogic>
+
+    <junction id="c" type="traffic_light" x="100.00" y="300.00" incLanes="nc_0 nc_1 sc_0 sc_1 wc_0" intLanes=":c_0_0 :c_0_1 :c_2_0 :c_2_1 :c_4_0 :c_6_0" shape="93.60,304.00 106.40,304.00 106.40,292.80 93.60,292.80 93.16,295.02 92.60,295.80 91.82,296.36 90.82,296.69 89.60,296.80 89.60,300.00 91.82,300.44 92.60,301.00 93.16,301.78 93.49,302.78">
+        <request index="0" response="000000" foes="110000" cont="0"/>
+        <request index="1" response="000000" foes="110000" cont="0"/>
+        <request index="2" response="000000" foes="100000" cont="0"/>
+        <request index="3" response="000000" foes="100000" cont="0"/>
+        <request index="4" response="000011" foes="000011" cont="0"/>
+        <request index="5" response="001111" foes="001111" cont="1"/>
+    </junction>
+    <junction id="n" type="dead_end" x="100.00" y="600.00" incLanes="cn_0 cn_1" intLanes="" shape="100.00,600.00 106.40,600.00 100.00,600.00"/>
+    <junction id="s" type="dead_end" x="100.00" y="0.00" incLanes="cs_0 cs_1" intLanes="" shape="100.00,0.00 93.60,0.00 100.00,0.00"/>
+    <junction id="w" type="dead_end" x="0.00" y="300.00" incLanes="" intLanes="" shape="0.00,300.00 0.00,296.80"/>
+
+    <junction id=":c_6_0" type="internal" x="93.58" y="298.47" incLanes=":c_5_0 nc_0 nc_1 sc_0 sc_1" intLanes=":c_0_0 :c_0_1 :c_2_0 :c_2_1"/>
+
+    <connection from="nc" to="cs" fromLane="0" toLane="0" via=":c_0_0" tl="c" linkIndex="0" dir="s" state="O"/>
+    <connection from="nc" to="cs" fromLane="1" toLane="1" via=":c_0_1" tl="c" linkIndex="1" dir="s" state="O"/>
+    <connection from="sc" to="cn" fromLane="0" toLane="0" via=":c_2_0" tl="c" linkIndex="2" dir="s" state="O"/>
+    <connection from="sc" to="cn" fromLane="1" toLane="1" via=":c_2_1" tl="c" linkIndex="3" dir="s" state="O"/>
+    <connection from="wc" to="cs" fromLane="0" toLane="0" via=":c_4_0" tl="c" linkIndex="4" dir="r" state="o"/>
+    <connection from="wc" to="cn" fromLane="0" toLane="1" via=":c_5_0" tl="c" linkIndex="5" dir="l" state="o"/>
+
+    <connection from=":c_0" to="cs" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":c_0" to="cs" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":c_2" to="cn" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":c_2" to="cn" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":c_4" to="cs" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":c_5" to="cn" fromLane="0" toLane="1" via=":c_6_0" dir="l" state="m"/>
+    <connection from=":c_6" to="cn" fromLane="0" toLane="1" dir="l" state="M"/>
+
+</net>
