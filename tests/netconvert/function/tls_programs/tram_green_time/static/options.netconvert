@@ -1,0 +1,1 @@
+--osm-files osm.xml --no-turnarounds --tls.green.time 31 --tls.tram-green.time 5

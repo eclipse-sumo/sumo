@@ -294,6 +294,8 @@ NBOwnTLDef::computeLogicAndConts(int brakingTimeSeconds, bool onlyConts) {
     const SUMOTime earliestEnd = UNSPECIFIED_DURATION;
     const SUMOTime latestEnd = UNSPECIFIED_DURATION;
     const SUMOTime greenTime = TIME2STEPS(OptionsCont::getOptions().getInt("tls.green.time"));
+    const SUMOTime tramGreenTime = !isNEMA && !onlyConts
+                                   ? TIME2STEPS(OptionsCont::getOptions().getInt("tls.tram-green.time")) : 0;
     SUMOTime allRedTime = TIME2STEPS(OptionsCont::getOptions().getInt("tls.allred.time"));
     const double minorLeftSpeedThreshold = OptionsCont::getOptions().getFloat("tls.minor-left.max-speed");
     const bool noMixed = OptionsCont::getOptions().getBool("tls.no-mixed");
@@ -318,6 +320,7 @@ NBOwnTLDef::computeLogicAndConts(int brakingTimeSeconds, bool onlyConts) {
     std::vector<int> fromLanes;
     std::vector<int> toLanes;
     std::vector<SUMOTime> crossingTime;
+    std::vector<SVCPermissions> linkPermissions;
     int totalNumLinks = 0;
     for (NBEdge* const fromEdge : incoming) {
         const int numLanes = fromEdge->getNumLanes();
@@ -336,6 +339,10 @@ NBOwnTLDef::computeLogicAndConts(int brakingTimeSeconds, bool onlyConts) {
                 fromLanes.push_back(i2);
                 toLanes.push_back(approached.toLane);
                 toEdges.push_back(approached.toEdge);
+                if (tramGreenTime > 0) {
+                    const SVCPermissions toPermissions = approached.toEdge == nullptr ? 0 : approached.toEdge->getPermissions(approached.toLane);
+                    linkPermissions.push_back(fromEdge->getPermissions(i2) & toPermissions & approached.permissions);
+                }
                 if (approached.vmax < NUMERICAL_EPS || (fromEdge->getPermissions() & SVC_PASSENGER) == 0
                         || (approached.toEdge->getPermissions() & SVC_PASSENGER) == 0) {
                     crossingTime.push_back(0);
@@ -814,7 +821,7 @@ NBOwnTLDef::computeLogicAndConts(int brakingTimeSeconds, bool onlyConts) {
         if (STEPS2TIME(minGreenDuration) + patchSeconds < MIN_GREEN_TIME
                 || STEPS2TIME(minGreenDuration) + patchSeconds + patchSecondsRest < MIN_GREEN_TIME
                 || greenPhases.size() == 0) {
-            if (getID() != DummyID) {
+            if (getID() != DummyID && (linkPermissions.empty() || OptionsCont::getOptions().isDefault("tls.cycle.time"))) {
                 WRITE_WARNINGF(TL("The traffic light '%' cannot be adapted to a cycle time of %."), getID(), time2string(cycleTime));
             }
             // @todo use a multiple of cycleTime ?
@@ -863,6 +870,101 @@ NBOwnTLDef::computeLogicAndConts(int brakingTimeSeconds, bool onlyConts) {
         myNeedsContRelationReady = true;
     }
     if (totalDuration > 0) {
+        if (!linkPermissions.empty()) {
+            const OptionsCont& oc = OptionsCont::getOptions();
+            const bool fixedCycle = !oc.isDefault("tls.cycle.time");
+            std::set<std::string> regularGreenStates;
+            if (fixedCycle) {
+                for (const int phase : greenPhases) {
+                    regularGreenStates.insert(logic->getPhases()[phase].state);
+                }
+            }
+            // Merge equal phases before applying the cap so they cannot extend the same green.
+            logic->closeBuilding(false);
+            const auto& phases = logic->getPhases();
+            std::set<size_t> pedestrianLinks;
+            for (const auto* crossing : crossings) {
+                if (crossing->tlLinkIndex >= 0) {
+                    pedestrianLinks.insert(crossing->tlLinkIndex);
+                }
+                if (crossing->tlLinkIndex2 >= 0) {
+                    pedestrianLinks.insert(crossing->tlLinkIndex2);
+                }
+            }
+            std::vector<int> extendablePhases;
+            for (int i = 0; i < (int)phases.size(); ++i) {
+                const auto& phase = phases[i];
+                const auto& previous = phases[i > 0 ? i - 1 : phases.size() - 1];
+                bool onlyRedAndGreen = true;
+                bool hasGreen = false;
+                bool hasTram = false;
+                bool onlyTram = true;
+                bool clearsPedestrians = false;
+                for (size_t link = 0; link < phase.state.size(); ++link) {
+                    const char signal = phase.state[link];
+                    const bool pedestrianLink = pedestrianLinks.count(link) != 0;
+                    if (signal == 'r') {
+                        clearsPedestrians |= pedestrianLink && (previous.state[link] == 'G' || previous.state[link] == 'g');
+                        continue;
+                    }
+                    if (signal != 'G' && signal != 'g') {
+                        onlyRedAndGreen = false;
+                        break;
+                    }
+                    const SVCPermissions permissions = link < linkPermissions.size() ? linkPermissions[link] : SVC_PEDESTRIAN;
+                    hasGreen = true;
+                    hasTram |= (permissions & SVC_TRAM) != 0;
+                    onlyTram &= permissions == SVC_TRAM && !pedestrianLink;
+                }
+                if (onlyRedAndGreen && hasGreen && !clearsPedestrians) {
+                    if (onlyTram) {
+                        logic->setPhaseDuration(i, MIN2(phase.duration, tramGreenTime));
+                        logic->setPhaseMinDuration(i, MIN2(phase.minDur, tramGreenTime));
+                        logic->setPhaseMaxDuration(i, MIN2(phase.maxDur, tramGreenTime));
+                    } else if (fixedCycle && !hasTram && regularGreenStates.count(phase.state) != 0) {
+                        extendablePhases.push_back(i);
+                    }
+                }
+            }
+            if (fixedCycle) {
+                const SUMOTime cycleTime = TIME2STEPS(oc.getInt("tls.cycle.time"));
+                const bool capped = logic->getDuration() < totalDuration;
+                SUMOTime remaining = cycleTime - logic->getDuration();
+                if (capped && remaining != 0 && !extendablePhases.empty()) {
+                    const SUMOTime share = remaining / (SUMOTime)extendablePhases.size();
+                    const auto extend = [&](int index, SUMOTime duration) {
+                        const auto& phase = phases[index];
+                        if (duration < 0) {
+                            const SUMOTime minDur = MAX2(TIME2STEPS(MIN_GREEN_TIME), phase.minDur);
+                            duration = MIN2(0ll, MAX2(duration, minDur - phase.duration));
+                        } else if (phase.maxDur != UNSPECIFIED_DURATION) {
+                            duration = MAX2(0ll, MIN2(duration, phase.maxDur - phase.duration));
+                        }
+                        logic->setPhaseDuration(index, phase.duration + duration);
+                        return duration;
+                    };
+                    for (const int index : extendablePhases) {
+                        remaining -= extend(index, share);
+                    }
+                    // Assign the remainder to phases that still have capacity.
+                    for (const int index : extendablePhases) {
+                        if (remaining == 0) {
+                            break;
+                        }
+                        remaining -= extend(index, remaining);
+                    }
+                }
+                if (getID() != DummyID) {
+                    if (capped && remaining != 0) {
+                        WRITE_WARNINGF(TL("The traffic light '%' cannot retain a cycle time of % after capping tram-only green phases."),
+                                       getID(), time2string(cycleTime));
+                    } else if (!capped && std::abs(remaining) >= TIME2STEPS(1)) {
+                        WRITE_WARNINGF(TL("The traffic light '%' cannot be adapted to a cycle time of %."), getID(), time2string(cycleTime));
+                    }
+                }
+            }
+            totalDuration = logic->getDuration();
+        }
         if (totalDuration > 3 * (greenTime + 2 * brakingTime + leftTurnTime) && !isNEMA && getID() != DummyID) {
             WRITE_WARNINGF(TL("The traffic light '%' has a high cycle time of %."), getID(), time2string(totalDuration));
         }

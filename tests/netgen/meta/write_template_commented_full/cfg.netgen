@@ -462,6 +462,9 @@
         <!-- Use INT as green phase duration -->
         <tls.green.time value="31" synonymes="traffic-light-green" deprecated="traffic-light-green" type="INT"/>
 
+        <!-- Cap tram-only green phases at INT seconds (0 disables the cap) -->
+        <tls.tram-green.time value="0" type="INT"/>
+
         <!-- Defines smallest vehicle deceleration -->
         <tls.yellow.min-decel value="3" synonymes="D min-decel" deprecated="min-decel" type="FLOAT"/>
 

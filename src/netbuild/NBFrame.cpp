@@ -591,6 +591,9 @@ NBFrame::fillOptions(OptionsCont& oc, bool forNetgen) {
     oc.addSynonyme("tls.green.time", "traffic-light-green", true);
     oc.addDescription("tls.green.time", "TLS Building", TL("Use INT as green phase duration"));
 
+    oc.doRegister("tls.tram-green.time", new Option_Integer(0));
+    oc.addDescription("tls.tram-green.time", "TLS Building", TL("Cap tram-only green phases at INT seconds (0 disables the cap)"));
+
     oc.doRegister("tls.yellow.min-decel", 'D', new Option_Float(3.0));
     oc.addSynonyme("tls.yellow.min-decel", "min-decel", true);
     oc.addDescription("tls.yellow.min-decel", "TLS Building", TL("Defines smallest vehicle deceleration"));
@@ -817,6 +820,10 @@ NBFrame::checkOptions(OptionsCont& oc) {
     }
     if (oc.getInt("tls.green.time") <= 0) {
         WRITE_ERROR(TL("'tls.green.time' must be positive"));
+        ok = false;
+    }
+    if (oc.getInt("tls.tram-green.time") < 0) {
+        WRITE_ERROR(TL("'tls.tram-green.time' must be nonnegative"));
         ok = false;
     }
     if (oc.getInt("default.lanenumber") < 1) {

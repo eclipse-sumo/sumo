@@ -337,6 +337,8 @@ TLS Building Options:
                                         node as a traffic light
   --tls.cycle.time INT                 Use INT as cycle duration
   --tls.green.time INT                 Use INT as green phase duration
+  --tls.tram-green.time INT            Cap tram-only green phases at INT
+                                        seconds (0 disables the cap)
   -D, --tls.yellow.min-decel FLOAT     Defines smallest vehicle deceleration
   --tls.yellow.patch-small             Given yellow times are patched even if
                                         being too short
