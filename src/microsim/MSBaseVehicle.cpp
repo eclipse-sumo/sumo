@@ -653,7 +653,8 @@ MSBaseVehicle::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info, b
             } else if (getPositionOnLane() > getLane()->getLength()
                        && (myCurrEdge + 1) != myRoute->end()
                        && (newCurrEdge + 1) != edges.end()
-                       && *(myCurrEdge + 1) != *(newCurrEdge + 1)) {
+                       && *(myCurrEdge + 1) != *(newCurrEdge + 1)
+                       && !canReroutePastJunction(newRoute, newCurrEdge, addRouteStops)) {
                 if (msgReturn != nullptr) {
                     *msgReturn = TL("Vehicle is moving past junction and committed to move to another successor edge");
                 }

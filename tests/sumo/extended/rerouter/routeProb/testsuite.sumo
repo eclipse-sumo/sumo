@@ -2,9 +2,12 @@
 # 
 routeProb_type
 
-# routeProbRreroute on a short edge cannot send the vehicle on a different route if it's already comitted to another one.
+# routeProbReroute on a short edge redirects fast vehicles past the junction when the target branch is clear (#9186, #16964)
 # 
 routeProb_pastEdge
+
+# routeProbReroute on a short edge must not switch into an occupied target branch
+routeProb_pastEdge_blocked
 
 # test lane changing on the rerouter edge (#10943)
 # 

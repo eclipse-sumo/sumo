@@ -2745,6 +2745,23 @@ MSLane::getLastAnyVehicle() const {
 }
 
 
+const MSVehicle*
+MSLane::getLastBufferedVehicle() const {
+    if (myVehBuffer.size() == 0) {
+        return nullptr;
+    }
+    const MSVehicle* result = nullptr;
+    std::vector<MSVehicle*>& buffered = const_cast<MSLane*>(this)->myVehBuffer.getContainer();
+    for (const MSVehicle* const veh : buffered) {
+        if (result == nullptr || veh->getPositionOnLane() < result->getPositionOnLane()) {
+            result = veh;
+        }
+    }
+    const_cast<MSLane*>(this)->myVehBuffer.unlock();
+    return result;
+}
+
+
 MSVehicle*
 MSLane::getFirstAnyVehicle() const {
     MSVehicle* result = nullptr;
