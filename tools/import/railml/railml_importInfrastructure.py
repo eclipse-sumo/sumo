@@ -1205,10 +1205,9 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
     # ensure merged splits are found later
     splitNames = {}
     for split in mergedSplits:
-        for componentID in split[3]:
-            if componentID in signalDir:
-                signalDir[split[1]] = signalDir[componentID]
-                break
+        directions = {signalDir[componentID] for componentID in split[3] if componentID in signalDir}
+        if directions:
+            signalDir[split[1]] = directions.pop() if len(directions) == 1 else "both"
         name = next((elementNames[i] for i in [split[1]] + split[3] if i in elementNames), None)
         if name:
             splitNames[split[1]] = name

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-21 11:21:04.719450 by Eclipse SUMO railml_importInfrastructure.py v1.28.0
+<configuration>
+    <output-basename value="out"/>
+    <no-geo value="True"/>
+    <bidi value="True"/>
+    <infile value="input.railml"/>
+</configuration>
+-->
+
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="A" from="beginA" to="endA" shape="0.0,0.0 1500.0,0.0 2000.0,0.0" type="mainTrack" routingType="2" distance="0.0" length="2000.0">
+        <split id="switch" pos="1500.0" type="rail_signal"/>
+    </edge>
+    <edge id="-A" from="endA" to="beginA" shape="2000.0,0.0 1500.0,0.0 0.0,0.0" type="mainTrack" routingType="2" distance="-2000.0" length="2000.0">
+        <split id="switch" pos="500.0" type="rail_signal"/>
+    </edge>
+    <edge id="B" from="switch" to="endB" shape="1500.0,0.0 2000.0,20.0" type="mainTrack" routingType="2" distance="1500.0" length="500.0">
+    </edge>
+    <edge id="-B" from="endB" to="switch" shape="2000.0,20.0 1500.0,0.0" type="mainTrack" routingType="2" distance="-2000.0" length="500.0">
+    </edge>
+</edges>
