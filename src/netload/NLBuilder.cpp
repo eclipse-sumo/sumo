@@ -125,7 +125,7 @@ NLBuilder::~NLBuilder() {}
 bool
 NLBuilder::build() {
     // try to build the net
-    if (!load("net-file", true)) {
+    if (!loadFiles(myOptions, myXMLHandler, "net-file", true)) {
         return false;
     }
     if (myXMLHandler.networkVersion() == MMVersion(0, 0)) {
@@ -229,7 +229,7 @@ NLBuilder::build() {
     }
     // load additional net elements (sources, detectors, ...)
     if (myOptions.isSet("additional-files") && !myOptions.getBool("ignore.additionalelements")) {
-        if (!load("additional-files")) {
+        if (!loadFiles(myOptions, myXMLHandler, "additional-files")) {
             return false;
         }
         // load shapes with separate handler
@@ -310,7 +310,7 @@ NLBuilder::build() {
     if (myOptions.isSet("route-files") && !myOptions.getBool("ignore.routeelements")) {
         if (string2time(myOptions.getString("route-steps")) <= 0) {
             // incremental loading is disabled. Load route files fully
-            if (!load("route-files")) {
+            if (!loadFiles(myOptions, myXMLHandler, "route-files")) {
                 return false;
             }
         } else {
@@ -461,14 +461,15 @@ NLBuilder::buildNet() {
 
 
 bool
-NLBuilder::load(const std::string& mmlWhat, const bool isNet) {
-    if (!myOptions.isUsableFileList(mmlWhat)) {
+NLBuilder::loadFiles(const OptionsCont& options, GenericSAXHandler& handler,
+                     const std::string& mmlWhat, const bool isNet) {
+    if (!options.isUsableFileList(mmlWhat)) {
         return false;
     }
-    std::vector<std::string> files = myOptions.getStringVector(mmlWhat);
+    std::vector<std::string> files = options.getStringVector(mmlWhat);
     for (std::vector<std::string>::const_iterator fileIt = files.begin(); fileIt != files.end(); ++fileIt) {
         const long before = PROGRESS_BEGIN_TIME_MESSAGE(TLF("Loading % from '%'", mmlWhat, *fileIt));
-        if (!XMLSubSys::runParser(myXMLHandler, *fileIt, isNet)) {
+        if (!XMLSubSys::runParser(handler, *fileIt, isNet)) {
             WRITE_MESSAGEF(TL("Loading of % failed."), mmlWhat);
             return false;
         }

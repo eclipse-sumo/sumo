@@ -27,6 +27,11 @@
 // ===========================================================================
 #ifndef LIBTRACI
 class PositionVector;
+#ifdef HAVE_FOX
+namespace FX {
+class FXMutex;
+}
+#endif
 #endif
 
 
@@ -189,7 +194,7 @@ private:
     static ContextSubscriptionResults myContextSubscriptionResults;
 #ifdef HAVE_FOX
     /// @brief to avoid concurrent write access to the subscription results
-    static FXMutex myStepMutex;
+    static FX::FXMutex myStepMutex;
 #endif
 #endif
 
