@@ -20,3 +20,6 @@ probability
 edgeProbability
 E2
 E2_length
+
+# One E3 section across the eligible lanes of each edge
+E3
