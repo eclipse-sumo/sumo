@@ -57,6 +57,41 @@ std::vector<SUMOVehicleParameter*> MSCalibrator::myLeftoverVehicleParameters;
 std::map<std::string, MSCalibrator*> MSCalibrator::myInstances;
 
 // ===========================================================================
+// XML loader
+// ===========================================================================
+class MSCalibrator::Loader : public MSRouteHandler {
+public:
+    Loader(MSCalibrator& calibrator, const std::string& file) :
+        MSRouteHandler(file, true),
+        myCalibrator(calibrator) {}
+
+protected:
+    void myStartElement(int element, const SUMOSAXAttributes& attrs) override {
+        if (element == SUMO_TAG_FLOW) {
+            myCalibrator.parseFlow(attrs);
+        } else {
+            MSRouteHandler::myStartElement(element, attrs);
+        }
+    }
+
+    void myEndElement(int element) override {
+        if (element == SUMO_TAG_CALIBRATOR) {
+            if (!myCalibrator.myDidInit) {
+                myCalibrator.init();
+            }
+            // Keep the parent route handler's element stack in sync.
+            callParentEnd(element);
+        } else if (element != SUMO_TAG_FLOW) {
+            MSRouteHandler::myEndElement(element);
+        }
+    }
+
+private:
+    MSCalibrator& myCalibrator;
+};
+
+
+// ===========================================================================
 // CalibratorCommand method definitions
 // ===========================================================================
 
@@ -86,7 +121,6 @@ MSCalibrator::MSCalibrator(const std::string& id,
                            const std::string& vTypes,
                            const bool local,
                            const bool addLaneMeanData) :
-    MSRouteHandler(aXMLFilename, true),
     MSDetectorFileOutput(id, vTypes, "", (int)PersonMode::NONE), // detecting persons not yet supported
     myEdge(edge),
     myLane(lane),
@@ -111,7 +145,8 @@ MSCalibrator::MSCalibrator(const std::string& id,
         writeXMLDetectorProlog(*myOutput);
     }
     if (aXMLFilename != "") {
-        XMLSubSys::runParser(*this, aXMLFilename);
+        Loader loader(*this, aXMLFilename);
+        XMLSubSys::runParser(loader, aXMLFilename);
         if (!myDidInit) {
             init();
         }
@@ -188,88 +223,75 @@ MSCalibrator::getCurrentStateInterval() const {
 }
 
 
-void
-MSCalibrator::myStartElement(int element,
-                             const SUMOSAXAttributes& attrs) {
-    if (element == SUMO_TAG_FLOW) {
-        AspiredState state;
-        SUMOTime lastEnd = -1;
-        SUMOTime lastBegin = -1;
-        if (myIntervals.size() > 0) {
-            lastEnd = myIntervals.back().end;
-            lastBegin = myIntervals.back().begin;
-            if (lastEnd == -1) {
-                lastEnd = myIntervals.back().begin;
-            }
-        }
-        try {
-            bool ok = true;
-            state.q = attrs.getOpt<double>(SUMO_ATTR_VEHSPERHOUR, nullptr, ok, -1.);
-            state.v = attrs.getOpt<double>(SUMO_ATTR_SPEED, nullptr, ok, -1.);
-            state.begin = attrs.getSUMOTimeReporting(SUMO_ATTR_BEGIN, getID().c_str(), ok);
-            if (state.begin < lastEnd) {
-                WRITE_ERRORF("Overlapping or unsorted intervals in calibrator '%' (end=%, begin2=%).", getID(), time2string(lastEnd), time2string(state.begin));
-            } else if (state.begin <= lastBegin) {
-                WRITE_ERRORF("Overlapping or unsorted intervals in calibrator '%' (begin=%, begin2=%).", getID(), time2string(lastBegin), time2string(state.begin));
-            }
-            state.end = attrs.getOptSUMOTimeReporting(SUMO_ATTR_END, getID().c_str(), ok, -1);
-            state.vehicleParameter = SUMOVehicleParserHelper::parseVehicleAttributes(element, attrs, true, true, true);
-            state.vehicleParameter->parametersSet &= ~VEHPARS_CALIBRATORSPEED_SET;
-            myLeftoverVehicleParameters.push_back(state.vehicleParameter);
-            // vehicles should be inserted with max speed unless stated otherwise
-            if (state.vehicleParameter->departSpeedProcedure == DepartSpeedDefinition::DEFAULT) {
-                state.vehicleParameter->departSpeedProcedure = DepartSpeedDefinition::MAX;
-            }
-            // vehicles should be inserted on any lane unless stated otherwise
-            if (state.vehicleParameter->departLaneProcedure == DepartLaneDefinition::DEFAULT) {
-                if (myLane == nullptr) {
-                    state.vehicleParameter->departLaneProcedure = DepartLaneDefinition::ALLOWED_FREE;
-                } else {
-                    state.vehicleParameter->departLaneProcedure = DepartLaneDefinition::GIVEN;
-                    state.vehicleParameter->departLane = myLane->getIndex();
-                }
-            } else if (myLane != nullptr && (
-                           state.vehicleParameter->departLaneProcedure != DepartLaneDefinition::GIVEN
-                           || state.vehicleParameter->departLane != myLane->getIndex())) {
-                WRITE_WARNINGF(TL("Insertion lane may differ from calibrator lane for calibrator '%'."), getID());
-            }
-            if (state.vehicleParameter->vtypeid != DEFAULT_VTYPE_ID &&
-                    MSNet::getInstance()->getVehicleControl().getVType(state.vehicleParameter->vtypeid) == nullptr) {
-                WRITE_ERRORF(TL("Unknown vehicle type '%' in calibrator '%'."), state.vehicleParameter->vtypeid, getID());
-            }
-        } catch (EmptyData&) {
-            WRITE_ERRORF(TL("Mandatory attribute missing in definition of calibrator '%'."), getID());
-        } catch (NumberFormatException&) {
-            WRITE_ERRORF(TL("Non-numeric value for numeric attribute in definition of calibrator '%'."), getID());
-        }
-        if (state.q < 0 && state.v < 0 && state.vehicleParameter->vtypeid == DEFAULT_VTYPE_ID) {
-            WRITE_ERRORF(TL("Either 'vehsPerHour', 'speed' or 'type' has to be set in flow definition of calibrator '%'."), getID());
-        }
-        if (MSGlobals::gUseMesoSim && state.q < 0 && state.vehicleParameter->vtypeid != DEFAULT_VTYPE_ID) {
-            WRITE_ERRORF(TL("Type calibration is not supported in meso for calibrator '%'."), getID());
-        }
-        if (myIntervals.size() > 0 && myIntervals.back().end == -1) {
-            myIntervals.back().end = state.begin;
-        }
-        myIntervals.push_back(state);
-        myCurrentStateInterval = myIntervals.begin();
-    } else {
-        MSRouteHandler::myStartElement(element, attrs);
-    }
+std::unique_ptr<MSRouteHandler>
+MSCalibrator::makeLoader() {
+    return std::make_unique<Loader>(*this, "");
 }
 
 
 void
-MSCalibrator::myEndElement(int element) {
-    if (element == SUMO_TAG_CALIBRATOR) {
-        if (!myDidInit) {
-            init();
+MSCalibrator::parseFlow(const SUMOSAXAttributes& attrs) {
+    AspiredState state;
+    SUMOTime lastEnd = -1;
+    SUMOTime lastBegin = -1;
+    if (myIntervals.size() > 0) {
+        lastEnd = myIntervals.back().end;
+        lastBegin = myIntervals.back().begin;
+        if (lastEnd == -1) {
+            lastEnd = myIntervals.back().begin;
         }
-        // ensure correct state of SUMORouteHandler::myElementStack
-        callParentEnd(element);
-    } else if (element != SUMO_TAG_FLOW) {
-        MSRouteHandler::myEndElement(element);
     }
+    try {
+        bool ok = true;
+        state.q = attrs.getOpt<double>(SUMO_ATTR_VEHSPERHOUR, nullptr, ok, -1.);
+        state.v = attrs.getOpt<double>(SUMO_ATTR_SPEED, nullptr, ok, -1.);
+        state.begin = attrs.getSUMOTimeReporting(SUMO_ATTR_BEGIN, getID().c_str(), ok);
+        if (state.begin < lastEnd) {
+            WRITE_ERRORF("Overlapping or unsorted intervals in calibrator '%' (end=%, begin2=%).", getID(), time2string(lastEnd), time2string(state.begin));
+        } else if (state.begin <= lastBegin) {
+            WRITE_ERRORF("Overlapping or unsorted intervals in calibrator '%' (begin=%, begin2=%).", getID(), time2string(lastBegin), time2string(state.begin));
+        }
+        state.end = attrs.getOptSUMOTimeReporting(SUMO_ATTR_END, getID().c_str(), ok, -1);
+        state.vehicleParameter = SUMOVehicleParserHelper::parseVehicleAttributes(SUMO_TAG_FLOW, attrs, true, true, true);
+        state.vehicleParameter->parametersSet &= ~VEHPARS_CALIBRATORSPEED_SET;
+        myLeftoverVehicleParameters.push_back(state.vehicleParameter);
+        // vehicles should be inserted with max speed unless stated otherwise
+        if (state.vehicleParameter->departSpeedProcedure == DepartSpeedDefinition::DEFAULT) {
+            state.vehicleParameter->departSpeedProcedure = DepartSpeedDefinition::MAX;
+        }
+        // vehicles should be inserted on any lane unless stated otherwise
+        if (state.vehicleParameter->departLaneProcedure == DepartLaneDefinition::DEFAULT) {
+            if (myLane == nullptr) {
+                state.vehicleParameter->departLaneProcedure = DepartLaneDefinition::ALLOWED_FREE;
+            } else {
+                state.vehicleParameter->departLaneProcedure = DepartLaneDefinition::GIVEN;
+                state.vehicleParameter->departLane = myLane->getIndex();
+            }
+        } else if (myLane != nullptr && (
+                       state.vehicleParameter->departLaneProcedure != DepartLaneDefinition::GIVEN
+                       || state.vehicleParameter->departLane != myLane->getIndex())) {
+            WRITE_WARNINGF(TL("Insertion lane may differ from calibrator lane for calibrator '%'."), getID());
+        }
+        if (state.vehicleParameter->vtypeid != DEFAULT_VTYPE_ID &&
+                MSNet::getInstance()->getVehicleControl().getVType(state.vehicleParameter->vtypeid) == nullptr) {
+            WRITE_ERRORF(TL("Unknown vehicle type '%' in calibrator '%'."), state.vehicleParameter->vtypeid, getID());
+        }
+    } catch (EmptyData&) {
+        WRITE_ERRORF(TL("Mandatory attribute missing in definition of calibrator '%'."), getID());
+    } catch (NumberFormatException&) {
+        WRITE_ERRORF(TL("Non-numeric value for numeric attribute in definition of calibrator '%'."), getID());
+    }
+    if (state.q < 0 && state.v < 0 && state.vehicleParameter->vtypeid == DEFAULT_VTYPE_ID) {
+        WRITE_ERRORF(TL("Either 'vehsPerHour', 'speed' or 'type' has to be set in flow definition of calibrator '%'."), getID());
+    }
+    if (MSGlobals::gUseMesoSim && state.q < 0 && state.vehicleParameter->vtypeid != DEFAULT_VTYPE_ID) {
+        WRITE_ERRORF(TL("Type calibration is not supported in meso for calibrator '%'."), getID());
+    }
+    if (myIntervals.size() > 0 && myIntervals.back().end == -1) {
+        myIntervals.back().end = state.begin;
+    }
+    myIntervals.push_back(state);
+    myCurrentStateInterval = myIntervals.begin();
 }
 
 
