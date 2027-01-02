@@ -1,0 +1,153 @@
+<?xml version='1.0' encoding='utf-8'?>
+<osm version="0.6">
+    <node id="1" lon="8" lat="49" />
+    <node id="2" lon="8.01" lat="49" />
+    <node id="3" lon="8.01" lat="49.01" />
+    <node id="4" lon="8" lat="49.01" />
+    <node id="5" lon="8.003" lat="49.003" />
+    <node id="6" lon="8.007" lat="49.003" />
+    <node id="7" lon="8.007" lat="49.007" />
+    <node id="8" lon="8.003" lat="49.007" />
+    <node id="9" lon="8.0045" lat="49.0045" />
+    <node id="10" lon="8.0055" lat="49.0045" />
+    <node id="11" lon="8.0055" lat="49.0055" />
+    <node id="12" lon="8.0045" lat="49.0055" />
+    <node id="13" lon="8.02" lat="49.001" />
+    <node id="14" lon="8.025" lat="49.001" />
+    <node id="15" lon="8.025" lat="49.005" />
+    <node id="16" lon="8.02" lat="49.005" />
+    <node id="17" lon="7.99" lat="48.99" />
+    <node id="18" lon="8.04" lat="48.99" />
+    <node id="19" lon="8.04" lat="49.02" />
+    <node id="20" lon="7.99" lat="49.02" />
+    <node id="21" lon="8.001" lat="49.002" />
+    <node id="22" lon="8.008" lat="49.002" />
+    <node id="23" lon="8.0035" lat="49.004" />
+    <node id="24" lon="8.006" lat="49.004" />
+    <node id="25" lon="8.0047" lat="49.0049" />
+    <node id="26" lon="8.0053" lat="49.0049" />
+    <node id="27" lon="8.021" lat="49.002" />
+    <node id="28" lon="8.024" lat="49.002" />
+    <node id="29" lon="7.998" lat="49.001" />
+    <node id="30" lon="8.012" lat="49.001" />
+    <node id="31" lon="8.03" lat="49.009" />
+    <node id="32" lon="8.035" lat="49.009" />
+    <way id="901">
+        <nd ref="1" />
+        <nd ref="2" />
+        <nd ref="3" />
+    </way>
+    <way id="902">
+        <nd ref="1" />
+        <nd ref="4" />
+        <nd ref="3" />
+    </way>
+    <way id="903">
+        <nd ref="5" />
+        <nd ref="6" />
+        <nd ref="7" />
+        <nd ref="8" />
+        <nd ref="5" />
+    </way>
+    <way id="904">
+        <nd ref="9" />
+        <nd ref="10" />
+        <nd ref="11" />
+        <nd ref="12" />
+        <nd ref="9" />
+    </way>
+    <way id="905">
+        <nd ref="13" />
+        <nd ref="14" />
+        <nd ref="15" />
+        <nd ref="16" />
+        <nd ref="13" />
+    </way>
+    <way id="906">
+        <nd ref="17" />
+        <nd ref="18" />
+        <nd ref="19" />
+        <nd ref="20" />
+        <nd ref="17" />
+    </way>
+    <way id="907">
+        <nd ref="1" />
+        <nd ref="4" />
+    </way>
+    <way id="100">
+        <nd ref="21" />
+        <nd ref="22" />
+        <tag k="highway" v="residential" />
+        <tag k="oneway" v="yes" />
+    </way>
+    <way id="200">
+        <nd ref="23" />
+        <nd ref="24" />
+        <tag k="highway" v="residential" />
+        <tag k="oneway" v="yes" />
+    </way>
+    <way id="300">
+        <nd ref="25" />
+        <nd ref="26" />
+        <tag k="highway" v="residential" />
+        <tag k="oneway" v="yes" />
+    </way>
+    <way id="400">
+        <nd ref="27" />
+        <nd ref="28" />
+        <tag k="highway" v="residential" />
+        <tag k="oneway" v="yes" />
+    </way>
+    <way id="500">
+        <nd ref="29" />
+        <nd ref="30" />
+        <tag k="highway" v="residential" />
+        <tag k="oneway" v="yes" />
+    </way>
+    <way id="600">
+        <nd ref="31" />
+        <nd ref="32" />
+        <tag k="highway" v="residential" />
+        <tag k="oneway" v="yes" />
+    </way>
+    <relation id="1101">
+        <member type="way" ref="905" role="outer" />
+        <member type="way" ref="901" role="outer" />
+        <member type="way" ref="903" role="inner" />
+        <member type="way" ref="904" role="outer" />
+        <member type="way" ref="902" role="outer" />
+        <tag k="type" v="boundary" />
+        <tag k="boundary" v="administrative" />
+        <tag k="admin_level" v="8" />
+        <tag k="name" v="District A &amp; West" />
+    </relation>
+    <relation id="1102">
+        <member type="way" ref="906" role="outer" />
+        <tag k="type" v="boundary" />
+        <tag k="boundary" v="administrative" />
+        <tag k="admin_level" v="6" />
+        <tag k="name" v="County" />
+    </relation>
+    <relation id="1103">
+        <member type="way" ref="905" role="outer" />
+        <member type="way" ref="999" role="outer" />
+        <tag k="type" v="boundary" />
+        <tag k="boundary" v="administrative" />
+        <tag k="admin_level" v="8" />
+        <tag k="name" v="Incomplete" />
+    </relation>
+    <relation id="1104">
+        <member type="way" ref="907" role="outer" />
+        <tag k="type" v="boundary" />
+        <tag k="boundary" v="administrative" />
+        <tag k="admin_level" v="8" />
+        <tag k="name" v="Open" />
+    </relation>
+    <relation id="1105">
+        <member type="way" ref="905" role="" />
+        <tag k="type" v="multipolygon" />
+        <tag k="boundary" v="administrative" />
+        <tag k="admin_level" v="8" />
+        <tag k="name" v="District B" />
+    </relation>
+</osm>

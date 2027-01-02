@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-13 10:36:10.791267 by Eclipse SUMO osmBuild.py v0.0.0
+  options: <doubleminus>osm-file osm.xml <doubleminus>taz-output districts.taz.xml <doubleminus>taz-admin-level 8
+-->
+
+<tazs xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/taz_file.xsd">
+    <taz id="osm-relation-1101" edges="100 300 400 500" name="District A &amp; West">
+        <param key="admin_level" value="8"/>
+    </taz>
+    <taz id="osm-relation-1105" edges="400" name="District B">
+        <param key="admin_level" value="8"/>
+    </taz>
+</tazs>
