@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-24 21:21:45.240832 by Eclipse SUMO gtfs2pt.py v1_29_0+0853-8cea183e440
+<configuration>
+    <gtfs value="gtfs.zip"/>
+    <date value="20260319"/>
+    <vtype-output value="vehtypes.xml"/>
+    <network value="net.net.xml.gz"/>
+    <infer-vehicle-categories value="True"/>
+    <bulk-threads value="1"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <trainStop id="200.0" lane="256337251#1_0" startPos="0.00" endPos="110.00" friendlyPos="true" name="Rehau"/>
+    <trainStop id="200.1" lane="892659970_0" startPos="0.00" endPos="110.00" friendlyPos="true" name="Oberkotzau"/>
+    <trainStop id="200.2" lane="-1555165464_0" startPos="0.00" endPos="110.00" friendlyPos="true" name="Hof Hbf"/>
+</additional>

@@ -7,3 +7,6 @@ remove_joinSplit
 # import vehicle categories and coupled carriage capacities
 vehicle_categories
 inferred_categories
+
+# a line name with an accent (Métro) defines the category
+inferred_categories_accent
