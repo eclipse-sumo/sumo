@@ -115,6 +115,9 @@ protected:
         OPENDRIVE_TAG_OFFSET,
         OPENDRIVE_TAG_OBJECT,
         OPENDRIVE_TAG_REPEAT,
+        OPENDRIVE_TAG_OUTLINE,
+        OPENDRIVE_TAG_CORNERLOCAL,
+        OPENDRIVE_TAG_CORNERROAD,
         OPENDRIVE_TAG_INCLUDE
     };
 
@@ -180,7 +183,9 @@ protected:
         OPENDRIVE_ATTR_NAME,
         OPENDRIVE_ATTR_UNIT,    // xodr v1.4
         OPENDRIVE_ATTR_SIGNALID,
-        OPENDRIVE_ATTR_FILE
+        OPENDRIVE_ATTR_FILE,
+        OPENDRIVE_ATTR_U,
+        OPENDRIVE_ATTR_V
     };
 
 
@@ -503,6 +508,9 @@ protected:
         double hdg;
         double pitch;
         double roll;
+        std::vector<std::pair<int, int> > laneValidities;
+        PositionVector outlineLocal;
+        PositionVector outlineRoad;
     };
 
     /**
@@ -773,6 +781,23 @@ protected:
     static void recomputeWidths(std::vector<OpenDriveLane>& lanes, double start, double end, double sectionStart, double sectionEnd);
     static void setLaneAttributes(const OpenDriveEdge* e, NBEdge::Lane& sumoLane, const OpenDriveLane& odLane, bool saveOrigIDs, const NBTypeCont& tc);
     static void writeRoadObjects(const OpenDriveEdge* e);
+    static void buildCrossings(const OptionsCont& oc, NBNetBuilder& nb,
+                               const std::map<std::string, OpenDriveEdge*>& edges,
+                               const std::map<std::string, NBNode*>& junctionNodes,
+                               const std::map<const OpenDriveEdge*, std::vector<std::pair<double, NBNode*> > >& roadNodes);
+    static bool computeCrosswalkGeometry(const OpenDriveEdge* e, const OpenDriveObject& o,
+                                         Position& center, PositionVector& footprint,
+                                         double& crossingWidth, double& effectiveS,
+                                         double& roadHdg, double& crosswalkAxis);
+    static bool hasPedestrianAccess(const NBNode* node, bool guessSidewalks);
+    static std::vector<EdgeVector> findCrossedEdgesAtNode(const NBNode* node, const Position& center,
+            const PositionVector& footprint, double crosswalkAxis,
+            double preferredOutAngle, bool usePreferredOutAngle,
+            double maxLongDist, bool guessSidewalks,
+            const std::set<NBEdge*>* preferredEdges = nullptr,
+            bool restrictToPreferred = false);
+    static std::vector<EdgeVector> completeToBoundingSidewalks(const NBNode* node, const EdgeVector& matched,
+            double armOutAngle);
 
     /// The names of openDrive-XML elements (for passing to GenericSAXHandler)
     static SequentialStringBijection::Entry openDriveTags[];

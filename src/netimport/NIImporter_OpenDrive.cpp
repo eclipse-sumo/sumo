@@ -22,9 +22,11 @@
 // Importer for networks stored in openDrive format
 /****************************************************************************/
 #include <config.h>
-#include <string>
+#include <algorithm>
 #include <cmath>
 #include <iterator>
+#include <limits>
+#include <string>
 #include <utils/xml/SUMOSAXHandler.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/StringUtils.h>
@@ -112,6 +114,9 @@ SequentialStringBijection::Entry NIImporter_OpenDrive::openDriveTags[] = {
     { "offset",           NIImporter_OpenDrive::OPENDRIVE_TAG_OFFSET },
     { "object",           NIImporter_OpenDrive::OPENDRIVE_TAG_OBJECT },
     { "repeat",           NIImporter_OpenDrive::OPENDRIVE_TAG_REPEAT },
+    { "outline",          NIImporter_OpenDrive::OPENDRIVE_TAG_OUTLINE },
+    { "cornerLocal",      NIImporter_OpenDrive::OPENDRIVE_TAG_CORNERLOCAL },
+    { "cornerRoad",       NIImporter_OpenDrive::OPENDRIVE_TAG_CORNERROAD },
     { "include",          NIImporter_OpenDrive::OPENDRIVE_TAG_INCLUDE },
 
     { "",                 NIImporter_OpenDrive::OPENDRIVE_TAG_NOTHING }
@@ -173,6 +178,8 @@ SequentialStringBijection::Entry NIImporter_OpenDrive::openDriveAttrs[] = {
     { "name",           NIImporter_OpenDrive::OPENDRIVE_ATTR_NAME },
     { "signalId",       NIImporter_OpenDrive::OPENDRIVE_ATTR_SIGNALID },
     { "file",           NIImporter_OpenDrive::OPENDRIVE_ATTR_FILE },
+    { "u",              NIImporter_OpenDrive::OPENDRIVE_ATTR_U },
+    { "v",              NIImporter_OpenDrive::OPENDRIVE_ATTR_V },
     // towards xodr v1.4 speed:unit
     { "unit",           NIImporter_OpenDrive::OPENDRIVE_ATTR_UNIT },
 
@@ -259,6 +266,7 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
     //  and place the node in the middle of this bounding box
     std::map<std::string, Boundary> posMap;
     std::map<std::string, std::string> edge2junction;
+    std::map<std::string, NBNode*> junctionNodes;
     std::vector<NodeSet> joinedNodeIDs;
     //   compute node positions
     for (std::map<std::string, OpenDriveEdge*>::iterator i = innerEdges.begin(); i != innerEdges.end(); ++i) {
@@ -302,6 +310,7 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
         if (!nb.getNodeCont().insert((*i).first, center)) {
             throw ProcessError(TLF("Could not add node '%'.", (*i).first));
         }
+        junctionNodes[(*i).first] = nc.retrieve((*i).first);
     }
     //  assign built nodes
     for (std::map<std::string, OpenDriveEdge*>::iterator i = outerEdges.begin(); i != outerEdges.end(); ++i) {
@@ -316,6 +325,7 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                     if (!nb.getNodeCont().insert(nid, pos)) {
                         throw ProcessError(TLF("Could not build node '%'.", nid));
                     }
+                    junctionNodes[nid] = nc.retrieve(nid);
                 }
                 // set node information
                 setNodeSecure(nb.getNodeCont(), *e, l.elementID, l.linkType, joinedNodeIDs);
@@ -437,6 +447,11 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
             e->to = joinedNodes[e->to];
         }
     }
+    for (auto& item : junctionNodes) {
+        if (joinedNodes.count(item.second) != 0) {
+            item.second = joinedNodes[item.second];
+        }
+    }
 
 
     // -------------------------
@@ -447,6 +462,7 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
     const bool positionIDs = OptionsCont::getOptions().getBool("opendrive.position-ids");
     // lane-id-map sumoEdge,sumoLaneIndex->odrLaneIndex
     std::map<std::pair<NBEdge*, int>, int> laneIndexMap;
+    std::map<const OpenDriveEdge*, std::vector<std::pair<double, NBNode*> > > roadNodes;
     // build edges
     for (std::map<std::string, OpenDriveEdge*>::iterator i = outerEdges.begin(); i != outerEdges.end(); ++i) {
         OpenDriveEdge* e = (*i).second;
@@ -503,12 +519,14 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
         }
 
         // build along lane sections
+        roadNodes[e].push_back(std::make_pair(0.0, e->from));
         int sectionIndex = 0;
         for (std::vector<OpenDriveLaneSection>::iterator j = e->laneSections.begin(); j != e->laneSections.end(); ++j) {
             // add internal node if needed
             if (j == e->laneSections.end() - 1) {
                 sTo = e->to;
                 sE = e->length / cF;
+                roadNodes[e].push_back(std::make_pair(e->length, e->to));
             } else {
                 double nextS = (j + 1)->s;
                 const std::string nodeID = e->id + (positionIDs ? "." + toString(nextS) : "#" + toString(sectionIndex + 1));
@@ -516,6 +534,7 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                 if (!nb.getNodeCont().insert(sTo)) {
                     throw ProcessError(TLF("Could not add node '%'.", sTo->getID()));
                 }
+                roadNodes[e].push_back(std::make_pair(nextS, sTo));
                 sE = nextS / cF;
             }
             const PositionVector geom = geomWithOffset.getSubpart2D(sB, sE).simplified2(false);
@@ -973,10 +992,761 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
     }
 
     // -------------------------
+    // pedestrian crossings
+    // -------------------------
+    buildCrossings(oc, nb, edges, junctionNodes, roadNodes);
+
+    // -------------------------
     // clean up
     // -------------------------
     for (std::map<std::string, OpenDriveEdge*>::iterator i = edges.begin(); i != edges.end(); ++i) {
         delete (*i).second;
+    }
+}
+
+
+
+
+bool
+NIImporter_OpenDrive::computeCrosswalkGeometry(const OpenDriveEdge* e, const OpenDriveObject& o,
+        Position& center, PositionVector& footprint,
+        double& crossingWidth, double& effectiveS,
+        double& roadHdg, double& crosswalkAxis) {
+    if (e->geom.size() < 2) {
+        return false;
+    }
+    const double length2D = e->geom.length2D();
+    if (length2D <= POSITION_EPS) {
+        return false;
+    }
+    const double cF = e->length > 0 ? e->length / length2D : 1.0;
+    effectiveS = o.s;
+    if ((o.length <= 0 || o.width <= 0) && o.outlineRoad.size() >= 3) {
+        double sumS = 0;
+        for (const Position& c : o.outlineRoad) {
+            sumS += c.x();
+        }
+        effectiveS = sumS / (double)o.outlineRoad.size();
+    }
+    const double sGeom = MAX2(0.0, MIN2(length2D, effectiveS / cF));
+    roadHdg = e->geom.rotationAtOffset(sGeom);
+    center = e->geom.positionAtOffset2D(sGeom, -o.t, true);
+    if (center == Position::INVALID) {
+        return false;
+    }
+    footprint.clear();
+    crossingWidth = NBEdge::UNSPECIFIED_WIDTH;
+    crosswalkAxis = roadHdg;
+
+    if (o.length > 0 && o.width > 0) {
+        PositionVector centerLine;
+        centerLine.push_back(Position(-o.length / 2., 0));
+        centerLine.push_back(Position(o.length / 2., 0));
+        centerLine.rotate2D(roadHdg + o.hdg);
+        centerLine.add(center);
+        centerLine.move2side(o.width / 2.);
+        footprint = centerLine;
+        centerLine.move2side(-o.width);
+        footprint.append(centerLine.reverse(), POSITION_EPS);
+        footprint.closePolygon();
+        if (fabs(cos(o.hdg)) >= fabs(sin(o.hdg))) {
+            crossingWidth = o.length;
+            crosswalkAxis = roadHdg + o.hdg;
+        } else {
+            crossingWidth = o.width;
+            crosswalkAxis = roadHdg + o.hdg + M_PI / 2.;
+        }
+    } else if (o.outlineLocal.size() >= 3) {
+        footprint = o.outlineLocal;
+        footprint.rotate2D(roadHdg + o.hdg);
+        footprint.add(center);
+        footprint.closePolygon();
+        center = footprint.getPolygonCenter();
+    } else if (o.outlineRoad.size() >= 3) {
+        for (const Position& c : o.outlineRoad) {
+            const double cs = MAX2(0.0, MIN2(length2D, c.x() / cF));
+            footprint.push_back(e->geom.positionAtOffset2D(cs, -c.y(), true));
+        }
+        footprint.closePolygon();
+        center = footprint.getPolygonCenter();
+    } else if (o.length > 0) {
+        crossingWidth = o.length;
+    } else if (o.width > 0) {
+        crossingWidth = o.width;
+    }
+
+    if (crossingWidth == NBEdge::UNSPECIFIED_WIDTH && footprint.size() >= 3) {
+        const double ux = cos(roadHdg);
+        const double uy = sin(roadHdg);
+        double minProj = std::numeric_limits<double>::max();
+        double maxProj = -std::numeric_limits<double>::max();
+        for (const Position& p : footprint) {
+            const double proj = (p.x() - center.x()) * ux + (p.y() - center.y()) * uy;
+            minProj = MIN2(minProj, proj);
+            maxProj = MAX2(maxProj, proj);
+        }
+        if (maxProj - minProj >= 0.5) {
+            crossingWidth = maxProj - minProj;
+        }
+    }
+    return true;
+}
+
+
+bool
+NIImporter_OpenDrive::hasPedestrianAccess(const NBNode* node, bool guessSidewalks) {
+    if (node == nullptr) {
+        return false;
+    }
+    if (guessSidewalks) {
+        return true;
+    }
+    int pedLanes = 0;
+    for (const NBEdge* const edge : node->getEdges()) {
+        for (int l = 0; l < edge->getNumLanes(); ++l) {
+            if ((edge->getPermissions(l) & SVC_PEDESTRIAN) != 0) {
+                pedLanes++;
+                if (pedLanes >= 2) {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
+}
+
+
+std::vector<EdgeVector>
+NIImporter_OpenDrive::completeToBoundingSidewalks(const NBNode* node, const EdgeVector& matched, double armOutAngle) {
+    struct ArmLane {
+        NBEdge* edge;
+        double across;
+        double width;
+        bool isPed;
+    };
+    const Position& refPos = node->getPosition();
+    const double vx = -sin(armOutAngle);
+    const double vy = cos(armOutAngle);
+    std::vector<ArmLane> armLanes;
+    for (NBEdge* const edge : node->getEdges()) {
+        const bool atStart = (edge->getFromNode() == node);
+        const PositionVector& geom = edge->getGeometry();
+        if (geom.size() < 2) {
+            continue;
+        }
+        const Position& gEnd = atStart ? geom.front() : geom.back();
+        const Position& gNext = atStart ? geom[1] : geom[geom.size() - 2];
+        const double edgeOutAngle = gEnd.angleTo2D(gNext);
+        if (fabs(GeomHelper::angleDiff(edgeOutAngle, armOutAngle)) > DEG2RAD(35.0)) {
+            continue;
+        }
+        bool hadSidewalk = false;
+        bool hadNonSidewalk = false;
+        for (int l = 0; l < edge->getNumLanes(); ++l) {
+            const SVCPermissions p = edge->getPermissions(l);
+            const bool isPed = (p & SVC_PEDESTRIAN) != 0;
+            const bool isVeh = !isPed && p != 0;
+            if (isPed) {
+                if (hadSidewalk && hadNonSidewalk) {
+                    // NBNode::buildWalkingAreas ignores additional inner sidewalks on the same edge
+                    continue;
+                }
+                hadSidewalk = true;
+            } else {
+                hadNonSidewalk = true;
+            }
+            if (!isPed && !isVeh) {
+                continue;
+            }
+            const PositionVector& shape = edge->getLaneShape(l);
+            if (shape.size() < 2) {
+                continue;
+            }
+            const Position& pEnd = atStart ? shape.front() : shape.back();
+            const double across = (pEnd.x() - refPos.x()) * vx + (pEnd.y() - refPos.y()) * vy;
+            const double width = edge->getLaneWidth(l) != NBEdge::UNSPECIFIED_WIDTH ? edge->getLaneWidth(l) : SUMO_const_laneWidth;
+            armLanes.push_back({edge, across, width, isPed});
+        }
+    }
+    if (armLanes.empty()) {
+        return {matched};
+    }
+    std::sort(armLanes.begin(), armLanes.end(), [](const ArmLane& a, const ArmLane& b) {
+        return a.across < b.across;
+    });
+    std::set<NBEdge*> matchedSet(matched.begin(), matched.end());
+    int minIdx = (int)armLanes.size();
+    int maxIdx = -1;
+    for (int i = 0; i < (int)armLanes.size(); ++i) {
+        if (!armLanes[i].isPed && matchedSet.count(armLanes[i].edge) > 0) {
+            minIdx = MIN2(minIdx, i);
+            maxIdx = MAX2(maxIdx, i);
+        }
+    }
+    if (maxIdx < minIdx) {
+        return {matched};
+    }
+    const double maxGap = 4.0;
+    while (minIdx > 0 && !armLanes[minIdx - 1].isPed) {
+        const double gap = (armLanes[minIdx].across - armLanes[minIdx].width / 2.)
+                           - (armLanes[minIdx - 1].across + armLanes[minIdx - 1].width / 2.);
+        if (gap > maxGap) {
+            break;
+        }
+        minIdx--;
+    }
+    while (maxIdx + 1 < (int)armLanes.size() && !armLanes[maxIdx + 1].isPed) {
+        const double gap = (armLanes[maxIdx + 1].across - armLanes[maxIdx + 1].width / 2.)
+                           - (armLanes[maxIdx].across + armLanes[maxIdx].width / 2.);
+        if (gap > maxGap) {
+            break;
+        }
+        maxIdx++;
+    }
+    // Split into contiguous non-pedestrian spans if a median sidewalk lies in between
+    std::vector<EdgeVector> result;
+    EdgeVector current;
+    std::set<NBEdge*> seenInSpan;
+    bool spanHasMatched = false;
+    for (int i = minIdx; i <= maxIdx; ++i) {
+        if (armLanes[i].isPed) {
+            if (!current.empty() && spanHasMatched) {
+                result.push_back(current);
+            }
+            current.clear();
+            seenInSpan.clear();
+            spanHasMatched = false;
+        } else {
+            if (matchedSet.count(armLanes[i].edge) > 0) {
+                spanHasMatched = true;
+            }
+            if (seenInSpan.insert(armLanes[i].edge).second) {
+                current.push_back(armLanes[i].edge);
+            }
+        }
+    }
+    if (!current.empty() && spanHasMatched) {
+        result.push_back(current);
+    }
+    return result;
+}
+
+
+std::vector<EdgeVector>
+NIImporter_OpenDrive::findCrossedEdgesAtNode(const NBNode* node, const Position& center,
+        const PositionVector& footprint, double crosswalkAxis,
+        double preferredOutAngle, bool usePreferredOutAngle,
+        double maxLongDist, bool guessSidewalks,
+        const std::set<NBEdge*>* preferredEdges, bool restrictToPreferred) {
+    UNUSED_PARAMETER(guessSidewalks);
+    struct EdgeCandidate {
+        NBEdge* edge;
+        double absLongDist;
+        double latDist;
+        double outAngle;
+        bool hit;
+        bool preferred;
+    };
+    std::vector<EdgeCandidate> candidates;
+    bool anyHit = false;
+    for (NBEdge* const edge : node->getEdges()) {
+        if (edge->getFirstNonPedestrianLaneIndex(NBNode::FORWARD) < 0) {
+            continue;
+        }
+        const bool isPref = (preferredEdges != nullptr && preferredEdges->count(edge) > 0);
+        if (restrictToPreferred && !isPref) {
+            continue;
+        }
+        const bool atStart = (edge->getFromNode() == node);
+        double bestAbsLong = std::numeric_limits<double>::max();
+        double bestLat = std::numeric_limits<double>::max();
+        double bestOutAngle = 0.0;
+        bool edgeHit = false;
+        bool validLane = false;
+        for (int l = 0; l < edge->getNumLanes(); ++l) {
+            const SVCPermissions p = edge->getPermissions(l);
+            if ((p & SVC_PEDESTRIAN) != 0 || p == 0) {
+                continue;
+            }
+            const PositionVector& shape = edge->getLaneShape(l);
+            if (shape.size() < 2) {
+                continue;
+            }
+            const Position& pEnd = atStart ? shape.front() : shape.back();
+            const Position& pNext = atStart ? shape[1] : shape[shape.size() - 2];
+            const double outAngle = pEnd.angleTo2D(pNext);
+            const double angDiff = fabs(GeomHelper::angleDiff(outAngle, crosswalkAxis));
+            const double parallelDiff = MIN2(angDiff, M_PI - angDiff);
+            if (parallelDiff > DEG2RAD(45.0)) {
+                continue;
+            }
+            if (usePreferredOutAngle && fabs(GeomHelper::angleDiff(outAngle, preferredOutAngle)) > DEG2RAD(60.0)) {
+                continue;
+            }
+            const double ux = cos(outAngle);
+            const double uy = sin(outAngle);
+            const double dx = center.x() - pEnd.x();
+            const double dy = center.y() - pEnd.y();
+            const double longDist = dx * ux + dy * uy;
+            const double absLong = fabs(longDist);
+            if (absLong > maxLongDist) {
+                continue;
+            }
+            const double latDist = fabs(-dx * uy + dy * ux);
+            bool laneHit = false;
+            if (footprint.size() >= 3) {
+                const Position pOnRay(pEnd.x() + ux * longDist, pEnd.y() + uy * longDist);
+                laneHit = footprint.around(pOnRay) || footprint.distance2D(pOnRay) <= 0.5;
+            }
+            validLane = true;
+            if (laneHit) {
+                edgeHit = true;
+            }
+            if (absLong < bestAbsLong || (fabs(absLong - bestAbsLong) < POSITION_EPS && latDist < bestLat)) {
+                bestAbsLong = absLong;
+                bestLat = latDist;
+                bestOutAngle = outAngle;
+            }
+        }
+        if (validLane) {
+            if (edgeHit) {
+                anyHit = true;
+            }
+            candidates.push_back({edge, bestAbsLong, bestLat, bestOutAngle, edgeHit, isPref});
+        }
+    }
+    if (candidates.empty()) {
+        return {};
+    }
+    const EdgeCandidate* best = nullptr;
+    for (const EdgeCandidate& c : candidates) {
+        if (anyHit && !c.hit) {
+            continue;
+        }
+        if (best == nullptr) {
+            best = &c;
+            continue;
+        }
+        const double scoreC = anyHit ? c.absLongDist : (c.absLongDist + c.latDist);
+        const double scoreB = anyHit ? best->absLongDist : (best->absLongDist + best->latDist);
+        if (scoreC + 0.5 < scoreB) {
+            best = &c;
+        } else if (fabs(scoreC - scoreB) <= 0.5) {
+            if (c.preferred != best->preferred) {
+                if (c.preferred) {
+                    best = &c;
+                }
+            } else if (c.latDist < best->latDist) {
+                best = &c;
+            }
+        }
+    }
+    if (best == nullptr || (!anyHit && best->latDist > 10.0)) {
+        return {};
+    }
+    EdgeVector matched;
+    for (const EdgeCandidate& c : candidates) {
+        if (fabs(GeomHelper::angleDiff(c.outAngle, best->outAngle)) > DEG2RAD(35.0)) {
+            continue;
+        }
+        if (c.absLongDist > best->absLongDist + 8.0) {
+            continue;
+        }
+        if (anyHit) {
+            if (c.hit) {
+                matched.push_back(c.edge);
+            }
+        } else if (c.edge == best->edge || c.preferred || c.latDist <= 10.0) {
+            matched.push_back(c.edge);
+        }
+    }
+    if (matched.empty()) {
+        return {};
+    }
+    return completeToBoundingSidewalks(node, matched, best->outAngle);
+}
+
+
+void
+NIImporter_OpenDrive::buildCrossings(const OptionsCont& oc, NBNetBuilder& nb,
+                                     const std::map<std::string, OpenDriveEdge*>& edges,
+                                     const std::map<std::string, NBNode*>& junctionNodes,
+                                     const std::map<const OpenDriveEdge*, std::vector<std::pair<double, NBNode*> > >& roadNodes) {
+    bool hasCrosswalk = false;
+    for (const auto& item : edges) {
+        for (const OpenDriveObject& o : item.second->objects) {
+            if (StringUtils::to_lower_case(o.type) == "crosswalk") {
+                hasCrosswalk = true;
+                break;
+            }
+        }
+        if (hasCrosswalk) {
+            break;
+        }
+    }
+    if (!hasCrosswalk) {
+        return;
+    }
+
+    const bool guessSidewalks = oc.getBool("sidewalks.guess") || oc.getBool("sidewalks.guess.from-permissions");
+    const bool saveOrigIDs = oc.getBool("output.original-names");
+    const double defaultCrossingWidth = oc.getFloat("default.crossing-width");
+    nb.getEdgeCont().computeLaneShapes();
+
+    auto addCrossingsToNode = [&](NBNode* node, const std::vector<EdgeVector>& crossingEdgeGroups,
+                                  double crossingWidth, const std::string& origID) {
+        for (const EdgeVector& crossingEdges : crossingEdgeGroups) {
+            if (crossingEdges.empty() || node->checkCrossingDuplicated(crossingEdges)) {
+                continue;
+            }
+            NBNode::Crossing* c = node->addCrossing(crossingEdges, crossingWidth, node->isTLControlled());
+            if (saveOrigIDs && !origID.empty()) {
+                c->setParameter(SUMO_PARAM_ORIGID, origID);
+            }
+        }
+    };
+
+    struct DeferredCrosswalk {
+        const OpenDriveEdge* road;
+        const OpenDriveObject* obj;
+        Position center;
+        PositionVector footprint;
+        double crossingWidth;
+        double effectiveS;
+        double roadHdg;
+        double crosswalkAxis;
+        double junctionThreshold;
+    };
+    std::vector<DeferredCrosswalk> deferredJunctionCrosswalks;
+
+    // Pass 1: handle mid-block crosswalks on normal roads (splitting edges first)
+    for (const auto& item : edges) {
+        const OpenDriveEdge* e = item.second;
+        if (e->isInner) {
+            continue;
+        }
+        int cwSplitIndex = 0;
+        for (const OpenDriveObject& o : e->objects) {
+            if (StringUtils::to_lower_case(o.type) != "crosswalk") {
+                continue;
+            }
+            Position center;
+            PositionVector footprint;
+            double crossingWidth = NBEdge::UNSPECIFIED_WIDTH;
+            double effectiveS = 0.0;
+            double roadHdg = 0.0;
+            double crosswalkAxis = 0.0;
+            if (!computeCrosswalkGeometry(e, o, center, footprint, crossingWidth, effectiveS, roadHdg, crosswalkAxis)) {
+                continue;
+            }
+            const double cwEff = (crossingWidth == NBEdge::UNSPECIFIED_WIDTH ? defaultCrossingWidth : crossingWidth);
+            const double junctionThreshold = MAX2(cwEff * 1.5, 6.0);
+
+            bool nearRoadNode = false;
+            auto rnIt = roadNodes.find(e);
+            if (rnIt != roadNodes.end()) {
+                for (const auto& sn : rnIt->second) {
+                    if (fabs(effectiveS - sn.first) <= junctionThreshold) {
+                        nearRoadNode = true;
+                        break;
+                    }
+                }
+            }
+            if (nearRoadNode) {
+                deferredJunctionCrosswalks.push_back({e, &o, center, footprint, crossingWidth, effectiveS, roadHdg, crosswalkAxis, junctionThreshold});
+                continue;
+            }
+
+            // Mid-block candidate: locate live parallel edges crossed at center
+            struct MidCandidate {
+                NBEdge* edge;
+                double pos;
+                double across;
+                double halfWidth;
+                bool hit;
+                bool isPedOnly;
+            };
+            const double vx = -sin(crosswalkAxis);
+            const double vy = cos(crosswalkAxis);
+            std::vector<MidCandidate> midCands;
+            bool nearExistingSplit = false;
+            bool anyMidHit = false;
+            for (const auto& ecItem : nb.getEdgeCont()) {
+                NBEdge* const edge = ecItem.second;
+                const PositionVector& geom = edge->getGeometry();
+                const double geomLen = geom.length2D();
+                if (geomLen <= POSITION_EPS) {
+                    continue;
+                }
+                const double pos = geom.nearest_offset_to_point2D(center, false);
+                if (pos == GeomHelper::INVALID_OFFSET) {
+                    continue;
+                }
+                const Position pGeom = geom.positionAtOffset2D(pos);
+                if (pGeom.distanceTo2D(center) > 30.0) {
+                    continue;
+                }
+                const double edgeHdg = geom.rotationAtOffset(pos);
+                const double angDiff = fabs(GeomHelper::angleDiff(edgeHdg, crosswalkAxis));
+                if (MIN2(angDiff, M_PI - angDiff) > DEG2RAD(35.0)) {
+                    continue;
+                }
+                bool hit = false;
+                double minAcross = std::numeric_limits<double>::max();
+                double maxAcross = -std::numeric_limits<double>::max();
+                for (int l = 0; l < edge->getNumLanes(); ++l) {
+                    const PositionVector& lshape = edge->getLaneShape(l);
+                    const double lpos = lshape.nearest_offset_to_point2D(center, false);
+                    if (lpos == GeomHelper::INVALID_OFFSET) {
+                        continue;
+                    }
+                    const Position lp = lshape.positionAtOffset2D(lpos);
+                    const double lw = edge->getLaneWidth(l) != NBEdge::UNSPECIFIED_WIDTH ? edge->getLaneWidth(l) : SUMO_const_laneWidth;
+                    const double la = (lp.x() - center.x()) * vx + (lp.y() - center.y()) * vy;
+                    minAcross = MIN2(minAcross, la - lw / 2.);
+                    maxAcross = MAX2(maxAcross, la + lw / 2.);
+                    if (footprint.size() >= 3) {
+                        if (footprint.around(lp) || footprint.distance2D(lp) <= 0.5) {
+                            hit = true;
+                        }
+                    } else if (lp.distanceTo2D(center) <= lw + 2.0) {
+                        hit = true;
+                    }
+                }
+                if (maxAcross < minAcross) {
+                    continue;
+                }
+                if (hit && (pos <= junctionThreshold || geomLen - pos <= junctionThreshold)) {
+                    nearExistingSplit = true;
+                    break;
+                }
+                if (pos > junctionThreshold && geomLen - pos > junctionThreshold) {
+                    const bool isPedOnly = (edge->getFirstNonPedestrianLaneIndex(NBNode::FORWARD) < 0);
+                    midCands.push_back({edge, pos, 0.5 * (minAcross + maxAcross), 0.5 * (maxAcross - minAcross), hit, isPedOnly});
+                    if (hit) {
+                        anyMidHit = true;
+                    }
+                }
+            }
+            if (nearExistingSplit) {
+                deferredJunctionCrosswalks.push_back({e, &o, center, footprint, crossingWidth, effectiveS, roadHdg, crosswalkAxis, junctionThreshold});
+                continue;
+            }
+            if (!anyMidHit) {
+                continue;
+            }
+            std::sort(midCands.begin(), midCands.end(), [](const MidCandidate& a, const MidCandidate& b) {
+                return a.across < b.across;
+            });
+            int minIdx = (int)midCands.size();
+            int maxIdx = -1;
+            for (int i = 0; i < (int)midCands.size(); ++i) {
+                if (midCands[i].hit) {
+                    minIdx = MIN2(minIdx, i);
+                    maxIdx = MAX2(maxIdx, i);
+                }
+            }
+            while (minIdx > 0) {
+                const double gap = (midCands[minIdx].across - midCands[minIdx].halfWidth)
+                                   - (midCands[minIdx - 1].across + midCands[minIdx - 1].halfWidth);
+                if (gap > 4.0) {
+                    break;
+                }
+                minIdx--;
+            }
+            while (maxIdx + 1 < (int)midCands.size()) {
+                const double gap = (midCands[maxIdx + 1].across - midCands[maxIdx + 1].halfWidth)
+                                   - (midCands[maxIdx].across + midCands[maxIdx].halfWidth);
+                if (gap > 4.0) {
+                    break;
+                }
+                maxIdx++;
+            }
+            int pedCount = 0;
+            int vehEdgeCount = 0;
+            Position splitPos(0, 0, 0);
+            std::vector<std::pair<NBEdge*, double> > toSplit;
+            for (int i = minIdx; i <= maxIdx; ++i) {
+                NBEdge* const edge = midCands[i].edge;
+                toSplit.push_back(std::make_pair(edge, midCands[i].pos));
+                splitPos.add(edge->getGeometry().positionAtOffset2D(midCands[i].pos));
+                if (!midCands[i].isPedOnly) {
+                    vehEdgeCount++;
+                }
+                for (int l = 0; l < edge->getNumLanes(); ++l) {
+                    if ((edge->getPermissions(l) & SVC_PEDESTRIAN) != 0) {
+                        pedCount++;
+                    }
+                }
+            }
+            if (vehEdgeCount == 0 || (pedCount < 2 && !guessSidewalks)) {
+                continue;
+            }
+            splitPos.mul(1.0 / (double)toSplit.size());
+            std::string nodeID;
+            do {
+                nodeID = e->id + ".cw" + toString(cwSplitIndex++);
+            } while (nb.getNodeCont().retrieve(nodeID) != nullptr);
+            NBNode* splitNode = new NBNode(nodeID, splitPos);
+            if (!nb.getNodeCont().insert(splitNode)) {
+                delete splitNode;
+                continue;
+            }
+            bool anySplit = false;
+            for (const auto& sp : toSplit) {
+                NBEdge* const edge = sp.first;
+                const std::string id1 = nb.getEdgeCont().createUnusedID(edge->getID() + "[0]", "_");
+                const std::string id2 = nb.getEdgeCont().createUnusedID(edge->getID() + "[1]", "_");
+                if (nb.getEdgeCont().splitAt(nb.getDistrictCont(), edge, sp.second, splitNode, id1, id2,
+                                             edge->getNumLanes(), edge->getNumLanes())) {
+                    anySplit = true;
+                }
+            }
+            if (!anySplit) {
+                nb.getNodeCont().extract(splitNode, true);
+                continue;
+            }
+            nb.getEdgeCont().computeLaneShapes();
+            const std::vector<EdgeVector> groups = findCrossedEdgesAtNode(
+                    splitNode, center, footprint, crosswalkAxis,
+                    roadHdg + M_PI, true, MAX2(junctionThreshold, 10.0), guessSidewalks);
+            addCrossingsToNode(splitNode, groups, crossingWidth, o.id);
+        }
+    }
+
+    // Pass 2a: crosswalks on connecting roads inside junctions
+    for (const auto& item : edges) {
+        const OpenDriveEdge* e = item.second;
+        if (!e->isInner) {
+            continue;
+        }
+        NBNode* node = nullptr;
+        auto jIt = junctionNodes.find(e->junction);
+        if (jIt != junctionNodes.end()) {
+            node = jIt->second;
+        } else {
+            node = nb.getNodeCont().retrieve(e->junction);
+        }
+        if (!hasPedestrianAccess(node, guessSidewalks)) {
+            continue;
+        }
+        for (const OpenDriveObject& o : e->objects) {
+            if (StringUtils::to_lower_case(o.type) != "crosswalk") {
+                continue;
+            }
+            Position center;
+            PositionVector footprint;
+            double crossingWidth = NBEdge::UNSPECIFIED_WIDTH;
+            double effectiveS = 0.0;
+            double roadHdg = 0.0;
+            double crosswalkAxis = 0.0;
+            if (!computeCrosswalkGeometry(e, o, center, footprint, crossingWidth, effectiveS, roadHdg, crosswalkAxis)) {
+                continue;
+            }
+            std::set<NBEdge*> preferredEdges;
+            const LinkType targetLink = (effectiveS <= e->length / 2.0) ? OPENDRIVE_LT_PREDECESSOR : OPENDRIVE_LT_SUCCESSOR;
+            for (const OpenDriveLink& l : e->links) {
+                if (l.linkType == targetLink && l.elementType == OPENDRIVE_ET_ROAD) {
+                    auto reIt = edges.find(l.elementID);
+                    if (reIt != edges.end() && !reIt->second->laneSections.empty()) {
+                        const std::string& sumoID = (l.contactPoint == OPENDRIVE_CP_START)
+                                                    ? reIt->second->laneSections.front().sumoID
+                                                    : reIt->second->laneSections.back().sumoID;
+                        for (NBEdge* const ne : node->getEdges()) {
+                            const std::string& eid = ne->getID();
+                            if (eid == sumoID || eid == "-" + sumoID
+                                    || StringUtils::startsWith(eid, sumoID + "[")
+                                    || StringUtils::startsWith(eid, "-" + sumoID + "[")) {
+                                preferredEdges.insert(ne);
+                            }
+                        }
+                    }
+                }
+            }
+            const std::vector<EdgeVector> groups = findCrossedEdgesAtNode(
+                    node, center, footprint, crosswalkAxis,
+                    0.0, false, MAX2(e->length, 20.0), guessSidewalks,
+                    preferredEdges.empty() ? nullptr : &preferredEdges, false);
+            addCrossingsToNode(node, groups, crossingWidth, o.id);
+        }
+    }
+
+    // Pass 2b: crosswalks on normal roads near junctions or existing split nodes
+    for (const DeferredCrosswalk& dc : deferredJunctionCrosswalks) {
+        const OpenDriveEdge* e = dc.road;
+        const OpenDriveObject& o = *dc.obj;
+        NBNode* targetNode = nullptr;
+        double bestDist = std::numeric_limits<double>::max();
+        double preferredOutAngle = dc.roadHdg;
+
+        auto rnIt = roadNodes.find(e);
+        if (rnIt != roadNodes.end()) {
+            for (const auto& sn : rnIt->second) {
+                const double d = fabs(dc.effectiveS - sn.first);
+                if (d <= dc.junctionThreshold && d < bestDist && sn.second != nullptr) {
+                    bestDist = d;
+                    targetNode = sn.second;
+                    preferredOutAngle = (dc.effectiveS >= sn.first) ? dc.roadHdg : (dc.roadHdg + M_PI);
+                }
+            }
+        }
+        if (targetNode == nullptr) {
+            // Find an existing mid-block split node within junctionThreshold of center
+            for (const auto& nItem : nb.getNodeCont()) {
+                const double d = nItem.second->getPosition().distanceTo2D(dc.center);
+                if (d <= dc.junctionThreshold && d < bestDist) {
+                    bestDist = d;
+                    targetNode = nItem.second;
+                    preferredOutAngle = dc.roadHdg + M_PI;
+                }
+            }
+        }
+        if (!hasPedestrianAccess(targetNode, guessSidewalks)) {
+            continue;
+        }
+        if (targetNode->getCrossings().size() > 0 && targetNode->isSimpleContinuation()) {
+            continue;
+        }
+
+        // Check explicit lane validities on the object if present
+        bool hasRestrictingValidity = false;
+        bool allowRight = false;
+        bool allowLeft = false;
+        for (const auto& v : o.laneValidities) {
+            if (v.first == 0 && v.second == 0) {
+                allowRight = true;
+                allowLeft = true;
+            } else {
+                hasRestrictingValidity = true;
+                if (v.first < 0 || v.second < 0) {
+                    allowRight = true;
+                }
+                if (v.first > 0 || v.second > 0) {
+                    allowLeft = true;
+                }
+            }
+        }
+        std::set<NBEdge*> preferredEdges;
+        for (const OpenDriveLaneSection& ls : e->laneSections) {
+            if (ls.sumoID.empty()) {
+                continue;
+            }
+            for (NBEdge* const ne : targetNode->getEdges()) {
+                const std::string& eid = ne->getID();
+                const bool isRight = (eid == "-" + ls.sumoID || StringUtils::startsWith(eid, "-" + ls.sumoID + "["));
+                const bool isLeft = (eid == ls.sumoID || StringUtils::startsWith(eid, ls.sumoID + "["));
+                if ((isRight && (!hasRestrictingValidity || allowRight))
+                        || (isLeft && (!hasRestrictingValidity || allowLeft))) {
+                    preferredEdges.insert(ne);
+                }
+            }
+        }
+        const bool restrictToPref = hasRestrictingValidity && !(allowRight && allowLeft) && !preferredEdges.empty();
+        const std::vector<EdgeVector> groups = findCrossedEdgesAtNode(
+                targetNode, dc.center, dc.footprint, dc.crosswalkAxis,
+                preferredOutAngle, true, MAX2(dc.junctionThreshold, 10.0), guessSidewalks,
+                preferredEdges.empty() ? nullptr : &preferredEdges, restrictToPref);
+        addCrossingsToNode(targetNode, groups, dc.crossingWidth, o.id);
     }
 }
 
@@ -2552,6 +3322,8 @@ NIImporter_OpenDrive::myStartElement(int element,
                                                || myElementStack.back() == OPENDRIVE_TAG_SIGNALREFERENCE)) {
                 myCurrentEdge.signals.back().minLane = fromLane;
                 myCurrentEdge.signals.back().maxLane = toLane;
+            } else if (myElementStack.size() >= 1 && myElementStack.back() == OPENDRIVE_TAG_OBJECT && !myCurrentEdge.objects.empty()) {
+                myCurrentEdge.objects.back().laneValidities.push_back(std::make_pair(fromLane, toLane));
             }
         }
         break;
@@ -2727,6 +3499,30 @@ NIImporter_OpenDrive::myStartElement(int element,
                     o.t = tStart * (1 - a) + tEnd * a;
                     myCurrentEdge.objects.push_back(o);
                     o.s += dist;
+                }
+            }
+        }
+        break;
+        case OPENDRIVE_TAG_CORNERLOCAL: {
+            if (!myCurrentEdge.objects.empty() && !myElementStack.empty()
+                    && myElementStack.back() == OPENDRIVE_TAG_OUTLINE
+                    && std::find(myElementStack.begin(), myElementStack.end(), OPENDRIVE_TAG_OBJECT) != myElementStack.end()) {
+                const double u = attrs.get<double>(OPENDRIVE_ATTR_U, myCurrentEdge.objects.back().id.c_str(), ok);
+                const double v = attrs.get<double>(OPENDRIVE_ATTR_V, myCurrentEdge.objects.back().id.c_str(), ok);
+                if (ok) {
+                    myCurrentEdge.objects.back().outlineLocal.push_back(Position(u, v));
+                }
+            }
+        }
+        break;
+        case OPENDRIVE_TAG_CORNERROAD: {
+            if (!myCurrentEdge.objects.empty() && !myElementStack.empty()
+                    && myElementStack.back() == OPENDRIVE_TAG_OUTLINE
+                    && std::find(myElementStack.begin(), myElementStack.end(), OPENDRIVE_TAG_OBJECT) != myElementStack.end()) {
+                const double s = attrs.get<double>(OPENDRIVE_ATTR_S, myCurrentEdge.objects.back().id.c_str(), ok);
+                const double t = attrs.get<double>(OPENDRIVE_ATTR_T, myCurrentEdge.objects.back().id.c_str(), ok);
+                if (ok) {
+                    myCurrentEdge.objects.back().outlineRoad.push_back(Position(s, t));
                 }
             }
         }
