@@ -1,0 +1,6 @@
+<data>
+    <interval id="summary" count="100">
+        <entry id="a" count="3"/>
+        <entry id="b" count="5"/>
+    </interval>
+</data>
