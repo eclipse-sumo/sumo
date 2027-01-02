@@ -820,6 +820,17 @@ Vehicle::changeTarget(const std::string& vehID, const std::string& edgeID) {
 
 
 void
+Vehicle::changeTarget(const std::string& vehID, const std::string& edgeID, const std::string& arrivalLane,
+                      const std::string& arrivalPos, const std::string& arrivalSpeed) {
+    if (arrivalLane.empty() && arrivalPos.empty() && arrivalSpeed.empty()) {
+        changeTarget(vehID, edgeID);
+    } else {
+        Dom::setStringVector(libsumo::CMD_CHANGETARGET, vehID, {edgeID, arrivalLane, arrivalPos, arrivalSpeed});
+    }
+}
+
+
+void
 Vehicle::changeLane(const std::string& vehID, int laneIndex, double duration) {
     tcpip::Storage content;
     StoHelp::writeCompound(content, 2);

@@ -1201,12 +1201,16 @@ class VehicleDomain(VTypeDomain):
         """
         self.setParameter(vehID, "device.toc.requestToC", str(leadTime))
 
-    def changeTarget(self, vehID, edgeID):
-        """changeTarget(string, string) -> None
+    def changeTarget(self, vehID, edgeID, arrivalLane="", arrivalPos="", arrivalSpeed=""):
+        """changeTarget(string, string, string, string, string) -> None
 
-        The vehicle's destination edge is set to the given edge id. The route is rebuilt.
+        Rebuild the route to edgeID. Arrival settings use the same values as
+        vehicle.add. An empty string keeps the vehicle's existing setting.
         """
-        self._setCmd(tc.CMD_CHANGETARGET, vehID, "s", edgeID)
+        if arrivalLane == "" and arrivalPos == "" and arrivalSpeed == "":
+            self._setCmd(tc.CMD_CHANGETARGET, vehID, "s", edgeID)
+        else:
+            self._setCmd(tc.CMD_CHANGETARGET, vehID, "l", [edgeID, arrivalLane, arrivalPos, arrivalSpeed])
 
     def setType(self, vehID, typeID):
         """setType(string, string) -> None
