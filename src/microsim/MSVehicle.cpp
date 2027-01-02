@@ -1625,15 +1625,20 @@ MSVehicle::isStoppedOnLane() const {
 
 bool
 MSVehicle::keepStopping(bool afterProcessing) const {
-    if (isStopped()) {
-        // when coming out of vehicleTransfer we must shift the time forward
-        return (myStops.front().duration - (afterProcessing ? DELTA_T : 0) > 0 || isStoppedTriggered() || myStops.front().pars.collision
-                || myStops.front().pars.breakDown || (myStops.front().getSpeed() > 0
-                        && (myState.myPos < MIN2(myStops.front().pars.endPos, myStops.front().lane->getLength() - POSITION_EPS))
-                        && (myStops.front().pars.parking == ParkingType::ONROAD || getSpeed() >= SUMO_const_haltingSpeed)));
-    } else {
+    if (!isStopped()) {
         return false;
     }
+    const MSStop& stop = myStops.front();
+    // when coming out of vehicleTransfer we must shift the time forward
+    if (stop.duration - (afterProcessing ? DELTA_T : 0) > 0 || isStoppedTriggered() || stop.pars.collision || stop.pars.breakDown) {
+        return true;
+    }
+    if (stop.getSpeed() <= 0) {
+        return false;
+    }
+    const double waypointPos = myLaneChangeModel->isOpposite() ? myLane->getOppositePos(myState.myPos) : myState.myPos;
+    return waypointPos < MIN2(stop.pars.endPos, stop.lane->getLength() - POSITION_EPS)
+           && (stop.pars.parking == ParkingType::ONROAD || getSpeed() >= SUMO_const_haltingSpeed);
 }
 
 
@@ -1882,7 +1887,11 @@ MSVehicle::processNextStop(double currentVelocity) {
                 // count (long) busStop as reached when fully within and jammed before the designated spot
                 reachedThreshold = MIN2(reachedThreshold, stop.pars.startPos + getLength());
             }
-            const bool posReached = myState.pos() >= reachedThreshold && currentVelocity <= stop.getSpeed() + SUMO_const_haltingSpeed && myLane == stop.lane;
+            const bool oppositeWaypoint = stop.isOpposite && stop.getSpeed() > 0 && !useStoppingPlace;
+            const bool reachedPosition = oppositeWaypoint
+                                         ? myLane->getOppositePos(myState.pos()) >= stop.pars.startPos - NUMERICAL_EPS
+                                         : myState.pos() >= reachedThreshold;
+            const bool posReached = reachedPosition && currentVelocity <= stop.getSpeed() + SUMO_const_haltingSpeed && myLane == stop.lane;
 #ifdef DEBUG_STOPS
             if (DEBUG_COND) {
                 std::cout <<  "   pos=" << myState.pos() << " speed=" << currentVelocity << " targetPos=" << targetPos << " fits=" << fitsOnStoppingPlace
@@ -2615,12 +2624,13 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
 #endif
                 double stopSpeed = laneMaxV;
                 if (isWaypoint) {
+                    const double waypointPos = opposite ? myLane->getOppositePos(myState.myPos) : myState.myPos;
                     bool waypointWithStop = false;
                     if (stop.getUntil() > t) {
                         // check if we have to slow down or even stop
                         SUMOTime time2end = 0;
                         if (stop.reached) {
-                            time2end = TIME2STEPS((stop.pars.endPos - myState.myPos) / stop.getSpeed());
+                            time2end = TIME2STEPS((stop.pars.endPos - waypointPos) / stop.getSpeed());
                         } else {
                             time2end = TIME2STEPS(
                                            // time to reach waypoint start
@@ -2643,7 +2653,7 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
                     }
                     if (stop.reached) {
                         stopSpeed = MIN2(stop.getSpeed(), stopSpeed);
-                        if (myState.myPos >= stop.pars.endPos && !waypointWithStop) {
+                        if (waypointPos >= stop.pars.endPos && !waypointWithStop) {
                             stopDist = std::numeric_limits<double>::max();
                         }
                     } else {

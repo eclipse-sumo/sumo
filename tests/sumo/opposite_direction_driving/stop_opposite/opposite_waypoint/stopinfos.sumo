@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<stops xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/stopinfo_file.xsd">
+    <stopinfo id="ego" type="DEFAULT_VEHTYPE" lane="-a_0" pos="119.45" parking="0" started="5.90" ended="11.30" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00" state="waypoint"/>
+    <stopinfo id="forward" type="DEFAULT_VEHTYPE" lane="a_0" pos="80.55" parking="0" started="35.90" ended="41.30" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00" state="waypoint"/>
+    <stopinfo id="opposite_point" type="DEFAULT_VEHTYPE" lane="-a_0" pos="119.45" parking="0" started="68.80" ended="68.90" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00" state="waypoint"/>
+    <stopinfo id="opposite_early_until" type="DEFAULT_VEHTYPE" lane="-a_0" pos="119.45" parking="0" started="95.90" ended="101.30" delay="4.30" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00" state="waypoint"/>
+    <stopinfo id="opposite_late_until" type="DEFAULT_VEHTYPE" lane="-a_0" pos="120.00" parking="0" started="125.90" ended="150.00" delay="0.00" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00" state="waypointStopped"/>
+</stops>
