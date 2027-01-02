@@ -1,0 +1,12 @@
+<nodes>
+    <node id="W" x="-100" y="0"/>
+    <node id="L" x="-30" y="0" type="traffic_light" tl="J"/>
+    <node id="R" x="30" y="0" type="traffic_light" tl="J"/>
+    <node id="E" x="100" y="0"/>
+    <node id="N1" x="-30" y="80"/>
+    <node id="S1" x="-30" y="-80"/>
+    <node id="N2" x="30" y="80"/>
+    <node id="S2" x="30" y="-80"/>
+    <node id="U" x="0" y="0"/>
+    <node id="V" x="15" y="0"/>
+</nodes>
