@@ -139,6 +139,12 @@ You can install either the applications: `pip install eclipse-sumo` or only trac
 This should work for Windows, macOS and all Linux distributions with `glibc >= 2.28` (e.g. Ubuntu 18.10+, Debian 10+, AlmaLinux/RHEL 8+, Fedora 29+). Linux wheels are provided as
 [manylinux_2_28](https://github.com/pypa/manylinux) packages for `x86_64` and `aarch64`. The wheels have full feature support (including GDAL, Parquet, Eigen, and JuPedSim) but no GUI extras (3D views with OpenSceneGraph, video recording with ffmpeg).
 
+To install the SUMO applications in an isolated environment, [install pipx](https://pipx.pypa.io/stable/how-to/install-pipx.html) and run this command.
+
+```bash
+pipx install eclipse-sumo
+```
+
 The applications (eclipse-sumo) are available for all Python 3 versions, libsumo only for Python 3.9 and above. This gives an easy way to test
 a new SUMO version via [virtual environments](https://docs.python.org/3/library/venv.html) or a nightly build using the following commands (on Linux):
 ```
