@@ -360,6 +360,15 @@ MSMeanData::MeanDataValueTracker::isEmpty() const {
 
 
 void
+MSMeanData::MeanDataValues::writeEdge(OutputDevice& dev, const SumoXMLAttrMask& attributeMask,
+                                     SUMOTime period, const MSEdge& edge, double defaultTravelTime,
+                                     int numVehicles) const {
+    write(dev, attributeMask, period, edge.getNumDrivingLanes(), edge.getSpeedLimit(),
+          defaultTravelTime, numVehicles);
+}
+
+
+void
 MSMeanData::MeanDataValueTracker::write(OutputDevice& dev,
                                         const SumoXMLAttrMask& attributeMask,
                                         const SUMOTime period,
@@ -370,6 +379,16 @@ MSMeanData::MeanDataValueTracker::write(OutputDevice& dev,
     myCurrentData.front()->myValues->write(dev, attributeMask, period, numLanes, speedLimit,
                                            defaultTravelTime,
                                            myCurrentData.front()->myNumVehicleEntered);
+}
+
+
+void
+MSMeanData::MeanDataValueTracker::writeEdge(OutputDevice& dev, const SumoXMLAttrMask& attributeMask,
+                                           SUMOTime period, const MSEdge& edge, double defaultTravelTime,
+                                           int /*numVehicles*/) const {
+    const auto& current = myCurrentData.front();
+    current->myValues->writeEdge(dev, attributeMask, period, edge,
+                                 defaultTravelTime, current->myNumVehicleEntered);
 }
 
 
@@ -707,10 +726,8 @@ MSMeanData::writeEdge(OutputDevice& dev,
             if (myDumpEmpty || (myPrintModified && edge->getLanes()[0]->isSpeedModified()) || !data->isEmpty()) {
                 writePrefix(dev, *data, SUMO_TAG_EDGE, getEdgeID(edge));
                 for (MeanDataValues* d = data; d != nullptr; d = d->getSubData()) {
-                    d->write(dev, myWrittenAttributes, stopTime - startTime,
-                             edge->getNumDrivingLanes(),
-                             edge->getSpeedLimit(),
-                             myPrintDefaults ? edge->getLength() / edge->getSpeedLimit() : -1.);
+                    d->writeEdge(dev, myWrittenAttributes, stopTime - startTime, *edge,
+                                 myPrintDefaults ? edge->getLength() / edge->getSpeedLimit() : -1.);
                 }
                 dev.closeTag();
             }
@@ -756,8 +773,8 @@ MSMeanData::writeEdge(OutputDevice& dev,
             if (myDumpEmpty || !meanData->isEmpty()) {
                 writePrefix(dev, *meanData, SUMO_TAG_EDGE, edge->getID());
                 for (MeanDataValues* data = meanData; data != nullptr; data = data->getSubData()) {
-                    data->write(dev, myWrittenAttributes, stopTime - startTime, edge->getNumDrivingLanes(), edge->getSpeedLimit(),
-                                myPrintDefaults ? edge->getLength() / edge->getSpeedLimit() : -1.);
+                    data->writeEdge(dev, myWrittenAttributes, stopTime - startTime, *edge,
+                                    myPrintDefaults ? edge->getLength() / edge->getSpeedLimit() : -1.);
                 }
                 dev.closeTag();
             }
@@ -779,8 +796,8 @@ MSMeanData::writeEdge(OutputDevice& dev,
             if (writeCheck || !sumData->isEmpty()) {
                 writePrefix(dev, *sumData, SUMO_TAG_EDGE, getEdgeID(edge));
                 for (MeanDataValues* data = sumData; data != nullptr; data = data->getSubData()) {
-                    data->write(dev, myWrittenAttributes, stopTime - startTime, edge->getNumDrivingLanes(), edge->getSpeedLimit(),
-                                myPrintDefaults ? edge->getLength() / edge->getSpeedLimit() : -1.);
+                    data->writeEdge(dev, myWrittenAttributes, stopTime - startTime, *edge,
+                                    myPrintDefaults ? edge->getLength() / edge->getSpeedLimit() : -1.);
                 }
                 dev.closeTag();
             }

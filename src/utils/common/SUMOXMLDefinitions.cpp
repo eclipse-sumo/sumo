@@ -602,6 +602,7 @@ SequentialStringBijection::Entry SUMOXMLDefinitions::attrs[] = {
     { "timeLoss",               SUMO_ATTR_TIMELOSS },
     { "speed",                  SUMO_ATTR_SPEED },
     { "speedRelative",          SUMO_ATTR_SPEEDREL },
+    { "relativeCapacity",       SUMO_ATTR_RELATIVECAPACITY },
     { "departed",               SUMO_ATTR_DEPARTED },
     { "arrived",                SUMO_ATTR_ARRIVED },
     { "entered",                SUMO_ATTR_ENTERED },
