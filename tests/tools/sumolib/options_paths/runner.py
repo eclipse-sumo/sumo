@@ -55,4 +55,46 @@ with TemporaryDirectory() as directory:
     overridden = parser.parse_args(["-c", str(cfg), "--net-file", "working.net.xml"])
     assert overridden.net_file == "working.net.xml"
 
+    parser = ArgumentParser()
+    parser.add_argument("routefiles", nargs="+", type=parser.file_list)
+    parser.add_argument("--output-file", type=parser.file)
+    cfg.write_text("""<configuration>
+    <routefiles value="first route.xml,second route.xml"/>
+</configuration>
+""", encoding="utf-8")
+    options = parser.parse_args(["-c", str(cfg)])
+    assert options.routefiles == ["first route.xml", "second route.xml"]
+
+    for names in (["first route.xml"], ["first route.xml", "second route.xml"]):
+        cfg.write_text("""<configuration relative-paths="true">
+    <routefiles value="%s"/>
+    <output-file value="output file.xml"/>
+</configuration>
+""" % ",".join(names), encoding="utf-8")
+        options = parser.parse_args(["-c", str(cfg)])
+        assert list(map(Path, options.routefiles)) == [cfg.parent / name for name in names]
+        assert Path(options.output_file) == cfg.parent / "output file.xml"
+        overridden = parser.parse_args(["-c", str(cfg), "--output-file", "override.xml"])
+        assert overridden.routefiles == options.routefiles
+        assert overridden.output_file == "override.xml"
+
+    scalar = ArgumentParser()
+    scalar.add_argument("routefiles", type=scalar.file_list)
+    scalar.add_argument("--output-file", type=scalar.file)
+    options = scalar.parse_args(["-c", str(cfg)])
+    assert list(map(Path, options.routefiles.split(","))) == [
+        cfg.parent / "first route.xml", cfg.parent / "second route.xml"]
+
+    reordered = ArgumentParser()
+    reordered.add_argument("routefiles", nargs="+", type=reordered.file_list)
+    reordered.add_argument("tail", type=reordered.file)
+    cfg.write_text("""<configuration relative-paths="true">
+    <tail value="last file.xml"/>
+    <routefiles value="first route.xml,second route.xml"/>
+</configuration>
+""", encoding="utf-8")
+    options = reordered.parse_args(["-c", str(cfg)])
+    assert list(map(Path, options.routefiles)) == [cfg.parent / "first route.xml", cfg.parent / "second route.xml"]
+    assert Path(options.tail) == cfg.parent / "last file.xml"
+
 print("Tool configuration files resolve their relative file options.")
