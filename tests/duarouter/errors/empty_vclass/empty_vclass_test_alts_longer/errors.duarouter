@@ -1,2 +1,3 @@
 Error: Attribute 'vClass' in definition of vType '0' is empty.
+Warning: Ignoring unknown attribute 'model' in vType '0'.
 Quitting (on error).
