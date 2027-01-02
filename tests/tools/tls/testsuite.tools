@@ -15,3 +15,6 @@ createTlsCsv
 
 # compute how much green time (percent) each link receives in a signal plan or recording
 tls_analyzeSplit
+
+# Generate actuated tlLogic and induction loops for bus priority without TraCI
+busPriority

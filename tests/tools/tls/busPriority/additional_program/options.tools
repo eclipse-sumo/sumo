@@ -1,0 +1,2 @@
+-n input_net.net.xml -a input_additional.add.xml -o out.add.xml --tls-ids 0 --program-id act --output-program-id prio --vtypes busType --yellow-time 4 --min-dur 6 --max-dur 45 --signout-time 8
+tools/tls/busPriority.py

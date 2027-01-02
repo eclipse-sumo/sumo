@@ -1,0 +1,8 @@
+# Basic approach-level priority generated from static network tlLogic
+basic
+
+# Upstream detector placement with nextEdges filtering and existing phase reuse
+upstream_nextEdges
+
+# Loading an actuated tlLogic from an external additional file with custom timings
+additional_program
