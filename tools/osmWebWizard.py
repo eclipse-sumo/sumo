@@ -546,15 +546,10 @@ class Builder(object):
             if self.data.get("poly"):
                 files += ["poly"]
 
-            # translate the pseudo file names to real file names
-            files = list(map(lambda name: self.files[name], files))
-
-            if self.routenames:
-                files += self.routenames
-
-            # add the files to the zip
-            for name in files:
-                zipfile.write(name)
+            files = [self.files[name] for name in files]
+            files += self.routenames + self.additionalFiles
+            for name in dict.fromkeys(files):
+                zipfile.write(name, os.path.relpath(name, self.tmp))
 
         # now open the zip file as raw
         with open(self.files["zip"], "rb") as zipfile:
@@ -649,7 +644,7 @@ class OSMImporterHTTPHandler(SimpleHTTPRequestHandler):
             if self.server.local:
                 builder.openSUMO()
             else:
-                self.server.messages.append(b"zip " + builder.createZip())
+                self.server.messages.append("zip " + builder.createZip().decode("ascii"))
                 builder.finalize()
         except ssl.CertificateError:
             self.report(builder.TL("Error with SSL certificate, try 'pip install -U certifi'."))
