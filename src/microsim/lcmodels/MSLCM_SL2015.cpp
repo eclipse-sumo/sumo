@@ -2817,14 +2817,18 @@ MSLCM_SL2015::decideDirection(StateAndDist sd1, StateAndDist sd2) const {
                     return sd1;
                 }
             }
+            // Lateral braking may temporarily move against the intended maneuver.
+            const bool opposingSpeedGain = (reason1 | reason2) == (LCA_STRATEGIC | LCA_SPEEDGAIN)
+                                           && sd1.maneuverDist * sd2.maneuverDist < 0;
+            const bool sameDirection = sd1.sameDirection(sd2) && !opposingSpeedGain;
             // decide whether right or left has higher priority (lower value in enum LaneChangeAction)
             if (reason1 < reason2) {
                 //if (DEBUG_COND) std::cout << "   " << (sd1.state & LCA_CHANGE_REASONS) << " < " << (sd2.state & LCA_CHANGE_REASONS) << "\n";
-                return (!can1 && can2 && sd1.sameDirection(sd2)) ? sd2 : sd1;
+                return (!can1 && can2 && sameDirection) ? sd2 : sd1;
                 //return sd1;
             } else if (reason1 > reason2) {
                 //if (DEBUG_COND) std::cout << "   " << (sd1.state & LCA_CHANGE_REASONS) << " > " << (sd2.state & LCA_CHANGE_REASONS) << "\n";
-                return (!can2 && can1 && sd1.sameDirection(sd2)) ? sd1 : sd2;
+                return (!can2 && can1 && sameDirection) ? sd1 : sd2;
                 //return sd2;
             } else {
                 // same priority.
