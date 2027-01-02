@@ -49,6 +49,9 @@ matchThreshold
 # test vehicle.getDistance
 odometer
 
+# moveToXY calls which are less frequent than the simulation steps (#8652)
+actionStepLength
+
 # tests for mapping vehicle at low step length (#10448)
 low_stepLength
 

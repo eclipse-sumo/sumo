@@ -210,6 +210,18 @@ vehicle will assume the angle of the best found lane. When mapping the
 vehicle outside the road network, the angle will be computed from the
 previous and the new position instead.
 
+To call moveToXY less often than every simulation step, set the
+[actionStepLength](../Simulation/Basic_Definition.md#defining_the_action_step_length) of the
+vehicle to the period of the calls or higher. Then each call is an action step.
+The speed is computed from the position of the previous call and the time since
+then if that call is at most actionStepLength ago. The vehicle keeps this speed
+until the next call or until actionStepLength has passed. During that time it
+does not react to other vehicles or traffic lights. The speed stays
+limited by the lane speed limit and, depending on the
+[speed mode](#speed_mode_0xb3), by the emergency deceleration during the time
+since the previous call. If there was no other call within actionStepLength, a
+vehicle that is moved to another lane reacts in the next simulation step.
+
 !!! note
     This function can also be used to force a vehicle into the network that [has been loaded](../Simulation/VehicleInsertion.md#loading) but could not depart due to having its departure lane blocked.
 

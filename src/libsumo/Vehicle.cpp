@@ -1901,6 +1901,10 @@ Vehicle::moveToXY(const std::string& vehID, const std::string& edgeID, const int
 #ifdef DEBUG_MOVEXY
         std::cout << SIMTIME << " veh=" << vehID + " moveToXYResult lane='" << Named::getIDSecure(lane) << "' lanePos=" << lanePos << " lanePosLat=" << lanePosLat << "\n";
 #endif
+        if (veh->getActionStepLength() > DELTA_T) {
+            // the current step becomes an action step
+            veh->resetActionOffset();
+        }
         Helper::setRemoteControlled(veh, pos, lane, lanePos, lanePosLat, angle, routeOffset, edges, MSNet::getInstance()->getCurrentTimeStep());
         if (!veh->isOnRoad()) {
             MSNet::getInstance()->getInsertionControl().alreadyDeparted(veh);
