@@ -154,7 +154,7 @@ simulation network ahead of the simulation.
     The **no-block-heuristic** does not apply to *geometry-like* nodes (nodes without intersecting streams of traffic)
 
 !!! note
-    Junction blocking cannot occur when using option **--no-internal-links**
+    With **--no-internal-links**, vehicles cross junctions without occupying internal lanes. The no-block heuristic still lets competing traffic proceed when an outgoing lane lacks space.
 
 ## [netconvert](../netconvert.md) options for allowing drivers to drive onto an intersections
 

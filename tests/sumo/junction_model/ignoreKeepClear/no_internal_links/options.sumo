@@ -1,0 +1,3 @@
+--no-step-log --no-duration-log --no-internal-links
+--net-file no_space_behind_junction/net.net.xml -r input_routes.rou.xml
+--end 45 --time-to-teleport -1 --tripinfo-output tripinfos.xml --tripinfo-output.write-unfinished
