@@ -165,6 +165,9 @@
         <!-- Expand the end of the last loaded weight interval to infinity -->
         <weights.expand value="false" synonymes="expand-weights" deprecated="expand-weights" type="BOOL"/>
 
+        <!-- Use traveltime as default effort for edges without loaded effort (except connectors) -->
+        <weights.default-effort-traveltime value="false" type="BOOL"/>
+
         <!-- Apply the given time penalty when computing routing costs for minor-link internal lanes -->
         <weights.minor-penalty value="1.5" type="FLOAT"/>
 

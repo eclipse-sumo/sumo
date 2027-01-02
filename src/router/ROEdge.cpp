@@ -43,6 +43,7 @@
 // static member definitions
 // ===========================================================================
 bool ROEdge::myInterpolate = false;
+bool ROEdge::myDefaultEffortTravelTime = false;
 bool ROEdge::myHaveTTWarned = false;
 bool ROEdge::myHaveEWarned = false;
 ROEdgeVector ROEdge::myEdges;

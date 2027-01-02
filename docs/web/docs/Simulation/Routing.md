@@ -199,7 +199,7 @@ computed based on the travel time values described above. The effort can
 also be set using *traci.edge.setEffort*.
 
 !!! caution
-    The default effort value is 0 which causes detour routes to be preferred when not loading sensible effort values.
+    The default effort value for edges without stored effort is `0.001` (`NUMERICAL_EPS`, and `0` for TAZ connectors and internal edges). Unweighted detours are therefore still cheaper than edges with large loaded efforts. Pass option **--weights.default-effort-traveltime** to use edge traveltime as the default effort for all edges except TAZ connectors.
 
 The applications [duarouter](../duarouter.md) and [marouter](../marouter.md) also support the options **--weight-file** and **--weight-attribute** and this may be used to ready any edge attribute value in the given file.
 

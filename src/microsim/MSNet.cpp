@@ -161,7 +161,13 @@ MSNet::getEffort(const MSEdge* const e, const SUMOVehicle* const v, double t) {
     if (getInstance()->getWeightsStorage().retrieveExistingEffort(e, t, value)) {
         return value;
     }
-    return 0;
+    if (e->isTazConnector()) {
+        return 0;
+    }
+    if (MSGlobals::gWeightsDefaultEffortTravelTime) {
+        return getTravelTime(e, v, t);
+    }
+    return e->isInternal() ? 0 : NUMERICAL_EPS;
 }
 
 

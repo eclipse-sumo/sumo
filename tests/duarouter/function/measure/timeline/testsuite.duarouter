@@ -4,5 +4,5 @@ CO
 # Three vehicles; each sing values from the next range; first should use left
 HC_range_override
 
-
-
+# Default effort for edges without stored custom weight should prefer fewer edges (BFS)
+custom_default

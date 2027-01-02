@@ -155,7 +155,11 @@ measures](../Simulation/Output/Lane-_or_Edge-based_Traffic_Measures.md).
 By default this uses the **traveltime** attribute of edges. The option **--weight-attribute** {{DT_STR}}
 can be used to use other attributes for routing. Weight files that only
 contain some of the network edges are permitted. If undefined, the
-traveltime of an edge defaults to the free-flow traveltime. Also, only
+traveltime of an edge defaults to the free-flow traveltime. For custom
+effort attributes, edges without loaded effort default to `0.001`
+(`NUMERICAL_EPS`, and `0` for TAZ connectors and internal edges). Pass
+option **--weights.default-effort-traveltime** to default missing custom
+efforts to edge traveltime for all edges except TAZ connectors. Also, only
 the *weight-attribute* must be defined:
 
 ```xml
