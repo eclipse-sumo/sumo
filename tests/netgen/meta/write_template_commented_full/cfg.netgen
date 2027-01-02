@@ -585,6 +585,9 @@
         <!-- Build left-before-right junctions instead of right-before-left junctions -->
         <junctions.left-before-right value="false" type="BOOL"/>
 
+        <!-- Guess zipper merge junctions at lane reductions with incoming speed below FLOAT (m/s) -->
+        <zipper-guess.speed-threshold value="-1" type="FLOAT"/>
+
         <!-- Omits internal links -->
         <no-internal-links value="false" type="BOOL"/>
 

@@ -914,6 +914,15 @@ private:
     /// @brief get the reduction in driving lanes at this junction
     void getReduction(const NBEdge* in, const NBEdge* out, int& inOffset, int& inEnd, int& outOffset, int& outEnd, int& reduction) const;
 
+    /// @brief get the driving-lane range and reduction for zipper merging between continuation edges
+    bool getZipperLaneRange(const NBEdge* in, const NBEdge* out, int& inOffset, int& inEnd, int& outOffset, int& outEnd, int& reduction) const;
+
+    /// @brief check whether the continuation from in to out is a lane reduction below speedThreshold suitable for zipper merging
+    bool isZipperLaneReduction(const NBEdge* in, const NBEdge* out, double speedThreshold) const;
+
+    /// @brief connect incoming driving lanes to outgoing lanes for a zipper lane reduction
+    bool setZipperConnections(NBEdge* in, NBEdge* out);
+
     /// @brief helper function to add connections for unsatisfied modes
     SVCPermissions findToLaneForPermissions(NBEdge* currentOutgoing, int fromLane, NBEdge* incoming, SVCPermissions unsatisfied);
 
