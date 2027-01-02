@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-22T20:27:24.753614+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
+<!-- generated on 2026-12-23T06:00:52.201013-05:00 by Eclipse SUMO netconvert v1_27_1+2812-6cbf87b790b7
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -46,10 +46,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <type id="highway.service" priority="1" numLanes="1" speed="5.56" allow="pedestrian delivery bicycle" oneway="0"/>
 
     <edge id=":1665723004_0" function="internal">
-        <lane id=":1665723004_0_0" index="0" allow="bus bicycle" speed="9.22" length="12.25" shape="572.76,676.26 571.43,679.54 570.76,682.36 571.07,684.98 572.69,687.71"/>
+        <lane id=":1665723004_0_0" index="0" allow="bus" speed="9.22" length="12.25" shape="572.76,676.26 571.43,679.54 570.76,682.36 571.07,684.98 572.69,687.71"/>
     </edge>
     <edge id=":1665723004_1" function="internal">
-        <lane id=":1665723004_1_0" index="0" allow="bus bicycle" speed="3.65" length="4.67" shape="572.76,676.26 571.55,677.05 570.66,677.10 570.08,676.42 569.82,675.00"/>
+        <lane id=":1665723004_1_0" index="0" allow="bus" speed="3.65" length="4.67" shape="572.76,676.26 571.55,677.05 570.66,677.10 570.08,676.42 569.82,675.00"/>
     </edge>
     <edge id=":1665723004_2" function="internal">
         <lane id=":1665723004_2_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="5.51" length="8.46" shape="563.01,675.98 564.80,677.39 566.72,677.68 568.49,676.87 569.82,675.00"/>
@@ -63,7 +63,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":2032008711_0_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="5.00" shape="1528.29,2618.00 1529.38,2622.88"/>
     </edge>
     <edge id=":35215949_0" function="internal">
-        <lane id=":35215949_0_0" index="0" allow="bus bicycle" speed="3.65" length="4.67" shape="614.75,552.01 615.40,550.73 616.15,550.23 616.99,550.53 617.93,551.63"/>
+        <lane id=":35215949_0_0" index="0" allow="bus" speed="3.65" length="4.67" shape="614.75,552.01 615.40,550.73 616.15,550.23 616.99,550.53 617.93,551.63"/>
     </edge>
     <edge id=":833044434_0" function="internal">
         <lane id=":833044434_0_0" index="0" allow="bicycle" speed="4.99" length="5.08" shape="1550.10,2686.80 1548.75,2687.22 1547.90,2687.96 1547.53,2689.03 1547.65,2690.44"/>
@@ -103,7 +103,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </edge>
 
     <edge id="-153959895" from="35215949" to="1665723004" priority="3" type="highway.residential" spreadType="roadCenter" shape="616.34,551.82 617.67,562.72 616.14,570.59 592.97,624.87 567.65,684.15">
-        <lane id="-153959895_0" index="0" allow="bus bicycle" speed="8.33" length="134.06" shape="617.93,551.63 619.29,562.78 617.68,571.06 594.44,625.50 572.76,676.26"/>
+        <lane id="-153959895_0" index="0" allow="bus" speed="8.33" length="134.06" shape="617.93,551.63 619.29,562.78 617.68,571.06 594.44,625.50 572.76,676.26"/>
         <param key="busway" value="opposite_lane"/>
         <param key="highway" value="residential"/>
         <param key="lit" value="yes"/>

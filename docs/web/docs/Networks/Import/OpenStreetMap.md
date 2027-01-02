@@ -433,6 +433,10 @@ By default, rail signals of category "main" and "combined" are imported. In case
 
 When setting option **--construction-date YYYY-MM-DD**, OSM ways and public-transport stop nodes tagged as `construction` or `proposed` (including `construction:*` and `proposed:*` prefixes) are promoted to their target type when `opening_date` is on or before the given date, and operational features with a future `opening_date`/`start_date` or a past `end_date` are excluded. Supported tag date formats are `YYYY`, `YYYY-MM`, `YYYY-MM-DD`, and ISO timestamps (`YYYY-MM-DDTHH:MM:SS...`).
 
+## Bicycles on Bus Lanes
+
+Contiguous curb bus/PSV lanes allow bicycles when the street itself allows bicycles (not prohibited by typemap, `bicycle=no`, or per-lane `bicycle:lanes*=no`), or when explicitly shared via `cycleway*=share_busway` / `opposite_share_busway`. Contraflow bus lanes (`oneway:bus=no`, `busway=opposite_lane`) remain bus-only unless `oneway:bicycle=no` or `opposite_share_busway` is tagged; median bus lanes remain bus-only.
+
 # Editing OSM networks
 
 ## JOSM
