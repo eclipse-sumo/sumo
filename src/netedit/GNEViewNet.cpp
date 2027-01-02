@@ -2989,8 +2989,7 @@ GNEViewNet::onCmdResetShapeEdited(FXObject*, FXSelector, void*) {
     // get shape edited under mouse
     GNENetworkElement* shapeEdited = getShapeEditedAtPopupPosition();
     if (shapeEdited) {
-        // simplify edited shape using undo-redo
-        undoList->begin(shapeEdited, TL("simplify edited shape"));
+        undoList->begin(shapeEdited, TL("reset edited shape"));
         shapeEdited->resetShapeEdited(undoList);
         undoList->end();
     }

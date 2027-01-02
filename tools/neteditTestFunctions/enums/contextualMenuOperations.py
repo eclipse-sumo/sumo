@@ -85,6 +85,13 @@ class contextualMenu:
         subMenuAPosition = 3
         subMenuBPosition = 0
 
+    class editedShape:
+
+        class reset:
+            mainMenuPosition = 3
+            subMenuAPosition = 0
+            subMenuBPosition = 0
+
     # junctions
 
     class junction:
