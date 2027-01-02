@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-04T02:30:20.686277+00:00 by Eclipse SUMO sumo v1.28.0
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="three_split.net.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <vehroute-output value="vehroutes_ignore_arrival.xml"/>
+        <vehroute-output.sorted value="true"/>
+    </output>
+
+    <time>
+        <end value="660"/>
+    </time>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <mesoscopic>
+        <mesosim value="true"/>
+    </mesoscopic>
+
+    <random_number>
+        <seed value="17"/>
+    </random_number>
+
+</sumoConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle id="timing.0.0" depart="34.00" arrival="124.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.0.1" depart="34.00" arrival="126.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.0.2" depart="43.00" arrival="133.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.0.3" depart="46.00" arrival="136.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.0.4" depart="52.00" arrival="142.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.0.5" depart="55.00" arrival="145.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.80.0" depart="80.00" arrival="170.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.80.1" depart="90.00" arrival="180.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.80.2" depart="100.00" arrival="190.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.80.3" depart="110.00" arrival="200.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.80.4" depart="120.00" arrival="210.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.80.5" depart="130.00" arrival="220.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.160.0" depart="160.00" arrival="250.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.160.1" depart="165.00" arrival="255.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.160.2" depart="170.00" arrival="260.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.160.3" depart="175.00" arrival="265.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.160.4" depart="180.00" arrival="270.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.160.5" depart="185.00" arrival="275.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.240.0" depart="240.00" arrival="330.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.240.1" depart="264.00" arrival="354.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.240.2" depart="283.00" arrival="373.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.240.3" depart="286.00" arrival="376.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.240.4" depart="292.00" arrival="382.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.240.5" depart="295.00" arrival="385.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.320.0" depart="324.00" arrival="414.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.320.1" depart="328.00" arrival="418.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.320.2" depart="338.00" arrival="428.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.320.3" depart="339.00" arrival="430.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.320.4" depart="342.00" arrival="432.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.320.5" depart="353.00" arrival="443.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.400.0" depart="400.00" arrival="490.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.400.1" depart="420.00" arrival="510.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.400.2" depart="440.00" arrival="530.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.480.0" depart="509.00" arrival="599.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.480.1" depart="517.00" arrival="607.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+    <vehicle id="timing.480.2" depart="535.00" arrival="625.00">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+
+</routes>

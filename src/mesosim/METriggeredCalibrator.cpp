@@ -142,25 +142,13 @@ METriggeredCalibrator::execute(SUMOTime currentTime) {
         myHaveWarnedAboutClearingJam = true;
     }
     if (calibrateFlow) {
-        // flow calibration starts here ...
-        // compute the number of vehicles that should have passed the calibrator within the time
-        // rom begin of the interval
-        const double totalHourFraction = STEPS2TIME(myCurrentStateInterval->end - myCurrentStateInterval->begin) / (double) 3600.;
-        const int totalWishedNum = (int)std::floor(myCurrentStateInterval->q * totalHourFraction + 0.5); // round to closest int
+        const int totalWishedNum = totalWished();
         int adaptedNum = passed() + myClearedInJam;
         if (!hadInvalidJam) {
             // only add vehicles if we do not have an invalid upstream jam to prevent spill-back
-            const double hourFraction = STEPS2TIME(currentTime - myCurrentStateInterval->begin + DELTA_T) / (double) 3600.;
-            const int wishedNum = (int)std::floor(myCurrentStateInterval->q * hourFraction + 0.5); // round to closest int
-            // only the difference between inflow and aspiredFlow should be added, thus
-            // we should not count vehicles vaporized from a jam here
-            // if we have enough time left we can add missing vehicles later
-            const int relaxedInsertion = (int)std::floor(STEPS2TIME(myCurrentStateInterval->end - currentTime) / 3);
-            const int insertionSlack = MAX2(0, adaptedNum + relaxedInsertion - totalWishedNum);
-            // increase number of vehicles
-            //std::cout << "time:" << STEPS2TIME(currentTime) << " w:" << wishedNum << " s:" << insertionSlack << " before:" << adaptedNum;
+            const int target = insertionTarget(currentTime, adaptedNum, totalWishedNum);
             MSVehicleControl& vc = MSNet::getInstance()->getVehicleControl();
-            while (wishedNum > adaptedNum + insertionSlack && remainingVehicleCapacity() > maximumInflow()) {
+            while (target > adaptedNum && remainingVehicleCapacity() > maximumInflow()) {
                 SUMOVehicleParameter* pars = myCurrentStateInterval->vehicleParameter;
                 ConstMSRoutePtr route = myProbe != nullptr ? myProbe->sampleRoute() : nullptr;
                 if (route == nullptr) {
