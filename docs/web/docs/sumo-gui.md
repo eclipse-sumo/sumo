@@ -128,6 +128,8 @@ methods:
 Most shortcuts are also shown next to the corresponding entries in the menus. Shortcuts without modifier keys are
 disabled in gaming mode.
 
+An induction loop's `hotkey` parameter or a traffic light program's `hotkeyAbort` parameter assigns a lowercase letter to that object. The assigned letter takes precedence over a built-in shortcut. SUMO GUI reports the conflict when it loads the simulation. The simulation controls below remain available with their modifier keys.
+
 ### File shortcuts
 
 | Shortcut | |
@@ -155,7 +157,7 @@ disabled in gaming mode.
 | <kbd>D</kbd> or <kbd>Ctrl</kbd> + <kbd>D</kbd> | <span style="color:orange">Perform a single simulation step |
 | <kbd>PgUp</kbd> | <span style="color:orange">Increase simulation delay |
 | <kbd>PgDn</kbd> | <span style="color:orange">Decrease simulation delay |
-| <kbd>B</kbd> | <span style="color:orange">Set breakpoint at the current simulation step |
+| <kbd>B</kbd> or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd> | <span style="color:orange">Set breakpoint at the current simulation step |
 | <kbd>Alt</kbd> + <kbd>B</kbd> | <span style="color:orange">Set breakpoint at the current simulation step + offset (configured in application settings) |
 | <kbd>Ctrl</kbd> + <kbd>B</kbd> | <span style="color:orange">Edit breakpoints |
 
