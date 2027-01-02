@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-11-30T23:07:21.790652+00:00 by Eclipse SUMO sumo v1.28.0-0000000000
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <save-state.times value="1"/>
+        <save-state.files value="state.xml"/>
+    </output>
+
+    <time>
+        <end value="2"/>
+    </time>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+    </processing>
+
+    <report>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <mesoscopic>
+        <mesosim value="true"/>
+    </mesoscopic>
+
+</sumoConfiguration>
+-->
+
+<snapshot type="meso" version="v1.28.0-0000000000" count="1" time="1.00" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
+    <route id="!active" state="0" edges="beg middle end"/>
+    <route id="!pending" state="0" edges="beg middle end"/>
+    <delay number="1" begin="2" end="0" depart="0.00" time="0.00" speedFactor="1.06" decel="4.50"/>
+    <vType id="type" sigma="0"/>
+    <vehicle id="active" type="type" depart="0.00" departPos="5.00" route="!active" distance="0.00 0" speedFactor="1.0600" state="10 0 0 0 0 0 26604 0 9223372036854774807 1 0 0 0 26604">
+        <stop lane="beg_0" endPos="6.00" duration="20.00" started="0.00"/>
+    </vehicle>
+    <vehicle id="pending" type="type" depart="0.00" departPos="5.00" route="!pending" distance="0.00 0" speedFactor="0.9383" state="10 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808"/>
+    <segment id="beg:0">
+        <vehicles time="-1" blockTime="-9223372036854775808" value="active"/>
+    </segment>
+</snapshot>
