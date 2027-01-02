@@ -1,0 +1,6 @@
+<routes>
+    <route id="sec" edges="W2C C2E" probability="1"/>
+    <route id="res" edges="S2C C2E" probability="10"/>
+    <route id="uturn" edges="E2C C2E" probability="10"/>
+    <route id="right" edges="E2C C2N" probability="1"/>
+</routes>

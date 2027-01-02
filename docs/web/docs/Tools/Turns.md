@@ -214,6 +214,16 @@ The following rules apply depending on the argument value of **--total-count**:
 - if total-count is a single integer value and there are multiple data intervals, the given count is split in proportion to the sum of all counting locations per interval
 - if total-count is set to the special value `input` (**--total-count input**) then the number of vehicles passed in the input route files is used as total-count. If there are multiple data intervals, the input vehicles are assigned to each interval based on their departure time.  If option **--pedestrians** is set, the departures of persons will be counted instead (regardless of whether their plan includes walks or rides).
 
+## Network flow and turnaround restrictions
+
+When a network file is loaded with **--net-file** (shortcut **-n**), routeSampler can enforce upper bounds on road volumes and turnaround movements during both sampling and optimization without penalizing lower volumes:
+
+- **--max-flow FLOAT** (shortcut **-M**): limit the number of vehicles per allowed lane and hour on each edge to the given value
+- **--max-flow-types STR**: limit the number of vehicles per allowed lane and hour by edge type, given either as comma-separated `TYPE:FLOAT` pairs (for example `highway.residential:200,highway.service:50`) or as a file containing `TYPE FLOAT` per line (overriding **--max-flow** for matching edge types)
+- **--max-turn-flow FLOAT**: limit the number of vehicles per turnaround connection and hour to the given value
+- **--max-turn-ratio FLOAT**: limit the ratio of turnaround movements relative to all movements leaving the same edge to a value in `[0, 1]`
+- **--vclass STR**: count lanes and turnaround connections that permit the given vehicle class (defaults to `passenger`, or `pedestrian` with **--pedestrians**, or `ignoring` to include all lanes)
+
 ## Output Styles
 By default, routeSampler will generate individual vehicles with embedded routes. This can be changed with the following options (which can also be combined):
 

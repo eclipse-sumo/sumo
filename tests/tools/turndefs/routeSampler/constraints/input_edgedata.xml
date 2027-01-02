@@ -1,0 +1,8 @@
+<data>
+    <interval id="0" begin="0" end="3600">
+        <edge id="C2E" count="10"/>
+        <edge id="S2C" count="6"/>
+        <edge id="E2C" count="8"/>
+        <edge id="C2N" count="4"/>
+    </interval>
+</data>
