@@ -53,6 +53,12 @@ def compare_directories(dir1, dir2):
     return True
 
 
+def is_macho(path):
+    # 64 bit little endian or universal binary
+    with open(path, "rb") as f:
+        return f.read(4) in (b"\xcf\xfa\xed\xfe", b"\xca\xfe\xba\xbe")
+
+
 def macos_dependencies(binary):
     # returns (real path of the library, install name) for all non-system dependencies;
     # delocate resolves @rpath entries and symlinks to the real library files for us
@@ -167,6 +173,8 @@ if __name__ == "__main__":
     # while sumo_data is installed as a sibling of "sumo" itself
     platform_tag = None
     if sys.platform == "darwin":
+        # there are also jar files and scripts which must not be touched
+        binaries = [b for b in binaries if is_macho(b)]
         with ThreadPoolExecutor() as pool:
             sumo_libs, bundled = bundle_macos(binaries, sumo_dir, pool)
         platform_tag = macos_platform_tag(bundled, os.path.basename(sumo))
