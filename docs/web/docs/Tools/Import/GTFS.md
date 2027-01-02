@@ -48,6 +48,8 @@ python tools/import/gtfs/gtfs2pt.py --network <net-file> --gtfs <gtfs-data-file>
 In either case you can use the **--modes** option that allows to select which public transport
 modes should be imported (bus, tram, train, subway and/or ferry). As default all modes are imported.
 
+Use `--stop-priority` to set the same priority on every generated vehicle stop. A nonnegative priority enables the [rerouter to skip unreachable stops](../../Simulation/Rerouter.md#skipping-stops-and-optimizing-reached-stops). Omit the option to keep the default stop priority.
+
 As output an additional file (.add.xml) containing the stops and a route file
 (.rou.xml) containing the vehicle definitions are created. If the option **--osm-routes**
 was not given, the additional file also contains the static routes.
