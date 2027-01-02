@@ -53,15 +53,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <conflict begin="0.00" end="7.50" ego="vertical.0" foe="horizontal.0">
         <minTTC time="2.00" position="503.40,496.93" type="12" value="0.08" speed="11.61"/>
         <maxDRAC time="2.00" position="503.40,496.93" type="12" value="37.82" speed="11.61"/>
-        <PET time="1.50" position="503.40,496.93" type="111" value="0.00" speed="11.11"/>
-        <minPPET time="0.00" position="503.40,496.93" type="111" value="-0.97" speed="10.00"/>
+        <PET time="1.50" position="503.40,496.93" type="114" value="0.00" speed="11.11"/>
+        <minPPET time="0.00" position="503.40,496.93" type="114" value="-0.97" speed="10.00"/>
         <maxMDRAC time="1.00" position="503.40,496.93" type="10" value="132.87" speed="12.11"/>
     </conflict>
     <conflict begin="0.00" end="7.50" ego="horizontal.0" foe="vertical.0">
         <minTTC time="2.00" position="503.40,496.93" type="13" value="0.08" speed="11.61"/>
         <maxDRAC time="2.00" position="503.40,496.93" type="13" value="37.82" speed="11.61"/>
-        <PET time="2.08" position="503.40,496.93" type="111" value="0.00" speed="11.11"/>
-        <minPPET time="0.00" position="503.40,496.93" type="111" value="-0.97" speed="12.61"/>
+        <PET time="2.08" position="503.40,496.93" type="114" value="0.00" speed="11.11"/>
+        <minPPET time="0.00" position="503.40,496.93" type="114" value="-0.97" speed="12.61"/>
         <maxMDRAC time="1.00" position="503.40,496.93" type="11" value="132.87" speed="12.11"/>
     </conflict>
     <conflict begin="5.00" end="11.50" ego="horizontal.1" foe="vertical.1">
@@ -74,15 +74,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <conflict begin="10.00" end="17.50" ego="vertical.2" foe="horizontal.2">
         <minTTC time="12.00" position="503.40,496.93" type="12" value="0.11" speed="11.61"/>
         <maxDRAC time="12.00" position="503.40,496.93" type="12" value="34.78" speed="11.61"/>
-        <PET time="11.50" position="503.40,496.93" type="111" value="0.00" speed="11.11"/>
-        <minPPET time="10.00" position="503.40,496.93" type="111" value="-0.87" speed="10.00"/>
+        <PET time="11.50" position="503.40,496.93" type="114" value="0.00" speed="11.11"/>
+        <minPPET time="10.00" position="503.40,496.93" type="114" value="-0.87" speed="10.00"/>
         <maxMDRAC time="11.00" position="503.40,496.93" type="10" value="79.75" speed="12.11"/>
     </conflict>
     <conflict begin="10.00" end="17.50" ego="horizontal.2" foe="vertical.2">
         <minTTC time="12.00" position="503.40,496.93" type="13" value="0.11" speed="11.49"/>
         <maxDRAC time="12.00" position="503.40,496.93" type="13" value="34.78" speed="11.49"/>
-        <PET time="12.11" position="503.40,496.93" type="111" value="0.00" speed="11.11"/>
-        <minPPET time="10.00" position="503.40,496.93" type="111" value="-0.87" speed="12.01"/>
+        <PET time="12.11" position="503.40,496.93" type="114" value="0.00" speed="11.11"/>
+        <minPPET time="10.00" position="503.40,496.93" type="114" value="-0.87" speed="12.01"/>
         <maxMDRAC time="11.00" position="503.40,496.93" type="11" value="79.75" speed="11.99"/>
     </conflict>
     <conflict begin="15.50" end="23.00" ego="vertical.4" foe="horizontal.3">

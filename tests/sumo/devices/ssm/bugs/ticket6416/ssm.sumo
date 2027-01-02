@@ -44,7 +44,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <minTTC time="5.00" position="3933.02,4411.35" type="11" value="0.40" speed="2.66"/>
         <maxDRAC time="5.00" position="3933.02,4411.35" type="11" value="3.25" speed="2.66"/>
         <PET time="NA" position="NA" type="NA" value="NA" speed="NA"/>
-        <minPPET time="5.00" position="3933.02,4411.35" type="111" value="-0.44" speed="2.66"/>
+        <minPPET time="5.00" position="3933.02,4411.35" type="114" value="-0.44" speed="2.66"/>
         <maxMDRAC time="4.00" position="3935.65,4412.44" type="10" value="17.59" speed="4.98"/>
     </conflict>
     <conflict begin="3.00" end="12.00" ego="trip_0" foe="trip_2">

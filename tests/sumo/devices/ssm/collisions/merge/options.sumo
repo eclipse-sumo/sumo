@@ -1,0 +1,5 @@
+--no-step-log -v --net-file net.net.xml --additional-files input_additional.add.xml
+--route-files input_routes.rou.xml --end 10 --step-length 0.5
+--collision.check-junctions --collision.action warn
+--device.ssm.probability 1 --device.ssm.file ssm.xml --device.ssm.measures TTC,DRAC,PET,PPET,MDRAC
+--device.ssm.trajectories true --device.ssm.exclude-conflict-types none
