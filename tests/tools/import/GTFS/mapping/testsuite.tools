@@ -106,3 +106,6 @@ stop_before_reversal
 
 # mapping without --stops should not create large detours for a short increase in placement accuracy (#18341)
 corner_no_stops
+
+# use an unambiguous technical ID to pick a loaded stop on the mapped route
+stops_technical_id

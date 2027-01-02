@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <busStop id="a" lane="beg_0" startPos="10" endPos="20" />
+    <busStop id="b" lane="middle_0" startPos="80" endPos="90" />
+    <busStop id="c" lane="end_0" startPos="80" endPos="90" />
+    <busStop id="b_exact" lane="middle_0" startPos="70" endPos="80" name="Same station">
+        <param key="ref:IFOPT" value="de:12345:stop:1:2" />
+    </busStop>
+    <busStop id="a_ref_1" lane="beg_0" startPos="35" endPos="45" name="Same station">
+        <param key="ref:IFOPT" value="de:12345:stop:1:1" />
+    </busStop>
+    <busStop id="a_ref_2" lane="beg_0" startPos="55" endPos="65" name="Same station">
+        <param key="ref:IFOPT" value="de:12345:stop:1:1" />
+    </busStop>
+</additional>
