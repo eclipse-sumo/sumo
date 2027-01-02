@@ -7,6 +7,9 @@ net
 # parsing a network and accessing internal lane with zero-length geometry
 net_short_internal
 
+# retrieve incoming lanes and connections with and without internal lanes
+incoming_connections
+
 # parsing a network and accessing objects
 net_roundabout
 

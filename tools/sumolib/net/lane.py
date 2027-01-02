@@ -290,7 +290,7 @@ class Lane:
                     hasInternal = True
                     break
             if hasInternal:
-                return [c for c in cons if c.getFromLane()[0] == ":" and
+                return [c for c in cons if c.getFromLane().getID()[0] == ":" and
                         c.getFromLane().getOutgoing()[0].getViaLaneID() == ""]
         return cons
 
