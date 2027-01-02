@@ -1,0 +1,7 @@
+<routes>
+    <vType id="scheduled" sigma="0" speedDev="0" speedFactorPremature="0.1"/>
+    <route id="route0" edges="SC"/>
+    <vehicle id="veh0" type="scheduled" route="route0" depart="0" departSpeed="3.85">
+        <stop lane="SC_0" endPos="80" arrival="100" duration="10"/>
+    </vehicle>
+</routes>
