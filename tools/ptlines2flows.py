@@ -21,9 +21,12 @@ from __future__ import print_function
 import sys
 import subprocess
 import collections
+import colorsys
 import random
 import math
+from contextlib import nullcontext
 from io import StringIO
+from itertools import groupby
 
 import sumolib
 from sumolib.xml import quoteattr
@@ -46,6 +49,12 @@ def get_options(args=None):
     ap.add_option("-r", "--routes-file", dest="routes", category="output", default="vehroutes.xml",
                   help="file from '--vehroute-output'")
     ap.add_option("-t", "--trips-file", dest="trips", default="trips.trips.xml", help="output trips file")
+    ap.add_option("--stop-poi-output", type=ap.additional_file, category="output",
+                  help="write numbered points of interest for the stops of each line")
+    ap.add_option("--warn-stop-distance", type=float, category="processing",
+                  help="warn when successive stops are farther apart than this straight-line distance (m)")
+    ap.add_option("--fix-stop-order", action="store_true", default=False, category="processing",
+                  help="sort consecutive stops on a single visit to an edge by their lane positions")
     ap.add_option("-p", "--period", type=ap.time, default=600,
                   help="the default service period (in seconds) to use if none is specified in the ptlines file")
     ap.add_option("--period-aerialway", type=ap.time, default=60, dest="periodAerialway",
@@ -102,6 +111,10 @@ def get_options(args=None):
         sys.stderr.write("Error: end time must be larger than begin time\n")
         ap.print_help()
         sys.exit(1)
+
+    if options.warn_stop_distance is not None and (
+            not math.isfinite(options.warn_stop_distance) or options.warn_stop_distance < 0):
+        ap.error("--warn-stop-distance must be a finite, non-negative distance")
 
     if options.types is not None:
         options.types = options.types.split(',')
@@ -160,10 +173,80 @@ def writeTypes(fout, prefix, options):
     <vType id="%sferry" vClass="ship"%s/>""" % tuple(prefixes_and_sf), file=fout)
 
 
+def stopLanePositions(stop, net):
+    try:
+        lane = net.getLane(stop.lane)
+        length = lane.getLength()
+        start = float(stop.startPos) if stop.startPos is not None else 0
+        end = float(stop.endPos) if stop.endPos is not None else length
+    except (KeyError, IndexError, ValueError):
+        return None
+    if length <= 0 or not math.isfinite(start) or not math.isfinite(end):
+        return None
+    if start < 0:
+        start += length
+    if end < 0:
+        end += length
+    end = max(0, min(length, end))
+    start = max(0, min(end, start))
+    return lane, start, end
+
+
+def stopPosition(lane, start, end):
+    shape = lane.getShape()
+    offset = (start + end) / (2 * lane.getLength()) * geomhelper.polyLength(shape)
+    return geomhelper.positionAtShapeOffset(shape, offset)
+
+
+def writeStopDiagnostics(options, lines):
+    palette = sumolib.miscutils.Colorgen.DISTINCT
+    output = sumolib.openz(options.stop_poi_output, 'w') if options.stop_poi_output else nullcontext()
+    with output as pois:
+        if pois is not None:
+            sumolib.writeXMLHeader(pois, root="additional", options=options)
+
+        for lineIndex, (lineID, lineColor, stopIDs) in enumerate(lines):
+            color = lineColor
+            if pois is not None and not color:
+                rgb = colorsys.hsv_to_rgb(*palette[lineIndex % len(palette)])
+                color = ",".join(str(round(255 * component)) for component in rgb)
+            previous = None
+            for index, stopID in enumerate(stopIDs, 1):
+                position = options.stopPositions.get(stopID)
+                if position is None:
+                    previous = None
+                    continue
+                if pois is not None:
+                    pois.write('    <poi id=%s type=%s color=%s layer="100" x="%.2f" y="%.2f"/>\n' % (
+                        quoteattr("%s_%s" % (index, lineID)), quoteattr(stopID),
+                        quoteattr(color), position[0], position[1]))
+                if previous is not None and options.warn_stop_distance is not None:
+                    distance = math.dist(previous, position)
+                    if distance > options.warn_stop_distance:
+                        print("Warning: stops '%s' and '%s' are %.1f m apart on line '%s'." % (
+                            stopIDs[index - 2], stopID, distance, lineID), file=sys.stderr)
+                previous = position
+        if pois is not None:
+            pois.write("</additional>\n")
+
+
+def orderSameEdgeStops(stopIDs, stopEdges, stopEndPositions, routeEdges):
+    repeatedEdges = {edge for edge, count in collections.Counter(routeEdges).items() if count > 1}
+    ordered = []
+    for edge, stopGroup in groupby(stopIDs, key=stopEdges.__getitem__):
+        stops = list(stopGroup)
+        # An explicit second visit can make a decreasing stop position intentional.
+        if len(stops) > 1 and edge not in repeatedEdges and all(s in stopEndPositions for s in stops):
+            stops.sort(key=stopEndPositions.__getitem__)
+        ordered.extend(stops)
+    return ordered
+
+
 def createTrips(options):
     print("generating trips...")
     tripList = []  # ids
     trpMap = {}  # ids->PTLine
+    stopDiagnostics = [] if options.stopPositions is not None else None
 
     departTimes = [options.begin for line in sumolib.output.parse_fast(options.ptlines, 'ptLine', ['id'])]
     if options.randomBegin:
@@ -220,6 +303,9 @@ def createTrips(options):
 
         lineRef = "%s:%s" % (lineRefOrig, lineCount[lineRefOrig])
         lineCount[lineRefOrig] += 1
+        if stopDiagnostics is not None:
+            stopDiagnostics.append((lineRef, line.getAttributeSecure("color"),
+                                    [stop.id for stop in line.busStop or ()]))
         tripID = "%s_%s_%s" % (trp_nr, line.type, lineRef)
 
         edges = []
@@ -236,6 +322,9 @@ def createTrips(options):
                     missing.append(e)
             if missing and options.verbose:
                 print("Removed %s missing edges from OSM route for line '%s'" % (len(missing), line.id))
+
+        if options.fix_stop_order:
+            stop_ids = orderSameEdgeStops(stop_ids, options.stopEdges, options.stopEndPositions, edges)
 
         if options.osmRoutes and len(edges) == 0 and options.verbose:
             print("Cannot use OSM route for line '%s' (no edges given)" % line.id)
@@ -304,6 +393,8 @@ def createTrips(options):
         numLines += 1
         numStops += len(stop_ids)
 
+    if stopDiagnostics is not None:
+        writeStopDiagnostics(options, stopDiagnostics)
     if options.join:
         joinTrips(options, tripList, trpMap)
     writeTrips(options, tripList, trpMap)
@@ -595,10 +686,21 @@ def main(options):
     options.net = sumolib.net.readNet(options.netfile)
     options.stopEdges = {}
     options.stopNames = {}
+    options.stopPositions = {} if options.stop_poi_output or options.warn_stop_distance is not None else None
+    options.stopEndPositions = {}
     for stop in sumolib.output.parse(options.ptstops, ['busStop', 'trainStop']):
         options.stopEdges[stop.id] = sumolib._laneID2edgeID(stop.lane)
         if stop.name:
             options.stopNames[stop.id] = stop.attr_name
+
+        if options.stopPositions is not None or options.fix_stop_order:
+            positions = stopLanePositions(stop, options.net)
+            if positions is not None:
+                lane, start, end = positions
+                if options.stopPositions is not None:
+                    options.stopPositions[stop.id] = stopPosition(lane, start, end)
+                if options.fix_stop_order:
+                    options.stopEndPositions[stop.id] = end
 
     trpMap = createTrips(options)
     sys.stderr.flush()

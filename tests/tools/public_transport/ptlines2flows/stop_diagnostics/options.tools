@@ -1,0 +1,4 @@
+-n net.net.xml -s input_additional.add.xml -l ptlines.xml -o out.flows.xml -p 600
+--verbose
+--stop-poi-output pois.add.xml --warn-stop-distance 220
+tools/ptlines2flows.py
