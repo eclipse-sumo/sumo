@@ -44,8 +44,9 @@ while traci.simulation.getMinExpectedNumber() > 0:
         traci.lane.setAllowed("4_2", "authority")
 
     if traci.simulation.getTime() == 300:
-        traci.lane.setAllowed("4_1", "passenger")
-        traci.lane.setAllowed("4_2", "passenger")
+        # Use an additional class to test permission changes without dedicated lane preference.
+        traci.lane.setAllowed("4_1", ["passenger", "moped"])
+        traci.lane.setAllowed("4_2", ["passenger", "moped"])
         for veh in traci.edge.getLastStepVehicleIDs("3"):
             # print("updateBestLanes %s" % veh)
             traci.vehicle.updateBestLanes(veh)

@@ -53,7 +53,7 @@
     </edge>
 
     <edge id="CE" from="C" to="E" priority="2">
-        <lane id="CE_0" index="0" allow="bicycle" speed="13.89" length="91.20" width="1.60" shape="108.80,92.80 200.00,92.80"/>
+        <lane id="CE_0" index="0" allow="bicycle moped" speed="13.89" length="91.20" width="1.60" shape="108.80,92.80 200.00,92.80"/>
         <lane id="CE_1" index="1" speed="13.89" length="91.20" shape="108.80,95.20 200.00,95.20"/>
         <lane id="CE_2" index="2" speed="13.89" length="91.20" shape="108.80,98.40 200.00,98.40"/>
     </edge>

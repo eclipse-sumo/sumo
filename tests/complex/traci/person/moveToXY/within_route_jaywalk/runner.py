@@ -34,6 +34,9 @@ cmd = [
     "--fcd-output", "fcd.xml",
     "--no-step-log"]
 traci.start(cmd + sys.argv[1:])
+# Permit a second unused class on the two road lanes.
+traci.lane.setAllowed("SC_3", ["passenger", "moped"])
+traci.lane.setAllowed("SC_4", ["passenger", "moped"])
 
 
 def step():
