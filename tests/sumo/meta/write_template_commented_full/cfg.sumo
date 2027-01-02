@@ -501,8 +501,8 @@
         <!-- Allow lowering numerical departSpeed when it clashes with unavoidable conditions (upcoming stops, speed limits, minor links) -->
         <lower-departspeed value="false" type="BOOL"/>
 
-        <!-- Each vehicle receives a random offset to its depart value drawn uniformly from [0, TIME] -->
-        <random-depart-offset value="0" type="TIME"/>
+        <!-- Each vehicle receives a random offset to its depart value drawn uniformly from [0, TIME] or from a distribution such as normc(mean,deviation,min,max) with non-negative min -->
+        <random-depart-offset value="0" type="STR"/>
 
         <!-- Duration of a lane change maneuver (default 0) -->
         <lanechange.duration value="0" type="TIME"/>

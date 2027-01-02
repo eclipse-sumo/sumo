@@ -71,6 +71,11 @@ The departure times of all vehicles may be varied randomly by using the
 option **--random-depart-offset** {{DT_TIME}}. When this option is used each vehicle receives a random offset
 to its departure time, equidistributed on \[0, {{DT_TIME}}\].
 
+The option also accepts a [normal distribution](#specifying_distributed_input_values) with values in seconds,
+e.g. `--random-depart-offset "normc(10,5,0,20)"`. The offset is rounded to a multiple of the step length.
+Negative offsets are not supported. The lower bound of the distribution must therefore be at least 0, which
+requires `normc` if the deviation is positive.
+
 # Flows with a random number of vehicles
 The following features for random flows apply to [duarouter](../duarouter.md) and [sumo](../sumo.md)
 
@@ -137,6 +142,7 @@ Several attributes and options support a syntax where they can be defined either
 
 Distribution strings are supported in the following locations:
 
+- option [**--random-depart-offset**](#departure_times)
 - `<vType>` attribute ['speedFactor'](../Definition_of_Vehicles,_Vehicle_Types,_and_Routes.md#speed_distributions)
 - `<stop>` attribute ['duration'](../Definition_of_Vehicles%2C_Vehicle_Types%2C_and_Routes.md#stops_and_waypoints)
 - [netgenerate](../netgenerate.md) options **--perturb-x**, **--perturb-y** and **--perturb-z**

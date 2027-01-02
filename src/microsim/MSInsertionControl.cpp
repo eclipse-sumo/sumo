@@ -49,12 +49,14 @@ MSInsertionControl::MSInsertionControl(MSVehicleControl& vc,
                                        SUMOTime maxDepartDelay,
                                        bool eagerInsertionCheck,
                                        int maxVehicleNumber,
-                                       SUMOTime randomDepartOffset) :
+                                       SUMOTime randomDepartOffset,
+                                       const Distribution_Parameterized& randomDepartOffsetDist) :
     myVehicleControl(vc),
     myMaxDepartDelay(maxDepartDelay),
     myEagerInsertionCheck(eagerInsertionCheck),
     myMaxVehicleNumber(maxVehicleNumber),
     myPendingEmitsUpdateTime(SUMOTime_MIN),
+    myRandomDepartOffsetDist(randomDepartOffsetDist),
     myFlowRNG("flow") {
     myMaxRandomDepartOffset = randomDepartOffset;
     SystemFrame::initRandGlobal(&myFlowRNG);
@@ -437,11 +439,14 @@ MSInsertionControl::clearState() {
 
 SUMOTime
 MSInsertionControl::computeRandomDepartOffset() const {
-    if (myMaxRandomDepartOffset > 0) {
-        // round to the closest usable simulation step
-        return DELTA_T * ((RandHelper::rand(myMaxRandomDepartOffset, MSRouteHandler::getParsingRNG()) + DELTA_T / 2) / DELTA_T);
+    SUMOTime offset = 0;
+    if (!myRandomDepartOffsetDist.isDummy()) {
+        offset = TIME2STEPS(myRandomDepartOffsetDist.sample(MSRouteHandler::getParsingRNG()));
+    } else if (myMaxRandomDepartOffset > 0) {
+        offset = RandHelper::rand(myMaxRandomDepartOffset, MSRouteHandler::getParsingRNG());
     }
-    return 0;
+    // round to the closest usable simulation step
+    return DELTA_T * ((offset + DELTA_T / 2) / DELTA_T);
 }
 
 std::string

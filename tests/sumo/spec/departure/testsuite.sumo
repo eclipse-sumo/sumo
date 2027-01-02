@@ -18,6 +18,8 @@ approach_slow_lane
 
 # test option --random-depart-offset
 depart_random
+depart_random_normc
+depart_random_norm_negative
 
 # test departure at simulation begin
 depart_begin

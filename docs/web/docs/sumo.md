@@ -228,7 +228,7 @@ configuration:
 | **--emergency-insert** {{DT_BOOL}} | Allow inserting a vehicle in a situation which requires emergency braking; *default:* **false** |
 | **--insertion-checks** {{DT_STR}} | Override default value for vehicle attribute insertionChecks; *default:* **all** |
 | **--lower-departspeed** {{DT_BOOL}} | Allow lowering numerical departSpeed when it clashes with unavoidable conditions (upcoming stops, speed limits, minor links); *default:* **false** |
-| **--random-depart-offset** {{DT_TIME}} | Each vehicle receives a random offset to its depart value drawn uniformly from [0, TIME]; *default:* **0** |
+| **--random-depart-offset** {{DT_STR}} | Each vehicle receives a random offset to its depart value drawn uniformly from [0, TIME] or from a distribution such as normc(mean,deviation,min,max) with non-negative min; *default:* **0** |
 | **--lanechange.duration** {{DT_TIME}} | Duration of a lane change maneuver (default 0); *default:* **0** |
 | **--lanechange.overtake-right** {{DT_BOOL}} | Whether overtaking on the right on motorways is permitted; *default:* **false** |
 | **--tls.all-off** {{DT_BOOL}} | Switches off all traffic lights.; *default:* **false** |

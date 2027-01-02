@@ -27,6 +27,7 @@
 #include <map>
 #include <string>
 #include <set>
+#include <utils/distribution/Distribution_Parameterized.h>
 #include <utils/foxtools/MFXSynchSet.h>
 #include <microsim/MSRouterDefs.h>
 #include "MSVehicleContainer.h"
@@ -67,8 +68,11 @@ public:
      * @param[in] maxDepartDelay Vehicles waiting for insertion longer than this time are deleted (-1: no deletion)
      * @param[in] checkEdgesOnce Whether an edge on which a vehicle could not depart should be ignored in the same step
      * @param[in] maxVehicleNumber The maximum number of vehicles that should not be exceeded
+     * @param[in] randomDepartOffset The maximum of the uniformly distributed depart offset
+     * @param[in] randomDepartOffsetDist The distribution of the depart offset (dummy if uniformly distributed)
      */
-    MSInsertionControl(MSVehicleControl& vc, SUMOTime maxDepartDelay, bool checkEdgesOnce, int maxVehicleNumber, SUMOTime randomDepartOffset);
+    MSInsertionControl(MSVehicleControl& vc, SUMOTime maxDepartDelay, bool checkEdgesOnce, int maxVehicleNumber, SUMOTime randomDepartOffset,
+                       const Distribution_Parameterized& randomDepartOffsetDist);
 
 
     /// @brief Destructor.
@@ -280,6 +284,9 @@ private:
 
     /// @brief The maximum random offset to be added to vehicles departure times (non-negative)
     SUMOTime myMaxRandomDepartOffset;
+
+    /// @brief The distribution of the random depart offset in seconds (dummy if uniformly distributed)
+    const Distribution_Parameterized myRandomDepartOffsetDist;
 
 private:
     /// @brief Invalidated copy constructor.
