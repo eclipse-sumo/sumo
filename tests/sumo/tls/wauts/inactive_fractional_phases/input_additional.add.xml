@@ -1,0 +1,14 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <timedEvent type="SaveTLSSwitchStates" source="0" dest="tls_state_switch.xml"/>
+
+    <tlLogic id="0" type="static" programID="S1" offset="0">
+        <phase duration="2.5" state="GGggrrrrGGggrrrr"/>
+        <phase duration="2.5" state="rrrrGGggrrrrGGgg"/>
+    </tlLogic>
+
+    <WAUT startProg="0" refTime="0" id="w1">
+        <wautSwitch to="S1" time="50"/>
+    </WAUT>
+
+    <wautJunction junctionID="0" wautID="w1"/>
+</additional>
