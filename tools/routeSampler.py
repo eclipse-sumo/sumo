@@ -816,11 +816,10 @@ def optimize(options, countData, routes, priorRouteCounts, routeUsage, intervalC
     # min s
     # -> x2 = [x, s]
 
-    A = np.zeros((m, k))
-    for i in range(0, m):
-        for j in range(0, k):
-            A[i][j] = int(relevantRoutes[j] in countData[i].routeSet)
-    A_eq = np.concatenate((A, np.identity(m)), 1)
+    A_eq = np.zeros((m, k + m))
+    np.fill_diagonal(A_eq[:, k:], 1)
+    for column, routeIndex in enumerate(relevantRoutes):
+        A_eq[list(routeUsage[routeIndex]), column] = 1
 
     # constraint: achieve counts
     b = np.asarray([cd.origCount for cd in countData])
