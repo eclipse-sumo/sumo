@@ -255,26 +255,28 @@ MSQueueExport::writeInterval(OutputDevice& of, SUMOTime begin, SUMOTime end) {
         ensureOpen();
     }
     const double p = oc.getFloat("queue-output.percentile") / 100.;
+    std::vector<double> counts;
+    std::vector<double> lengths;
     // iterate in network edge order for deterministic output
     for (const MSEdge* const edge : MSNet::getInstance()->getEdgeControl().getEdges()) {
         const auto it = myEdgeSamples.find(edge);
         if (it == myEdgeSamples.end()) {
             continue;
         }
-        std::vector<double> counts;
-        std::vector<double> lengths;
+        counts.clear();
+        lengths.clear();
+        counts.reserve(it->second.size());
+        lengths.reserve(it->second.size());
         for (const auto& sample : it->second) {
             counts.push_back(sample.first);
             lengths.push_back(sample.second);
         }
-        std::sort(counts.begin(), counts.end());
-        std::sort(lengths.begin(), lengths.end());
         ensureOpen();
         of.openTag("edge").writeAttr("id", edge->getID()).writeAttr("samples", (int)counts.size());
-        of.writeAttr("maxQueueLengthInVehicles", counts.back());
+        of.writeAttr("maxQueueLengthInVehicles", *std::max_element(counts.begin(), counts.end()));
         of.writeAttr("medianQueueLengthInVehicles", percentile(counts, 0.5));
         of.writeAttr("percentileQueueLengthInVehicles", percentile(counts, p));
-        of.writeAttr("maxQueueLengthInMeters", lengths.back());
+        of.writeAttr("maxQueueLengthInMeters", *std::max_element(lengths.begin(), lengths.end()));
         of.writeAttr("medianQueueLengthInMeters", percentile(lengths, 0.5));
         of.writeAttr("percentileQueueLengthInMeters", percentile(lengths, p));
         of.closeTag();
@@ -287,15 +289,18 @@ MSQueueExport::writeInterval(OutputDevice& of, SUMOTime begin, SUMOTime end) {
 
 
 double
-MSQueueExport::percentile(const std::vector<double>& sorted, double p) {
-    assert(!sorted.empty());
-    const double rank = p * (double)(sorted.size() - 1);
+MSQueueExport::percentile(std::vector<double>& samples, double p) {
+    assert(!samples.empty());
+    const double rank = p * (double)(samples.size() - 1);
     const int lower = (int)rank;
-    if (lower + 1 >= (int)sorted.size()) {
-        return sorted.back();
+    const auto position = samples.begin() + lower;
+    std::nth_element(samples.begin(), position, samples.end());
+    if (position + 1 == samples.end()) {
+        return *position;
     }
+    const double upper = *std::min_element(position + 1, samples.end());
     const double frac = rank - (double)lower;
-    return sorted[lower] * (1. - frac) + sorted[lower + 1] * frac;
+    return *position * (1. - frac) + upper * frac;
 }
 
 
