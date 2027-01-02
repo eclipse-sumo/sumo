@@ -1,0 +1,12 @@
+<edges>
+    <edge id="approach" from="west" to="tramStart" allow="tram" spreadType="center"/>
+    <edge id="track" from="tramStart" to="tramEnd" allow="tram" spreadType="center"/>
+    <edge id="exit" from="tramEnd" to="east" allow="tram" spreadType="center"/>
+    <edge id="road" from="roadStart" to="roadEnd" numLanes="2" width="3.2" allow="passenger" spreadType="center"/>
+    <edge id="roadSide" from="roadEnd" to="roadSideEnd" allow="passenger tram" spreadType="center"/>
+
+    <edge id="signalApproach" from="signalWest" to="signal" allow="tram" spreadType="center"/>
+    <edge id="signalTrack" from="signal" to="signalTramEnd" allow="tram" spreadType="center"/>
+    <edge id="signalExit" from="signalTramEnd" to="signalEast" allow="tram" spreadType="center"/>
+    <edge id="signalRoad" from="signalRoadStart" to="signalRoadEnd" numLanes="2" width="3.2" allow="passenger" spreadType="center"/>
+</edges>
