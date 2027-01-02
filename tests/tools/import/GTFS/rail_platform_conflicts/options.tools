@@ -1,0 +1,4 @@
+-n input_net.net.xml --gtfs gtfs.zip --date 20260518 --modes train
+--stops input_additional.add.xml --radius 25 --bbox 8.9,50.4,9.1,50.7
+--bulk-threads 1 --skip-access --write-arrival --deconflict-rail-stops
+--vtype-output vehtypes.xml

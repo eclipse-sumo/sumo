@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<additional>
+    <trainStop id="A_E" lane="A_E_0" startPos="130.32" endPos="270.32" />
+    <trainStop id="A_W" lane="A_W_0" startPos="130.32" endPos="270.32" />
+    <trainStop id="B_E" lane="B_E_0" startPos="130.32" endPos="270.32" />
+    <trainStop id="B_W" lane="B_W_0" startPos="130.32" endPos="270.32" />
+    <trainStop id="east_E" lane="east_E_0" startPos="105.00" endPos="245.00" />
+    <trainStop id="east_W" lane="east_W_0" startPos="105.00" endPos="245.00" />
+    <trainStop id="west_E" lane="west_E_0" startPos="105.00" endPos="245.00" />
+    <trainStop id="west_W" lane="west_W_0" startPos="105.00" endPos="245.00" />
+</additional>
