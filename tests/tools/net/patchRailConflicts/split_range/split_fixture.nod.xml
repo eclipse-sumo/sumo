@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-02T13:40:47.032352+00:00 by Eclipse SUMO netconvert 1.28.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="original.net.xml"/>
+    </input>
+
+    <output>
+        <output-file value="roundtrip.net.xml"/>
+        <plain-output-prefix value="split_fixture"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<nodes version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
+    <location netOffset="0.00,0.00" convBoundary="-100.00,-100.00,100.00,130.00" origBoundary="-100.00,-100.00,100.00,130.00" projParameter="!"/>
+
+    <node id="C" x="0.00" y="0.00" type="traffic_light" tl="C"/>
+    <node id="J0" x="-100.00" y="0.00" type="dead_end"/>
+    <node id="J1" x="-30.00" y="0.00" type="priority"/>
+    <node id="J2" x="0.00" y="130.00" type="dead_end"/>
+    <node id="J3" x="0.00" y="30.00" type="priority"/>
+    <node id="J_out1" x="100.00" y="0.00" type="dead_end"/>
+    <node id="J_out2" x="0.00" y="-100.00" type="dead_end"/>
+    <node id="S1" x="-70.00" y="0.00" type="rail_signal"/>
+</nodes>
