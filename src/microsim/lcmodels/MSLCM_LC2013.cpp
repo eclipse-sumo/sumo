@@ -1372,7 +1372,7 @@ MSLCM_LC2013::_wantsChange(
                     vSafe = MAX2(vSafe, nv->getSpeed());
                 }
                 thisLaneVSafe = MIN2(thisLaneVSafe, vSafe);
-                addLCSpeedAdvice(vSafe, myLca);
+                addNoOvertakeRightSpeedAdvice(vSafe, myLca);
                 // only generate impulse for overtaking left shortly before braking would be necessary
                 const double deltaGapFuture = deltaV * 8;
                 const double vSafeFuture = getCarFollowModel().followSpeed(

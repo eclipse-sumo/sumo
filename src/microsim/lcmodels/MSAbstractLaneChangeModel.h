@@ -666,6 +666,9 @@ protected:
      */
     void addLCSpeedAdvice(const double vSafe, int flag);
 
+    /// @brief Keeps the configured maximum deceleration exact when preventing a pass on the right.
+    void addNoOvertakeRightSpeedAdvice(double vSafe, int flag);
+
     bool canOvertakeRight(const MSVehicle* const nv, const double dist, const double maxSpeedDiff, const double helpOvertakeSpeed, double& vSafe, double& deltaV) const;
 
 protected:
