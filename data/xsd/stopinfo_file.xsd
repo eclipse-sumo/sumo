@@ -19,7 +19,7 @@
             <xsd:attribute name="edge" use="optional" type="xsd:string"/>
             <xsd:attribute name="pos" use="required" type="xsd:string"/>
             <xsd:attribute name="parking" use="required" type="boolType"/>
-            <xsd:attribute name="started" use="required" type="floatType"/>
+            <xsd:attribute name="started" use="required" type="signedTimeType"/>
             <xsd:attribute name="ended" use="required" type="timeTypeWithErrorValue"/>
             <xsd:attribute name="delay" use="optional" type="floatType"/>
             <xsd:attribute name="arrivalDelay" use="optional" type="floatType"/>
@@ -33,6 +33,7 @@
             <xsd:attribute name="containerStop" use="optional" type="xsd:string"/>
             <xsd:attribute name="parkingArea" use="optional" type="xsd:string"/>
             <xsd:attribute name="chargingStation" use="optional" type="xsd:string"/>
+            <xsd:attribute name="overheadWireSegment" use="optional" type="xsd:string"/>
             <xsd:attribute name="tripId" use="optional" type="xsd:string"/>
             <xsd:attribute name="line" use="optional" type="xsd:string"/>
             <xsd:attribute name="split" use="optional" type="xsd:string"/>
