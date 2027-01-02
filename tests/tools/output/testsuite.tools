@@ -43,6 +43,9 @@ computeStoppingPlaceUsage
 computePassengerCounts
 stopOrder
 parkingSearchTraffic
+parkingSearchTraffic_save_template
+vehLanes
+countLaneChanges
 
 # aggregate battery outputs
 aggregateBatteryOutput

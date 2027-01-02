@@ -1,0 +1,8 @@
+<configuration>
+    <fcd-file value="None" type="string" help="Input fcd file (mandatory)" category="input"/>
+    <min-speed value="5" type="float" help="Minimum speed to consider vehicle undelayed" category="processing"/>
+    <filter-route value="None" type="string" help="only consider vehicles that passed the given list of edges in order (regardless of gaps)" category="processing"/>
+    <entry value="None" type="string" help="detect delay after vehicles have passend one of the entry edges (defaults to the first edge of the route)" category="processing"/>
+    <exit value="None" type="string" help="detect delay until vehicles have passend one of the exit edges (defaults to the last edge of the route)" category="processing"/>
+    <full-output value="None" type="string" help="For each vehicle that applies, write the time when it entered the corridor and the time when it was first delayed (-1 for undelayed)" category="output"/>
+</configuration>

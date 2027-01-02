@@ -50,7 +50,7 @@ class DumpReader(handler.ContentHandler):
 
 def parse_args():
     optParser = ArgumentParser()
-    optParser.add_argument("dumpfile", help="dump file path")
+    optParser.add_argument("dumpfile", help="dump file path", category="input")
     return optParser.parse_args()
 
 

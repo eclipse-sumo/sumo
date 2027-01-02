@@ -27,8 +27,8 @@ from sumolib.options import ArgumentParser  # noqa
 
 def parse_args():
     optParser = ArgumentParser()
-    optParser.add_argument("netstate", help="Netstate Dump File")
-    optParser.add_argument("out", help="Output file")
+    optParser.add_argument("netstate", help="Netstate Dump File", category="input")
+    optParser.add_argument("out", help="Output file", category="output")
     return optParser.parse_args()
 
 

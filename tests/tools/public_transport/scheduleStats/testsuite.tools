@@ -12,3 +12,6 @@ histogram
 
 # don't crash when there are no matches
 empty
+
+# save template
+save_template_categories

@@ -1,0 +1,4 @@
+<configuration>
+    <net value="None" type="string" help="net file" category="input" required="true" positional="true"/>
+    <routes value="None" type="string" help="route file" category="input" required="true" positional="true"/>
+</configuration>
