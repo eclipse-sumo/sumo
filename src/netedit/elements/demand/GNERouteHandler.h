@@ -58,6 +58,8 @@ public:
     /// @brief build vType
     bool buildVType(const CommonXMLStructure::SumoBaseObject* sumoBaseObject, const SUMOVTypeParameter& vTypeParameter);
 
+    const SUMOVTypeParameter* getVTypeParameter(const std::string& id) override;
+
     /// @brief build vType ref
     bool buildVTypeRef(const CommonXMLStructure::SumoBaseObject* sumoBaseObject, const std::string& vTypeID, const double probability);
 
@@ -268,7 +270,7 @@ protected:
     std::vector<GNEEdge*> parseEdges(const SumoXMLTag tag, const std::string& id, const std::vector<std::string>& edgeIDs);
 
     /// @brief get type (Either type o typeDistribution)
-    GNEDemandElement* getType(const std::string& id) const;
+    GNEDemandElement* getType(const std::string& id);
 
     /// @brief get route (Either route o routeDistribution)
     GNEDemandElement* getRoute(const std::string& id) const;

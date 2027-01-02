@@ -54,6 +54,7 @@
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
 
     <vType id="custom_vType"/>
+    <vType id="longBus" refId="DEFAULT_BUS" length="14"/>
 
     <trip id="trip_0" from="Edge0" to="Edge2" depart="20.00"/>
 
@@ -64,5 +65,7 @@
     <trip id="trip_3" type="id with invalid characters" from="Edge0" to="Edge2" depart="20.00"/>
 
     <trip id="trip_4" type="custom_vType" from="Edge0" to="Edge2" depart="20.00"/>
+    <trip id="trip_5" type="DEFAULT_BUS" from="Edge0" to="Edge2" depart="20.00"/>
+    <trip id="trip_6" type="longBus" from="Edge0" to="Edge2" depart="20.00"/>
 
 </routes>

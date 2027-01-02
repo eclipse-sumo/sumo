@@ -5,8 +5,12 @@
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
     <!-- VTypes -->
+    <vType id="DEFAULT_BUS" vClass="bus"/>
     <vType id="custom_vType"/>
+    <vType id="longBus" length="14.00" vClass="bus"/>
     <!-- Vehicles, persons and containers (sorted by depart) -->
     <trip id="trip_0" depart="20.00" from="Edge0" to="Edge2"/>
     <trip id="trip_4" type="custom_vType" depart="20.00" from="Edge0" to="Edge2"/>
+    <trip id="trip_5" type="DEFAULT_BUS" depart="20.00" from="Edge0" to="Edge2"/>
+    <trip id="trip_6" type="longBus" depart="20.00" from="Edge0" to="Edge2"/>
 </routes>

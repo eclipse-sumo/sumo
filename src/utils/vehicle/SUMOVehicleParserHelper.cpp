@@ -771,6 +771,8 @@ SUMOVehicleParserHelper::beginVTypeParsing(const SUMOSAXAttributes& attrs, const
             vType = new SUMOVTypeParameter(*base);
             vType->id = id;
             vType->vehicleClass = vClass;
+            vType->onlyReferenced = false;
+            vType->saved = false;
         }
         SUMOVehicleParameter* vehicleDefaults = new SUMOVehicleParameter(vType->defaultVehicleParameters);
         vehicleDefaults->id = id;
