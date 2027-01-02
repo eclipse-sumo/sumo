@@ -79,6 +79,15 @@
         <xsd:attribute name="personCapacity" type="xsd:nonNegativeInteger"/>
         <xsd:attribute name="containerCapacity" type="xsd:nonNegativeInteger"/>
         <xsd:attribute name="boardingDuration" type="nonNegativeFloatType"/>
+        <xsd:attribute name="maxBoardingDuration" type="nonNegativeFloatType"/>
+        <xsd:attribute name="boardingThreshold">
+            <xsd:simpleType>
+                <xsd:restriction base="xsd:float">
+                    <xsd:maxInclusive value="1"/>
+                    <xsd:minInclusive value="0"/>
+                </xsd:restriction>
+            </xsd:simpleType>
+        </xsd:attribute>
         <xsd:attribute name="loadingDuration" type="nonNegativeFloatType"/>
         <xsd:attribute name="scale" type="nonNegativeFloatType"/>
         <xsd:attribute name="lcStrategic" type="floatType"/>
