@@ -10,6 +10,7 @@ blocked_by_vehicle
 
 # pedestrians should use the correct crossing to reach the destination edge
 use_crossing
+opposite_side_crossing
 
 # tests related to pedestrians interacting with each other
 pedestrian_interactions

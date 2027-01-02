@@ -32,6 +32,6 @@ SPDX-License-Identifier: EPL-2.0
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
     <vType id="avoidWalking" maxSpeed="0.50"/>
     <person id="p0" type="avoidWalking" depart="0.00" departPos="900.00">
-        <personTrip from="A0B0" to="A1B1" modes="public" departPos="900.00" arrivalPos="100.00" walkFactor="0.75" costs="505.41 499.57 13.25 682.87 566.45"/>
+        <personTrip from="A0B0" to="A1B1" modes="public" departPos="900.00" arrivalPos="100.00" walkFactor="0.75" costs="496.00 508.98 13.25 682.87 566.94"/>
     </person>
 </routes>

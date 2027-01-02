@@ -48,15 +48,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </vehicle>
 
     <person id="pBwd" depart="0.00" arrival="96.00">
-        <walk edges="CN SC" cost="102.52"/>
+        <walk edges="CN SC" cost="104.09"/>
     </person>
 
     <person id="pDiag" depart="0.00" arrival="184.00">
-        <walk edges="SC CS CW" cost="190.23"/>
+        <walk edges="SC CS CW" cost="190.73"/>
     </person>
 
     <person id="pFwd" depart="0.00" arrival="186.00">
-        <walk edges="SC CN" cost="169.75"/>
+        <walk edges="SC CN" cost="172.08"/>
     </person>
 
 </routes>

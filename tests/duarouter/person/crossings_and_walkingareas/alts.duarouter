@@ -33,9 +33,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
     <person id="p0" depart="0.00">
-        <personTrip from="SC" to="CN" walkFactor="0.75" costs="143.42"/>
+        <personTrip from="SC" to="CN" walkFactor="0.75" costs="150.66"/>
     </person>
     <person id="p1" depart="0.00">
-        <personTrip from="SC" to="NC" walkFactor="0.75" costs="162.14"/>
+        <personTrip from="SC" to="NC" walkFactor="0.75" costs="169.72"/>
     </person>
 </routes>

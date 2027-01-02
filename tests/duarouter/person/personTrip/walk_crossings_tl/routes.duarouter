@@ -38,12 +38,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
     <person id="pFwd" depart="0.00">
-        <walk cost="158.05" edges="SC CN"/>
+        <walk cost="160.38" edges="SC CN"/>
     </person>
     <person id="pBwd" depart="0.00">
-        <walk cost="75.35" edges="CN SC"/>
+        <walk cost="77.67" edges="CN SC"/>
     </person>
     <person id="pDiag" depart="0.00" departPos="-10.00">
-        <walk cost="114.53" edges="SC CW"/>
+        <walk cost="113.44" edges="SC CW"/>
     </person>
 </routes>
