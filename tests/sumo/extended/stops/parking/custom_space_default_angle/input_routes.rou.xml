@@ -1,0 +1,14 @@
+<routes>
+    <vehicle id="omitted" depart="0" departLane="0" departPos="30" departSpeed="0">
+        <route edges="beg"/>
+        <stop parkingArea="omitted" duration="30"/>
+    </vehicle>
+    <vehicle id="explicit" depart="0" departLane="0" departPos="70" departSpeed="0">
+        <route edges="beg"/>
+        <stop parkingArea="explicit" duration="30"/>
+    </vehicle>
+    <vehicle id="roadside" depart="0" departLane="0" departPos="110" departSpeed="0">
+        <route edges="beg"/>
+        <stop parkingArea="roadside" duration="30"/>
+    </vehicle>
+</routes>

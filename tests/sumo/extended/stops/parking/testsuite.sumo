@@ -31,3 +31,6 @@ busstop_parkingLength_mixed2
 # custom departPos at parkingArea
 parkingArea_departPos
 parkingArea_parkingFalse
+
+# Verify angle inheritance for custom spaces and preserve explicit angles
+custom_space_default_angle
