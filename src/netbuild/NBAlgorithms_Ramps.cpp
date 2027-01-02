@@ -21,7 +21,9 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
 #include <cassert>
+#include <iterator>
 #include <utils/options/OptionsCont.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/ToString.h>
@@ -117,7 +119,7 @@ NBRampsComputer::computeRamps(NBNetBuilder& nb, OptionsCont& oc, bool mayAddOrRe
         std::set<NBNode*, ComparatorIdLess> potOnRamps;
         for (const std::string& i : edges) {
             NBEdge* e = ec.retrieve(i);
-            if (noramps.count(i) != 0) {
+            if (noramps.count(i) != 0 || (e != nullptr && e->getPermissions() == 0)) {
                 WRITE_WARNINGF(TL("Can not build ramp on edge '%' - the edge is unsuitable."), i);
                 continue;
             }
@@ -126,7 +128,7 @@ NBRampsComputer::computeRamps(NBNetBuilder& nb, OptionsCont& oc, bool mayAddOrRe
                 continue;
             }
             NBNode* from = e->getFromNode();
-            if (from->getIncomingEdges().size() == 2 && from->getOutgoingEdges().size() == 1) {
+            if (getOpenEdges(from->getIncomingEdges()).size() == 2 && getOpenEdges(from->getOutgoingEdges()).size() == 1) {
                 buildOnRamp(from, nc, ec, dc, rampLength, dontSplit, true);
                 potOnRamps.insert(from);
             }
@@ -137,7 +139,7 @@ NBRampsComputer::computeRamps(NBNetBuilder& nb, OptionsCont& oc, bool mayAddOrRe
                 continue;
             }
             NBNode* to = e->getToNode();
-            if (to->getIncomingEdges().size() == 1 && to->getOutgoingEdges().size() == 2) {
+            if (getOpenEdges(to->getIncomingEdges()).size() == 1 && getOpenEdges(to->getOutgoingEdges()).size() == 2) {
                 buildOffRamp(to, nc, ec, dc, rampLength, dontSplit, true, potOnRamps);
             }
         }
@@ -147,7 +149,7 @@ NBRampsComputer::computeRamps(NBNetBuilder& nb, OptionsCont& oc, bool mayAddOrRe
 
 bool
 NBRampsComputer::mayNeedOnRamp(NBNode* cur, double minHighwaySpeed, double maxRampSpeed, const std::set<std::string>& noramps, double minWeaveLength) {
-    if (cur->getOutgoingEdges().size() != 1 || cur->getIncomingEdges().size() != 2) {
+    if (getOpenEdges(cur->getOutgoingEdges()).size() != 1 || getOpenEdges(cur->getIncomingEdges()).size() != 2) {
         return false;
     }
     NBEdge* potHighway, *potRamp, *cont;
@@ -162,12 +164,13 @@ NBRampsComputer::mayNeedOnRamp(NBNode* cur, double minHighwaySpeed, double maxRa
         // prevent short weaving section
         double seen = cont->getLength();
         while (seen < minWeaveLength) {
-            if (cont->getToNode()->getOutgoingEdges().size() > 1) {
+            const EdgeVector outgoing = getOpenEdges(cont->getToNode()->getOutgoingEdges());
+            if (outgoing.size() > 1) {
                 return false;
-            } else if (cont->getToNode()->getOutgoingEdges().size() == 0) {
+            } else if (outgoing.empty()) {
                 return true;
             }
-            cont = cont->getToNode()->getOutgoingEdges().front();
+            cont = outgoing.front();
             seen += cont->getLength();
         }
         return true;
@@ -179,7 +182,7 @@ NBRampsComputer::mayNeedOnRamp(NBNode* cur, double minHighwaySpeed, double maxRa
 
 bool
 NBRampsComputer::mayNeedOffRamp(NBNode* cur, double minHighwaySpeed, double maxRampSpeed, const std::set<std::string>& noramps) {
-    if (cur->getIncomingEdges().size() != 1 || cur->getOutgoingEdges().size() != 2) {
+    if (getOpenEdges(cur->getIncomingEdges()).size() != 1 || getOpenEdges(cur->getOutgoingEdges()).size() != 2) {
         return false;
     }
     // may be an off-ramp
@@ -230,8 +233,9 @@ NBRampsComputer::buildOnRamp(NBNode* cur, NBNodeCont& nc, NBEdgeCont& ec, NBDist
                 }
             }
             NBNode* nextN = curr->getToNode();
-            if (nextN->getOutgoingEdges().size() == 1 && nextN->getIncomingEdges().size() == 1) {
-                curr = nextN->getOutgoingEdges()[0];
+            const EdgeVector nextOutgoing = getOpenEdges(nextN->getOutgoingEdges());
+            if (nextOutgoing.size() == 1 && getOpenEdges(nextN->getIncomingEdges()).size() == 1) {
+                curr = nextOutgoing.front();
                 if (curr->getNumLanes() != firstLaneNumber) {
                     // the number of lanes changes along the computation; we'll stop...
                     curr = nullptr;
@@ -336,8 +340,9 @@ NBRampsComputer::buildOffRamp(NBNode* cur, NBNodeCont& nc, NBEdgeCont& ec, NBDis
                 last = curr;
             }
             NBNode* prevN = curr->getFromNode();
-            if (prevN->getIncomingEdges().size() == 1 && prevN->getOutgoingEdges().size() == 1) {
-                curr = prevN->getIncomingEdges()[0];
+            const EdgeVector prevIncoming = getOpenEdges(prevN->getIncomingEdges());
+            if (prevIncoming.size() == 1 && getOpenEdges(prevN->getOutgoingEdges()).size() == 1) {
+                curr = prevIncoming.front();
                 if (curr->getStep() < NBEdge::EdgeBuildingStep::LANES2LANES_USER || !ec.hasPostProcessConnection(curr->getID())) {
                     // curr might be an onRamp. In this case connections need to be rebuilt
                     curr->invalidateConnections();
@@ -391,12 +396,13 @@ NBRampsComputer::buildOffRamp(NBNode* cur, NBNodeCont& nc, NBEdgeCont& ec, NBDis
     toMark->markOffRamp(true);
     double markedLength = toMark->getLoadedLength();
     while (markedLength < OFFRAMP_LOOKBACK) {
-        if (toMark != first && toMark->getToNode()->getOutgoingEdges().size() != 1) {
+        if (toMark != first && getOpenEdges(toMark->getToNode()->getOutgoingEdges()).size() != 1) {
             break;
         }
         NBNode* from = toMark->getFromNode();
-        if (from->getIncomingEdges().size() == 1) {
-            toMark = from->getIncomingEdges()[0];
+        const EdgeVector incoming = getOpenEdges(from->getIncomingEdges());
+        if (incoming.size() == 1) {
+            toMark = incoming.front();
         } else if (potOnRamps.count(from) == 1) {
             NBEdge* potOnRamp, *cont;
             getOnRampEdges(from, &toMark, &potOnRamp, &cont);
@@ -466,10 +472,20 @@ NBRampsComputer::determinedByLaneNumber(NBEdge** potHighway, NBEdge** potRamp) {
 }
 
 
+EdgeVector
+NBRampsComputer::getOpenEdges(const EdgeVector& edges) {
+    EdgeVector result;
+    std::copy_if(edges.begin(), edges.end(), std::back_inserter(result), [](const NBEdge* const e) {
+        return e->getPermissions() != 0;
+    });
+    return result;
+}
+
+
 void
 NBRampsComputer::getOnRampEdges(NBNode* n, NBEdge** potHighway, NBEdge** potRamp, NBEdge** other) {
-    *other = n->getOutgoingEdges()[0];
-    const std::vector<NBEdge*>& edges = n->getIncomingEdges();
+    *other = getOpenEdges(n->getOutgoingEdges())[0];
+    const EdgeVector edges = getOpenEdges(n->getIncomingEdges());
     assert(edges.size() == 2);
     *potHighway = edges[0];
     *potRamp = edges[1];
@@ -492,8 +508,8 @@ NBRampsComputer::getOnRampEdges(NBNode* n, NBEdge** potHighway, NBEdge** potRamp
 
 void
 NBRampsComputer::getOffRampEdges(NBNode* n, NBEdge** potHighway, NBEdge** potRamp, NBEdge** other) {
-    *other = n->getIncomingEdges()[0];
-    const std::vector<NBEdge*>& edges = n->getOutgoingEdges();
+    *other = getOpenEdges(n->getIncomingEdges())[0];
+    const EdgeVector edges = getOpenEdges(n->getOutgoingEdges());
     *potHighway = edges[0];
     *potRamp = edges[1];
     assert(edges.size() == 2);
@@ -508,7 +524,7 @@ NBRampsComputer::getOffRampEdges(NBNode* n, NBEdge** potHighway, NBEdge** potRam
     }
     */
     // heuristic: ramp goes to right
-    const std::vector<NBEdge*>& edges2 = n->getEdges();
+    const EdgeVector edges2 = getOpenEdges(n->getEdges());
 #ifdef DEBUG_RAMPS
     if (DEBUGCOND(n)) {
         std::cout << "  edges=" << toString(edges) << " edges2=" << toString(edges2) << "\n";

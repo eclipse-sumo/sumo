@@ -22,6 +22,7 @@
 #include <config.h>
 
 #include <vector>
+#include "NBCont.h"
 
 
 // ===========================================================================
@@ -108,6 +109,9 @@ private:
     void buildOffRamp(NBNode* cur, NBNodeCont& nc, NBEdgeCont& ec, NBDistrictCont& dc, double rampLength, bool dontSplit, bool addLanes,
                       const std::set<NBNode*, ComparatorIdLess>& potOnRamps);
 
+
+    /// @brief returns the edges which permit at least one vehicle class (fully closed edges do not take part in ramps)
+    static EdgeVector getOpenEdges(const EdgeVector& edges);
 
     static void getOnRampEdges(NBNode* n, NBEdge** potHighway, NBEdge** potRamp, NBEdge** other);
     static void getOffRampEdges(NBNode* n, NBEdge** potHighway, NBEdge** potRamp, NBEdge** other);
