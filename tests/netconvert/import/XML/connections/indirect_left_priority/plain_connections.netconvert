@@ -33,12 +33,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <connections version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/connections_file.xsd">
+    <connection from="CE" to="EC" fromLane="0" toLane="0"/>
     <connection from="CE" to="EC" fromLane="2" toLane="2"/>
 
+    <connection from="CN" to="NC" fromLane="0" toLane="0"/>
     <connection from="CN" to="NC" fromLane="2" toLane="2"/>
 
+    <connection from="CS" to="SC" fromLane="0" toLane="0"/>
     <connection from="CS" to="SC" fromLane="2" toLane="2"/>
 
+    <connection from="CW" to="WC" fromLane="0" toLane="0"/>
     <connection from="CW" to="WC" fromLane="2" toLane="2"/>
 
     <connection from="EC" to="CN" fromLane="0" toLane="0"/>

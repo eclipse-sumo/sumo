@@ -1,0 +1,4 @@
+<nodes>
+    <node id="west" x="0" y="0"/>
+    <node id="east" x="100" y="0"/>
+</nodes>

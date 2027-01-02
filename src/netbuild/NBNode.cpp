@@ -948,7 +948,20 @@ NBNode::computeInternalLaneShape(const NBEdge* fromE, const NBEdge::Connection& 
     PositionVector toShape = con.toEdge->getLaneShape(con.toLane);
     PositionVector ret;
     bool useCustomShape = con.customShape.size() > 0;
-    if (useCustomShape) {
+    bool straightBicycleTurnaround = con.straightBicycleTurnaround;
+    if (con.customShape.size() == 2
+            && con.customShape.front().distanceTo(fromShape.back()) < POSITION_EPS
+            && con.customShape.back().distanceTo(toShape.front()) < POSITION_EPS) {
+        const LinkDirection dir = getDirection(fromE, con.toEdge);
+        SVCPermissions permissions = fromE->getPermissions(con.fromLane) & con.toEdge->getPermissions(con.toLane);
+        if (con.permissions != SVC_UNSPECIFIED) {
+            permissions &= con.permissions;
+        }
+        // NETCONVERT exports a generated straight bicycle turnaround as an explicit shape.
+        straightBicycleTurnaround = permissions == SVC_BICYCLE
+                                    && (dir == LinkDirection::TURN || dir == LinkDirection::TURN_LEFTHAND);
+    }
+    if (useCustomShape && !straightBicycleTurnaround) {
         // ensure that the shape starts and ends at the intersection boundary
         PositionVector startBorder = fromE->getClippedNodeBorder(this);
         if (startBorder.size() == 0) {
@@ -987,7 +1000,9 @@ NBNode::computeInternalLaneShape(const NBEdge* fromE, const NBEdge::Connection& 
             }
         }
     }
-    if (!useCustomShape) {
+    if (straightBicycleTurnaround) {
+        ret = useCustomShape ? con.customShape : PositionVector(fromShape.back(), toShape.front());
+    } else if (!useCustomShape) {
         displaceShapeAtWidthChange(fromE, con, fromShape, toShape);
         double extrapolateBeg = 5. * fromE->getNumLanes();
         double extrapolateEnd = 5. * con.toEdge->getNumLanes();

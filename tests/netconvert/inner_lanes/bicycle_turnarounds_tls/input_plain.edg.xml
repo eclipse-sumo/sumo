@@ -1,0 +1,10 @@
+<edges>
+    <edge id="W_C" from="W" to="C" numLanes="3"><lane index="0" allow="pedestrian" width="2"/><lane index="1" allow="bicycle" width="1.5"/><lane index="2" allow="passenger"/></edge>
+    <edge id="C_W" from="C" to="W" numLanes="3"><lane index="0" allow="pedestrian" width="2"/><lane index="1" allow="bicycle" width="1.5"/><lane index="2" allow="passenger"/></edge>
+    <edge id="E_C" from="E" to="C" numLanes="2"><lane index="0" allow="pedestrian" width="2"/><lane index="1" allow="passenger"/></edge>
+    <edge id="C_E" from="C" to="E" numLanes="2"><lane index="0" allow="pedestrian" width="2"/><lane index="1" allow="passenger"/></edge>
+    <edge id="N_C" from="N" to="C" numLanes="2"><lane index="0" allow="pedestrian" width="2"/><lane index="1" allow="passenger"/></edge>
+    <edge id="C_N" from="C" to="N" numLanes="2"><lane index="0" allow="pedestrian" width="2"/><lane index="1" allow="passenger"/></edge>
+    <edge id="S_C" from="S" to="C" numLanes="2"><lane index="0" allow="pedestrian" width="2"/><lane index="1" allow="passenger"/></edge>
+    <edge id="C_S" from="C" to="S" numLanes="2"><lane index="0" allow="pedestrian" width="2"/><lane index="1" allow="passenger"/></edge>
+</edges>

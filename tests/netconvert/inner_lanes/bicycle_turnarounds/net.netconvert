@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-18T19:18:55.016659+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_plain.nod.xml"/>
+        <edge-files value="input_plain.edg.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,100.00,0.00" origBoundary="0.00,0.00,100.00,0.00" projParameter="!"/>
+
+    <edge id=":east_0" function="internal">
+        <lane id=":east_0_0" index="0" allow="bicycle" speed="5.58" length="14.02" shape="100.00,-4.80 103.60,-2.40 104.80,0.00 103.60,2.40 100.00,4.80"/>
+    </edge>
+    <edge id=":east_1" function="internal">
+        <lane id=":east_1_0" index="0" allow="passenger" speed="3.65" length="4.67" shape="100.00,-1.60 101.20,-0.80 101.60,0.00 101.20,0.80 100.00,1.60"/>
+    </edge>
+    <edge id=":west_0" function="internal">
+        <lane id=":west_0_0" index="0" allow="bicycle" speed="5.58" length="14.02" shape="0.00,4.80 -3.60,2.40 -4.80,0.00 -3.60,-2.40 0.00,-4.80"/>
+    </edge>
+    <edge id=":west_1" function="internal">
+        <lane id=":west_1_0" index="0" allow="passenger" speed="3.65" length="4.67" shape="0.00,1.60 -1.20,0.80 -1.60,0.00 -1.20,-0.80 0.00,-1.60"/>
+    </edge>
+
+    <edge id="eastbound" from="west" to="east" priority="-1">
+        <lane id="eastbound_0" index="0" allow="bicycle" speed="13.89" length="100.00" shape="0.00,-4.80 100.00,-4.80"/>
+        <lane id="eastbound_1" index="1" allow="passenger" speed="13.89" length="100.00" shape="0.00,-1.60 100.00,-1.60"/>
+    </edge>
+    <edge id="westbound" from="east" to="west" priority="-1">
+        <lane id="westbound_0" index="0" allow="bicycle" speed="13.89" length="100.00" shape="100.00,4.80 0.00,4.80"/>
+        <lane id="westbound_1" index="1" allow="passenger" speed="13.89" length="100.00" shape="100.00,1.60 0.00,1.60"/>
+    </edge>
+
+    <junction id="east" type="priority" x="100.00" y="0.00" incLanes="eastbound_0 eastbound_1" intLanes=":east_0_0 :east_1_0" shape="100.00,0.00 100.00,-6.40 100.00,0.00">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="west" type="priority" x="0.00" y="0.00" incLanes="westbound_0 westbound_1" intLanes=":west_0_0 :west_1_0" shape="0.00,0.00 0.00,6.40 0.00,0.00">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+
+    <connection from="eastbound" to="westbound" fromLane="0" toLane="0" via=":east_0_0" dir="t" state="M"/>
+    <connection from="eastbound" to="westbound" fromLane="1" toLane="1" via=":east_1_0" dir="t" state="M"/>
+    <connection from="westbound" to="eastbound" fromLane="0" toLane="0" via=":west_0_0" dir="t" state="M"/>
+    <connection from="westbound" to="eastbound" fromLane="1" toLane="1" via=":west_1_0" dir="t" state="M"/>
+
+    <connection from=":east_0" to="westbound" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":east_1" to="westbound" fromLane="0" toLane="1" dir="t" state="M"/>
+    <connection from=":west_0" to="eastbound" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":west_1" to="eastbound" fromLane="0" toLane="1" dir="t" state="M"/>
+
+</net>

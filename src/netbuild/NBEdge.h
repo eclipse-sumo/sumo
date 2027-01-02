@@ -298,6 +298,9 @@ public:
         /// @brief check if Connection is uncontrolled
         bool uncontrolled = false;
 
+        /// @brief whether this bicycle turn uses a straight connector next to a controlled crossing
+        bool straightBicycleTurnaround = false;
+
         /// @brief get ID of internal lane
         std::string getInternalLaneID() const;
 

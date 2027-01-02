@@ -829,6 +829,11 @@ NBOwnTLDef::computeLogicAndConts(int brakingTimeSeconds, bool onlyConts) {
         }
     }
 
+    if (!onlyConts && getID() != DummyID) {
+        serveBicycleTurnarounds(logic, fromEdges, toEdges, fromLanes, toLanes, crossings, brakingTime);
+        totalDuration = logic->getDuration();
+    }
+
     // check for coherent signal sequence and remove yellow if preceded and followed by green
     const std::vector<NBTrafficLightLogic::PhaseDefinition>& allPhases = logic->getPhases();
     const int phaseCount = (int)allPhases.size();
@@ -871,6 +876,181 @@ NBOwnTLDef::computeLogicAndConts(int brakingTimeSeconds, bool onlyConts) {
     } else {
         delete logic;
         return nullptr;
+    }
+}
+
+
+void
+NBOwnTLDef::serveBicycleTurnarounds(NBTrafficLightLogic* logic, const EdgeVector& fromEdges, const EdgeVector& toEdges,
+                                   const std::vector<int>& fromLanes, const std::vector<int>& toLanes,
+                                   const std::vector<NBNode::Crossing*>& crossings, SUMOTime brakingTime) const {
+    if (myType != TrafficLightType::STATIC || myControlledNodes.size() != 1 || crossings.empty()
+            || myControlledNodes.front()->getType() != SumoXMLNodeType::TRAFFIC_LIGHT
+            || myControlledNodes.front()->getControllingTLS().size() != 1 || brakingTime <= 0) {
+        return;
+    }
+    const int vehicleLinks = (int)fromEdges.size();
+    const bool customIndices = std::any_of(crossings.begin(), crossings.end(), [&](const NBNode::Crossing* crossing) {
+        return crossing->customTLIndex >= 0 || crossing->customTLIndex2 >= 0 || crossing->tlLinkIndex < vehicleLinks
+               || (crossing->tlLinkIndex2 >= 0 && crossing->tlLinkIndex2 < vehicleLinks);
+    });
+    if (customIndices) {
+        return;
+    }
+    const OptionsCont& options = OptionsCont::getOptions();
+    if (!options.isDefault("tls.cycle.time")) {
+        return;
+    }
+    const SUMOTime clearingTime = TIME2STEPS(options.getInt("tls.crossing-clearance.time"));
+    const SUMOTime crossingTime = TIME2STEPS(options.getInt("tls.scramble.time"));
+    if (clearingTime <= 0 || crossingTime <= 0 || crossingTime < TIME2STEPS(options.getInt("tls.crossing-min.time"))) {
+        return;
+    }
+    struct BikeTurn {
+        int index;
+        NBEdge::Connection* connection;
+        const NBNode::Crossing* crossing;
+        PositionVector shape;
+        double width;
+    };
+    const auto distanceBetween = [](const PositionVector& a, const PositionVector& b) {
+        if (a.intersects(b)) {
+            return 0.;
+        }
+        double distance = std::numeric_limits<double>::max();
+        for (const Position& point : a) {
+            distance = MIN2(distance, b.distance2D(point));
+        }
+        for (const Position& point : b) {
+            distance = MIN2(distance, a.distance2D(point));
+        }
+        return distance;
+    };
+
+    std::vector<BikeTurn> turns;
+    for (int i = 0; i < (int)fromEdges.size(); ++i) {
+        NBEdge* from = fromEdges[i];
+        NBEdge* to = toEdges[i];
+        if (from == nullptr || to == nullptr || from->getTurnDestination() != to) {
+            continue;
+        }
+        NBEdge::Connection& connection = from->getConnectionRef(fromLanes[i], to, toLanes[i]);
+        connection.straightBicycleTurnaround = false;
+        SVCPermissions permissions = from->getPermissions(fromLanes[i]) & to->getPermissions(toLanes[i]);
+        if (connection.permissions != SVC_UNSPECIFIED) {
+            permissions &= connection.permissions;
+        }
+        if (permissions != SVC_BICYCLE || !connection.customShape.empty()) {
+            continue;
+        }
+        const double width = MAX2(from->getLaneWidth(fromLanes[i]), to->getLaneWidth(toLanes[i]));
+        const PositionVector shape(from->getLaneShape(fromLanes[i]).back(), to->getLaneShape(toLanes[i]).front());
+        if (shape.length2D() <= POSITION_EPS) {
+            continue;
+        }
+        const NBNode::Crossing* match = nullptr;
+        for (const NBNode::Crossing* crossing : crossings) {
+            if (!crossing->priority || crossing->edges.size() != 2 || crossing->shape.size() < 2
+                    || std::find(crossing->edges.begin(), crossing->edges.end(), from) == crossing->edges.end()
+                    || std::find(crossing->edges.begin(), crossing->edges.end(), to) == crossing->edges.end()) {
+                continue;
+            }
+            // Keep the straight connector alongside the crossing's path.
+            const Position bikeDirection = shape.back() - shape.front();
+            const Position crossingDirection = crossing->shape.back() - crossing->shape.front();
+            const double chordLength = crossing->shape.back().distanceTo2D(crossing->shape.front());
+            const double parallel = fabs(bikeDirection.x() * crossingDirection.x()
+                                         + bikeDirection.y() * crossingDirection.y());
+            const double adjacentDistance = crossing->width + width;
+            if (chordLength <= POSITION_EPS || parallel < cos(DEG2RAD(30.)) * shape.length2D() * chordLength
+                    || crossing->shape.distance2D(shape.front()) > adjacentDistance
+                    || crossing->shape.distance2D(shape.back()) > adjacentDistance
+                    || distanceBetween(shape, crossing->shape) < adjacentDistance / 2 + POSITION_EPS) {
+                continue;
+            }
+            if (match != nullptr) {
+                match = nullptr;
+                break;
+            }
+            match = crossing;
+        }
+        if (match != nullptr) {
+            turns.push_back({i, &connection, match, shape, width});
+        }
+    }
+    if (turns.empty()) {
+        return;
+    }
+    const NBNode& node = *myControlledNodes.front();
+    for (const NBEdge* incoming : node.getIncomingEdges()) {
+        for (const NBEdge::Connection& connection : incoming->getConnections()) {
+            if (connection.toEdge != nullptr && !incoming->mayBeTLSControlled(
+                        connection.fromLane, connection.toEdge, connection.toLane)) {
+                return;
+            }
+        }
+    }
+
+
+    const auto bikeConflict = [&](const BikeTurn& a, const BikeTurn& b) {
+        return distanceBetween(a.shape, b.shape) < (a.width + b.width) / 2 + POSITION_EPS
+               || distanceBetween(a.shape, b.crossing->shape) < (a.width + b.crossing->width) / 2 + POSITION_EPS
+               || distanceBetween(b.shape, a.crossing->shape) < (b.width + a.crossing->width) / 2 + POSITION_EPS;
+    };
+    const auto fitsPhase = [&](const BikeTurn& turn, const std::vector<const BikeTurn*>& serving) {
+        return std::none_of(serving.begin(), serving.end(),
+                            [&](const BikeTurn* other) { return bikeConflict(turn, *other); });
+    };
+    const auto& phases = logic->getPhases();
+    const int numPhases = (int)phases.size();
+    if (numPhases == 0 || std::any_of(phases.begin(), phases.end(), [](const auto& phase) {
+        return !phase.next.empty();
+    })) {
+        return;
+    }
+    std::vector<std::vector<const BikeTurn*> > groups;
+    std::vector<bool> bicycleLinks(vehicleLinks, false);
+    for (const BikeTurn& turn : turns) {
+        bicycleLinks[turn.index] = true;
+        for (int i = 0; i < numPhases; ++i) {
+            logic->setPhaseState(i, turn.index, LINKSTATE_TL_RED);
+        }
+        turn.connection->straightBicycleTurnaround = true;
+        auto group = std::find_if(groups.begin(), groups.end(), [&](const auto& other) {
+            return fitsPhase(turn, other);
+        });
+        if (group == groups.end()) {
+            groups.push_back({&turn});
+        } else {
+            group->push_back(&turn);
+        }
+    }
+
+    const std::string red(logic->getNumLinks(), 'r');
+    std::string yellow = red;
+    for (int i = 0; i < vehicleLinks; ++i) {
+        if (!bicycleLinks[i] && (phases.back().state[i] == 'G' || phases.back().state[i] == 'g')) {
+            yellow[i] = 'y';
+        }
+    }
+    if (yellow != red) {
+        logic->addStep(brakingTime, yellow);
+    }
+    logic->addStep(clearingTime, red);
+    for (const auto& group : groups) {
+        std::string green = red;
+        std::string bicycleYellow = red;
+        for (const BikeTurn* turn : group) {
+            green[turn->index] = 'g';
+            bicycleYellow[turn->index] = 'y';
+            green[turn->crossing->tlLinkIndex] = 'G';
+            if (turn->crossing->tlLinkIndex2 >= 0) {
+                green[turn->crossing->tlLinkIndex2] = 'G';
+            }
+        }
+        logic->addStep(crossingTime, green);
+        logic->addStep(brakingTime, bicycleYellow);
+        logic->addStep(clearingTime, red);
     }
 }
 
