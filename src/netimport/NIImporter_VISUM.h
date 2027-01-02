@@ -493,6 +493,11 @@ private:
     /// @brief The used vsystypes
     VSysTypeNames myVSysTypes;
 
+    /// @brief Optional localized column names specific to the transport-system table
+    std::string myVSysCodeColumn;
+    std::string myVSysNameColumn;
+    std::string myVSysModeColumn;
+
     /// @brief Definition of the list of known parsers
     typedef std::vector<TypeParser> ParserVector;
     /// @brief List of known parsers
