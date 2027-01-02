@@ -309,8 +309,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <param key="wikidata" value="Q2640200"/>
     </edge>
 
-    <junction id="12321104199" type="dead_end" x="0.00" y="3508.62" incLanes="" intLanes="" shape="1.12,3509.76 -1.12,3507.48"/>
-    <junction id="5047158338" type="rail_signal" x="484.91" y="3066.37" incLanes="-1016652937_0" intLanes="" shape="486.02,3067.53 483.80,3065.21 486.02,3067.53 483.80,3065.21">
+    <junction id="12321104199" type="dead_end" x="0.00" y="3508.62" incLanes="" intLanes="" shape="1.12,3509.76 1.05,3509.83 -1.19,3507.55 -1.12,3507.48"/>
+    <junction id="5047158338" type="rail_signal" x="484.91" y="3066.37" incLanes="-1016652937_0" intLanes="" shape="486.02,3067.53 485.94,3067.60 483.73,3065.28 483.80,3065.21">
         <request index="0" response="0" foes="0"/>
         <param key="description" value="Ks-Mehrabschnittssignal, mit variablem Geschwindigkeitsanzeiger (Zs 3), -voranzeiger (Zs 3v) und ETCS-Halttafel (Ne 14), in nordwestlicher Richtung"/>
         <param key="note" value="Letzes Signal mit ETCS-Halttafel Richtung Wendlingen =&gt; damit offenbar ETCS-Grenzsignal (ETCS-Ausstieg)"/>
@@ -342,11 +342,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <param key="video" value="https://youtu.be/4e40Z_MGnxg?t=1870"/>
         <param key="video_2" value="https://youtu.be/6knycDu1hVs?t=10326"/>
     </junction>
-    <junction id="671847399" type="dead_end" x="7142.80" y="0.00" incLanes="395740584#1_0" intLanes="" shape="7142.69,-1.60 7142.91,1.60">
+    <junction id="671847399" type="dead_end" x="7142.80" y="0.00" incLanes="395740584#1_0" intLanes="" shape="7142.69,-1.60 7142.79,-1.60 7143.01,1.59 7142.91,1.60">
         <param key="man_made" value="portal"/>
         <param key="name" value="Albvorlandtunnel"/>
     </junction>
-    <junction id="9367394926" type="priority" x="7001.58" y="19.85" incLanes="395740590#1_0" intLanes="" shape="7001.42,18.26 7001.74,21.44 7001.42,18.26 7001.74,21.44">
+    <junction id="9367394926" type="priority" x="7001.58" y="19.85" incLanes="395740590#1_0" intLanes="" shape="7001.42,18.26 7001.52,18.25 7001.84,21.43 7001.74,21.44">
         <request index="0" response="0" foes="0"/>
         <param key="note" value="hängt an Tunnelwand, wenige Meter östlich des bergmännischen Vortriebs"/>
         <param key="operator" value="DB Netz"/>

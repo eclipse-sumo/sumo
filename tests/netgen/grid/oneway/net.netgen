@@ -173,18 +173,18 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="2" response="0011" foes="0011"/>
         <request index="3" response="0010" foes="0010"/>
     </junction>
-    <junction id="bottom0" type="dead_end" x="40.00" y="0.00" incLanes="" intLanes="" shape="40.00,0.00 43.20,0.00" fringe="outer"/>
-    <junction id="bottom1" type="dead_end" x="80.00" y="0.00" incLanes="" intLanes="" shape="80.00,0.00 83.20,0.00" fringe="outer"/>
-    <junction id="bottom2" type="dead_end" x="120.00" y="0.00" incLanes="" intLanes="" shape="120.00,0.00 123.20,0.00" fringe="outer"/>
-    <junction id="left0" type="dead_end" x="0.00" y="40.00" incLanes="" intLanes="" shape="0.00,40.00 0.00,36.80" fringe="outer"/>
-    <junction id="left1" type="dead_end" x="0.00" y="80.00" incLanes="" intLanes="" shape="0.00,80.00 0.00,76.80" fringe="outer"/>
-    <junction id="left2" type="dead_end" x="0.00" y="120.00" incLanes="" intLanes="" shape="0.00,120.00 0.00,116.80" fringe="outer"/>
-    <junction id="right0" type="dead_end" x="160.00" y="40.00" incLanes="C0right0_0" intLanes="" shape="160.00,36.80 160.00,40.00" fringe="outer"/>
-    <junction id="right1" type="dead_end" x="160.00" y="80.00" incLanes="C1right1_0" intLanes="" shape="160.00,76.80 160.00,80.00" fringe="outer"/>
-    <junction id="right2" type="dead_end" x="160.00" y="120.00" incLanes="C2right2_0" intLanes="" shape="160.00,116.80 160.00,120.00" fringe="outer"/>
-    <junction id="top0" type="dead_end" x="40.00" y="160.00" incLanes="A2top0_0" intLanes="" shape="43.20,160.00 40.00,160.00" fringe="outer"/>
-    <junction id="top1" type="dead_end" x="80.00" y="160.00" incLanes="B2top1_0" intLanes="" shape="83.20,160.00 80.00,160.00" fringe="outer"/>
-    <junction id="top2" type="dead_end" x="120.00" y="160.00" incLanes="C2top2_0" intLanes="" shape="123.20,160.00 120.00,160.00" fringe="outer"/>
+    <junction id="bottom0" type="dead_end" x="40.00" y="0.00" incLanes="" intLanes="" shape="40.00,0.00 40.00,-0.10 43.20,-0.10 43.20,0.00" fringe="outer"/>
+    <junction id="bottom1" type="dead_end" x="80.00" y="0.00" incLanes="" intLanes="" shape="80.00,0.00 80.00,-0.10 83.20,-0.10 83.20,0.00" fringe="outer"/>
+    <junction id="bottom2" type="dead_end" x="120.00" y="0.00" incLanes="" intLanes="" shape="120.00,0.00 120.00,-0.10 123.20,-0.10 123.20,0.00" fringe="outer"/>
+    <junction id="left0" type="dead_end" x="0.00" y="40.00" incLanes="" intLanes="" shape="0.00,40.00 -0.10,40.00 -0.10,36.80 0.00,36.80" fringe="outer"/>
+    <junction id="left1" type="dead_end" x="0.00" y="80.00" incLanes="" intLanes="" shape="0.00,80.00 -0.10,80.00 -0.10,76.80 0.00,76.80" fringe="outer"/>
+    <junction id="left2" type="dead_end" x="0.00" y="120.00" incLanes="" intLanes="" shape="0.00,120.00 -0.10,120.00 -0.10,116.80 0.00,116.80" fringe="outer"/>
+    <junction id="right0" type="dead_end" x="160.00" y="40.00" incLanes="C0right0_0" intLanes="" shape="160.00,36.80 160.10,36.80 160.10,40.00 160.00,40.00" fringe="outer"/>
+    <junction id="right1" type="dead_end" x="160.00" y="80.00" incLanes="C1right1_0" intLanes="" shape="160.00,76.80 160.10,76.80 160.10,80.00 160.00,80.00" fringe="outer"/>
+    <junction id="right2" type="dead_end" x="160.00" y="120.00" incLanes="C2right2_0" intLanes="" shape="160.00,116.80 160.10,116.80 160.10,120.00 160.00,120.00" fringe="outer"/>
+    <junction id="top0" type="dead_end" x="40.00" y="160.00" incLanes="A2top0_0" intLanes="" shape="43.20,160.00 43.20,160.10 40.00,160.10 40.00,160.00" fringe="outer"/>
+    <junction id="top1" type="dead_end" x="80.00" y="160.00" incLanes="B2top1_0" intLanes="" shape="83.20,160.00 83.20,160.10 80.00,160.10 80.00,160.00" fringe="outer"/>
+    <junction id="top2" type="dead_end" x="120.00" y="160.00" incLanes="C2top2_0" intLanes="" shape="123.20,160.00 123.20,160.10 120.00,160.10 120.00,160.00" fringe="outer"/>
 
     <connection from="A0A1" to="A1B1" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from="A0A1" to="A1A2" fromLane="0" toLane="0" dir="s" state="M"/>

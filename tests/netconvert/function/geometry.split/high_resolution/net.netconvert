@@ -186,8 +186,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="WC.9_1" index="1" speed="13.89" length="0.84" shape="8.59,103.54 8.81,103.63 9.02,103.70"/>
     </edge>
 
-    <junction id="C" type="dead_end" x="28.77" y="100.00" incLanes="WC.31_0 WC.31_1" intLanes="" shape="24.51,95.22 28.77,100.00"/>
-    <junction id="W" type="dead_end" x="0.00" y="100.00" incLanes="" intLanes="" shape="0.00,100.00 4.07,95.06"/>
+    <junction id="C" type="dead_end" x="28.77" y="100.00" incLanes="WC.31_0 WC.31_1" intLanes="" shape="24.51,95.22 24.58,95.16 28.84,99.93 28.77,100.00"/>
+    <junction id="W" type="dead_end" x="0.00" y="100.00" incLanes="" intLanes="" shape="0.00,100.00 -0.08,99.94 4.00,95.00 4.07,95.06"/>
     <junction id="WC.0" type="priority" x="0.40" y="100.33" incLanes="WC_0 WC_1" intLanes="" shape="0.50,100.41 4.63,95.53 4.38,95.31 0.30,100.25">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>

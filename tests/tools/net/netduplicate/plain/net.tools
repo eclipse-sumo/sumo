@@ -133,8 +133,8 @@
         <lane id="B__right2end_0" index="0" speed="13.90" length="492.80" shape="1501.60,2000.00 1501.60,2492.80"/>
     </edge>
 
-    <junction id="A__absBeg" type="dead_end" x="2000.00" y="500.00" incLanes="" intLanes="" shape="2000.00,500.00 2000.00,496.80"/>
-    <junction id="A__absEnd" type="dead_end" x="4000.00" y="500.00" incLanes="A__end_0" intLanes="" shape="4000.00,496.80 4000.00,500.00"/>
+    <junction id="A__absBeg" type="dead_end" x="2000.00" y="500.00" incLanes="" intLanes="" shape="2000.00,500.00 1999.90,500.00 1999.90,496.80 2000.00,496.80"/>
+    <junction id="A__absEnd" type="dead_end" x="4000.00" y="500.00" incLanes="A__end_0" intLanes="" shape="4000.00,496.80 4000.10,496.80 4000.10,500.00 4000.00,500.00"/>
     <junction id="A__beg" type="priority" x="2500.00" y="500.00" incLanes="A__beg_0" intLanes=":A__beg_0_0 :A__beg_1_0 :A__beg_2_0" shape="2500.69,504.45 2503.86,503.95 2503.96,501.76 2504.39,500.99 2505.09,500.44 2506.03,500.11 2507.24,500.00 2507.24,496.80 2505.03,496.69 2503.22,496.36 2501.81,495.80 2500.80,495.02 2500.20,494.02 2500.00,492.80 2496.80,492.80 2496.36,495.02 2495.80,495.80 2495.02,496.36 2494.02,496.69 2492.80,496.80 2492.80,500.00 2495.02,500.12 2496.88,500.49 2498.37,501.11 2499.51,501.98 2500.28,503.09">
         <request index="0" response="000" foes="000" cont="0"/>
         <request index="1" response="000" foes="000" cont="0"/>
@@ -157,8 +157,8 @@
     <junction id="A__endright" type="priority" x="3500.00" y="0.00" incLanes="A__right_0" intLanes=":A__endright_0_0" shape="3500.00,0.00 3503.20,0.00 3502.84,-1.78 3502.40,-2.40 3501.78,-2.84 3500.98,-3.11 3500.00,-3.20">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="B__absBeg" type="dead_end" x="0.00" y="2500.00" incLanes="" intLanes="" shape="0.00,2500.00 0.00,2496.80"/>
-    <junction id="B__absEnd" type="dead_end" x="2000.00" y="2500.00" incLanes="B__end_0" intLanes="" shape="2000.00,2496.80 2000.00,2500.00"/>
+    <junction id="B__absBeg" type="dead_end" x="0.00" y="2500.00" incLanes="" intLanes="" shape="0.00,2500.00 -0.10,2500.00 -0.10,2496.80 0.00,2496.80"/>
+    <junction id="B__absEnd" type="dead_end" x="2000.00" y="2500.00" incLanes="B__end_0" intLanes="" shape="2000.00,2496.80 2000.10,2496.80 2000.10,2500.00 2000.00,2500.00"/>
     <junction id="B__beg" type="priority" x="500.00" y="2500.00" incLanes="B__beg_0" intLanes=":B__beg_0_0 :B__beg_1_0 :B__beg_2_0" shape="500.69,2504.45 503.86,2503.95 503.96,2501.76 504.39,2500.99 505.09,2500.44 506.03,2500.11 507.24,2500.00 507.24,2496.80 505.03,2496.69 503.22,2496.36 501.81,2495.80 500.80,2495.02 500.20,2494.02 500.00,2492.80 496.80,2492.80 496.36,2495.02 495.80,2495.80 495.02,2496.36 494.02,2496.69 492.80,2496.80 492.80,2500.00 495.02,2500.12 496.88,2500.49 498.37,2501.11 499.51,2501.98 500.28,2503.09">
         <request index="0" response="000" foes="000" cont="0"/>
         <request index="1" response="000" foes="000" cont="0"/>

@@ -43,7 +43,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <param key="railway:track_ref" value="1"/>
     </edge>
 
-    <junction id="245981493" type="dead_end" x="178.56" y="46.39" incLanes="50495070_0" intLanes="" shape="178.84,44.81 178.28,47.97"/>
-    <junction id="245981495" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="-0.59,1.49 0.59,-1.49"/>
+    <junction id="245981493" type="dead_end" x="178.56" y="46.39" incLanes="50495070_0" intLanes="" shape="178.84,44.81 178.93,44.83 178.38,47.98 178.28,47.97"/>
+    <junction id="245981495" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="-0.59,1.49 -0.68,1.45 0.50,-1.52 0.59,-1.49"/>
 
 </net>

@@ -77,26 +77,26 @@
         <lane id="up_0" index="0" allow="rail" speed="13.89" length="500.00" shape="0.00,0.00 500.00,0.00"/>
     </edge>
 
-    <junction id="bb" type="priority" x="0.00" y="800.00" incLanes="-both_0" intLanes=":bb_0_0" shape="0.00,801.60 0.00,798.40 0.00,801.60 0.00,798.40">
+    <junction id="bb" type="priority" x="0.00" y="800.00" incLanes="-both_0" intLanes=":bb_0_0" shape="0.00,801.60 -0.10,801.60 -0.10,798.40 0.00,798.40">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="be" type="priority" x="500.00" y="800.00" incLanes="both_0" intLanes=":be_0_0" shape="500.00,798.40 500.00,801.60 500.00,798.40 500.00,801.60">
+    <junction id="be" type="priority" x="500.00" y="800.00" incLanes="both_0" intLanes=":be_0_0" shape="500.00,798.40 500.10,798.40 500.10,801.60 500.00,801.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="db" type="dead_end" x="0.00" y="200.00" incLanes="-down_0" intLanes="" shape="0.00,201.60 0.00,198.40"/>
-    <junction id="de" type="dead_end" x="500.00" y="200.00" incLanes="" intLanes="" shape="500.00,198.40 500.00,201.60"/>
-    <junction id="mb" type="dead_end" x="0.00" y="1000.00" incLanes="" intLanes="" shape="0.00,1001.60 0.00,998.40"/>
-    <junction id="me" type="dead_end" x="500.00" y="1000.00" incLanes="missing_0" intLanes="" shape="500.00,998.40 500.00,1001.60"/>
-    <junction id="nb" type="priority" x="0.00" y="400.00" incLanes="-none_0" intLanes=":nb_0_0" shape="0.00,401.60 0.00,398.40 0.00,401.60 0.00,398.40">
+    <junction id="db" type="dead_end" x="0.00" y="200.00" incLanes="-down_0" intLanes="" shape="0.00,201.60 -0.10,201.60 -0.10,198.40 0.00,198.40"/>
+    <junction id="de" type="dead_end" x="500.00" y="200.00" incLanes="" intLanes="" shape="500.00,198.40 500.10,198.40 500.10,201.60 500.00,201.60"/>
+    <junction id="mb" type="dead_end" x="0.00" y="1000.00" incLanes="" intLanes="" shape="0.00,1001.60 -0.10,1001.60 -0.10,998.40 0.00,998.40"/>
+    <junction id="me" type="dead_end" x="500.00" y="1000.00" incLanes="missing_0" intLanes="" shape="500.00,998.40 500.10,998.40 500.10,1001.60 500.00,1001.60"/>
+    <junction id="nb" type="priority" x="0.00" y="400.00" incLanes="-none_0" intLanes=":nb_0_0" shape="0.00,401.60 -0.10,401.60 -0.10,398.40 0.00,398.40">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="ne" type="priority" x="500.00" y="400.00" incLanes="none_0" intLanes=":ne_0_0" shape="500.00,398.40 500.00,401.60 500.00,398.40 500.00,401.60">
+    <junction id="ne" type="priority" x="500.00" y="400.00" incLanes="none_0" intLanes=":ne_0_0" shape="500.00,398.40 500.10,398.40 500.10,401.60 500.00,401.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="ob" type="dead_end" x="0.00" y="600.00" incLanes="" intLanes="" shape="0.00,601.60 0.00,598.40"/>
-    <junction id="oe" type="dead_end" x="500.00" y="600.00" incLanes="other_0" intLanes="" shape="500.00,598.40 500.00,601.60"/>
-    <junction id="ub" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,1.60 0.00,-1.60"/>
-    <junction id="ue" type="dead_end" x="500.00" y="0.00" incLanes="up_0" intLanes="" shape="500.00,-1.60 500.00,1.60"/>
+    <junction id="ob" type="dead_end" x="0.00" y="600.00" incLanes="" intLanes="" shape="0.00,601.60 -0.10,601.60 -0.10,598.40 0.00,598.40"/>
+    <junction id="oe" type="dead_end" x="500.00" y="600.00" incLanes="other_0" intLanes="" shape="500.00,598.40 500.10,598.40 500.10,601.60 500.00,601.60"/>
+    <junction id="ub" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,1.60 -0.10,1.60 -0.10,-1.60 0.00,-1.60"/>
+    <junction id="ue" type="dead_end" x="500.00" y="0.00" incLanes="up_0" intLanes="" shape="500.00,-1.60 500.10,-1.60 500.10,1.60 500.00,1.60"/>
 
     <connection from="-both" to="both" fromLane="0" toLane="0" speed="0.10" via=":bb_0_0" dir="t" state="M"/>
     <connection from="-none" to="none" fromLane="0" toLane="0" speed="0.10" via=":nb_0_0" dir="t" state="M"/>

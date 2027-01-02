@@ -77,20 +77,20 @@
         <lane id="raising_0" index="0" allow="rail" speed="13.89" length="300.00" shape="1800.00,200.00 2100.00,200.00"/>
     </edge>
 
-    <junction id="fallingBegin" type="priority" x="1300.00" y="0.00" incLanes="-falling.200_0" intLanes=":fallingBegin_0_0" shape="1300.00,-1.60 1300.00,1.60 1300.00,-1.60 1300.00,1.60">
+    <junction id="fallingBegin" type="priority" x="1300.00" y="0.00" incLanes="-falling.200_0" intLanes=":fallingBegin_0_0" shape="1300.00,-1.60 1300.10,-1.60 1300.10,1.60 1300.00,1.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="fallingEnd" type="priority" x="1000.00" y="0.00" incLanes="falling.100_0" intLanes=":fallingEnd_0_0" shape="1000.00,1.60 1000.00,-1.60 1000.00,1.60 1000.00,-1.60">
+    <junction id="fallingEnd" type="priority" x="1000.00" y="0.00" incLanes="falling.100_0" intLanes=":fallingEnd_0_0" shape="1000.00,1.60 999.90,1.60 999.90,-1.60 1000.00,-1.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="fallingSignal" type="rail_signal" x="1200.00" y="0.00" incLanes="falling_0 -falling_0" intLanes=":fallingSignal_0_0 :fallingSignal_1_0" shape="1200.00,1.60 1200.00,-1.60 1200.00,1.60">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="raisingBegin" type="priority" x="1800.00" y="200.00" incLanes="-raising_0" intLanes=":raisingBegin_0_0" shape="1800.00,201.60 1800.00,198.40 1800.00,201.60 1800.00,198.40">
+    <junction id="raisingBegin" type="priority" x="1800.00" y="200.00" incLanes="-raising_0" intLanes=":raisingBegin_0_0" shape="1800.00,201.60 1799.90,201.60 1799.90,198.40 1800.00,198.40">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="raisingEnd" type="priority" x="2100.00" y="200.00" incLanes="raising_0" intLanes=":raisingEnd_0_0" shape="2100.00,198.40 2100.00,201.60 2100.00,198.40 2100.00,201.60">
+    <junction id="raisingEnd" type="priority" x="2100.00" y="200.00" incLanes="raising_0" intLanes=":raisingEnd_0_0" shape="2100.00,198.40 2100.10,198.40 2100.10,201.60 2100.00,201.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 

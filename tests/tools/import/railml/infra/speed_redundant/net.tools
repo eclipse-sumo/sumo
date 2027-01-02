@@ -101,10 +101,10 @@
         <lane id="rail.80_0" index="0" allow="rail" speed="25.00" length="19.90" shape="80.00,0.00 100.00,0.00"/>
     </edge>
 
-    <junction id="begin" type="priority" x="0.00" y="0.00" incLanes="-rail.80_0" intLanes=":begin_0_0" shape="0.00,1.60 0.00,-1.60 0.00,1.60 0.00,-1.60">
+    <junction id="begin" type="priority" x="0.00" y="0.00" incLanes="-rail.80_0" intLanes=":begin_0_0" shape="0.00,1.60 -0.10,1.60 -0.10,-1.60 0.00,-1.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="end" type="priority" x="120.00" y="0.00" incLanes="rail.100_0" intLanes=":end_0_0" shape="120.00,-1.60 120.00,1.60 120.00,-1.60 120.00,1.60">
+    <junction id="end" type="priority" x="120.00" y="0.00" incLanes="rail.100_0" intLanes=":end_0_0" shape="120.00,-1.60 120.10,-1.60 120.10,1.60 120.00,1.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="signal" type="rail_signal" x="100.00" y="0.00" incLanes="-rail_0 rail.80_0" intLanes=":signal_0_0 :signal_1_0" shape="100.00,1.60 100.00,-1.60 100.00,1.60">

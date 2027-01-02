@@ -108,20 +108,20 @@
         <request index="2" response="0000" foes="1010" cont="0"/>
         <request index="3" response="0101" foes="0101" cont="0"/>
     </junction>
-    <junction id="lc1_sideA" type="priority" x="2000.00" y="-100.00" incLanes="lc1_roadA_0" intLanes=":lc1_sideA_0_0" shape="2000.00,-100.00 1996.80,-100.00 2000.00,-100.00">
+    <junction id="lc1_sideA" type="priority" x="2000.00" y="-100.00" incLanes="lc1_roadA_0" intLanes=":lc1_sideA_0_0" shape="1996.80,-99.11 1996.80,-103.20 2002.93,-103.20 2002.93,-99.11">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="lc1_sideB" type="priority" x="2000.00" y="100.00" incLanes="lc1_roadB_0" intLanes=":lc1_sideB_0_0" shape="2000.00,100.00 2003.20,100.00 2000.00,100.00">
+    <junction id="lc1_sideB" type="priority" x="2000.00" y="100.00" incLanes="lc1_roadB_0" intLanes=":lc1_sideB_0_0" shape="2003.20,99.11 2003.20,103.20 1997.07,103.20 1997.07,99.11">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="sig1" type="rail_signal" x="1500.00" y="0.00" incLanes="-tr1.1000_0 tr1_0" intLanes=":sig1_0_0 :sig1_1_0" shape="1500.00,1.60 1500.00,-1.60 1500.00,1.60" name="S &amp; 1">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="tb1" type="priority" x="0.00" y="0.00" incLanes="-tr1.1500_0" intLanes=":tb1_0_0" shape="0.00,1.60 0.00,-1.60 0.00,1.60 0.00,-1.60">
+    <junction id="tb1" type="priority" x="0.00" y="0.00" incLanes="-tr1.1500_0" intLanes=":tb1_0_0" shape="0.00,1.60 -0.10,1.60 -0.10,-1.60 0.00,-1.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="te1" type="priority" x="3000.00" y="0.00" incLanes="tr1.2000_0" intLanes=":te1_0_0" shape="3000.00,-1.60 3000.00,1.60 3000.00,-1.60 3000.00,1.60">
+    <junction id="te1" type="priority" x="3000.00" y="0.00" incLanes="tr1.2000_0" intLanes=":te1_0_0" shape="3000.00,-1.60 3000.10,-1.60 3000.10,1.60 3000.00,1.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 

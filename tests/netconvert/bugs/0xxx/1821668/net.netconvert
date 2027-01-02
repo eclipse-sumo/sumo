@@ -55,15 +55,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="3_1" index="1" speed="15.00" length="77.96" shape="-1.60,73.96 -1.60,0.00"/>
     </edge>
 
-    <junction id="node103" type="dead_end" x="289.54" y="77.96" incLanes="" intLanes="" shape="289.54,77.96 289.54,84.36"/>
-    <junction id="node104" type="dead_end" x="278.40" y="167.05" incLanes="" intLanes="" shape="278.40,167.05 278.40,173.45"/>
+    <junction id="node103" type="dead_end" x="289.54" y="77.96" incLanes="" intLanes="" shape="289.54,77.96 289.64,77.96 289.64,84.36 289.54,84.36"/>
+    <junction id="node104" type="dead_end" x="278.40" y="167.05" incLanes="" intLanes="" shape="278.40,167.05 278.50,167.05 278.50,173.45 278.40,173.45"/>
     <junction id="node123" type="priority" x="0.00" y="77.96" incLanes="1_0 1_1 2_0 2_1" intLanes="" shape="-6.40,88.36 0.00,88.36 0.44,86.14 1.00,85.36 1.78,84.80 2.78,84.47 4.00,84.36 4.00,77.96 1.78,77.52 1.00,76.96 0.44,76.18 0.11,75.18 0.00,73.96 -6.40,73.96">
         <request index="0" response="0000" foes="1100"/>
         <request index="1" response="0000" foes="1100"/>
         <request index="2" response="0011" foes="0011"/>
         <request index="3" response="0011" foes="0011"/>
     </junction>
-    <junction id="node125" type="dead_end" x="0.00" y="0.00" incLanes="3_0 3_1" intLanes="" shape="-6.40,0.00 0.00,0.00"/>
+    <junction id="node125" type="dead_end" x="0.00" y="0.00" incLanes="3_0 3_1" intLanes="" shape="-6.40,0.00 -6.40,-0.10 0.00,-0.10 0.00,0.00"/>
 
     <connection from="1" to="3" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="1" to="3" fromLane="1" toLane="1" dir="s" state="M"/>

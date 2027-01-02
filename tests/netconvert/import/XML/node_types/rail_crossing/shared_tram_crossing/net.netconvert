@@ -56,10 +56,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="2" response="0000" foes="0011"/>
         <request index="3" response="0000" foes="0010"/>
     </junction>
-    <junction id="E" type="dead_end" x="400.00" y="100.00" incLanes="" intLanes="" shape="400.00,100.00 400.00,103.20"/>
-    <junction id="N" type="dead_end" x="200.00" y="200.00" incLanes="CN_0" intLanes="" shape="203.20,200.00 200.00,200.00"/>
-    <junction id="S" type="dead_end" x="200.00" y="0.00" incLanes="" intLanes="" shape="200.00,0.00 203.20,0.00"/>
-    <junction id="W" type="dead_end" x="0.00" y="100.00" incLanes="CW_0" intLanes="" shape="0.00,103.20 0.00,100.00"/>
+    <junction id="E" type="dead_end" x="400.00" y="100.00" incLanes="" intLanes="" shape="400.00,100.00 400.10,100.00 400.10,103.20 400.00,103.20"/>
+    <junction id="N" type="dead_end" x="200.00" y="200.00" incLanes="CN_0" intLanes="" shape="203.20,200.00 203.20,200.10 200.00,200.10 200.00,200.00"/>
+    <junction id="S" type="dead_end" x="200.00" y="0.00" incLanes="" intLanes="" shape="200.00,0.00 200.00,-0.10 203.20,-0.10 203.20,0.00"/>
+    <junction id="W" type="dead_end" x="0.00" y="100.00" incLanes="CW_0" intLanes="" shape="0.00,103.20 -0.10,103.20 -0.10,100.00 0.00,100.00"/>
 
     <connection from="EC" to="CN" fromLane="0" toLane="0" tl="C" linkIndex="-1" dir="r" state="M"/>
     <connection from="EC" to="CW" fromLane="0" toLane="0" tl="C" linkIndex="-1" dir="s" state="M"/>

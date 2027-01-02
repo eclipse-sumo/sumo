@@ -169,13 +169,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="4"  state="rrrrrrrrrrrrrrrrrrr"/>
     </tlLogic>
 
-    <junction id="42708272" type="dead_end" x="371.20" y="0.00" incLanes="" intLanes="" shape="368.23,-1.19 374.17,1.19"/>
-    <junction id="42709137" type="dead_end" x="335.99" y="32.14" incLanes="7152616_0 7152616_1" intLanes="" shape="333.03,30.92 338.95,33.36"/>
-    <junction id="42715719" type="dead_end" x="7.32" y="321.89" incLanes="" intLanes="" shape="6.14,324.86 8.50,318.92"/>
-    <junction id="42716127" type="dead_end" x="0.00" y="345.87" incLanes="7152684_0 7152684_1" intLanes="" shape="-1.19,348.84 1.19,342.90"/>
-    <junction id="42719485" type="dead_end" x="793.35" y="522.74" incLanes="7152680_0 7152680_1" intLanes="" shape="793.69,519.56 793.01,525.92"/>
-    <junction id="42720124" type="dead_end" x="773.89" y="542.08" incLanes="" intLanes="" shape="773.89,542.08 773.14,548.44"/>
-    <junction id="42722822" type="priority" x="139.98" y="615.19" incLanes="7152669_0 7152669_1" intLanes=":42722822_0_0" shape="140.04,615.19 133.65,615.66 146.35,614.70">
+    <junction id="42708272" type="dead_end" x="371.20" y="0.00" incLanes="" intLanes="" shape="368.23,-1.19 368.27,-1.29 374.21,1.10 374.17,1.19"/>
+    <junction id="42709137" type="dead_end" x="335.99" y="32.14" incLanes="7152616_0 7152616_1" intLanes="" shape="333.03,30.92 333.07,30.83 338.99,33.27 338.95,33.36"/>
+    <junction id="42715719" type="dead_end" x="7.32" y="321.89" incLanes="" intLanes="" shape="6.14,324.86 6.05,324.83 8.41,318.88 8.50,318.92"/>
+    <junction id="42716127" type="dead_end" x="0.00" y="345.87" incLanes="7152684_0 7152684_1" intLanes="" shape="-1.19,348.84 -1.28,348.81 1.09,342.86 1.19,342.90"/>
+    <junction id="42719485" type="dead_end" x="793.35" y="522.74" incLanes="7152680_0 7152680_1" intLanes="" shape="793.69,519.56 793.79,519.57 793.11,525.93 793.01,525.92"/>
+    <junction id="42720124" type="dead_end" x="773.89" y="542.08" incLanes="" intLanes="" shape="773.89,542.08 773.99,542.09 773.24,548.45 773.14,548.44"/>
+    <junction id="42722822" type="priority" x="139.98" y="615.19" incLanes="7152669_0 7152669_1" intLanes=":42722822_0_0" shape="146.28,613.80 146.59,617.84 133.90,618.82 133.59,614.78">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="7152678.-165" type="priority" x="360.23" y="464.60" incLanes="7152678_0 7152678_1" intLanes=":7152678.-165_0_0 :7152678.-165_0_1 :7152678.-165_0_2 :7152678.-165_0_3" shape="362.37,471.84 364.09,465.67 362.27,464.67 361.44,463.21 360.75,459.82 359.91,458.36 358.10,457.36 354.66,469.69">

@@ -207,7 +207,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="3"  state="rryyr"/>
     </tlLogic>
 
-    <junction id="Junction0" type="priority" x="-35.00" y="-20.00" incLanes="Edge5_0 Edge5_1" intLanes=":Junction0_0_0" shape="-35.00,-20.00 -35.00,-15.00 -35.00,-20.00">
+    <junction id="Junction0" type="priority" x="-35.00" y="-20.00" incLanes="Edge5_0 Edge5_1" intLanes=":Junction0_0_0" shape="-34.17,-15.00 -38.00,-15.00 -38.00,-22.75 -34.17,-22.75">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="Junction1" type="traffic_light" x="35.00" y="-20.00" incLanes="Edge4_0 Edge4_1 Edge0_0 Edge0_1" intLanes=":Junction1_0_0 :Junction1_1_0" shape="30.00,-15.00 40.00,-15.00 39.72,-18.06 38.89,-20.56 37.50,-22.50 35.56,-23.89 33.06,-24.72 30.00,-25.00">
@@ -231,13 +231,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="3" response="10000" foes="10000" cont="1"/>
         <request index="4" response="00000" foes="01111" cont="0"/>
     </junction>
-    <junction id="Junction5" type="priority" x="0.00" y="0.00" incLanes="EdgeCenter0_0 EdgeCenter0_1" intLanes=":Junction5_0_0" shape="0.00,0.00 0.00,-5.00 0.00,0.00">
+    <junction id="Junction5" type="priority" x="0.00" y="0.00" incLanes="EdgeCenter0_0 EdgeCenter0_1" intLanes=":Junction5_0_0" shape="-0.83,-5.00 3.00,-5.00 3.00,2.75 -0.83,2.75">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="JunctionExtern0" type="priority" x="-60.00" y="0.00" incLanes="EdgeExternTop_0" intLanes=":JunctionExtern0_0_0" shape="-60.00,0.00 -60.00,3.00 -60.00,0.00">
+    <junction id="JunctionExtern0" type="priority" x="-60.00" y="0.00" incLanes="EdgeExternTop_0" intLanes=":JunctionExtern0_0_0" shape="-59.17,3.00 -63.00,3.00 -63.00,-2.75 -59.17,-2.75">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="JunctionExtern1" type="priority" x="60.00" y="0.00" incLanes="EdgeExternBot_0" intLanes=":JunctionExtern1_0_0" shape="60.00,0.00 60.00,-3.00 60.00,0.00">
+    <junction id="JunctionExtern1" type="priority" x="60.00" y="0.00" incLanes="EdgeExternBot_0" intLanes=":JunctionExtern1_0_0" shape="59.17,-3.00 63.00,-3.00 63.00,2.75 59.17,2.75">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 

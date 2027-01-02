@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-11-30T17:59:36.313824+00:00 by Eclipse SUMO netconvert v1.28.0-0000000000
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="fringe.nod.xml"/>
+        <edge-files value="fringe.edg.xml"/>
+    </input>
+
+    <output>
+        <precision value="6"/>
+        <output-file value="/dev/shm/sumo-15294-segments/controls/without-turn.candidate.xml"/>
+    </output>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.500000" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.000000,0.000000" convBoundary="0.000000,0.000000,40.000000,0.000000" origBoundary="0.000000,0.000000,40.000000,0.000000" projParameter="!"/>
+
+    <edge id="east" from="A" to="B" priority="-1">
+        <lane id="east_0" index="0" speed="13.890000" length="40.000000" shape="0.000000,-1.600000 40.000000,-1.600000"/>
+    </edge>
+    <edge id="west" from="B" to="A" priority="-1">
+        <lane id="west_0" index="0" speed="13.890000" length="40.000000" shape="40.000000,1.600000 0.000000,1.600000"/>
+    </edge>
+
+    <junction id="A" type="dead_end" x="0.000000" y="0.000000" incLanes="west_0" intLanes="" shape="0.000000,3.200000 -0.100000,3.200000 -0.100000,0.000000 0.000000,0.000000"/>
+    <junction id="B" type="dead_end" x="40.000000" y="0.000000" incLanes="east_0" intLanes="" shape="40.000000,-3.200000 40.100000,-3.200000 40.100000,0.000000 40.000000,0.000000"/>
+
+</net>

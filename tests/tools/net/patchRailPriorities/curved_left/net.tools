@@ -80,7 +80,7 @@
         <lane id="E7_0" index="0" allow="rail" speed="44.44" length="144.31" shape="521.33,173.18 548.60,313.01"/>
     </edge>
 
-    <junction id="J3" type="dead_end" x="200.00" y="0.00" incLanes="-E3_0" intLanes="" shape="200.00,1.60 200.00,-1.60 200.00,1.60 200.00,-1.60"/>
+    <junction id="J3" type="dead_end" x="200.00" y="0.00" incLanes="-E3_0" intLanes="" shape="200.00,1.60 199.90,1.60 199.90,-1.60 200.00,-1.60"/>
     <junction id="J4" type="priority" x="300.00" y="0.00" incLanes="-E4b_0 -E4_0 E3_0" intLanes="" shape="330.38,8.73 331.11,5.62 331.13,5.46 331.53,2.28 324.47,1.28 319.26,0.37 314.97,-0.43 310.67,-1.05 305.43,-1.45 298.32,-1.60 298.32,1.60 305.28,1.87 310.37,2.62 314.51,3.77 318.61,5.22 323.59,6.91">
         <request index="0" response="0000" foes="0010"/>
         <request index="1" response="0001" foes="1001"/>
@@ -109,7 +109,7 @@
         <request index="2" response="0000" foes="1000"/>
         <request index="3" response="0100" foes="0110"/>
     </junction>
-    <junction id="J8" type="dead_end" x="548.60" y="313.01" incLanes="E7_0" intLanes="" shape="550.17,312.70 547.03,313.32 550.17,312.70 547.03,313.32"/>
+    <junction id="J8" type="dead_end" x="548.60" y="313.01" incLanes="E7_0" intLanes="" shape="550.17,312.70 550.19,312.80 547.05,313.41 547.03,313.32"/>
 
     <connection from="-E4" to="-E3" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="-E4b" to="-E3" fromLane="0" toLane="0" dir="s" state="M"/>

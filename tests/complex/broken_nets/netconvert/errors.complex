@@ -602,7 +602,7 @@ Warning: Renaming lane '2_1' to '2_2'.
 ------------------ net/junction[0]@id:
 Error: value '' does not match regular expression facet '[^ \t\n\r|\\;,']+'
  In file 'mod.net.xml'
- At line/column 44/109.
+ At line/column 44/132.
 
 Error: Edge's '1' from-node '1' is not known.
 Error: Edge's '2' from-node '2' is not known.
@@ -620,7 +620,7 @@ Quitting (on error).
 ------------------ net/junction[2]@id:
 Error: value '' does not match regular expression facet '[^ \t\n\r|\\;,']+'
  In file 'mod.net.xml'
- At line/column 49/122.
+ At line/column 49/147.
 
 Error: Edge's '2' to-node '3' is not known.
 Quitting (on error).
@@ -638,7 +638,7 @@ Quitting (on error).
 ------------------ net/junction[0]@id:<remove>
 Error: missing required attribute 'id'
  In file 'mod.net.xml'
- At line/column 44/103.
+ At line/column 44/126.
 
 Error: Edge's '1' from-node '1' is not known.
 Error: Edge's '2' from-node '2' is not known.
@@ -656,14 +656,14 @@ Quitting (on error).
 ------------------ net/junction[2]@id:<remove>
 Error: missing required attribute 'id'
  In file 'mod.net.xml'
- At line/column 49/116.
+ At line/column 49/141.
 
 Error: Edge's '2' to-node '3' is not known.
 Quitting (on error).
 ------------------ net/junction[0]@type:
 Error: value '' not in enumeration
  In file 'mod.net.xml'
- At line/column 44/102.
+ At line/column 44/125.
 
 Error: Edge's '1' from-node '1' is not known.
 Error: Edge's '2' from-node '2' is not known.
@@ -681,14 +681,14 @@ Quitting (on error).
 ------------------ net/junction[2]@type:
 Error: value '' not in enumeration
  In file 'mod.net.xml'
- At line/column 49/115.
+ At line/column 49/140.
 
 Error: Edge's '2' to-node '3' is not known.
 Quitting (on error).
 ------------------ net/junction[0]@type:a
 Error: value 'a' not in enumeration
  In file 'mod.net.xml'
- At line/column 44/103.
+ At line/column 44/126.
 
 Error: Edge's '1' from-node '1' is not known.
 Error: Edge's '2' from-node '2' is not known.
@@ -706,14 +706,14 @@ Quitting (on error).
 ------------------ net/junction[2]@type:a
 Error: value 'a' not in enumeration
  In file 'mod.net.xml'
- At line/column 49/116.
+ At line/column 49/141.
 
 Error: Edge's '2' to-node '3' is not known.
 Quitting (on error).
 ------------------ net/junction[0]@type:<remove>
 Error: missing required attribute 'type'
  In file 'mod.net.xml'
- At line/column 44/94.
+ At line/column 44/117.
 
 Error: Edge's '1' from-node '1' is not known.
 Error: Edge's '2' from-node '2' is not known.
@@ -731,7 +731,7 @@ Quitting (on error).
 ------------------ net/junction[2]@type:<remove>
 Error: missing required attribute 'type'
  In file 'mod.net.xml'
- At line/column 49/107.
+ At line/column 49/132.
 
 Error: Edge's '2' to-node '3' is not known.
 Quitting (on error).

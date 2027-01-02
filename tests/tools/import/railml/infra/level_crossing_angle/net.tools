@@ -131,10 +131,10 @@
         <request index="2" response="0000" foes="1010" cont="0"/>
         <request index="3" response="0101" foes="0101" cont="0"/>
     </junction>
-    <junction id="oblique_sideA" type="priority" x="-6.60" y="50.00" incLanes="oblique_roadA_0" intLanes=":oblique_sideA_0_0" shape="-6.60,50.00 -5.00,52.77 -6.60,50.00">
+    <junction id="oblique_sideA" type="priority" x="-6.60" y="50.00" incLanes="oblique_roadA_0" intLanes=":oblique_sideA_0_0" shape="-4.23,52.33 -7.77,54.37 -10.84,49.06 -7.30,47.02">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="oblique_sideB" type="priority" x="166.60" y="-50.00" incLanes="oblique_roadB_0" intLanes=":oblique_sideB_0_0" shape="166.60,-50.00 165.00,-52.77 166.60,-50.00">
+    <junction id="oblique_sideB" type="priority" x="166.60" y="-50.00" incLanes="oblique_roadB_0" intLanes=":oblique_sideB_0_0" shape="164.23,-52.33 167.77,-54.37 170.84,-49.06 167.30,-47.02">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="perpendicular" type="rail_crossing" x="220.00" y="0.00" incLanes="-perpendicular_roadB_0 -rail_0 -perpendicular_roadA_0 rail.80_0" intLanes=":perpendicular_0_0 :perpendicular_1_0 :perpendicular_2_0 :perpendicular_3_0" shape="216.80,3.10 223.20,3.10 223.37,2.27 223.57,1.97 223.87,1.77 224.24,1.64 224.70,1.60 224.70,-1.60 223.87,-1.77 223.57,-1.98 223.37,-2.27 223.24,-2.64 223.20,-3.10 216.80,-3.10 216.63,-2.27 216.43,-1.97 216.13,-1.77 215.76,-1.64 215.30,-1.60 215.30,1.60 216.13,1.77 216.43,1.98 216.63,2.27 216.76,2.64" name="Perpendicular">
@@ -143,16 +143,16 @@
         <request index="2" response="0000" foes="1010" cont="0"/>
         <request index="3" response="0101" foes="0101" cont="0"/>
     </junction>
-    <junction id="perpendicular_sideA" type="priority" x="220.00" y="-100.00" incLanes="perpendicular_roadA_0" intLanes=":perpendicular_sideA_0_0" shape="220.00,-100.00 216.80,-100.00 220.00,-100.00">
+    <junction id="perpendicular_sideA" type="priority" x="220.00" y="-100.00" incLanes="perpendicular_roadA_0" intLanes=":perpendicular_sideA_0_0" shape="216.80,-99.11 216.80,-103.20 222.93,-103.20 222.93,-99.11">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="perpendicular_sideB" type="priority" x="220.00" y="100.00" incLanes="perpendicular_roadB_0" intLanes=":perpendicular_sideB_0_0" shape="220.00,100.00 223.20,100.00 220.00,100.00">
+    <junction id="perpendicular_sideB" type="priority" x="220.00" y="100.00" incLanes="perpendicular_roadB_0" intLanes=":perpendicular_sideB_0_0" shape="223.20,99.11 223.20,103.20 217.07,103.20 217.07,99.11">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="railBegin" type="priority" x="0.00" y="0.00" incLanes="-rail.220_0" intLanes=":railBegin_0_0" shape="0.00,1.60 0.00,-1.60 0.00,1.60 0.00,-1.60">
+    <junction id="railBegin" type="priority" x="0.00" y="0.00" incLanes="-rail.220_0" intLanes=":railBegin_0_0" shape="0.00,1.60 -0.10,1.60 -0.10,-1.60 0.00,-1.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="railEnd" type="priority" x="300.00" y="0.00" incLanes="rail.220_0" intLanes=":railEnd_0_0" shape="300.00,-1.60 300.00,1.60 300.00,-1.60 300.00,1.60">
+    <junction id="railEnd" type="priority" x="300.00" y="0.00" incLanes="rail.220_0" intLanes=":railEnd_0_0" shape="300.00,-1.60 300.10,-1.60 300.10,1.60 300.00,1.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 

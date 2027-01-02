@@ -53,10 +53,10 @@
         <lane id="track_0" index="0" allow="rail" speed="13.89" length="100.00" shape="0.00,20.00 100.00,40.00"/>
     </edge>
 
-    <junction id="begin" type="priority" x="0.00" y="20.00" incLanes="-track_0" intLanes=":begin_0_0" shape="-0.31,21.57 0.31,18.43 -0.31,21.57 0.31,18.43">
+    <junction id="begin" type="priority" x="0.00" y="20.00" incLanes="-track_0" intLanes=":begin_0_0" shape="-0.31,21.57 -0.41,21.55 0.22,18.41 0.31,18.43">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="end" type="priority" x="100.00" y="40.00" incLanes="track_0" intLanes=":end_0_0" shape="100.31,38.43 99.69,41.57 100.31,38.43 99.69,41.57">
+    <junction id="end" type="priority" x="100.00" y="40.00" incLanes="track_0" intLanes=":end_0_0" shape="100.31,38.43 100.41,38.45 99.78,41.59 99.69,41.57">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 

@@ -66,8 +66,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="5"  state="r"/>
     </tlLogic>
 
-    <junction id="272856917" type="dead_end" x="53.42" y="32.04" incLanes="43328051#2_0" intLanes="" shape="53.76,30.47 53.07,33.60"/>
-    <junction id="28114808" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="-1.33,0.88 1.33,-0.88"/>
+    <junction id="272856917" type="dead_end" x="53.42" y="32.04" incLanes="43328051#2_0" intLanes="" shape="53.76,30.48 53.86,30.50 53.18,33.62 53.08,33.60"/>
+    <junction id="28114808" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="-1.33,0.88 -1.39,0.80 1.28,-0.97 1.33,-0.88"/>
     <junction id="5416395262" type="traffic_light" x="13.02" y="17.99" incLanes="43328051#0_0" intLanes="" shape="12.06,19.28 14.20,16.90 13.98,16.70 11.84,19.08">
         <request index="0" response="0" foes="0"/>
     </junction>

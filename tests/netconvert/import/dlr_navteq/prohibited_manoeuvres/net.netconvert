@@ -75,11 +75,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="415852971_1" index="1" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="192.35" shape="121.20,77.98 156.67,79.35 201.99,86.20 280.80,104.09 299.66,114.22"/>
     </edge>
 
-    <junction id="1392924660" type="dead_end" x="250.88" y="105.61" incLanes="" intLanes="" shape="251.73,102.53 250.03,108.70"/>
-    <junction id="1560223615" type="priority" x="119.40" y="0.00" incLanes="415852909_0" intLanes="" shape="119.40,-0.00 116.21,-0.23 119.40,0.00">
+    <junction id="1392924660" type="dead_end" x="250.88" y="105.61" incLanes="" intLanes="" shape="251.73,102.52 251.83,102.55 250.13,108.72 250.03,108.70"/>
+    <junction id="1560223615" type="priority" x="119.40" y="0.00" incLanes="415852909_0" intLanes="" shape="116.20,-0.23 116.21,-0.33 119.40,-0.10 119.40,-0.00">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="1560223943" type="priority" x="107.92" y="169.95" incLanes="415852837_0" intLanes="" shape="107.92,169.95 111.11,170.16 107.92,169.95">
+    <junction id="1560223943" type="priority" x="107.92" y="169.95" incLanes="415852837_0" intLanes="" shape="111.12,170.16 111.11,170.25 107.92,170.05 107.92,169.95">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="4167993266" type="priority" x="0.00" y="71.15" incLanes="415852902_0 415852902_1" intLanes="" shape="-0.00,71.16 0.22,64.76 -0.46,77.53">
@@ -98,7 +98,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="9"  response="00000000111" foes="00000000111"/>
         <request index="10" response="00000000110" foes="00000000110"/>
     </junction>
-    <junction id="4167993268" type="dead_end" x="300.42" y="112.82" incLanes="415852971_0 415852971_1" intLanes="" shape="301.93,110.00 298.90,115.63"/>
+    <junction id="4167993268" type="dead_end" x="300.42" y="112.82" incLanes="415852971_0 415852971_1" intLanes="" shape="301.93,110.00 302.02,110.05 298.99,115.69 298.91,115.64"/>
 
     <connection from="415852837" to="415852908" fromLane="0" toLane="0" dir="t" state="M"/>
     <connection from="415852838" to="415852971" fromLane="0" toLane="0" dir="r" state="m"/>

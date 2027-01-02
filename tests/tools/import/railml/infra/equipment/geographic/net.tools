@@ -69,10 +69,10 @@
         <param key="tunnel" value="tunnel"/>
     </edge>
 
-    <junction id="begin" type="priority" x="0.00" y="4.51" incLanes="-tr.200_0" intLanes=":begin_0_0" shape="0.04,6.11 -0.04,2.91 0.04,6.11 -0.04,2.91">
+    <junction id="begin" type="priority" x="0.00" y="4.51" incLanes="-tr.200_0" intLanes=":begin_0_0" shape="0.04,6.11 -0.06,6.11 -0.14,2.91 -0.04,2.91">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="end" type="priority" x="412.17" y="217.94" incLanes="tr.300_0" intLanes=":end_0_0" shape="413.33,216.83 411.01,219.05 413.33,216.83 411.01,219.05">
+    <junction id="end" type="priority" x="412.17" y="217.94" incLanes="tr.300_0" intLanes=":end_0_0" shape="413.33,216.83 413.40,216.91 411.08,219.12 411.01,219.05">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="main" type="rail_signal" x="272.43" y="71.90" incLanes="-tr_0 tr_0" intLanes=":main_0_0 :main_1_0" shape="271.27,73.01 273.59,70.79 271.27,73.01">
