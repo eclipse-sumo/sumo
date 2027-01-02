@@ -342,6 +342,15 @@ public:
         return myBlockTime;
     }
 
+    /// @brief First failure to fit into a downstream merge segment.
+    SUMOTime getMergeWaitingSince() const {
+        return myMergeWaitingSince;
+    }
+
+    void setMergeWaitingSince(SUMOTime time) {
+        myMergeWaitingSince = time;
+    }
+
 
     /// @brief Returns the duration for which the vehicle was blocked
     inline SUMOTime getWaitingTime(const bool accumulated = false) const {
@@ -448,6 +457,7 @@ protected:
 
     /// @brief The time at which the vehicle was blocked on its current segment
     SUMOTime myBlockTime;
+    SUMOTime myMergeWaitingSince = SUMOTime_MAX;
 
     /// @brief The expected time of leaving the segment when following the leader at free-flow headway
     SUMOTime myUnqueuedEventTime;

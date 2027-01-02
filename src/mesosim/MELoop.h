@@ -136,7 +136,10 @@ private:
      * @return The vehicle's next segment
      * @todo Recheck the "quick and dirty" stuff (@see MESegment::saveState, @see MESegment::loadState)
      */
-    MESegment* nextSegment(MESegment* s, MEVehicle* v);
+    MESegment* nextSegment(const MESegment* s, const MEVehicle* v) const;
+
+    /// @brief Compute queue reservations from the current incoming leaders.
+    std::vector<const MEVehicle*> getMergeReservations(const MESegment* target) const;
 
 
     /** @brief teleports a vehicle or continues a teleport
@@ -182,12 +185,14 @@ private:
 
     /// @brief mapping from internal edge ids to their initial segments
     std::vector<MESegment*> myEdges2FirstSegments;
+    std::vector<MESegment*> myEdges2LastSegments;
 
     /// @brief the interval at which to recheck at full segments (<=0 means asap)
     const SUMOTime myFullRecheckInterval;
 
     /// @brief the interval at which to recheck at blocked junctions (<=0 means asap)
     const SUMOTime myLinkRecheckInterval;
+    const bool myReserveMergeSpace;
 
     bool myInterpolateMesoPos;
 

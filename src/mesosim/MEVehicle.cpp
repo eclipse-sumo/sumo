@@ -20,6 +20,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
 #include <iostream>
 #include <cassert>
 #include <cmath>
@@ -230,7 +231,12 @@ MEVehicle::setApproaching(MSLink* link) {
 bool
 MEVehicle::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info,  bool onInit, int offset, bool addRouteStops, bool removeStops, std::string* msgReturn) {
     MSLink* const oldLink = mySegment != nullptr ? mySegment->getLink(this) : nullptr;
+    const ConstMSRoutePtr waitingRoute = myMergeWaitingSince == SUMOTime_MAX ? nullptr : myRoute;
+    const MSRouteIterator waitingEdge = myCurrEdge;
     if (MSBaseVehicle::replaceRoute(newRoute, info, onInit, offset, addRouteStops, removeStops, msgReturn)) {
+        if (waitingRoute != nullptr && !std::equal(waitingEdge, waitingRoute->end(), myCurrEdge, myRoute->end())) {
+            myMergeWaitingSince = SUMOTime_MAX;
+        }
         if (mySegment != nullptr) {
             MSLink* const newLink = mySegment->getLink(this);
             // update approaching vehicle information
@@ -614,6 +620,9 @@ MEVehicle::saveState(OutputDevice& out) {
     internals.push_back(myWasJammed);
     internals.push_back(myEventIndex);
     internals.push_back(myUnqueuedEventTime);
+    if (myMergeWaitingSince != SUMOTime_MAX) {
+        internals.push_back(myMergeWaitingSince);
+    }
     out.writeAttr(SUMO_ATTR_STATE, toString(internals));
     // save past stops
     for (SUMOVehicleParameter::Stop stop : myPastStops) {
@@ -668,6 +677,8 @@ MEVehicle::loadState(const SUMOSAXAttributes& attrs, const SUMOTime offset) {
     bis >> myWasJammed;
     bis >> myEventIndex;
     bis >> myUnqueuedEventTime;
+    SUMOTime mergeWaitingSince;
+    myMergeWaitingSince = bis >> mergeWaitingSince ? mergeWaitingSince - offset : SUMOTime_MAX;
     myDepartPos /= 1000.; // was stored as mm
 
     if (attrs.hasAttribute(SUMO_ATTR_ARRIVALPOS_RANDOMIZED)) {

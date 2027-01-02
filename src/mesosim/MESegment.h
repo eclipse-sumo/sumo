@@ -207,7 +207,12 @@ public:
      * @param[in] init whether the check is done at insertion time
      * @return the earliest time a vehicle may be added to this segment
      */
-    SUMOTime hasSpaceFor(const MEVehicle* const veh, const SUMOTime entryTime, int& qIdx, const bool init = false) const;
+    SUMOTime hasSpaceFor(const MEVehicle* const veh, const SUMOTime entryTime, int& qIdx, const bool init = false,
+                         const std::vector<const MEVehicle*>& reservations = {}, bool* capacityBlocked = nullptr) const;
+
+    /// @brief Reserve one queue per waiting leader when it competes with shorter vehicles.
+    std::vector<const MEVehicle*> reserveMergeSpace(const std::vector<const MEVehicle*>& waiting,
+            const std::vector<const MEVehicle*>& incoming) const;
 
     /// @brief update entry blockTime for all queues
     virtual void updateEntryBlockTime(SUMOTime /*time*/) {}
@@ -384,6 +389,9 @@ public:
      * @return bitsset from Proceed_Status indicating whether veh may pass to the next segment
      */
     int isOpen(const MEVehicle* veh) const;
+
+    /// @brief Whether the link's current signal state permits a merge reservation.
+    bool canReserveMergeSpace(const MEVehicle* veh) const;
 
     /** @brief Removes the vehicle from the segment, adapting its parameters
      *
@@ -715,4 +723,7 @@ private:
 
     /// @brief Select the connection to the next route edge.
     MSLink* findLink(const MEVehicle* veh) const;
+
+    /// @brief The queues compatible with the vehicle's route.
+    int getRouteQueues(const MEVehicle* veh) const;
 };
