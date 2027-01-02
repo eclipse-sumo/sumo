@@ -325,8 +325,16 @@ def cut_routes(aEdges, orig_net, options, busStopEdges=None, ptRoutes=None, oldP
                     stats.num_flows += 1
                     oldDepart = parseTime(moving.begin)
                 if moving.routeDistribution is not None:
-                    old_route = moving.addChild("route", {"edges": moving.routeDistribution[0].route[-1].edges})
-                    moving.removeChild(moving.routeDistribution[0])
+                    distribution = moving.routeDistribution[0]
+                    alternatives = distribution.route
+                    try:
+                        last = int(distribution.getAttributeSecure("last"))
+                    except (TypeError, ValueError):
+                        last = -1
+                    selected = alternatives[last] if 0 <= last < len(alternatives) else alternatives[-1]
+                    old_route = moving.addChild("route", {"edges": selected.edges,
+                                                         "exitTimes": selected.getAttributeSecure("exitTimes")})
+                    moving.removeChild(distribution)
                     routeRef = None
                 elif isinstance(moving.route, list):
                     old_route = moving.route[0]
