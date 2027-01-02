@@ -644,25 +644,29 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="5"  state="rr"/>
     </tlLogic>
     <tlLogic id="127" type="actuated" programID="0" offset="0">
-        <phase duration="6"  state="rrrGrrrGgrrrrrrrrrgGGGrrrrGrrrGrrGGrrG" minDur="5" maxDur="50"/>
+        <phase duration="20" state="rrrGrrrGgrrrrrrrrrgGGGrrrrGrrrGrrGGrrG" minDur="5" maxDur="50"/>
         <phase duration="5"  state="rrrGrrrGgrrrrrrrrrgGGGrrrrrrrrrrrrrrrr"/>
+        <phase duration="6"  state="rrrGrrrGGrrrrrrrrrGGGGrrrrrrrrrrrrrrrr" minDur="5" maxDur="50"/>
         <phase duration="3"  state="rrryrrryyrrrrrrrrryyyyrrrrrrrrrrrrrrrr"/>
         <phase duration="2"  state="rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"/>
-        <phase duration="6"  state="rrrrrGrrrGrrrrrrrrrrrrGrGrGGGrGrrrrGGG" minDur="1" maxDur="50"/>
+        <phase duration="26" state="rrrrrGrrrGrrrrrrrrrrrrGrGrGGGrGrrrrGGG" minDur="1" maxDur="50"/>
         <phase duration="5"  state="rrrrrGrrrGrrrrrrrrrrrrGrGrrrrrrrrrrrrr"/>
         <phase duration="3"  state="rrrrryrrryrrrrrrrrrrrryryrrrrrrrrrrrrr"/>
-        <phase duration="6"  state="GgGrrrrrrrgGgGrrrrrrrrrrrrrGGrrrrGGGrG" minDur="5" maxDur="50"/>
+        <phase duration="20" state="GgGrrrrrrrgGgGrrrrrrrrrrrrrGGrrrrGGGrG" minDur="5" maxDur="50"/>
         <phase duration="5"  state="GgGrrrrrrrgGgGrrrrrrrrrrrrrrrrrrrrrrrr"/>
+        <phase duration="6"  state="GGGrrrrrrrGGGGrrrrrrrrrrrrrrrrrrrrrrrr" minDur="5" maxDur="50"/>
         <phase duration="3"  state="yyyrrrrrrryyyyrrrrrrrrrrrrrrrrrrrrrrrr"/>
-        <phase duration="6"  state="rrrrrGrrrGrrrrrrrrrrrrrGrGGGGrGrrrrGGG" minDur="1" maxDur="50"/>
+        <phase duration="26" state="rrrrrGrrrGrrrrrrrrrrrrrGrGGGGrGrrrrGGG" minDur="1" maxDur="50"/>
         <phase duration="5"  state="rrrrrGrrrGrrrrrrrrrrrrrGrGrrrrrrrrrrrr"/>
         <phase duration="3"  state="rrrrryrrryrrrrrrrrrrrrryryrrrrrrrrrrrr"/>
-        <phase duration="6"  state="rrrrGrrGgrrrrrgGGGrrrrrrrrGrrrGrrGGrGr" minDur="5" maxDur="50"/>
+        <phase duration="20" state="rrrrGrrGgrrrrrgGGGrrrrrrrrGrrrGrrGGrGr" minDur="5" maxDur="50"/>
         <phase duration="5"  state="rrrrGrrGgrrrrrgGGGrrrrrrrrrrrrrrrrrrrr"/>
+        <phase duration="6"  state="rrrrGrrGGrrrrrGGGGrrrrrrrrrrrrrrrrrrrr" minDur="5" maxDur="50"/>
         <phase duration="3"  state="rrrryrryyrrrrryyyyrrrrrrrrrrrrrrrrrrrr"/>
         <phase duration="2"  state="rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"/>
-        <phase duration="6"  state="rrrrrrgGgrgrrrrrrrrrrGrrrrGrGrGrrGGGrG" minDur="5" maxDur="50"/>
+        <phase duration="20" state="rrrrrrgGgrgrrrrrrrrrrGrrrrGrGrGrrGGGrG" minDur="5" maxDur="50"/>
         <phase duration="5"  state="rrrrrrgGgrgrrrrrrrrrrGrrrrrrrrrrrrrrrr"/>
+        <phase duration="6"  state="rrrrrrGGGrGrrrrrrrrrrGrrrrrrrrrrrrrrrr" minDur="5" maxDur="50"/>
         <phase duration="3"  state="rrrrrryyyryrrrrrrrrrryrrrrrrrrrrrrrrrr"/>
         <phase duration="2"  state="rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"/>
     </tlLogic>

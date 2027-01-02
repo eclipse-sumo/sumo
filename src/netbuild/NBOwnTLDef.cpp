@@ -544,11 +544,6 @@ NBOwnTLDef::computeLogicAndConts(int brakingTimeSeconds, bool onlyConts) {
         std::vector<bool> rightTurnConflicts(pos, false);
         std::vector<bool> mergeConflicts(pos, false);
         state = correctConflicting(state, fromEdges, toEdges, isTurnaround, fromLanes, toLanes, hadGreenMajor, haveForbiddenLeftMover, rightTurnConflicts, mergeConflicts);
-        for (int i1 = 0; i1 < pos; ++i1) {
-            if (state[i1] == 'G') {
-                hadGreenMajor[i1] = true;
-            }
-        }
 #ifdef DEBUG_PHASES
         if (DEBUGCOND) {
             std::cout << " state after correcting left movers=" << state << "\n";
@@ -621,7 +616,13 @@ NBOwnTLDef::computeLogicAndConts(int brakingTimeSeconds, bool onlyConts) {
             }
         }
 
-        state = addPedestrianPhases(logic, greenTime, minDur, maxDur, earliestEnd, latestEnd, state, crossings, fromEdges, toEdges);
+        state = addPedestrianPhases(logic, greenTime, minDur, maxDur, earliestEnd, latestEnd, state, crossings, fromEdges, toEdges,
+                                    &hadGreenMajor, !onlyConts && !myHaveSinglePhase, myLayout == TrafficLightLayout::ALTERNATE_ONEWAY);
+        for (int i1 = 0; i1 < pos; ++i1) {
+            if (state[i1] == 'G') {
+                hadGreenMajor[i1] = true;
+            }
+        }
         // pedestrians have 'r' from here on
         for (int i1 = pos; i1 < (int)state.size(); ++i1) {
             state[i1] = 'r';
@@ -897,19 +898,60 @@ NBOwnTLDef::hasCrossing(const NBEdge* from, const NBEdge* to, const std::vector<
 std::string
 NBOwnTLDef::addPedestrianPhases(NBTrafficLightLogic* logic, const SUMOTime greenTime, const SUMOTime minDur, const SUMOTime maxDur,
                                 const SUMOTime earliestEnd, const SUMOTime latestEnd,
-                                std::string state, const std::vector<NBNode::Crossing*>& crossings, const EdgeVector& fromEdges, const EdgeVector& toEdges) {
+                                std::string state, const std::vector<NBNode::Crossing*>& crossings, const EdgeVector& fromEdges, const EdgeVector& toEdges,
+                                const std::vector<bool>* hadGreenMajor, bool addExclusiveCarPhase, bool ignoreInsideEdges) {
     // compute based on length of the crossing if not set by the user
     const SUMOTime pedClearingTime = TIME2STEPS(OptionsCont::getOptions().getInt("tls.crossing-clearance.time"));
     // compute if not set by user: must be able to reach the middle of the second "Richtungsfahrbahn"
     const SUMOTime minPedTime = TIME2STEPS(OptionsCont::getOptions().getInt("tls.crossing-min.time"));
+    const SUMOTime leftTurnTime = TIME2STEPS(OptionsCont::getOptions().getInt("tls.left-green.time"));
     const std::string orig = state;
     state = patchStateForCrossings(state, crossings, fromEdges, toEdges);
     if (orig == state) {
         // add step
         logic->addStep(greenTime, state, minDur, maxDur, earliestEnd, latestEnd);
     } else {
-        const SUMOTime pedTime = greenTime - pedClearingTime;
+        SUMOTime pedTime = greenTime - pedClearingTime;
         if (pedTime >= minPedTime) {
+            std::string clearState = state;
+            for (auto cross : crossings) {
+                if (cross->tlLinkIndex >= (int)fromEdges.size() || fromEdges[cross->tlLinkIndex] == nullptr) {
+                    clearState[cross->tlLinkIndex] = 'r';
+                }
+                if (cross->tlLinkIndex2 >= 0 && (cross->tlLinkIndex2 >= (int)fromEdges.size() || fromEdges[cross->tlLinkIndex2] == nullptr)) {
+                    clearState[cross->tlLinkIndex2] = 'r';
+                }
+            }
+            std::string carState = clearState;
+            bool needExclusiveCarPhase = false;
+            if (addExclusiveCarPhase && leftTurnTime > 0 && pedTime - leftTurnTime >= minPedTime) {
+                for (int i = 0; i < (int)fromEdges.size(); ++i) {
+                    if (orig[i] == 'G' && clearState[i] == 'g'
+                            && (!ignoreInsideEdges || fromEdges[i] == nullptr || !fromEdges[i]->isInsideTLS())) {
+                        bool stillBlockedByCrossing = false;
+                        for (const NBNode::Crossing* cross : crossings) {
+                            const int i2 = cross->tlLinkIndex;
+                            const int i3 = cross->tlLinkIndex2;
+                            if (fromEdges[i] != nullptr && toEdges[i] != nullptr && fromEdges[i]->getToNode() == cross->node) {
+                                if ((clearState[i2] == 'G' || (i3 >= 0 && clearState[i3] == 'G'))
+                                        && cross->node->mustBrakeForCrossing(fromEdges[i], toEdges[i], *cross)) {
+                                    stillBlockedByCrossing = true;
+                                    break;
+                                }
+                            }
+                        }
+                        if (!stillBlockedByCrossing) {
+                            carState[i] = 'G';
+                            if (hadGreenMajor == nullptr || !(*hadGreenMajor)[i]) {
+                                needExclusiveCarPhase = true;
+                            }
+                        }
+                    }
+                }
+            }
+            if (needExclusiveCarPhase) {
+                pedTime -= leftTurnTime;
+            }
             // ensure clearing time for pedestrians
             const bool isSimpleActuatedCrossing = logic->getType() == TrafficLightType::ACTUATED
                                                   && minDur == UNSPECIFIED_DURATION && logic->getPhases().size() == 2;
@@ -923,15 +965,13 @@ NBOwnTLDef::addPedestrianPhases(NBTrafficLightLogic* logic, const SUMOTime green
                 std::cout << " intermidate state for addPedestrianPhases " << state << "\n";
             }
 #endif
-            for (auto cross : crossings) {
-                if (cross->tlLinkIndex >= (int)fromEdges.size() || fromEdges[cross->tlLinkIndex] == nullptr) {
-                    state[cross->tlLinkIndex] = 'r';
-                }
-                if (cross->tlLinkIndex2 >= 0 && (cross->tlLinkIndex2 >= (int)fromEdges.size() || fromEdges[cross->tlLinkIndex2] == nullptr)) {
-                    state[cross->tlLinkIndex2] = 'r';
-                }
+            logic->addStep(pedClearingTime, clearState);
+            if (needExclusiveCarPhase) {
+                state = carState;
+                logic->addStep(leftTurnTime, state, minDur, maxDur, earliestEnd, latestEnd);
+            } else {
+                state = clearState;
             }
-            logic->addStep(pedClearingTime, state);
         } else {
             state = orig;
             // not safe for pedestrians.
