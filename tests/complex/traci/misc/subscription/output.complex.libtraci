@@ -86,11 +86,15 @@ Subscribing to inductionloop.ID_COUNT.
 Subscribing to inductionloop.TRACI_ID_LIST.
 Subscribing to inductionloop.VAR_INTERVAL_SPEED.
 Subscribing to inductionloop.VAR_INTERVAL_OCCUPANCY.
+Subscribing to inductionloop.VAR_INTERVAL_PASSED_VEHICLE_IDS.
+Subscribing to inductionloop.VAR_INTERVAL_PASSED_VEHICLE_NUMBER.
 Subscribing to inductionloop.VAR_INTERVAL_IDS.
 Subscribing to inductionloop.VAR_INTERVAL_NUMBER.
 Subscribing to inductionloop.VAR_LANE_ID.
 Subscribing to inductionloop.VAR_LAST_INTERVAL_SPEED.
 Subscribing to inductionloop.VAR_LAST_INTERVAL_OCCUPANCY.
+Subscribing to inductionloop.VAR_LAST_INTERVAL_PASSED_VEHICLE_IDS.
+Subscribing to inductionloop.VAR_LAST_INTERVAL_PASSED_VEHICLE_NUMBER.
 Subscribing to inductionloop.VAR_LAST_INTERVAL_IDS.
 Subscribing to inductionloop.VAR_LAST_INTERVAL_NUMBER.
 Subscribing to inductionloop.LAST_STEP_LENGTH.
@@ -668,6 +672,10 @@ Could not add subscription. Get Vehicle Type Variable: unsupported variable 0x80
                      40: -1.0,
                      41: 0,
                      42: (),
+                     43: 0,
+                     44: (),
+                     45: 0,
+                     46: (),
                      62: ('3o_0', ''),
                      66: 11.15,
                      81: '1si_2',

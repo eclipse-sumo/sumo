@@ -15,8 +15,9 @@ The value returned is the state of the asked variable/value within the
 last simulation step. Please note that for asking values from your
 detectors [you have to define
 them](../Simulation/Output/Induction_Loops_Detectors_(E1).md)
-within an {{AdditionalFile}} and load them at the start of the simulation. The `period` and `file`
-attributes do not matter for TraCI.
+within an {{AdditionalFile}} and load them at the start of the simulation. Set
+`period` to define the interval length for interval queries. Use `file="NUL"`
+to query the detector without writing its output to a file.
 
 The following variable values can be retrieved, the type of the return
 value is also shown in the table.
@@ -73,3 +74,17 @@ Where each information packet looks like:
 
 - You can find [some further description on induction
   loops](../Simulation/Output/Induction_Loops_Detectors_(E1).md)
+
+## Completed passages
+
+| Variable | ValueType | Description | Python method |
+| --- | --- | --- | --- |
+| interval passed vehicle number (0x2b) | int | The number of completed passages during the current interval | [getIntervalPassedVehicleNumber](https://sumo.dlr.de/pydoc/traci/_inductionloop.html#InductionLoopDomain.getIntervalPassedVehicleNumber) |
+| interval passed vehicle IDs (0x2c) | stringList | One ID per completed passage during the current interval | [getIntervalPassedVehicleIDs](https://sumo.dlr.de/pydoc/traci/_inductionloop.html#InductionLoopDomain.getIntervalPassedVehicleIDs) |
+| last interval passed vehicle number (0x2d) | int | The number of completed passages during the previous interval | [getLastIntervalPassedVehicleNumber](https://sumo.dlr.de/pydoc/traci/_inductionloop.html#InductionLoopDomain.getLastIntervalPassedVehicleNumber) |
+| last interval passed vehicle IDs (0x2e) | stringList | One ID per completed passage during the previous interval | [getLastIntervalPassedVehicleIDs](https://sumo.dlr.de/pydoc/traci/_inductionloop.html#InductionLoopDomain.getLastIntervalPassedVehicleIDs) |
+
+The completed-passage variables apply to microscopic detectors. They use the
+same records as `nVehContrib` in the detector output. A passage belongs to
+the interval in which the vehicle or person clears the detector. Vehicles that
+leave the detector early do not contribute a passage.

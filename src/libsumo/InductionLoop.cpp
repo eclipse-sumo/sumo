@@ -173,6 +173,18 @@ InductionLoop::getIntervalVehicleIDs(const std::string& loopID) {
 }
 
 
+int
+InductionLoop::getIntervalPassedVehicleNumber(const std::string& loopID) {
+    return getPassedVehicleDetector(loopID)->getIntervalPassedVehicleNumber();
+}
+
+
+std::vector<std::string>
+InductionLoop::getIntervalPassedVehicleIDs(const std::string& loopID) {
+    return getPassedVehicleDetector(loopID)->getIntervalPassedVehicleIDs();
+}
+
+
 double
 InductionLoop::getLastIntervalOccupancy(const std::string& loopID) {
     if (MSGlobals::gUseMesoSim) {
@@ -210,6 +222,27 @@ InductionLoop::getLastIntervalVehicleIDs(const std::string& loopID) {
         return std::vector<std::string>();
     }
     return getDetector(loopID)->getIntervalVehicleIDs(true);
+}
+
+
+int
+InductionLoop::getLastIntervalPassedVehicleNumber(const std::string& loopID) {
+    return getPassedVehicleDetector(loopID)->getIntervalPassedVehicleNumber(true);
+}
+
+
+std::vector<std::string>
+InductionLoop::getLastIntervalPassedVehicleIDs(const std::string& loopID) {
+    return getPassedVehicleDetector(loopID)->getIntervalPassedVehicleIDs(true);
+}
+
+
+const MSInductLoop*
+InductionLoop::getPassedVehicleDetector(const std::string& loopID) {
+    if (MSGlobals::gUseMesoSim) {
+        throw TraCIException("Completed vehicle passages are available only for microscopic induction loops.");
+    }
+    return getDetector(loopID);
 }
 
 
@@ -323,6 +356,10 @@ InductionLoop::handleVariable(const std::string& objID, const int variable, Vari
             return wrapper->wrapInt(objID, variable, getIntervalVehicleNumber(objID));
         case VAR_INTERVAL_IDS:
             return wrapper->wrapStringList(objID, variable, getIntervalVehicleIDs(objID));
+        case VAR_INTERVAL_PASSED_VEHICLE_NUMBER:
+            return wrapper->wrapInt(objID, variable, getIntervalPassedVehicleNumber(objID));
+        case VAR_INTERVAL_PASSED_VEHICLE_IDS:
+            return wrapper->wrapStringList(objID, variable, getIntervalPassedVehicleIDs(objID));
         case VAR_LAST_INTERVAL_OCCUPANCY:
             return wrapper->wrapDouble(objID, variable, getLastIntervalOccupancy(objID));
         case VAR_LAST_INTERVAL_SPEED:
@@ -331,6 +368,10 @@ InductionLoop::handleVariable(const std::string& objID, const int variable, Vari
             return wrapper->wrapInt(objID, variable, getLastIntervalVehicleNumber(objID));
         case VAR_LAST_INTERVAL_IDS:
             return wrapper->wrapStringList(objID, variable, getLastIntervalVehicleIDs(objID));
+        case VAR_LAST_INTERVAL_PASSED_VEHICLE_NUMBER:
+            return wrapper->wrapInt(objID, variable, getLastIntervalPassedVehicleNumber(objID));
+        case VAR_LAST_INTERVAL_PASSED_VEHICLE_IDS:
+            return wrapper->wrapStringList(objID, variable, getLastIntervalPassedVehicleIDs(objID));
         case LAST_STEP_VEHICLE_DATA:
             return wrapper->wrapVehicleDataVector(objID, variable, getVehicleData(objID));
         case libsumo::VAR_PARAMETER:

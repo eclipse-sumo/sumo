@@ -128,16 +128,34 @@ class InductionLoopDomain(Domain):
     def getIntervalVehicleNumber(self, loopID):
         """getIntervalVehicleNumber(string) -> integer
 
-        Returns the number of vehicles that passed the detector during the current interval
+        Returns the current interval's detection count, which can include vehicles
+        still on the detector.
         """
         return self._getUniversal(tc.VAR_INTERVAL_NUMBER, loopID)
 
     def getIntervalVehicleIDs(self, loopID):
         """getIntervalVehicleIDs(string) -> tuple(string)
 
-        Returns the ids of vehicles that passed the detector during the current interval
+        Returns the current interval's detected vehicle IDs, which can include
+        vehicles still on the detector.
         """
         return self._getUniversal(tc.VAR_INTERVAL_IDS, loopID)
+
+    def getIntervalPassedVehicleNumber(self, loopID):
+        """getIntervalPassedVehicleNumber(string) -> integer
+
+        Returns the number of completed passages during the current interval
+        of a microscopic induction loop.
+        """
+        return self._getUniversal(tc.VAR_INTERVAL_PASSED_VEHICLE_NUMBER, loopID)
+
+    def getIntervalPassedVehicleIDs(self, loopID):
+        """getIntervalPassedVehicleIDs(string) -> tuple(string)
+
+        Returns one vehicle ID for each completed passage during the current
+        interval of a microscopic induction loop.
+        """
+        return self._getUniversal(tc.VAR_INTERVAL_PASSED_VEHICLE_IDS, loopID)
 
     def getLastIntervalOccupancy(self, loopID):
         """getLastIntervalOccupancy(string) -> double
@@ -157,16 +175,34 @@ class InductionLoopDomain(Domain):
     def getLastIntervalVehicleNumber(self, loopID):
         """getLastIntervalVehicleNumber(string) -> integer
 
-        Returns the number of vehicles that passed the detector during the previous interval
+        Returns the previous interval's detection count, which can include
+        vehicles still on the detector at the interval boundary.
         """
         return self._getUniversal(tc.VAR_LAST_INTERVAL_NUMBER, loopID)
 
     def getLastIntervalVehicleIDs(self, loopID):
         """getLastIntervalVehicleIDs(string) -> tuple(string)
 
-        Returns the ids of vehicles that passed the detector during the previous interval
+        Returns the previous interval's detected vehicle IDs, which can include
+        vehicles still on the detector at the interval boundary.
         """
         return self._getUniversal(tc.VAR_LAST_INTERVAL_IDS, loopID)
+
+    def getLastIntervalPassedVehicleNumber(self, loopID):
+        """getLastIntervalPassedVehicleNumber(string) -> integer
+
+        Returns the number of completed passages during the previous interval
+        of a microscopic induction loop.
+        """
+        return self._getUniversal(tc.VAR_LAST_INTERVAL_PASSED_VEHICLE_NUMBER, loopID)
+
+    def getLastIntervalPassedVehicleIDs(self, loopID):
+        """getLastIntervalPassedVehicleIDs(string) -> tuple(string)
+
+        Returns one vehicle ID for each completed passage during the previous
+        interval of a microscopic induction loop.
+        """
+        return self._getUniversal(tc.VAR_LAST_INTERVAL_PASSED_VEHICLE_IDS, loopID)
 
     def overrideTimeSinceDetection(self, loopID, time):
         """overrideTimeSinceDetection(string, double) -> None
