@@ -1,0 +1,20 @@
+<configuration>
+    <verbose value="False" type="bool" help="tell me what you are doing" category="processing"/>
+    <net-file value="None" type="net_file" help="the network to read lane and edge permissions" category="input" required="true"/>
+    <stop-file value="None" type="additional_file" help="the additional file with stops" category="input" required="true"/>
+    <region-file value="None" type="additional_file" help="Load network regions from additional file (as taz elements)" category="input"/>
+    <output-prefix value="None" type="file" help="output prefix for patch files" category="output" required="true"/>
+    <split value="False" type="bool" help="automatically create a region file from the loaded stops, automatically split the network if needed" category="processing"/>
+    <filter-regions value="None" type="string" help="filter regions by name or id" category="processing"/>
+    <main-stops value="None" type="string" help="determine main direction from stops names or ids" category="processing"/>
+    <keep-all value="False" type="bool" help="keep original regions outside the filtered regions" category="processing"/>
+    <horizontal value="False" type="bool" help="output shapes roughly aligned along the horizontal" category="processing"/>
+    <track-offset value="20" type="float" help="default distance between parallel tracks" category="processing"/>
+    <track-length value="20" type="float" help="maximum length of track pieces" category="processing"/>
+    <time-limit value="None" type="float" help="time limit per region" category="processing"/>
+    <max-iter value="None" type="int" help="maximum number of solver iterations per region" category="processing"/>
+    <skip-large value="None" type="int" help="skip regions require more than the given number of constraints" category="processing"/>
+    <skip-yopt value="False" type="bool" help="do not optimize the track offsets" category="processing"/>
+    <skip-building value="False" type="bool" help="do not call netconvert with the patch files" category="processing"/>
+    <extra-verbose value="False" type="bool" help="tell me more about what you are doing" category="processing"/>
+</configuration>

@@ -26,10 +26,8 @@ from __future__ import print_function
 import os
 import sys
 import subprocess
-import numpy as np
 import math
 import time
-import scipy.optimize as opt
 from collections import defaultdict
 SUMO_HOME = os.environ.get('SUMO_HOME',
                            os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -355,6 +353,9 @@ def computeTrackOrdering(options, mainLine, edges, nodeCoords, edgeShapes, regio
 
 
 def optimizeTrackOrder(options, edges, nodes, orderings, nodeCoords, region):
+    import numpy as np
+    import scipy.optimize as opt
+
     constrainedEdges = set()
     for _, ordering in orderings:
         for vNode in ordering:
