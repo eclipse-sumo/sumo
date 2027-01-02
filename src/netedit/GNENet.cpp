@@ -929,6 +929,18 @@ GNENet::restrictLane(SUMOVehicleClass vclass, GNELane* lane, GNEUndoList* undoLi
 }
 
 
+static void
+insertLaneWithoutConnections(GNEEdge* edge, int index, SUMOVehicleClass vclass, GNEUndoList* undoList) {
+    const int templateIndex = MIN2(index, edge->getNBEdge()->getNumLanes() - 1);
+    NBEdge::Lane attrs = edge->getNBEdge()->getLaneStruct(templateIndex);
+    attrs.permissions = vclass;
+    const char* widthOption = vclass == SVC_PEDESTRIAN ? "default.sidewalk-width" : "default.lanewidth";
+    attrs.width = OptionsCont::getOptions().getFloat(widthOption);
+    auto newLane = new GNELane(edge, index);
+    undoList->add(new GNEChange_Lane(edge, newLane, attrs, true, false), true);
+}
+
+
 bool
 GNENet::addRestrictedLane(SUMOVehicleClass vclass, GNEEdge* edge, int index, GNEUndoList* undoList) {
     // First check that edge don't have a restricted lane of the given vclass
@@ -958,9 +970,20 @@ GNENet::addRestrictedLane(SUMOVehicleClass vclass, GNEEdge* edge, int index, GNE
             }
         }
     }
-    // duplicate selected lane
+    if (vclass == SVC_PEDESTRIAN) {
+        insertLaneWithoutConnections(edge, index, vclass, undoList);
+        const auto newLane = edge->getChildLanes().at(index);
+        for (const auto& lane : edge->getChildLanes()) {
+            if (lane != newLane) {
+                const SVCPermissions permissions = edge->getNBEdge()->getPermissions(lane->getIndex()) & ~SVC_PEDESTRIAN;
+                lane->setAttribute(SUMO_ATTR_ALLOW, getVehicleClassNames(permissions), undoList);
+            }
+        }
+        return true;
+    } else if (vclass == SVC_IGNORING) {
+        return addGreenVergeLane(edge, index, undoList);
+    }
     duplicateLane(edge->getChildLanes().at(MIN2(index, numLanes - 1)), undoList, true);
-    // transform the created lane
     return restrictLane(vclass, edge->getChildLanes().at(index), undoList);
 }
 
@@ -975,10 +998,8 @@ GNENet::addGreenVergeLane(GNEEdge* edge, int index, GNEUndoList* undoList) {
     if (index < 0) {
         index = 0;
     }
-    // duplicate selected lane
-    duplicateLane(edge->getChildLanes().at(MIN2(index, numLanes - 1)), undoList, true);
-    // transform the created lane
-    return restrictLane(SVC_IGNORING, edge->getChildLanes().at(index), undoList);
+    insertLaneWithoutConnections(edge, index, SVC_IGNORING, undoList);
+    return true;
 }
 
 
