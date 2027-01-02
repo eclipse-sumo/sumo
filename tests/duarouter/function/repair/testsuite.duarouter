@@ -74,3 +74,6 @@ departEdge_arrivalEdge
 
 # test option repair.backtrack-stepwise
 backtrack_stepwise
+
+# Bound route repair by the routing cost between mandatory edges.
+anchor_detour

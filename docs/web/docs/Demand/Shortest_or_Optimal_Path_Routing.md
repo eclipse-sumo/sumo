@@ -192,6 +192,18 @@ the specified edges, a warning appears and the route is not repairable.
 
 Option **--repair.max-detour-factor** limits the acceptable detour length relative to the straight-line gap distance before backtracking to mandatory edges. When option **--repair.backtrack-stepwise** is enabled, duarouter expands the gap by one edge in each direction at a time until a valid connection satisfies the detour limit or reaches the surrounding mandatory edges.
 
+With **--repair.max-anchor-detour-factor 0**, duarouter repairs a gap by
+routing directly between the surrounding mandatory edges. A positive factor
+compares each gap repair's routing cost with the cost of the direct route
+between those mandatory edges multiplied by the factor. If the repair exceeds
+the limit or cannot connect, duarouter moves both endpoints outward one edge
+at a time until a repair fits. If none fits, duarouter uses the direct route
+between the mandatory edges. The first and last route edges, stop edges, and
+via edges provide the bounds for this search. If a mandatory edge is missing
+from the input route, duarouter connects the required edges in their specified
+order. The default factor of **-1** uses the straight-line detour limit and
+backtracking options described above.
+
 Duarouter also has the **--repair.from** and **--repair.to** options, which allow
 to fix an invalid starting or ending edge using the first or last usable edge
 of the route.
