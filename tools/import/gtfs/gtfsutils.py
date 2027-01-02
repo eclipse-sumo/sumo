@@ -23,6 +23,7 @@ import sys
 import datetime
 import time
 import hashlib
+import re
 from collections import Counter, defaultdict
 
 # from pprint import pprint
@@ -133,6 +134,12 @@ SUMO_DECEL = {
 
 def sha256hash(s):
     return hashlib.sha256(s.encode('utf-8')).hexdigest()
+
+
+def getRouteColor(color):
+    if isinstance(color, str) and re.fullmatch(r"[0-9a-fA-F]{6}", color):
+        return "#" + color.upper()
+    return None
 
 
 VEHICLE_CATEGORY_COLUMNS = ("vehicle_category_id", "vehicle_category_name", "person_capacity")
@@ -573,7 +580,7 @@ def filter_gtfs(options, routes, trips_on_day, shapes, stops, stop_times, veh_ca
                  'route_short_name', 'route_type', 'trip_headsign',
                  'direction_id', 'stop_name', 'stop_lat', 'stop_lon',
                  'stop_sequence', 'arrival_fixed', 'departure_fixed']
-    keep_cols.extend(column for column in VEHICLE_CATEGORY_COLUMNS if column in gtfs_data)
+    keep_cols.extend(column for column in ('route_color',) + VEHICLE_CATEGORY_COLUMNS if column in gtfs_data)
     gtfs_data = gtfs_data[keep_cols]
 
     # filter data inside SUMO net by stop location and shape
@@ -778,6 +785,8 @@ def _get_merged_feed(options, filename):
             'stop_id', 'stop_name', 'stop_lat', 'stop_lon', 'stop_sequence',
             'fare_zone', 'fare_token', 'start_char', 'trip_headsign',
             'arrival_time', 'departure_time']
+    if 'route_color' in merged and merged['route_color'].notna().any():
+        cols.append('route_color')
     # 'block_id' is optional
     if 'block_id' not in merged.columns:
         cols.remove('block_id')
