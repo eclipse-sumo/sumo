@@ -548,6 +548,8 @@ connections exist.
 You can show all network components that are reachable from a particular lane by right-clicking on a lane and then using the 'select reachable' menu option. A new menu opens where you have to select the vehicle class to check. After choosing a vehicle class, all reachable lanes will be added to the lane selection and the edge coloring mode will be set to 'color by selection'.
 Consequently, all reachable lanes will be colored blue and all unreachable lanes will be gray.
 
+In the [mesoscopic simulation](Simulation/Meso.md), right-click on an edge instead. The reachable edges replace the current selection and edges will be colored 'by selection'. The mesoscopic edge coloring modes do not include 'by reachability'.
+
 ### Color by reachability
 After using the ['select reachable' function](#check_connected_components), you can also set edge-coloring mode to 'color by reachability'.
 This will color each edge according to the travel time from the point of origin.

@@ -186,6 +186,10 @@ GUIEdge::getPopUpMenu(GUIMainWindow& app, GUISUMOAbstractView& parent) {
     MESegment* segment = getSegmentAtPosition(parent.getPositionInformation());
     GUIDesigns::buildFXMenuCommand(ret, "segment: " + toString(segment->getIndex()), nullptr, nullptr, 0);
     buildPositionCopyEntry(ret, app);
+    if (MSGlobals::gUseMesoSim) {
+        new FXMenuSeparator(ret);
+        GUILane::buildReachabilityPopupEntry(ret, parent);
+    }
     return ret;
 }
 

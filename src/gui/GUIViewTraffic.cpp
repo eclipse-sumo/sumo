@@ -58,6 +58,7 @@
 #include <utils/gui/div/GUIDesigns.h>
 #include <utils/gui/div/GUIGlobalSelection.h>
 #include <utils/gui/globjects/GLIncludes.h>
+#include <utils/gui/globjects/GUIGLObjectPopupMenu.h>
 #include <utils/gui/globjects/GUIGlObjectStorage.h>
 #include <utils/gui/globjects/GUIShapeContainer.h>
 #include <utils/gui/images/GUIIconSubSys.h>
@@ -660,7 +661,8 @@ GUIViewTraffic::showLaneReachability(GUILane* lane, FXObject* menu, FXSelector) 
             for (MSLane* const l : e->getLanes()) {
                 if (l->allowsVehicleClass(svc)) {
                     GUILane* gLane = dynamic_cast<GUILane*>(l);
-                    gSelected.select(gLane->getGlID(), false);
+                    // lanes cannot be selected individually in meso
+                    gSelected.select(MSGlobals::gUseMesoSim ? static_cast<GUIEdge*>(e)->getGlID() : gLane->getGlID(), false);
                     gLane->setReachability(traveltime);
                 }
             }
@@ -709,12 +711,24 @@ GUIViewTraffic::showLaneReachability(GUILane* lane, FXObject* menu, FXSelector) 
 
 long
 GUIViewTraffic::onCmdShowReachability(FXObject* menu, FXSelector selector, void*) {
-    GUILane* lane = getLaneUnderCursor();
+    GUILane* lane = nullptr;
+    if (MSGlobals::gUseMesoSim) {
+        // lanes cannot be picked in meso. Use a lane of the edge which owns the popup menu
+        const GUIEdge* const edge = myPopup != nullptr ? dynamic_cast<const GUIEdge*>(myPopup->getGLObject()) : nullptr;
+        if (edge != nullptr) {
+            lane = static_cast<GUILane*>(edge->getLanes().front());
+        }
+    } else {
+        lane = getLaneUnderCursor();
+    }
     if (lane != nullptr) {
         // reset
         showLaneReachability(lane, menu, selector);
         // switch to 'color by selection' unless coloring 'by reachability'
-        if (myVisualizationSettings->laneColorer.getActive() != 36) {
+        if (MSGlobals::gUseMesoSim) {
+            // meso colors edges and has no scheme 'by reachability'
+            myVisualizationSettings->edgeColorer.setActive(1);
+        } else if (myVisualizationSettings->laneColorer.getActive() != 36) {
             myVisualizationSettings->laneColorer.setActive(1);
         }
         update();

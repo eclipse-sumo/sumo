@@ -1077,14 +1077,19 @@ GUILane::getPopUpMenu(GUIMainWindow& app, GUISUMOAbstractView& parent) {
     }
     GUIDesigns::buildFXMenuCommand(ret, TL("Add rerouter"), nullptr, &parent, MID_ADD_REROUTER);
     new FXMenuSeparator(ret);
-    // reachability menu
+    buildReachabilityPopupEntry(ret, parent);
+    return ret;
+}
+
+
+void
+GUILane::buildReachabilityPopupEntry(GUIGLObjectPopupMenu* ret, GUISUMOAbstractView& parent) {
     FXMenuPane* reachableByClass = new FXMenuPane(ret);
     ret->insertMenuPaneChild(reachableByClass);
     new FXMenuCascade(ret, TL("Select reachable"), GUIIconSubSys::getIcon(GUIIcon::FLAG), reachableByClass);
     for (auto i : SumoVehicleClassStrings.getStrings()) {
         GUIDesigns::buildFXMenuCommand(reachableByClass, i.c_str(), VClassIcons::getVClassIcon(SumoVehicleClassStrings.get(i)), &parent, MID_REACHABILITY);
     }
-    return ret;
 }
 
 
