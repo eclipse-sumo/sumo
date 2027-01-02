@@ -1,0 +1,9 @@
+<nodes>
+    <node id="begin" x="0" y="0"/>
+    <node id="middle" x="200" y="0"/>
+    <node id="buffer" x="400" y="0">
+        <param key="buffer_stop" value="true"/>
+    </node>
+    <node id="existingA" x="0" y="100"/>
+    <node id="existingB" x="200" y="100"/>
+</nodes>
