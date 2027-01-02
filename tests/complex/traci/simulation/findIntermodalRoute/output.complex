@@ -1,0 +1,4 @@
+(no mode) slow ['slow']
+car slow ['slow']
+car (no type) ['DEFAULT_VEHTYPE']
+car bicycle slow ['DEFAULT_BIKETYPE']
