@@ -58,7 +58,8 @@ case "$ID" in
         # a normal install takes a few minutes; downloaded packages are kept, so a retry resumes
         RETRY_TIMEOUT=${RETRY_TIMEOUT:-600}
         retry $APT_GET -qq update
-        retry $APT_GET -y install curl $(cat "$SCRIPT_DIR/build_req_deb.txt") "$@"
+        # mkdocs- keeps apt from installing the distro mkdocs (recommended by pipx), it is installed with pip together with its plugins
+        retry $APT_GET -y install curl $(cat "$SCRIPT_DIR/build_req_deb.txt") "$@" mkdocs-
         $APT_GET install -y libboost-process-dev || true
         # Adding parquet support libraries, the Apache repository is only needed if the distro does not ship version 23 (e.g. Ubuntu 26.04 does)
         if ! apt-cache policy libparquet-dev | grep -qE 'Candidate: 23[0-9.]*'; then
