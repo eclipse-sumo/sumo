@@ -1120,6 +1120,19 @@ NBNode::needsCont(const NBEdge* fromE, const NBEdge* otherFromE,
     }
     if (c.tlID != "") {
         assert(myTrafficLights.size() > 0 || myType == SumoXMLNodeType::RAIL_CROSSING || myType == SumoXMLNodeType::RAIL_SIGNAL);
+        // a left turn that gets an internal junction for a pedestrian crossing
+        // must also wait there for the opposing straight traffic (#6225)
+        // unless a custom or default contPos places the internal junction elsewhere
+        const LinkDirection dir = getDirection(fromE, toE);
+        if ((dir == LinkDirection::LEFT || dir == LinkDirection::PARTLEFT) && !c.indirectLeft
+                && c.contPos == NBEdge::UNSPECIFIED_CONTPOS
+                && otherToE == fromE->getTurnDestination(true)
+                && getDirection(otherFromE, otherToE) == LinkDirection::STRAIGHT
+                && brakeForCrossingOnExit(toE, dir, false)
+                && foes(fromE, toE, otherFromE, otherToE)
+                && OptionsCont::getOptions().getFloat("default.connection.cont-pos") == NBEdge::UNSPECIFIED_CONTPOS) {
+            return true;
+        }
         for (std::set<NBTrafficLightDefinition*>::const_iterator it = myTrafficLights.begin(); it != myTrafficLights.end(); ++it) {
             if ((*it)->needsCont(fromE, toE, otherFromE, otherToE)) {
                 return true;
