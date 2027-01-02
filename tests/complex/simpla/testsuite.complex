@@ -19,5 +19,8 @@ platoon_manager
 # minimal platooning with a few vehicles
 basic
 
+# split a platoon when an unmanaged vehicle changes lanes between its members
+cut_in
+
 # Tests the openGap method
 openGap
