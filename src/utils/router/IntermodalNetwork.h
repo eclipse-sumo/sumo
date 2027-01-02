@@ -457,19 +457,7 @@ public:
                     }
                 }
             }
-            // use intermediate access edge that prevents taxi departure
-            _IntermodalEdge* departConn = getDepartConnector(edgePair.first);
-            _AccessEdge* access = new _AccessEdge(myNumericalID++, departConn, carEdge, 0, (SVCAll & ~SVC_TAXI));
-            addEdge(access);
-            departConn->addSuccessor(access);
-            access->addSuccessor(carEdge);
-            if ((myCarWalkTransfer & TAXI_PICKUP_ANYWHERE) != 0) {
-                // taxi may depart anywhere but there is a time penalty
-                _AccessEdge* taxiAccess = new _AccessEdge(myNumericalID++, departConn, carEdge, 0, SVC_TAXI, SVC_IGNORING, taxiWait);
-                addEdge(taxiAccess);
-                departConn->addSuccessor(taxiAccess);
-                taxiAccess->addSuccessor(carEdge);
-            }
+            addCarDepart(getDepartConnector(edgePair.first), carEdge, taxiWait);
             if ((myCarWalkTransfer & TAXI_DROPOFF_ANYWHERE) != 0) {
                 // taxi (as all other cars) may arrive anywhere
                 carEdge->addSuccessor(getArrivalConnector(edgePair.first));
@@ -589,7 +577,7 @@ public:
                 prevDep->addSuccessor(backSplit);
                 prevDep->setLength(backSplit->getLength());
                 if (carSplit != nullptr) {
-                    depConn->addSuccessor(carSplit);
+                    addCarDepart(depConn, carSplit, taxiWait);
                 }
 
                 // fixing arrival connections for the forward pedestrian, the backward pedestrian and the car edge
@@ -796,6 +784,26 @@ public:
         pedestrianEdges.first->addSuccessor(access);
         pedestrianEdges.second->addSuccessor(access);
         access->addSuccessor(carEdge);
+    }
+
+    /** @brief Connects a depart connector to a car edge while applying taxi pickup restrictions and waiting times
+    * @param[in] departConn The depart connector to connect from
+    * @param[in] carEdge The car edge to connect to
+    * @param[in] taxiWait Expected time to wait for a taxi
+    */
+    void addCarDepart(_IntermodalEdge* departConn, _IntermodalEdge* carEdge, double taxiWait) {
+        // use intermediate access edge that prevents taxi departure
+        _AccessEdge* access = new _AccessEdge(myNumericalID++, departConn, carEdge, 0, (SVCAll & ~SVC_TAXI));
+        addEdge(access);
+        departConn->addSuccessor(access);
+        access->addSuccessor(carEdge);
+        if ((myCarWalkTransfer & TAXI_PICKUP_ANYWHERE) != 0) {
+            // taxi may depart anywhere but there is a time penalty
+            _AccessEdge* taxiAccess = new _AccessEdge(myNumericalID++, departConn, carEdge, 0, SVC_TAXI, SVC_IGNORING, taxiWait);
+            addEdge(taxiAccess);
+            departConn->addSuccessor(taxiAccess);
+            taxiAccess->addSuccessor(carEdge);
+        }
     }
 
     /** @brief Adds access edges for transfering from driving to walking that are only usable by a particular vehicle class

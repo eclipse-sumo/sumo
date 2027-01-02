@@ -23,5 +23,8 @@ walk_last_transferTaxi
 transfer_allJunctions_shared_space
 walk_taxi_walk_transfer_ptStops
 
+# person departing downstream of a ptStop must still walk to a stop for taxi pickup
+walk_taxi_walk_transfer_ptStops_departPos
+
 # test rail taxi (must transfer at ptStop)
 rail
