@@ -22,3 +22,6 @@ bikes_lefthand_matching_shift_center
 
 # mopeds make an indirect left turn and wait at the internal junction until the flow across gets the green light. 
 moped_indirect_left
+
+# a left turner that waits on the junction must not align with the following right turn (#4738)
+waiting_on_junction

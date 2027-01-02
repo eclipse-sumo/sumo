@@ -3751,7 +3751,8 @@ LatAlignmentDefinition
 MSLCM_SL2015::getDesiredAlignment() const {
     LatAlignmentDefinition align = MSAbstractLaneChangeModel::getDesiredAlignment();
     // Check whether the vehicle should adapt its alignment to an upcoming turn
-    if (myTurnAlignmentDist > 0) {
+    // (not on the junction, where the vehicle would move sideways in front of foes)
+    if (myTurnAlignmentDist > 0 && !myVehicle.getLane()->isInternal()) {
         const std::pair<double, const MSLink*>& turnInfo = myVehicle.getNextTurn();
         const LinkDirection turnDir = turnInfo.second == nullptr ? LinkDirection::NODIR : turnInfo.second->getDirection();
         const bool indirect = turnInfo.second == nullptr ? false : turnInfo.second->isIndirect();
