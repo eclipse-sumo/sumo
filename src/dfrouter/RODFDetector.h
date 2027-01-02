@@ -44,6 +44,7 @@ class RODFNet;
 struct RODFRouteDesc;
 class OutputDevice;
 class SUMOVTypeParameter;
+struct FlowDef;
 
 
 // ===========================================================================
@@ -172,12 +173,12 @@ public:
     /// @}
 
     void buildDestinationDistribution(const RODFDetectorCon& detectors,
+                                      const std::vector<FlowDef>& sourceFlows,
                                       SUMOTime startTime, SUMOTime endTime, SUMOTime stepOffset,
                                       const RODFNet& net,
                                       std::map<SUMOTime, RandomDistributor<int>* >& into) const;
 
-    void computeSplitProbabilities(const RODFNet* net, const RODFDetectorCon& detectors,
-                                   const RODFDetectorFlows& flows,
+    void computeSplitProbabilities(const RODFNet* net,
                                    SUMOTime startTime, SUMOTime endTime, SUMOTime stepOffset);
 
     const std::vector<std::map<RODFEdge*, double> >& getSplitProbabilities() const {
@@ -185,7 +186,7 @@ public:
     }
 
 protected:
-    int getFlowFor(const ROEdge* edge, SUMOTime time) const;
+    static double getFlowFor(const ROEdge* edge, int interval);
     double computeDistanceFactor(const RODFRouteDesc& rd) const;
 
 
@@ -249,9 +250,6 @@ public:
     void writeValidationDetectors(const std::string& file,
                                   bool includeSources, bool singleFile, bool friendly);
     void writeEndRerouterDetectors(const std::string& file);
-
-    int getAggFlowFor(const ROEdge* edge, SUMOTime time, SUMOTime period,
-                      const RODFDetectorFlows& flows) const;
 
     void guessEmptyFlows(RODFDetectorFlows& flows);
 

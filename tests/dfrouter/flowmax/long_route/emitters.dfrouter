@@ -35,8 +35,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
     <vType id="DEFAULT_VEHTYPE" speedFactor="2.00"/>
     <routeDistribution id="MQ_2to3">
-        <route refId="2to3_to_3to4" probability="1.00"/>
-        <route refId="2to3_to_post3" probability="1.00"/>
+        <route refId="2to3_to_3to4" probability="0.50"/>
+        <route refId="2to3_to_post3" probability="0.50"/>
     </routeDistribution>
     <vehicle id="MQ_2to3.0" depart="0.00" departLane="0" departPos="5.00" departSpeed="27.78" route="2to3_to_post3"/>
     <vehicle id="MQ_2to3.1" depart="6.00" departLane="0" departPos="5.00" departSpeed="27.78" route="2to3_to_post3"/>
