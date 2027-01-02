@@ -30,6 +30,9 @@ red_light_maxDistLatStanding_default_bike
 # a vehicles waits at the red light. 
 red_light_maxDistLatStanding_3.2
 
+# a vehicle that reaches a red light does not start a keepRight change which it cannot finish
+red_light_maxDistLatStanding_keepRight
+
 # avoid strong lateral acceleration due to random lateral movement
 lcSigma
 

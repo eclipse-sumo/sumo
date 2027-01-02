@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="ego" sigma="0" lcKeepRight="3"/>
+    <vType id="rightTurn" sigma="0" maxSpeed="12"/>
+    <vehicle id="ego" type="ego" depart="0" departLane="1" departPos="7" departSpeed="max">
+        <route edges="WC CE"/>
+    </vehicle>
+    <flow id="turner" type="rightTurn" begin="6" period="4" number="2" departLane="0" departPos="144" departSpeed="max">
+        <route edges="WC CS"/>
+    </flow>
+</routes>
