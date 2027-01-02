@@ -1012,7 +1012,8 @@ Using the (![icon_new_window.png](images/icon_new_window.png
 "New view"))-button, multiple viewing windows can be opened onto the same
 simulation. The visualization settings can be set
 independently for each view. The viewing windows can be managed using
-the *Windows* menu in the main menu bar.
+the *Windows* menu in the main menu bar. Closing the only remaining view opens a dialog with the
+choices *Close simulation* (which closes all open files and views) and *Keep view open*.
 
 When passing multiple files to the [sumo](sumo.md)-option **--gui-settings-file**, one
 viewing window is opened for each file at the start of the simulation.

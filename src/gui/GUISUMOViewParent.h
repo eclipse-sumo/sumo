@@ -91,6 +91,13 @@ public:
     /// @brief Destructor
     ~GUISUMOViewParent();
 
+    /** @brief Closes the view
+     * @param[in] notify Whether closing was requested by the user. In this case closing the only view opens a dialog
+     *            which allows to close the simulation or to keep the view open
+     * @return Whether the view was closed
+     */
+    FXbool close(FXbool notify = FALSE) override;
+
     /// @brief Called if the user wants to make a snapshot (screenshot)
     long onCmdMakeSnapshot(FXObject* sender, FXSelector, void*);
 

@@ -113,6 +113,28 @@ GUISUMOViewParent::~GUISUMOViewParent() {
 }
 
 
+FXbool
+GUISUMOViewParent::close(FXbool notify) {
+    // views only exist while a simulation is loaded
+    if (!notify || myGUIMainWindowParent->getViews().size() > 1) {
+        return GUIGlChildWindow::close(notify);
+    }
+    // this view may be deleted while the dialog is open (e.g. at simulation end)
+    GUIMainWindow* const mainWindow = myGUIMainWindowParent;
+    FXDialogBox dialog(mainWindow, TL("Close simulation"), GUIDesignDialogBox);
+    new FXLabel(&dialog, TL("Do you want to close all open files and views?"),
+                GUIIconSubSys::getIcon(GUIIcon::QUESTION_LARGE));
+    FXHorizontalFrame* const buttons = new FXHorizontalFrame(&dialog, LAYOUT_CENTER_X);
+    GUIDesigns::buildFXButton(buttons, TL("Close simulation"), "", "", nullptr, &dialog, FXDialogBox::ID_ACCEPT, GUIDesignButtonDialog);
+    GUIDesigns::buildFXButton(buttons, TL("Keep view open"), "", "", nullptr, &dialog, FXDialogBox::ID_CANCEL, GUIDesignButtonDialog);
+    if (dialog.execute(PLACEMENT_OWNER)) {
+        // closing the simulation deletes this view so it has to wait until the event is handled
+        mainWindow->getApp()->addChore(mainWindow, MID_HOTKEY_CTRL_W_CLOSESIMULATION);
+    }
+    return FALSE;
+}
+
+
 void
 GUISUMOViewParent::setToolBarVisibility(const bool value) {
     if (value) {
