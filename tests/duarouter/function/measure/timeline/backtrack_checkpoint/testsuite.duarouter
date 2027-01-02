@@ -1,0 +1,8 @@
+# Generated with netconvert -n nodes.nod.xml -e edges.edg.xml -x connections.con.xml
+# --no-internal-links --no-turnarounds -o input_net.net.xml
+
+# Resume from the intermediate checkpoint and time the subsequent gap.
+stepwise
+
+# Resume after the last mandatory stop when stepwise backtracking is disabled.
+mandatory

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<nodes>
+    <node id="n0" x="-30" y="0" type="priority" />
+    <node id="n1" x="-20" y="0" type="priority" />
+    <node id="n2" x="-10" y="0" type="priority" />
+    <node id="n3" x="0" y="0" type="priority" />
+    <node id="dead" x="0" y="20" type="priority" />
+    <node id="stub" x="0" y="-20" type="priority" />
+    <node id="n4" x="10" y="0" type="priority" />
+    <node id="n5" x="20" y="0" type="priority" />
+    <node id="n6" x="30" y="0" type="priority" />
+    <node id="n7" x="40" y="0" type="priority" />
+</nodes>

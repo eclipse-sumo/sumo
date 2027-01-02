@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<routes>
+    <vehicle id="timed" depart="0">
+        <route edges="O M K L X Y D" />
+        <stop lane="M_0" endPos="5" duration="15" />
+    </vehicle>
+</routes>

@@ -158,6 +158,13 @@ public:
     }
 
 protected:
+    /// @brief Predicted departure from an edge retained during route repair.
+    struct RepairCheckpoint {
+        int edgeIndex;
+        SUMOTime time;
+        double pos;
+    };
+
     /// @brief backtrack to last mandatory edge and route to next mandatory
     static bool backTrack(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
                           ConstROEdgeVector::const_iterator& i, int lastMandatory, const ROEdge* nextMandatory,
@@ -167,9 +174,9 @@ protected:
     static bool backTrackStepwise(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
                                   ConstROEdgeVector::const_iterator& i,
                                   ConstROEdgeVector::const_iterator iMandatory,
-                                  std::vector<int>& backTrackable,
+                                  std::vector<RepairCheckpoint>& backTrackable,
                                   ConstROEdgeVector& newEdges,
-                                  const ROVehicle& veh, SUMOTime begin,
+                                  const ROVehicle& veh, RepairCheckpoint& acceptedOrigin,
                                   bool checkDetour, double maxDetourFactor);
 
 protected:
