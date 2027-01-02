@@ -1,0 +1,5 @@
+<configuration>
+    <vissim-input value="None" type="file" help="VISSIM inpx file path" category="input" required="true"/>
+    <output-file value="None" type="file" help="output file name" category="output" required="true"/>
+    <SUMO-net value="None" type="net_file" help="SUMO net file path" category="input" required="true"/>
+</configuration>
