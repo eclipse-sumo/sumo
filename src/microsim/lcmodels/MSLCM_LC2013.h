@@ -246,6 +246,8 @@ protected:
     double mySpeedGainRemainTime;
     // @brief the threshold value of mySpeedGainProbability for making a speedGain change urgent
     double mySpeedGainUrgency;
+    // @brief keep-right motivation threshold for urgent changes, disabled when negative
+    double myKeepRightUrgency;
     // @brief bounus factor staying on the inside of multi-lane roundabout
     double myRoundaboutBonus;
     // @brief factor for cooperative speed adjustment

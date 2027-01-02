@@ -146,6 +146,8 @@ MSLCM_SL2015::MSLCM_SL2015(MSVehicle& v) :
     myLaneDiscipline(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_LANE_DISCIPLINE, 0.0)),
     mySpeedGainLookahead(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_SPEEDGAIN_LOOKAHEAD, 5)),
     mySpeedGainRemainTime(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_SPEEDGAIN_REMAIN_TIME, 20)),
+    mySpeedGainUrgency(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_SPEEDGAIN_URGENCY, std::numeric_limits<double>::infinity())),
+    myKeepRightUrgency(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_KEEPRIGHT_URGENCY, std::numeric_limits<double>::infinity())),
     myRoundaboutBonus(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_COOPERATIVE_ROUNDABOUT, myCooperativeParam)),
     myCooperativeSpeed(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_COOPERATIVE_SPEED, myCooperativeParam)),
     myKeepRightAcceptanceTime(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_KEEPRIGHT_ACCEPTANCE_TIME, -1)),
@@ -1709,6 +1711,29 @@ MSLCM_SL2015::_wantsChangeSublane(
                                    << "\n";
 #endif
 
+    const auto checkOptionalBlocking = [&](bool urgent) {
+        maneuverDist = latDist;
+        if (!urgent) {
+            return checkBlocking(neighLane, latDist, maneuverDist, laneOffset,
+                                 leaders, followers, blockers, neighLeaders, neighFollowers, neighBlockers);
+        }
+        std::vector<CLeaderDist> leadBlockers;
+        std::vector<CLeaderDist> followBlockers;
+        const int blockedState = checkBlocking(neighLane, latDist, maneuverDist, laneOffset,
+                                 leaders, followers, blockers, neighLeaders, neighFollowers, neighBlockers,
+                                 &leadBlockers, &followBlockers);
+        if (!leadBlockers.empty() || !followBlockers.empty()) {
+            myLeftSpace = MAX2(0.0, currentDist - getForwardPos());
+            const double remainingSeconds = MAX2(STEPS2TIME(TS), myLeftSpace / MAX2(myLookAheadSpeed, NUMERICAL_EPS) / URGENCY);
+            const int direction = maneuverDist < 0 ? LCA_MRIGHT : LCA_MLEFT;
+            const double plannedSpeed = informLeaders(blockedState, direction, leadBlockers, remainingSeconds);
+            if (plannedSpeed >= 0) {
+                informFollowers(blockedState, direction, followBlockers, remainingSeconds, plannedSpeed);
+            }
+        }
+        return blockedState;
+    };
+
     if (!left) {
         // ONLY FOR CHANGING TO THE RIGHT
         // start keepRight maneuver when no speed loss is expected and continue
@@ -1785,16 +1810,16 @@ MSLCM_SL2015::_wantsChangeSublane(
             if (wantsKeepRight(myKeepRightProbability)
                     /*&& latLaneDist <= -NUMERICAL_EPS * myVehicle.getActionStepLengthSecs()*/) {
                 ret |= LCA_KEEPRIGHT;
+                if (myKeepRightProbability > myKeepRightUrgency) {
+                    ret |= LCA_URGENT;
+                }
                 assert(myVehicle.getLane()->getIndex() > neighLane.getIndex() || isOpposite());
                 if (!cancelRequest(ret | LCA_RIGHT, laneOffset)) {
                     latDist = latLaneDist;
-                    maneuverDist = latLaneDist;
-                    blocked = checkBlocking(neighLane, latDist, maneuverDist, laneOffset,
-                                            leaders, followers, blockers,
-                                            neighLeaders, neighFollowers, neighBlockers);
+                    blocked = checkOptionalBlocking((ret & LCA_URGENT) != 0);
                     return ret;
                 } else {
-                    ret &= ~LCA_KEEPRIGHT;
+                    ret &= ~(LCA_KEEPRIGHT | LCA_URGENT);
                 }
             }
         }
@@ -1818,19 +1843,16 @@ MSLCM_SL2015::_wantsChangeSublane(
         if (latDist < 0 && mySpeedGainProbabilityRight >= myChangeProbThresholdRight * bidiRightFactor
                 && neighDist / MAX2(.1, myVehicle.getSpeed()) > mySpeedGainRemainTime) {
             ret |= LCA_SPEEDGAIN;
+            if (mySpeedGainProbabilityRight > mySpeedGainUrgency) {
+                ret |= LCA_URGENT;
+            }
             if (!cancelRequest(ret | getLCA(ret, latDist), laneOffset)) {
-                int blockedFully = 0;
-                maneuverDist = latDist;
-                blocked = checkBlocking(neighLane, latDist, maneuverDist, laneOffset,
-                                        leaders, followers, blockers,
-                                        neighLeaders, neighFollowers, neighBlockers,
-                                        nullptr, nullptr, false, 0, &blockedFully);
-                //commitManoeuvre(blocked, blockedFully, leaders, neighLeaders, neighLane);
+                blocked = checkOptionalBlocking((ret & LCA_URGENT) != 0);
                 return ret;
             } else {
                 // @note: restore ret so subsequent calls to cancelRequest work correctly
                 latDist = 0;
-                ret &= ~LCA_SPEEDGAIN;
+                ret &= ~(LCA_SPEEDGAIN | LCA_URGENT);
             }
         }
     }
@@ -1856,18 +1878,15 @@ MSLCM_SL2015::_wantsChangeSublane(
                 // lane for some time
                 (stayInLane || neighDist / MAX2(.1, myVehicle.getSpeed()) > mySpeedGainRemainTime)) {
             ret |= LCA_SPEEDGAIN;
+            if (mySpeedGainProbabilityLeft > mySpeedGainUrgency) {
+                ret |= LCA_URGENT;
+            }
             if (!cancelRequest(ret + getLCA(ret, latDist), laneOffset)) {
-                int blockedFully = 0;
-                maneuverDist = latDist;
-                blocked = checkBlocking(neighLane, latDist, maneuverDist, laneOffset,
-                                        leaders, followers, blockers,
-                                        neighLeaders, neighFollowers, neighBlockers,
-                                        nullptr, nullptr, false, 0, &blockedFully);
-                //commitManoeuvre(blocked, blockedFully, leaders, neighLeaders, neighLane);
+                blocked = checkOptionalBlocking((ret & LCA_URGENT) != 0);
                 return ret;
             } else {
                 latDist = 0;
-                ret &= ~LCA_SPEEDGAIN;
+                ret &= ~(LCA_SPEEDGAIN | LCA_URGENT);
             }
         }
     }
