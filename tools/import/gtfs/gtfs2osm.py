@@ -26,6 +26,7 @@ import subprocess
 import time
 import math
 import io
+import json
 import re
 from collections import defaultdict
 import zipfile
@@ -527,35 +528,164 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
             output_file.write(u'</missingElements>\n')
 
 
-def process(options, net):
-    csvFeeds = gtfsutils.readMergedFeeds(options) if options.mergedCSVOutput else None
+SHAPE_COLUMNS = ['shape_pt_lat', 'shape_pt_lon', 'shape_pt_sequence']
+
+
+def read_osm_schedule(options, schedule, has_shapes):
+    schedule = schedule.copy()
+    gtfsutils.normalize_vehicle_categories_df(schedule)
+    shapes = None
+    if has_shapes:
+        serialized_shapes = schedule.loc[schedule.shape_points != '', ['shape_id', 'shape_points']]
+        shape_rows = [(shape_id, *point) for shape_id, points in serialized_shapes.itertuples(index=False, name=None)
+                      for point in json.loads(points)]
+        shapes = pd.DataFrame(shape_rows, columns=['shape_id'] + SHAPE_COLUMNS)
+        schedule['shape_id'] = schedule.shape_id.replace('', float('nan'))
+    schedule = schedule[schedule.route_type.map(GTFS2OSM_MODES).isin(options.modes.split(','))]
+    if 'osm_stop_order' in schedule:
+        schedule['osm_stop_order'] = schedule.osm_stop_order.astype(int)
+        schedule = schedule.sort_values('osm_stop_order', kind='stable')
+        if 'direction_id' in schedule:
+            schedule['direction_id'] = schedule.direction_id.replace('', float('nan'))
+    else:
+        schedule = schedule.sort_values(['trip_id', 'stop_sequence'], kind='stable')
+    if 'direction_id' not in schedule:
+        stop_sequences = schedule.groupby('trip_id').stop_id.agg(' '.join)
+        schedule['direction_id'] = schedule.trip_id.map(stop_sequences.map(gtfsutils.sha256hash))
+    if 'arrival_fixed' not in schedule:
+        first_arrival = schedule.groupby('trip_id').arrival_time.transform('first')
+        trimmed = schedule.trip_id.str.endswith('.trimmed')
+        split_trips = schedule.loc[trimmed, 'trip_id'].str.removesuffix('.trimmed')
+        shift = trimmed | ((first_arrival >= 86400) & ~schedule.trip_id.isin(split_trips))
+        for column in ('arrival', 'departure'):
+            times = schedule[column + '_time']
+            schedule[column + '_fixed'] = times.where(~shift, times % 86400)
+    for column in ('arrival_fixed', 'departure_fixed'):
+        schedule[column] = pd.to_timedelta(schedule[column].astype(int), unit='s')
+    return schedule, shapes
+
+
+def make_osm_csv(options, schedule, shapes, gtfs_zip=None):
+    schedule = schedule.astype({'stop_lat': float, 'stop_lon': float})
+    schedule = gtfsutils.filter_bbox(schedule, 'stop_lon', 'stop_lat', options).copy()
+    if 'osm_stop_order' not in schedule:
+        # Preserve the input order for mapping while presenting the CSV in trip order.
+        schedule['osm_stop_order'] = range(len(schedule))
+    if gtfs_zip is not None:
+        for column in ('arrival_time', 'departure_time'):
+            schedule[column] = schedule[column].map(gtfsutils.time2sec)
+        if 'fare_stops.txt' in gtfs_zip.namelist():
+            with gtfs_zip.open('fare_stops.txt') as fare_stops:
+                fare_columns = ('stop_id', 'fare_zone', 'fare_token', 'start_char')
+                fares = pd.read_csv(fare_stops, dtype=str, usecols=lambda column: column in fare_columns)
+                schedule = schedule.merge(fares, on='stop_id', how='left')
+
+    columns = gtfsutils.MERGED_CSV_COLUMNS + list(gtfsutils.VEHICLE_CATEGORY_COLUMNS)
+    columns += ['direction_id', 'arrival_fixed', 'departure_fixed', 'osm_stop_order']
+    for column in ('fare_zone', 'fare_token', 'start_char'):
+        if column not in schedule:
+            schedule[column] = ''
+    for column in ('arrival_fixed', 'departure_fixed'):
+        schedule[column] = schedule[column].dt.total_seconds().astype(int)
+    if shapes is not None:
+        # Store each shape once, next to the first stop row that references it.
+        shape_points = {shape_id: json.dumps(group[SHAPE_COLUMNS].values.tolist(), separators=(',', ':'))
+                        for shape_id, group in shapes[shapes.shape_id.isin(schedule.shape_id)].groupby('shape_id')}
+        schedule['shape_points'] = schedule.shape_id.where(~schedule.shape_id.duplicated()).map(shape_points)
+        columns += ['shape_id', 'shape_points']
+    return schedule[[column for column in columns if column in schedule]]
+
+
+def read_osm_feeds(options):
+    data = gtfsutils.read_merged_csv(options.mergedCSV)
+    multiple = 'osm_feed' in data
+    groups = data.groupby(data.osm_feed.astype(int)) if multiple else [(1, data)]
     feeds = []
-    for filename in options.gtfs.split(','):
+    mappings = []
+    for ordinal, group in groups:
+        mapping = {}
+        has_shapes = 'shape_points' in group
+        if multiple:
+            mapping = json.loads(next((value for value in group.osm_id_map if value), '{}'))
+            has_shapes = group.osm_has_shapes.iloc[0] == '1'
+            group = group.copy()
+            gtfsutils.applyFeedIDMap(group, gtfsutils.getFeedIDOrigins([mapping]))
+        schedule, shapes = read_osm_schedule(options, group, has_shapes)
+        export = make_osm_csv(options, schedule, shapes) if options.mergedCSVOutput else None
+        if 'osm_stop_order' in schedule:
+            # Fare rows can repeat one stop. Keep them in the CSV, and map the stop once.
+            schedule = schedule.drop_duplicates('osm_stop_order')
+        feeds.append((ordinal, schedule, shapes, export))
+        mappings.append(mapping)
+    return feeds, mappings, multiple
+
+
+def read_osm_zip_feeds(options):
+    feeds = []
+    for ordinal, filename in enumerate(options.gtfs.split(','), 1):
         with sumolib.openz(filename, mode="rb", tryGZip=False, printErrors=True) as stream:
-            with zipfile.ZipFile(stream) as gtfsZip:
+            with zipfile.ZipFile(stream) as gtfs_zip:
                 routes, trips_on_day, shapes, stops, stop_times, veh_cats = gtfsutils.import_gtfs(
-                    options, gtfsZip, include_vehicle_categories=True, filename=filename)
-        if routes.empty or trips_on_day.empty:
+                    options, gtfs_zip, include_vehicle_categories=True, filename=filename)
+                if routes.empty or trips_on_day.empty:
+                    feeds.append(None)
+                    continue
+                schedule = gtfsutils.build_osm_schedule(routes, trips_on_day, stops, stop_times, veh_cats)
+                export = make_osm_csv(options, schedule, shapes, gtfs_zip) if options.mergedCSVOutput else None
+        feeds.append((ordinal, schedule, shapes, export))
+    return feeds
+
+
+def save_osm_csv(options, schedules, mappings, multiple):
+    exports = []
+    for schedule, mapping in zip(schedules, mappings):
+        if schedule is None:
+            continue
+        ordinal, _, shapes, export = schedule
+        if export.empty:
+            continue
+        gtfsutils.applyFeedIDMap(export, mapping)
+        if multiple:
+            export['osm_feed'] = ordinal
+            export['osm_has_shapes'] = int(shapes is not None)
+            export['osm_id_map'] = ''
+            export.iloc[0, export.columns.get_loc('osm_id_map')] = json.dumps(
+                mapping, sort_keys=True, separators=(',', ':'))
+        exports.append(export)
+    merged = gtfsutils.concatFeeds(exports) if exports else pd.DataFrame(columns=gtfsutils.MERGED_CSV_COLUMNS)
+    merged.sort_values(['trip_id', 'stop_sequence'], kind='stable').to_csv(
+        options.mergedCSVOutput, sep=';', index=False)
+
+
+def process(options, net):
+    if options.mergedCSV:
+        schedules, mappings, multiple = read_osm_feeds(options)
+    else:
+        schedules = read_osm_zip_feeds(options)
+        multiple = len(schedules) > 1
+
+    feeds = []
+    for entry in schedules:
+        if entry is None or entry[1].empty:
             feeds.append(None)
             continue
+        _, schedule, shapes, _ = entry
         if shapes is None:
             print("Warning: GTFS shapes file not found! Continuing mapping without shapes.", file=sys.stderr)
-        feeds.append(gtfsutils.filter_gtfs(options, routes, trips_on_day, shapes, stops, stop_times, veh_cats))
+        feeds.append(gtfsutils.filter_gtfs(options, schedule, shapes))
 
-    # Use the same ID mapping for OSM routes and the optional merged CSV.
-    idFrames = [[feed[0]] if feed is not None else [] for feed in feeds]
-    if csvFeeds is not None:
-        for frames, csv in zip(idFrames, csvFeeds):
-            frames.append(csv)
-    mappings = gtfsutils.getFeedIDMaps(idFrames, gtfsutils.MERGED_ID_COLUMNS + ("shape_id",),
-                                       gtfsutils.getJoinedBlockIDs(csvFeeds, options.joinBlocks)
-                                       if csvFeeds is not None else None)
-    if csvFeeds is not None:
-        for csv, mapping in zip(csvFeeds, mappings):
-            gtfsutils.applyFeedIDMap(csv, mapping)
-        full_data_merged = gtfsutils.concatFeeds(csvFeeds)
-        full_data_merged.sort_values(by=['trip_id', 'stop_sequence'], inplace=True)
-        full_data_merged.to_csv(options.mergedCSVOutput, sep=";", index=False)
+    if not options.mergedCSV:
+        # Keep the ZIP mapper's ID decisions, including IDs in the ordinary merged export.
+        csv_feeds = gtfsutils.readMergedFeeds(options) if options.mergedCSVOutput and multiple else None
+        id_frames = [[feed[0]] if feed is not None else [] for feed in feeds]
+        if csv_feeds is not None:
+            for frames, csv in zip(id_frames, csv_feeds):
+                frames.append(csv)
+        mappings = gtfsutils.getFeedIDMaps(id_frames, gtfsutils.MERGED_ID_COLUMNS + ('shape_id',),
+                                          gtfsutils.getJoinedBlockIDs(csv_feeds, options.joinBlocks)
+                                          if csv_feeds is not None else None)
+    if options.mergedCSVOutput:
+        save_osm_csv(options, schedules, mappings, multiple)
 
     shapes_dict = {}
     mappedFeeds = []
@@ -563,7 +693,7 @@ def process(options, net):
         if feed is None:
             continue
         gtfs_data, trip_list, filtered_stops, shapes, shapeMap = feed
-        if len(feeds) > 1:
+        if multiple:
             # Unused shapes from another feed must not supply geometry for this feed's trips.
             shapes = shapes[shapes.shape_id.isin(gtfs_data.shape_id)].copy()
         for table in (gtfs_data, trip_list, filtered_stops, shapes):
