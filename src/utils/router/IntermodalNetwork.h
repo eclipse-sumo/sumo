@@ -670,32 +670,42 @@ public:
         return myHavePTSchedules;
     }
 
-    void addSchedule(const SUMOVehicleParameter& pars, const StopParVector* addStops = nullptr) {
+    void addSchedule(const SUMOVehicleParameter& pars, const StopParVector* addStops = nullptr,
+                     const BoundedPublicTransportSchedule* boundedSchedule = nullptr) {
         SUMOTime lastUntil = 0;
         StopParVector validStops;
-        if (addStops != nullptr) {
-            // stops are part of a stand-alone route. until times are offsets from vehicle departure
-            for (const SUMOVehicleParameter::Stop& stop : *addStops) {
-                if (myStopConnections.count(stop.busstop) > 0) {
-                    // compute stop times for the first vehicle
-                    const SUMOTime newUntil = stop.until + pars.depart;
-                    if (newUntil >= lastUntil) {
-                        validStops.push_back(stop);
-                        validStops.back().until = newUntil;
-                        lastUntil = newUntil;
-                    } else {
-                        WRITE_WARNINGF(TL("Ignoring unordered stop at '%' until % for vehicle '%'."), stop.busstop, time2string(stop.until), pars.id);
+        std::vector<bool> servedStops;
+        if (boundedSchedule != nullptr) {
+            for (const auto& call : boundedSchedule->stops) {
+                const auto& stop = call.parameters;
+                if (myStopConnections.count(stop.busstop) > 0 && stop.until >= lastUntil) {
+                    validStops.push_back(stop);
+                    servedStops.push_back(call.served);
+                    lastUntil = stop.until;
+                }
+            }
+        } else {
+            if (addStops != nullptr) {
+                // Stops from a stand-alone route have times relative to the vehicle's departure.
+                for (const SUMOVehicleParameter::Stop& stop : *addStops) {
+                    if (myStopConnections.count(stop.busstop) > 0) {
+                        const SUMOTime newUntil = stop.until + pars.depart;
+                        if (newUntil >= lastUntil) {
+                            validStops.push_back(stop);
+                            validStops.back().until = newUntil;
+                            lastUntil = newUntil;
+                        } else {
+                            WRITE_WARNINGF(TL("Ignoring unordered stop at '%' until % for vehicle '%'."), stop.busstop, time2string(stop.until), pars.id);
+                        }
                     }
                 }
             }
-        }
-        for (const SUMOVehicleParameter::Stop& stop : pars.stops) {
-            // stops are part of the vehicle until times are absolute times for the first vehicle
-            if (myStopConnections.count(stop.busstop) > 0 && stop.until >= lastUntil) {
-                validStops.push_back(stop);
-                lastUntil = stop.until;
-            } else {
-                if (stop.busstop != "" && stop.until >= 0) {
+            for (const SUMOVehicleParameter::Stop& stop : pars.stops) {
+                // Stops from the vehicle have absolute times for the first vehicle.
+                if (myStopConnections.count(stop.busstop) > 0 && stop.until >= lastUntil) {
+                    validStops.push_back(stop);
+                    lastUntil = stop.until;
+                } else if (stop.busstop != "" && stop.until >= 0) {
                     WRITE_WARNINGF(TL("Ignoring stop at '%' until % for vehicle '%'."), stop.busstop, time2string(stop.until), pars.id);
                 }
             }
@@ -708,49 +718,54 @@ public:
         const bool restricted = std::any_of(validStops.begin(), validStops.end(), [](const SUMOVehicleParameter::Stop& stop) {
             return stop.boardingClasses != SVCAll || stop.unboardingClasses != SVCAll;
         });
+        const auto servesStop = [&servedStops](size_t index) {
+            return servedStops.empty() || servedStops[index];
+        };
+        const auto servesLeg = [&servesStop](size_t index) {
+            return servesStop(index) && servesStop(index + 1);
+        };
         PassengerStopPattern stopPattern;
         if (restricted) {
             stopPattern.reserve(validStops.size());
             const SUMOTime firstDeparture = validStops.front().until;
-            // Through passengers can only switch schedules at stops where transfers are allowed.
-            // Identical running times let a chain of ride edges share schedules without overtaking.
-            for (const SUMOVehicleParameter::Stop& stop : validStops) {
-                stopPattern.emplace_back(stop.busstop, stop.boardingClasses, stop.unboardingClasses, stop.until - firstDeparture);
+            // Through riders can only share a graph when services offer the same legs and running times.
+            for (size_t index = 0; index < validStops.size(); ++index) {
+                const auto& stop = validStops[index];
+                stopPattern.emplace_back(stop.busstop, stop.boardingClasses, stop.unboardingClasses,
+                                         stop.until - firstDeparture, servesStop(index));
             }
         }
         typename std::vector<_PTEdge*>& lineEdges = myPTLines[std::make_pair(pars.line, stopPattern)];
-        if (lineEdges.empty()) {
+        const bool newLine = lineEdges.empty();
+        if (newLine) {
             _IntermodalEdge* lastStop = nullptr;
             _PTEdge* previousRide = nullptr;
             const int pattern = restricted ? myNumericalID : -1;
             SVCPermissions previousBoarding = SVCAll;
             Position lastPos;
-            SUMOTime lastTime = 0;
-            for (const SUMOVehicleParameter::Stop& s : validStops) {
-                _IntermodalEdge* currStop = myStopConnections[s.busstop];
-                Position stopPos = E::getStopPosition(s);
+            for (const SUMOVehicleParameter::Stop& stop : validStops) {
+                _IntermodalEdge* currStop = myStopConnections[stop.busstop];
+                const Position stopPos = E::getStopPosition(stop);
                 if (lastStop != nullptr) {
-                    const std::string id = pattern < 0 ? s.busstop : s.busstop + ":" + toString(pattern);
+                    const std::string id = pattern < 0 ? stop.busstop : stop.busstop + ":" + toString(pattern);
                     _PTEdge* const newEdge = new _PTEdge(id, myNumericalID++, lastStop, currStop, pars.line, lastPos.distanceTo(stopPos), pattern);
                     addEdge(newEdge);
-                    newEdge->addSchedule(pars.id, lastTime, pars.repetitionNumber, pars.repetitionOffset, s.until - lastTime);
-                    myHavePTSchedules = true;
-                    connectPassengerAccess(lastStop, newEdge, previousBoarding);
-                    connectPassengerAccess(newEdge, currStop, s.unboardingClasses);
-                    if (pattern >= 0 && previousRide != nullptr) {
-                        // Riders who remain aboard bypass passenger access at this stop.
-                        previousRide->addSuccessor(newEdge);
+                    if (!restricted || servesLeg(lineEdges.size())) {
+                        connectPassengerAccess(lastStop, newEdge, previousBoarding);
+                        connectPassengerAccess(newEdge, currStop, stop.unboardingClasses);
+                        if (restricted && previousRide != nullptr) {
+                            // Riders who remain aboard bypass passenger access at this stop.
+                            previousRide->addSuccessor(newEdge);
+                        }
+                        previousRide = newEdge;
+                    } else {
+                        previousRide = nullptr;
                     }
                     lineEdges.push_back(newEdge);
-                    previousRide = newEdge;
                 }
-                previousBoarding = s.boardingClasses;
-                lastTime = s.until;
+                previousBoarding = stop.boardingClasses;
                 lastStop = currStop;
                 lastPos = stopPos;
-            }
-            if (pars.line != "taxi" && validStops.front().busstop == validStops.back().busstop) {
-                myLoopedLines.insert(pars.line);
             }
         } else {
             if (validStops.size() != lineEdges.size() + 1) {
@@ -761,22 +776,26 @@ public:
                 WRITE_WARNINGF("Different stop for '%' compared to earlier definitions, ignoring schedule.", pars.line);
                 return;
             }
-            typename std::vector<_PTEdge*>::const_iterator lineEdge = lineEdges.begin();
-            typename StopParVector::const_iterator s = validStops.begin() + 1;
-            for (; s != validStops.end(); ++s, ++lineEdge) {
-                if ((*lineEdge)->getExitStop() != myStopConnections[s->busstop]) {
+            for (size_t index = 0; index < lineEdges.size(); ++index) {
+                if (lineEdges[index]->getExitStop() != myStopConnections[validStops[index + 1].busstop]) {
                     WRITE_WARNINGF("Different stop for '%' compared to earlier definitions, ignoring schedule.", pars.line);
                     return;
                 }
             }
-            SUMOTime lastTime = validStops.front().until;
-            if (lineEdges.front()->hasSchedule(lastTime)) {
-                WRITE_WARNINGF("Duplicate schedule for '%' at time=%.", pars.line, time2string(lastTime));
-            }
-            for (lineEdge = lineEdges.begin(), s = validStops.begin() + 1; lineEdge != lineEdges.end(); ++lineEdge, ++s) {
-                (*lineEdge)->addSchedule(pars.id, lastTime, pars.repetitionNumber, pars.repetitionOffset, s->until - lastTime);
+        }
+        if (std::find(servedStops.begin(), servedStops.end(), false) != servedStops.end()
+                || (pars.line != "taxi" && validStops.front().busstop == validStops.back().busstop)) {
+            myLinesWithVehicleChanges.insert(pars.line);
+        }
+        if (!newLine && boundedSchedule == nullptr && lineEdges.front()->hasSchedule(validStops.front().until)) {
+            WRITE_WARNINGF("Duplicate schedule for '%' at time=%.", pars.line, time2string(validStops.front().until));
+        }
+        for (size_t index = 0; index < lineEdges.size(); ++index) {
+            if (servesLeg(index)) {
+                const SUMOTime depart = validStops[index].until;
+                lineEdges[index]->addSchedule(pars.id, depart, pars.repetitionNumber, pars.repetitionOffset,
+                                              validStops[index + 1].until - depart);
                 myHavePTSchedules = true;
-                lastTime = s->until;
             }
         }
     }
@@ -810,8 +829,8 @@ public:
         access->addSuccessor(to);
     }
 
-    bool isLooped(const std::string lineID) const {
-        return myLoopedLines.count(lineID) != 0;
+    bool needsVehicleChangeCheck(const std::string& lineID) const {
+        return myLinesWithVehicleChanges.count(lineID) != 0;
     }
 
 private:
@@ -954,8 +973,8 @@ private:
         }
     }
 
-    /// @brief Restricted services share a graph when their stops, access rules, and running times match.
-    using PassengerStopPattern = std::vector<std::tuple<std::string, SVCPermissions, SVCPermissions, SUMOTime>>;
+    /// @brief Restricted services share a graph when their stops, access, running times, and served calls match.
+    using PassengerStopPattern = std::vector<std::tuple<std::string, SVCPermissions, SVCPermissions, SUMOTime, bool>>;
     std::map<std::pair<std::string, PassengerStopPattern>, std::vector<_PTEdge*> > myPTLines;
 
     /// @brief retrieve the representing edge for the given stopping place
@@ -964,8 +983,8 @@ private:
     /// @brief retrieve the splitted edges for the given "original"
     std::map<_IntermodalEdge*, std::vector<_IntermodalEdge*> > myAccessSplits;
 
-    /// @brief looped lines need extra checking when building itineraries
-    std::set<std::string > myLoopedLines;
+    /// @brief Looped and partial services can require transfers between vehicles on the same line.
+    std::set<std::string> myLinesWithVehicleChanges;
 
     int myNumericalID;
     const int myCarWalkTransfer;

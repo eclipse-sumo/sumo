@@ -1,0 +1,13 @@
+<routes>
+    <route id="four_cycles" edges="SC CN NC CS SC CN NC CS SC CN NC CS SC CN NC CS"/>
+    <vehicle id="trimmed" route="four_cycles" depart="10" departEdge="4" arrivalEdge="5" line="trimmed">
+        <stop busStop="A_up" index="0" duration="2" until="16"/>
+        <stop busStop="B_up" index="1" duration="2" until="25"/>
+        <stop busStop="A_up" index="2" duration="2" until="46"/>
+        <stop busStop="B_up" index="3" duration="2" until="65"/>
+    </vehicle>
+    <vehicle id="intentional" route="four_cycles" depart="210" departEdge="4" arrivalEdge="9" line="intentional">
+        <stop busStop="A_up" index="2" duration="2" until="346"/>
+        <stop busStop="B_up" index="1" duration="2" until="365"/>
+    </vehicle>
+</routes>

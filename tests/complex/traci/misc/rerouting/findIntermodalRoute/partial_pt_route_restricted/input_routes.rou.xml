@@ -1,0 +1,19 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="busRider" vClass="bus"/>
+    <route id="ABC" edges="SC CN NC"/>
+    <route id="BC" edges="CN NC"/>
+    <vehicle id="partial" route="ABC" depart="0" arrivalEdge="1" line="L">
+        <stop busStop="A" until="25"/>
+        <stop busStop="B" until="65" boardingClasses="bus" unboardingClasses="bus"/>
+        <stop busStop="C" until="100"/>
+    </vehicle>
+    <vehicle id="connection" route="BC" depart="73" line="L">
+        <stop busStop="B" until="90" boardingClasses="bus" unboardingClasses="bus"/>
+        <stop busStop="C" until="130"/>
+    </vehicle>
+    <vehicle id="full" route="ABC" depart="300" line="L">
+        <stop busStop="A" until="325"/>
+        <stop busStop="B" until="365" boardingClasses="bus" unboardingClasses="bus"/>
+        <stop busStop="C" until="400"/>
+    </vehicle>
+</routes>
