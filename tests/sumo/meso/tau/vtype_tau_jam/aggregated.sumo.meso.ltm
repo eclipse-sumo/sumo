@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-25T11:08:57.078415+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <queue-output value="queue.xml"/>
+        <queue-output.period value="60"/>
+        <queue-output.speed-threshold value="1"/>
+    </output>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <routing>
+        <device.rerouting.probability value="1"/>
+        <device.rerouting.period value="50"/>
+        <device.rerouting.adaptation-interval value="100"/>
+        <device.rerouting.output value="weights.xml"/>
+    </routing>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <mesoscopic>
+        <mesosim value="true"/>
+        <meso-ltm value="true"/>
+        <meso-lane-queue value="true"/>
+        <meso-interpolate-pos value="true"/>
+    </mesoscopic>
+
+</sumoConfiguration>
+-->
+
+<meandata xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/meandata_file.xsd">
+    <interval begin="0.00" end="60.00" id="ed">
+        <edge id="1/1to2/1" sampledSeconds="915.15" traveltime="83.95" density="15.56" speed="11.67" departed="25" arrived="0" entered="0" left="3"/>
+        <edge id="2/1to3/1" sampledSeconds="34.39" traveltime="77.16" density="0.58" speed="12.70" departed="4" arrived="0" entered="3" left="0"/>
+    </interval>
+    <interval begin="60.00" end="120.00" id="ed">
+        <edge id="1/1to2/1" sampledSeconds="1309.07" traveltime="73.77" density="22.26" speed="13.28" departed="18" arrived="0" entered="0" left="18"/>
+        <edge id="2/1to3/1" sampledSeconds="1144.14" traveltime="180.27" density="19.46" speed="5.44" departed="4" arrived="1" entered="18" left="0"/>
+    </interval>
+    <interval begin="120.00" end="180.00" id="ed">
+        <edge id="1/1to2/1" sampledSeconds="1610.86" traveltime="181.44" density="27.40" speed="5.40" departed="18" arrived="0" entered="0" left="6"/>
+        <edge id="2/1to3/1" sampledSeconds="2132.86" traveltime="457.09" density="36.28" speed="2.14" departed="7" arrived="0" entered="6" left="0"/>
+    </interval>
+    <interval begin="180.00" end="240.00" id="ed">
+        <edge id="1/1to2/1" sampledSeconds="1574.42" traveltime="103.08" density="26.78" speed="9.51" departed="0" arrived="0" entered="0" left="13"/>
+        <edge id="2/1to3/1" sampledSeconds="2700.20" traveltime="200.11" density="45.92" speed="4.90" departed="0" arrived="11" entered="12" left="0"/>
+    </interval>
+    <interval begin="240.00" end="300.00" id="ed">
+        <edge id="1/1to2/1" sampledSeconds="842.31" traveltime="105.17" density="14.33" speed="9.32" departed="0" arrived="0" entered="0" left="16"/>
+        <edge id="2/1to3/1" sampledSeconds="2426.05" traveltime="139.10" density="41.26" speed="7.05" departed="0" arrived="18" entered="16" left="0"/>
+    </interval>
+    <interval begin="300.00" end="360.00" id="ed">
+        <edge id="1/1to2/1" sampledSeconds="48.59" traveltime="251.57" density="0.83" speed="3.90" departed="0" arrived="0" entered="0" left="5"/>
+        <edge id="2/1to3/1" sampledSeconds="2181.67" traveltime="129.58" density="37.11" speed="7.56" departed="0" arrived="18" entered="6" left="0"/>
+    </interval>
+    <interval begin="360.00" end="420.00" id="ed">
+        <edge id="2/1to3/1" sampledSeconds="1176.66" traveltime="90.76" density="20.01" speed="10.80" departed="0" arrived="17" entered="0" left="0"/>
+    </interval>
+    <interval begin="420.00" end="455.00" id="ed">
+        <edge id="2/1to3/1" sampledSeconds="195.14" traveltime="51.29" density="5.69" speed="19.11" departed="0" arrived="11" entered="0" left="0"/>
+    </interval>
+</meandata>

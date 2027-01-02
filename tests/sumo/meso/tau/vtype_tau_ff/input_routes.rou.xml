@@ -1,0 +1,10 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="default" speedDev="0"/>
+    <vType id="slow" speedDev="0" tauFF="3"/>
+    <flow id="default" type="default" begin="0" number="5" period="1">
+        <route edges="1/1to2/1"/>
+    </flow>
+    <flow id="slow" type="slow" begin="0" number="5" period="1">
+        <route edges="3/1to4/1"/>
+    </flow>
+</routes>

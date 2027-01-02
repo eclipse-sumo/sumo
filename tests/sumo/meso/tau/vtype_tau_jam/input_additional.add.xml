@@ -1,0 +1,8 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <variableSpeedSign id="vss" lanes="1/1to2/1_0">
+        <step time="130" speed="5"/>
+        <step time="180" speed="19.6"/>
+    </variableSpeedSign>
+    <edgeData id="ed" period="60" file="aggregated.xml" excludeEmpty="true" writeAttributes="sampledSeconds traveltime density speed departed arrived entered left"/>
+    <laneData id="ld" period="100" file="aggregated_1.xml" excludeEmpty="true" writeAttributes="sampledSeconds density speed"/>
+</additional>

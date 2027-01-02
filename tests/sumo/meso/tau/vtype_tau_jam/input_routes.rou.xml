@@ -1,0 +1,11 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="car" sigma="0" speedDev="0" tau="1.1" tauFF="3" tauFJ="2" tauJF="8" tauJJ="4"/>
+    <route id="r" edges="1/1to2/1 2/1to3/1"/>
+    <vehicle id="stopper" type="car" route="r" depart="0">
+        <stop lane="2/1to3/1_0" startPos="300" endPos="350" duration="100"/>
+    </vehicle>
+    <flow id="0" type="car" route="r" begin="1" number="60" period="1"/>
+    <flow id="1" type="car" begin="50" number="15" period="3">
+        <route edges="2/1to3/1"/>
+    </flow>
+</routes>
