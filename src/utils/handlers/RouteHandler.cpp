@@ -1099,7 +1099,12 @@ RouteHandler::parseTranship(const SUMOSAXAttributes& attrs) {
         // declare Ok Flag
         bool parsedOk = true;
         // plan parameters
-        const auto planParameters = CommonXMLStructure::PlanParameters(myCommonXMLStructure.getCurrentSumoBaseObject(), attrs, parsedOk);
+        CommonXMLStructure::PlanParameters planParameters;
+        if (attrs.hasAttribute(SUMO_ATTR_ROUTE)) {
+            planParameters.toRoute = attrs.get<std::string>(SUMO_ATTR_ROUTE, "", parsedOk);
+        } else {
+            planParameters = CommonXMLStructure::PlanParameters(myCommonXMLStructure.getCurrentSumoBaseObject(), attrs, parsedOk);
+        }
         // optional attributes
         const double arrivalPos = attrs.getOpt<double>(SUMO_ATTR_ARRIVALPOS, "", parsedOk, -1);
         const double departPos = attrs.getOpt<double>(SUMO_ATTR_DEPARTPOS, "", parsedOk, -1);

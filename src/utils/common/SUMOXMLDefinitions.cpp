@@ -549,6 +549,7 @@ SequentialStringBijection::Entry SUMOXMLDefinitions::tags[] = {
     { "tranship: parkingarea->chargingstation",     GNE_TAG_TRANSHIP_PARKINGAREA_CHARGINGSTATION },
     { "tranship: parkingarea->parkingarea",         GNE_TAG_TRANSHIP_PARKINGAREA_PARKINGAREA },
     { "tranship: edges",                            GNE_TAG_TRANSHIP_EDGES },
+    { "tranship: route",                            GNE_TAG_TRANSHIP_ROUTE },
     // GNE Container Stops
     { "stopContainer",                  GNE_TAG_STOPCONTAINER },
     { "stopContainer: edge",            GNE_TAG_STOPCONTAINER_EDGE },

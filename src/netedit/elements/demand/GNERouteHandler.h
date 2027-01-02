@@ -279,6 +279,9 @@ protected:
     /// @brief get container parent
     GNEDemandElement* getContainerParent(const CommonXMLStructure::SumoBaseObject* sumoBaseObject) const;
 
+    /// @brief use the last edge of a preceding route as the origin of a container stage
+    CommonXMLStructure::PlanParameters resolveContainerPlanOrigin(const CommonXMLStructure::PlanParameters& planParameters) const;
+
     /// @brief get route distribution parent
     GNEDemandElement* getRouteDistributionParent(const CommonXMLStructure::SumoBaseObject* sumoBaseObject) const;
 

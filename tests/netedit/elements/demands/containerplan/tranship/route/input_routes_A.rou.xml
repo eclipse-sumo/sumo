@@ -1,0 +1,13 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="r0" edges="Edge0 Edge1"/>
+    <route id="r1" edges="Edge1 Edge2"/>
+    <container id="valid" depart="0">
+        <tranship route="r0" edges="missing" speed="5" departPos="3"/>
+        <tranship route="r1" duration="12" departPos="0" arrivalPos="0"/>
+        <transport to="Edge2" lines="ANY" arrivalPos="40"/>
+    </container>
+    <container id="unknown" depart="1">
+        <tranship edges="Edge0 Edge1"/>
+        <tranship route="missing"/>
+    </container>
+</routes>

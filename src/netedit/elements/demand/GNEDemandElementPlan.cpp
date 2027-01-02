@@ -98,12 +98,14 @@ GNEDemandElementPlan::writeLocationAttributes(OutputDevice& device) const {
             device.writeAttr(SUMO_ATTR_PARKING_AREA, myPlanElement->getParentStoppingPlaces().back()->getID());
         }
     }
+    // An explicit zero position can differ from the previous stage's arrival or the destination edge length.
+    const bool writeZeroPosition = tagProperty->planRoute() && tagProperty->isPlanTranship();
     // check if write depart position
-    if (tagProperty->hasAttribute(SUMO_ATTR_DEPARTPOS) && (myDepartPosition > 0)) {
+    if (tagProperty->hasAttribute(SUMO_ATTR_DEPARTPOS) && (myDepartPosition > 0 || (writeZeroPosition && myDepartPosition == 0))) {
         device.writeAttr(SUMO_ATTR_DEPARTPOS, myDepartPosition);
     }
     // check if write arrival position
-    if (tagProperty->hasAttribute(SUMO_ATTR_ARRIVALPOS) && (myArrivalPosition > 0)) {
+    if (tagProperty->hasAttribute(SUMO_ATTR_ARRIVALPOS) && (myArrivalPosition > 0 || (writeZeroPosition && myArrivalPosition == 0))) {
         device.writeAttr(SUMO_ATTR_ARRIVALPOS, myArrivalPosition);
     }
     // check if write end position

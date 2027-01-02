@@ -697,7 +697,9 @@ CommonXMLStructure::PlanParameters::getTransportTag() const {
 
 SumoXMLTag
 CommonXMLStructure::PlanParameters::getTranshipTag() const {
-    if (isSingleEdgePlan()) {
+    if (!toRoute.empty()) {
+        return GNE_TAG_TRANSHIP_ROUTE;
+    } else if (isSingleEdgePlan()) {
         return GNE_TAG_TRANSHIP_EDGE_EDGE;
     } else if (consecutiveEdges.size() > 0) {
         return GNE_TAG_TRANSHIP_EDGES;

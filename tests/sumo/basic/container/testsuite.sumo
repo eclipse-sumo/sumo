@@ -7,6 +7,9 @@ transfer_unconnected_fromto_chain
 # container with a transfer between two unconnceted edges. Its route is specified by a chain, but only the start and end element shall be considered
 transfer_unconnected_chain
 
+# Tranship using an existing named route.
+transfer_route
+
 # container with a transfer between two unconnceted edges
 transfer_unconnected_4
 

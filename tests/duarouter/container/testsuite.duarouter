@@ -4,3 +4,6 @@ triggered
 # Copy of basic
 basic
 basic_containerFlow
+
+# Resolve named tranship routes in the output.
+tranship_route

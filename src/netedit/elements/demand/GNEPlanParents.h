@@ -141,9 +141,9 @@ public:
     /// @brief to stoppingPlace
     GNEAdditional* toStoppingPlace = nullptr;
 
-    /// @brief from route (currently only used by walks)
+    /// @brief route of a preceding plan stage
     GNEDemandElement* fromRoute = nullptr;
 
-    /// @brief to route (currently only used by walks)
+    /// @brief route referenced by the current plan stage
     GNEDemandElement* toRoute = nullptr;
 };
