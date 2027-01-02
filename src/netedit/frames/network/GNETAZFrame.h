@@ -344,6 +344,9 @@ public:
         /// @brief clear current TAZ children
         void clearSelectedEdges();
 
+        /// @brief keep only those edges selected that are still members of the current TAZ
+        void refreshSelectedEdges();
+
         /// @brief get map with edge and TAZChildren
         const std::vector<CurrentTAZ::TAZEdgeColor>& getEdgeAndTAZChildrenSelected() const;
 
@@ -455,6 +458,9 @@ public:
 
     /// @brief hide TAZ frame
     void hide();
+
+    /// @brief function called after undo/redo in the current frame
+    void updateFrameAfterUndoRedo();
 
     /**@brief process click over Viewnet
      * @param[in] clickedPosition clicked position over ViewNet

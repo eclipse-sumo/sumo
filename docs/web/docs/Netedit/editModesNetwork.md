@@ -201,6 +201,8 @@ Controls after clicking over a TAZ
 ![](../images/TAZMode4.png)
 Creating two TAZEdges
 
+**Adding and removing TAZ Edges using a rectangle:** If *membership* is set to "toggle", hold <kbd>Shift</kbd> and drag with the left mouse button to add all edges in the rectangle to the TAZ. Hold <kbd>Alt</kbd> + <kbd>Shift</kbd> and drag to remove all edges in the rectangle from the TAZ. Removing also works if *membership* is set to "keep". As for other changes of TAZEdges, use **Confirm changes** or **Cancel changes** afterwards.
+
 **Selecting and editing TAZ Edges:** If checkbox *membership* is changed to "keep", then TAZ Edges can be selected individually and their values changed. Hold <kbd>Shift</kbd> and drag with the left mouse button to select multiple edges. Statistics of selected TAZEdges can be observed in "Selection Statistics"
 
 ![](../images/TAZMode5.png)

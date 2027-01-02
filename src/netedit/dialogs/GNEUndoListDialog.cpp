@@ -20,6 +20,9 @@
 
 #include <netedit/GNEApplicationWindow.h>
 #include <netedit/GNEUndoList.h>
+#include <netedit/GNEViewNet.h>
+#include <netedit/GNEViewParent.h>
+#include <netedit/frames/GNEFrame.h>
 #include <utils/gui/div/GUIDesigns.h>
 #include <utils/gui/foxwidgets/MFXTextFieldIcon.h>
 
@@ -94,6 +97,11 @@ GNEUndoListDialog::onCmdSelectRow(FXObject* obj, FXSelector, void*) {
         for (int i = 0; i < index; i++) {
             myApplicationWindow->getUndoList()->redo();
         }
+    }
+    // update current shown frame, as after undo and redo in the edit menu
+    auto currentFrame = myApplicationWindow->getViewNet()->getViewParent()->getCurrentShownFrame();
+    if (currentFrame) {
+        currentFrame->updateFrameAfterUndoRedo();
     }
     // update list again
     updateList();

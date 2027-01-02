@@ -185,6 +185,8 @@ GNETAZFrame::CurrentTAZ::setTAZ(GNETAZ* editedTAZ) {
         // show Edges graphics
         myTAZFrameParent->myTAZEdgesGraphic->showTAZEdgesGraphicModule();
     } else {
+        // forget the edges of the previous TAZ, because undo may have removed them
+        myTAZEdgeColors.clear();
         // show TAZ parameters
         myTAZFrameParent->myTAZAttributesEditor->showAttributesEditor(myTAZFrameParent->getViewNet()->getNet()->getACTemplates()->getTemplateAC(SUMO_TAG_TAZ), true);
         // show drawing shape
@@ -462,8 +464,8 @@ GNETAZFrame::TAZSaveChanges::onCmdCancelChanges(FXObject*, FXSelector, void*) {
         myTAZFrameParent->myViewNet->getUndoList()->abortAllChangeGroups();
         // always refresh TAZ Edges after removing TAZSources/Sinks
         myTAZFrameParent->myCurrentTAZ->refreshTAZEdges();
-        // update use edges button
-        myTAZFrameParent->myTAZChildDefaultParameters->updateSelectEdgesButton();
+        // refresh selected edges and use edges button
+        myTAZFrameParent->myTAZSelectionStatistics->refreshSelectedEdges();
     }
     return 1;
 }
@@ -972,6 +974,21 @@ GNETAZFrame::TAZSelectionStatistics::clearSelectedEdges() {
 }
 
 
+void
+GNETAZFrame::TAZSelectionStatistics::refreshSelectedEdges() {
+    // copy the selected edges, because their TAZSources/sinks may be deleted already
+    const auto previouslySelected = myEdgeAndTAZChildrenSelected;
+    clearSelectedEdges();
+    for (const auto& TAZEdgeColor : myTAZFrameParent->myCurrentTAZ->getTAZEdges()) {
+        for (const auto& selectedEdge : previouslySelected) {
+            if ((selectedEdge.edge == TAZEdgeColor.edge) && TAZEdgeColor.source && TAZEdgeColor.sink) {
+                selectEdge(TAZEdgeColor);
+            }
+        }
+    }
+}
+
+
 const std::vector<GNETAZFrame::CurrentTAZ::TAZEdgeColor>&
 GNETAZFrame::TAZSelectionStatistics::getEdgeAndTAZChildrenSelected() const {
     return myEdgeAndTAZChildrenSelected;
@@ -1302,6 +1319,13 @@ GNETAZFrame::GNETAZFrame(GNEViewParent* viewParent, GNEViewNet* viewNet) :
     // Create TAZ Edges Common Parameters module
     myTAZEdgesGraphic = new TAZEdgesGraphic(this);
 
+    // Create information module
+    GNEGroupBoxModule* information = new GNEGroupBoxModule(this, TL("Information"));
+    new MFXDynamicLabel(information->getCollapsableFrame(),
+                        (std::string("- ") + TL("<SHIFT>+drag: add edges") + std::string("\n  ") + TL("(keep: select edges)") +
+                         std::string("\n- ") + TL("<ALT+SHIFT>+drag: remove edges")).c_str(),
+                        nullptr, GUIDesignLabelFrameInformation);
+
     // by default there isn't a TAZ
     myCurrentTAZ->setTAZ(nullptr);
 }
@@ -1328,6 +1352,20 @@ void
 GNETAZFrame::hide() {
     // hide frame
     GNEFrame::hide();
+}
+
+
+void
+GNETAZFrame::updateFrameAfterUndoRedo() {
+    if (myCurrentTAZ->getTAZ()) {
+        // undo and redo may add or remove the current TAZ or its TAZSources/sinks
+        if (myViewNet->getNet()->getAttributeCarriers()->retrieveAdditional(myCurrentTAZ->getTAZ(), false)) {
+            myCurrentTAZ->refreshTAZEdges();
+            myTAZSelectionStatistics->refreshSelectedEdges();
+        } else {
+            myCurrentTAZ->setTAZ(nullptr);
+        }
+    }
 }
 
 
@@ -1392,8 +1430,19 @@ void
 GNETAZFrame::processEdgeSelection(const std::vector<GNEEdge*>& edges) {
     // first check that a TAZ is selected
     if (myCurrentTAZ->getTAZ()) {
-        // if "toggle Membership" is enabled, create new TAZSources/sinks. In other case simply select edges
-        if (myTAZChildDefaultParameters->getToggleMembership()) {
+        // ALT+SHIFT removes the edges from the TAZ, independently of "toggle Membership"
+        if (myViewNet->getMouseButtonKeyPressed().altKeyPressed()) {
+            for (const auto& edge : edges) {
+                if (myCurrentTAZ->isTAZEdge(edge)) {
+                    // the selection statistics must not keep removed TAZSources/sinks
+                    if (myTAZSelectionStatistics->isEdgeSelected(edge)) {
+                        myTAZSelectionStatistics->unselectEdge(edge);
+                    }
+                    addOrRemoveTAZMember(edge);
+                }
+            }
+        } else if (myTAZChildDefaultParameters->getToggleMembership()) {
+            // if "toggle Membership" is enabled, create new TAZSources/sinks. In other case simply select edges
             // iterate over edges
             for (const auto& edge : edges) {
                 // first check if edge owns a TAZEge
