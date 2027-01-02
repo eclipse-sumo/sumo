@@ -1,0 +1,4 @@
+<tazs>
+    <taz id="beg" edges="middle"/>
+    <taz id="end" edges="end"/>
+</tazs>

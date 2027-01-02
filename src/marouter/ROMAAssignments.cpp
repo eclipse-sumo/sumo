@@ -185,11 +185,11 @@ ROMAAssignments::addRoute(const ConstROEdgeVector& edges, std::vector<std::share
 
 const ConstROEdgeVector
 ROMAAssignments::computePath(ODCell* cell, const SUMOTime time, const double probability, SUMOAbstractRouter<ROEdge, ROVehicle>* router, bool setBulkMode) {
-    const ROEdge* const from = myNet.getEdge(cell->origin + (cell->originIsEdge ? "" : "-source"));
+    const ROEdge* const from = myNet.getEdge(cell->origin + (cell->originAttribute == SUMO_ATTR_FROM ? "" : "-source"));
     if (from == nullptr) {
         throw ProcessError(TLF("Unknown origin '%'.", cell->origin));
     }
-    const ROEdge* const to = myNet.getEdge(cell->destination + (cell->destinationIsEdge ? "" : "-sink"));
+    const ROEdge* const to = myNet.getEdge(cell->destination + (cell->destinationAttribute == SUMO_ATTR_TO ? "" : "-sink"));
     if (to == nullptr) {
         throw ProcessError(TLF("Unknown destination '%'.", cell->destination));
     }
@@ -314,21 +314,23 @@ ROMAAssignments::incremental(const int numIter, const bool verbose) {
             if (verbose) {
                 WRITE_MESSAGE("  starting iteration " + toString(t));
             }
-            std::string lastOrigin = "";
+            const ODCell* lastOrigin = nullptr;
             int workerIndex = 0;
             for (std::vector<ODCell*>::const_iterator i = firstCell; i != lastCell; i++) {
                 ODCell* const c = *i;
                 const double linkFlow = c->vehicleNumber / numIter;
                 const SUMOTime begin = myAdditiveTraffic ? myBegin : c->begin;
+                const bool originChanged = lastOrigin == nullptr || lastOrigin->origin != c->origin
+                                           || lastOrigin->originAttribute != c->originAttribute;
+                lastOrigin = c;
 #ifdef HAVE_FOX
                 if (myNet.getThreadPool().size() > 0) {
-                    if (lastOrigin != c->origin) {
+                    if (originChanged) {
                         workerIndex++;
                         if (workerIndex == myNet.getThreadPool().size()) {
                             workerIndex = 0;
                         }
                         myNet.getThreadPool().add(new RONet::BulkmodeTask(false), workerIndex);
-                        lastOrigin = c->origin;
                         myNet.getThreadPool().add(new RoutingTask(*this, c, begin, linkFlow), workerIndex);
                     } else {
                         myNet.getThreadPool().add(new RoutingTask(*this, c, begin, linkFlow), workerIndex);
@@ -338,9 +340,8 @@ ROMAAssignments::incremental(const int numIter, const bool verbose) {
 #else
                 UNUSED_PARAMETER(workerIndex);
 #endif
-                if (lastOrigin != c->origin) {
+                if (originChanged) {
                     myRouter.setBulkMode(false);
-                    lastOrigin = c->origin;
                 }
                 computePath(c, begin, linkFlow, &myRouter, true);
             }
