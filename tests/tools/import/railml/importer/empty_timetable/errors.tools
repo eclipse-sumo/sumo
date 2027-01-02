@@ -1,0 +1,3 @@
+Warning: Option --date '20261211' exceeds the timetable validity (20261210 to 20261210).
+Error: No train trips found for --date '20261211'.
+Error: Timetable data couldn't be imported as requested. Try the --verbose option to output more details on the failure.

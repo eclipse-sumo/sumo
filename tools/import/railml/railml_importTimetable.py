@@ -709,6 +709,9 @@ def main(options):
     rollingStock = RollingStock(options.infile)
     writeTrains(options, periods, stops, ocpInfos, rollingStock)
     if options.writeRoutes:
+        if next(sumolib.xml.parse_fast(options.trips, "trip", ["id"]), None) is None:
+            print("Error: No train trips found for --date '%s'." % options.dateSpec, file=sys.stderr)
+            return False
         duaArgs = [DUAROUTER, "-n", options.netFile,
                    "-a", ','.join(options.stopFiles),
                    "-r", options.trips,
@@ -716,7 +719,7 @@ def main(options):
                    "-H", "--no-step-log", "--ptline-routing"]
         if options.rpFactor:
             duaArgs += ["--weights.priority-factor", str(options.rpFactor)]
-        subprocess.call(duaArgs)
+        return subprocess.call(duaArgs) == 0
     return True
 
 
