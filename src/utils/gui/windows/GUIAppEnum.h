@@ -1718,6 +1718,10 @@ enum {
     MID_DECALSTABLE_ADD,
     /// @brief add row
     MID_DECALSTABLE_REMOVE,
+    /// @brief show previous decals
+    MID_DECALSTABLE_PREVIOUS,
+    /// @brief show next decals
+    MID_DECALSTABLE_NEXT,
 
     /// @}
 

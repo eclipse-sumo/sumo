@@ -809,6 +809,8 @@ columns: **filename**, **centerX**, **centerY**, **width**,
 
 Clicking the green plus button (![icon_add.png](images/icon_add.png "Add")) adds a new row. In each row, you can select an image file using a file selection dialog or enter its path in the filename input field.
 
+The table shows up to 100 decals at a time. With more than 100 decals, the arrow buttons next to the plus button show the previous and the next decals.
+
 **sumo-gui** loads and displays the image files in a layer below the road network, as shown in the figure:
 
 ![](images/Background_example.png "Background example")
