@@ -87,3 +87,6 @@ ticket17689
 
 # ignore calibrator flows in additional files
 ticket18597
+
+# Leave the stop start position unspecified on a short lane.
+short_lane_stop_defaults
