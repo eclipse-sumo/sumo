@@ -24,10 +24,15 @@
 #include <iostream>
 #include <cassert>
 #include <algorithm>
+#include <memory>
 #include <utils/common/MsgHandler.h>
+#include <utils/common/StringTokenizer.h>
+#include <utils/common/StringUtils.h>
 #include <utils/common/ToString.h>
 #include <utils/options/OptionsCont.h>
+#include "NBDistrictCont.h"
 #include "NBEdge.h"
+#include "NBNetBuilder.h"
 #include "NBOwnTLDef.h"
 #include "NBTrafficLightLogicCont.h"
 #include "NBNodeCont.h"
@@ -712,6 +717,257 @@ NBNodesEdgesSorter::crossing_by_junction_angle_sorter::crossing_by_junction_angl
     sort(myOrdering.begin(), myOrdering.end(), NBContHelper::edge_by_angle_to_nodeShapeCentroid_sorter(node));
     // let the first edge remain the first
     rotate(myOrdering.begin(), std::find(myOrdering.begin(), myOrdering.end(), ordering.front()), myOrdering.end());
+}
+
+
+// ---------------------------------------------------------------------------
+// NBTurnLanesComputer
+// ---------------------------------------------------------------------------
+int
+NBTurnLanesComputer::computeTurnLanes(NBNetBuilder& nb, const OptionsCont& oc) {
+    const int threshold = oc.getInt("turn-lanes.threshold");
+    if (threshold <= 0 || oc.getBool("no-left-connections")) {
+        return 0;
+    }
+    const double turnLaneLength = oc.getFloat("turn-lanes.length");
+    const double minSpeed = oc.getFloat("turn-lanes.min-speed");
+    const double maxSpeed = oc.getFloat("turn-lanes.max-speed");
+
+    NBNodeCont& nc = nb.getNodeCont();
+    NBEdgeCont& ec = nb.getEdgeCont();
+    NBDistrictCont& dc = nb.getDistrictCont();
+    NBTrafficLightLogicCont& tlc = nb.getTLLogicCont();
+
+    std::vector<NBNode*> nodes;
+    if (oc.isSet("turn-lanes.junctions")) {
+        std::set<std::string> seen;
+        for (const std::string& id : oc.getStringVector("turn-lanes.junctions")) {
+            NBNode* node = nc.retrieve(id);
+            if (node == nullptr) {
+                WRITE_WARNINGF(TL("Unknown junction '%' in option '--turn-lanes.junctions'."), id);
+                continue;
+            }
+            if (seen.insert(node->getID()).second) {
+                nodes.push_back(node);
+            }
+        }
+    } else {
+        for (const auto& item : nc) {
+            nodes.push_back(item.second);
+        }
+    }
+
+    std::set<const NBEdge*> roundaboutEdges;
+    for (const EdgeSet& round : ec.getRoundabouts()) {
+        roundaboutEdges.insert(round.begin(), round.end());
+    }
+
+    // Phase 1: evaluate all approaches against unmodified lane counts
+    std::vector<std::pair<NBEdge*, int> > candidates;
+    for (NBNode* const node : nodes) {
+        if (node->geometryLike() || node->getOutgoingEdges().size() < 2) {
+            continue;
+        }
+        for (NBEdge* const in : node->getIncomingEdges()) {
+            if (roundaboutEdges.count(in) != 0 || isExcludedRoad(in) || in->getLoadedLength() <= POSITION_EPS) {
+                continue;
+            }
+            const double speed = in->getSpeed();
+            if (speed < minSpeed - NUMERICAL_EPS || (maxSpeed >= 0 && speed > maxSpeed + NUMERICAL_EPS)) {
+                continue;
+            }
+            if ((in->getPermissions(in->getNumLanes() - 1) & SVC_PASSENGER) == 0) {
+                continue;
+            }
+            const int inLanes = in->getNumLanesThatAllow(SVC_PASSENGER);
+            if (inLanes < threshold || hasExplicitTurnSigns(in)) {
+                continue;
+            }
+            int straightLanes = 0;
+            int leftLanes = 0;
+            std::unique_ptr<const EdgeVector> connected(in->getConnectedSorted());
+            for (NBEdge* const out : *connected) {
+                if (!allowsPassengerConnection(in, out)) {
+                    continue;
+                }
+                const int outLanes = out->getNumLanesThatAllow(SVC_PASSENGER);
+                if (outLanes <= 0) {
+                    continue;
+                }
+                const LinkDirection dir = node->getDirection(in, out);
+                if (dir == LinkDirection::STRAIGHT) {
+                    straightLanes += outLanes;
+                } else if (dir == LinkDirection::LEFT || dir == LinkDirection::PARTLEFT) {
+                    leftLanes += outLanes;
+                }
+            }
+            if (straightLanes < inLanes || leftLanes <= 0) {
+                continue;
+            }
+            const int toAdd = MAX2(1, leftLanes / 2);
+            candidates.push_back(std::make_pair(in, toAdd));
+        }
+    }
+
+    if (candidates.empty()) {
+        return 0;
+    }
+
+    // Compute preliminary stop-line positions so generated turn lanes start upstream of the junction shape
+    ec.computeLaneShapes();
+    nc.computeNodeShapes();
+    ec.computeEdgeShapes();
+    std::vector<std::pair<double, double> > splitCoords;
+    splitCoords.reserve(candidates.size());
+    for (const auto& cand : candidates) {
+        NBEdge* const e = cand.first;
+        const double geomLen = e->getGeometry().length();
+        double fromGeomPos = 0.0;
+        double toGeomPos = geomLen;
+        if (e->getNumLanes() > 0 && !e->getLaneShape(0).empty()) {
+            const PositionVector& laneShape = e->getLaneShape(0);
+            const double fOff = e->getGeometry().nearest_offset_to_point2D(laneShape.front());
+            const double tOff = e->getGeometry().nearest_offset_to_point2D(laneShape.back());
+            if (fOff >= 0. && fOff < geomLen) {
+                fromGeomPos = fOff;
+            }
+            if (tOff > fromGeomPos && tOff <= geomLen) {
+                toGeomPos = tOff;
+            }
+        }
+        const double scale = (e->hasLoadedLength() && e->getLoadedLength() > 0.) ? (geomLen / e->getLoadedLength()) : 1.0;
+        const double geomSplitPos = toGeomPos - turnLaneLength * scale;
+        if (geomSplitPos > fromGeomPos + POSITION_EPS && geomSplitPos < geomLen - POSITION_EPS) {
+            const double splitPos = (scale > 0.) ? (geomSplitPos / scale) : geomSplitPos;
+            splitCoords.push_back(std::make_pair(splitPos, geomSplitPos));
+        } else {
+            splitCoords.push_back(std::make_pair(0.0, 0.0));
+        }
+    }
+
+    // Reset preliminary shapes and lengths before splitting so processSplits sees full geometry lengths
+    for (const auto& item : ec) {
+        item.second->resetLaneShapes();
+    }
+    nc.resetNodeShapes();
+
+    // Phase 2: apply splits and add left-turn lanes
+    int numAdded = 0;
+    for (int idx = 0; idx < (int)candidates.size(); ++idx) {
+        NBEdge* const e = candidates[idx].first;
+        const int toAdd = candidates[idx].second;
+        const double splitPos = splitCoords[idx].first;
+        const double geomPos = splitCoords[idx].second;
+        std::vector<NBEdgeCont::Split> splits;
+        NBEdgeCont::Split split;
+        for (int i = 0; i < e->getNumLanes() + toAdd; ++i) {
+            split.lanes.push_back(i);
+        }
+        split.pos = splitPos;
+        split.speed = -1.;
+        if (splitPos > 0.) {
+            const std::string splitID = getUnusedSplitID(e->getID() + "." + toString(splitPos), nc, ec);
+            split.node = new NBNode(splitID, e->getGeometry().positionAtOffset(geomPos));
+            split.idBefore = e->getID();
+            split.idAfter = splitID;
+        }
+        split.offset = 0.;
+        split.offsetFactor = 1.;
+        splits.push_back(split);
+        const std::string origID = e->getID();
+        ec.processSplits(e, splits, nc, dc, tlc);
+        if (splitPos > 0.) {
+            NBEdge* const beforeEdge = ec.retrieve(origID);
+            NBEdge* const afterEdge = ec.retrieve(split.idAfter);
+            if (beforeEdge != nullptr && afterEdge != nullptr) {
+                for (int l = 0; l < beforeEdge->getNumLanes(); ++l) {
+                    const SVCPermissions perms = beforeEdge->getPermissions(l);
+                    if (perms == SVC_PEDESTRIAN || perms == 0) {
+                        beforeEdge->removeFromConnections(afterEdge, l, -1);
+                    }
+                }
+            }
+        }
+        numAdded += toAdd;
+    }
+    return numAdded;
+}
+
+
+bool
+NBTurnLanesComputer::isExcludedRoad(const NBEdge* edge) {
+    if (edge->isMacroscopicConnector() || edge->isOffRamp()) {
+        return true;
+    }
+    for (const NBEdge::Lane& lane : edge->getLanes()) {
+        if (lane.accelRamp) {
+            return true;
+        }
+    }
+    if (!edge->getTypeID().empty()) {
+        const std::vector<std::string> types = StringTokenizer(edge->getTypeID(), "|").getVector();
+        for (const std::string& type : types) {
+            if (type == "highway.motorway"
+                    || type == "highway.service"
+                    || (StringUtils::startsWith(type, "highway.") && StringUtils::endsWith(type, "_link"))) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+
+bool
+NBTurnLanesComputer::allowsPassengerConnection(const NBEdge* in, const NBEdge* out) {
+    if ((in->getPermissions() & out->getPermissions() & SVC_PASSENGER) == 0) {
+        return false;
+    }
+    const std::vector<NBEdge::Connection>& conns = in->getConnections();
+    if (conns.empty()) {
+        return true;
+    }
+    for (const NBEdge::Connection& c : conns) {
+        if (c.toEdge != out) {
+            continue;
+        }
+        if (c.permissions != SVC_UNSPECIFIED && (c.permissions & SVC_PASSENGER) == 0) {
+            continue;
+        }
+        if (c.fromLane >= 0 && (in->getPermissions(c.fromLane) & SVC_PASSENGER) == 0) {
+            continue;
+        }
+        if (c.toLane >= 0 && (out->getPermissions(c.toLane) & SVC_PASSENGER) == 0) {
+            continue;
+        }
+        return true;
+    }
+    return false;
+}
+
+
+bool
+NBTurnLanesComputer::hasExplicitTurnSigns(const NBEdge* edge) {
+    if (edge->getTurnSignTarget() != edge->getToNode()->getID()) {
+        return false;
+    }
+    for (const NBEdge::Lane& lane : edge->getLanes()) {
+        if (lane.turnSigns != 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
+
+std::string
+NBTurnLanesComputer::getUnusedSplitID(const std::string& base, const NBNodeCont& nc, const NBEdgeCont& ec) {
+    std::string candidate = base;
+    int idx = 0;
+    while (nc.retrieve(candidate) != nullptr || ec.retrieve(candidate) != nullptr) {
+        candidate = base + "#" + toString(idx++);
+    }
+    return candidate;
 }
 
 

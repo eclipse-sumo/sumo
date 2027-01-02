@@ -1,0 +1,1 @@
+--no-internal-links --lefthand --node-files=input_nodes.nod.xml --edge-files=input_edges.edg.xml --turn-lanes.threshold=2 --turn-lanes.length=25 --output=net.net.xml

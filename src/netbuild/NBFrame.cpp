@@ -325,7 +325,7 @@ NBFrame::fillOptions(OptionsCont& oc, bool forNetgen) {
     oc.addSynonyme("roundabouts.guess", "guess-roundabouts", true);
     oc.addDescription("roundabouts.guess", "Processing", TL("Enable roundabout-guessing"));
 
-    // The Putrajaya Roundabout (Malaysia) holds the Guinness record for the world’s largest roundabout with 3.4km.
+    // The Putrajaya Roundabout (Malaysia) holds the Guinness record for the world's largest roundabout with 3.4km.
     oc.doRegister("roundabouts.guess.max-length", new Option_Float(3500));
     oc.addDescription("roundabouts.guess.max-length", "Processing", TL("Structures with a circumference above FLOAT threshold are not classified as roundabout"));
 
@@ -397,6 +397,26 @@ NBFrame::fillOptions(OptionsCont& oc, bool forNetgen) {
         oc.doRegister("edges.join-tram-dist", new Option_Float(-1));
         oc.addDescription("edges.join-tram-dist", "Processing",
                           TL("Joins tram edges into road lanes with similar geometry (within FLOAT distance)"));
+
+        oc.doRegister("turn-lanes.threshold", new Option_Integer(0));
+        oc.addDescription("turn-lanes.threshold", "Processing",
+                          TL("Guess left-turn lanes for approaches with at least INT driving lanes"));
+
+        oc.doRegister("turn-lanes.length", new Option_Float(20));
+        oc.addDescription("turn-lanes.length", "Processing",
+                          TL("Set the length of generated turning lanes to FLOAT"));
+
+        oc.doRegister("turn-lanes.min-speed", new Option_Float((double)11.11));
+        oc.addDescription("turn-lanes.min-speed", "Processing",
+                          TL("Guess left-turn lanes only for edges with a speed equal or above FLOAT (in m/s)"));
+
+        oc.doRegister("turn-lanes.max-speed", new Option_Float((double)27.78));
+        oc.addDescription("turn-lanes.max-speed", "Processing",
+                          TL("Guess left-turn lanes only for edges with a speed equal or below FLOAT (in m/s); negative disables limit"));
+
+        oc.doRegister("turn-lanes.junctions", new Option_StringVector());
+        oc.addDescription("turn-lanes.junctions", "Processing",
+                          TL("Only guess left-turn lanes at the junctions in STR[]"));
     }
 
     oc.doRegister("junctions.corner-detail", new Option_Integer(5));
@@ -863,6 +883,19 @@ NBFrame::checkOptions(OptionsCont& oc) {
     if (oc.getFloat("roundabouts.visibility-distance") < 0 && oc.getFloat("roundabouts.visibility-distance") != NBEdge::UNSPECIFIED_VISIBILITY_DISTANCE) {
         WRITE_ERROR(TL("roundabouts.visibility-distance must be positive or -1"));
         ok = false;
+    }
+    if (oc.exists("turn-lanes.threshold")) {
+        if (oc.getInt("turn-lanes.threshold") < 0) {
+            WRITE_ERROR(TL("'turn-lanes.threshold' must not be negative"));
+            ok = false;
+        }
+        if (oc.getFloat("turn-lanes.length") <= 0) {
+            WRITE_ERROR(TL("'turn-lanes.length' must be positive"));
+            ok = false;
+        }
+        if (oc.isDefault("turn-lanes.threshold") && oc.isSet("turn-lanes.junctions")) {
+            oc.setDefault("turn-lanes.threshold", "1");
+        }
     }
     if (oc.isDefault("railway.topology.repair") && oc.getBool("railway.topology.repair.connect-straight")) {
         oc.setDefault("railway.topology.repair", "true");

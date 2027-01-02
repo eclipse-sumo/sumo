@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-15T04:13:32.685292+00:00 by Eclipse SUMO netconvert v1_29_0+0375-7ac04d8c142
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_nodes.nod.xml"/>
+        <edge-files value="input_edges.edg.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <processing>
+        <turn-lanes.threshold value="2"/>
+        <turn-lanes.min-speed value="13.89"/>
+        <turn-lanes.max-speed value="19.44"/>
+    </processing>
+
+    <junctions>
+        <no-internal-links value="true"/>
+    </junctions>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="100.00,100.00" convBoundary="0.00,0.00,200.00,200.00" origBoundary="-100.00,-100.00,100.00,100.00" projParameter="!"/>
+
+    <edge id="C2E" from="C" to="E" priority="-1">
+        <lane id="C2E_0" index="0" speed="16.67" length="100.00" shape="110.40,95.20 200.00,95.20"/>
+        <lane id="C2E_1" index="1" speed="16.67" length="100.00" shape="110.40,98.40 200.00,98.40"/>
+    </edge>
+    <edge id="C2N" from="C" to="N" priority="-1">
+        <lane id="C2N_0" index="0" speed="16.67" length="100.00" shape="104.80,110.40 104.80,200.00"/>
+        <lane id="C2N_1" index="1" speed="16.67" length="100.00" shape="101.60,110.40 101.60,200.00"/>
+    </edge>
+    <edge id="C2S" from="C" to="S" priority="-1">
+        <lane id="C2S_0" index="0" speed="16.67" length="100.00" shape="95.20,86.40 95.20,0.00"/>
+        <lane id="C2S_1" index="1" speed="16.67" length="100.00" shape="98.40,86.40 98.40,0.00"/>
+    </edge>
+    <edge id="C2W" from="C" to="W" priority="-1">
+        <lane id="C2W_0" index="0" speed="16.67" length="100.00" shape="89.60,104.80 0.00,104.80"/>
+        <lane id="C2W_1" index="1" speed="16.67" length="100.00" shape="89.60,101.60 0.00,101.60"/>
+    </edge>
+    <edge id="E2C" from="E" to="C" priority="-1">
+        <lane id="E2C_0" index="0" speed="8.33" length="100.00" shape="200.00,104.80 110.40,104.80"/>
+        <lane id="E2C_1" index="1" speed="8.33" length="100.00" shape="200.00,101.60 110.40,101.60"/>
+    </edge>
+    <edge id="N2C" from="N" to="C" priority="-1" type="highway.primary_link">
+        <lane id="N2C_0" index="0" speed="16.67" length="100.00" shape="95.20,200.00 95.20,110.40"/>
+        <lane id="N2C_1" index="1" speed="16.67" length="100.00" shape="98.40,200.00 98.40,110.40"/>
+    </edge>
+    <edge id="S2C" from="S" to="C" priority="-1">
+        <lane id="S2C_0" index="0" speed="27.78" length="100.00" shape="104.80,0.00 104.80,86.40"/>
+        <lane id="S2C_1" index="1" speed="27.78" length="100.00" shape="101.60,0.00 101.60,86.40"/>
+    </edge>
+    <edge id="W2C" from="W" to="W2C.69.60" priority="-1" shape="0.00,96.80 69.60,96.80">
+        <lane id="W2C_0" index="0" speed="16.67" length="73.08" shape="0.00,92.00 65.60,92.00"/>
+        <lane id="W2C_1" index="1" speed="16.67" length="73.08" shape="0.00,95.20 65.60,95.20"/>
+    </edge>
+    <edge id="W2C.69.60" from="W2C.69.60" to="C" priority="-1">
+        <lane id="W2C.69.60_0" index="0" speed="16.67" length="31.46" shape="73.60,92.00 89.60,92.00"/>
+        <lane id="W2C.69.60_1" index="1" speed="16.67" length="31.46" shape="73.60,95.20 89.60,95.20"/>
+        <lane id="W2C.69.60_2" index="2" speed="16.67" length="31.46" shape="73.60,98.40 89.60,98.40"/>
+    </edge>
+
+    <junction id="C" type="priority" x="100.00" y="100.00" incLanes="N2C_0 N2C_1 E2C_0 E2C_1 S2C_0 S2C_1 W2C.69.60_0 W2C.69.60_1 W2C.69.60_2" intLanes="" shape="93.60,110.40 106.40,110.40 106.84,108.18 107.40,107.40 108.18,106.84 109.18,106.51 110.40,106.40 110.40,93.60 108.18,92.80 107.40,91.80 106.84,90.40 106.51,88.60 106.40,86.40 93.60,86.40 93.16,88.62 92.60,89.40 91.82,89.96 90.82,90.29 89.60,90.40 89.60,106.40 91.82,106.84 92.60,107.40 93.16,108.18 93.49,109.18">
+        <request index="0"  response="000000000000000000000" foes="000000000000011000000"/>
+        <request index="1"  response="000000000000000000000" foes="011111110000111000000"/>
+        <request index="2"  response="000000000000000000000" foes="011111110000111000000"/>
+        <request index="3"  response="000000001100000000000" foes="011110001101111000000"/>
+        <request index="4"  response="011000001100000000000" foes="011000001100000000000"/>
+        <request index="5"  response="000000001100000000000" foes="011000001100000000000"/>
+        <request index="6"  response="000000011100000001111" foes="111000011100000001111"/>
+        <request index="7"  response="000000011100000001111" foes="111000011100000001111"/>
+        <request index="8"  response="000110011100000001110" foes="000110111100000001110"/>
+        <request index="9"  response="000110000000000001000" foes="000110000000000001000"/>
+        <request index="10" response="000000000000000000000" foes="000110000000000000000"/>
+        <request index="11" response="000000000000000000000" foes="011110000000111111000"/>
+        <request index="12" response="000000000000000000000" foes="011110000000111111000"/>
+        <request index="13" response="000000000000000000110" foes="111110000000111000110"/>
+        <request index="14" response="000000000000100000110" foes="000000000000100000110"/>
+        <request index="15" response="000000000000000000110" foes="000000000000000000110"/>
+        <request index="16" response="000000011110000001110" foes="000000011111100001110"/>
+        <request index="17" response="000000011110000001110" foes="000000011111100001110"/>
+        <request index="18" response="000000011100011101110" foes="000000011100011111110"/>
+        <request index="19" response="000000011100011101110" foes="000000011100011111110"/>
+        <request index="20" response="000000010000011000000" foes="000000010000011000000"/>
+    </junction>
+    <junction id="E" type="priority" x="200.00" y="100.00" incLanes="C2E_0 C2E_1" intLanes="" shape="200.00,100.00 200.00,93.60 200.00,100.00">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="N" type="priority" x="100.00" y="200.00" incLanes="C2N_0 C2N_1" intLanes="" shape="100.00,200.00 106.40,200.00 100.00,200.00">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="S" type="priority" x="100.00" y="0.00" incLanes="C2S_0 C2S_1" intLanes="" shape="100.00,0.00 93.60,0.00 100.00,0.00">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="W" type="priority" x="0.00" y="100.00" incLanes="C2W_0 C2W_1" intLanes="" shape="0.00,96.80 0.00,106.40 0.00,100.00">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="W2C.69.60" type="priority" x="69.60" y="100.00" incLanes="W2C_0 W2C_1" intLanes="" shape="73.60,100.00 73.60,90.40 65.60,90.40 65.60,96.80 68.63,97.63 70.57,99.17 71.81,99.76">
+        <request index="0" response="000" foes="000"/>
+        <request index="1" response="000" foes="000"/>
+        <request index="2" response="000" foes="000"/>
+    </junction>
+
+    <connection from="C2E" to="E2C" fromLane="1" toLane="1" dir="t" state="M"/>
+    <connection from="C2N" to="N2C" fromLane="1" toLane="1" dir="t" state="M"/>
+    <connection from="C2S" to="S2C" fromLane="1" toLane="1" dir="t" state="M"/>
+    <connection from="C2W" to="W2C" fromLane="1" toLane="1" dir="t" state="M"/>
+    <connection from="E2C" to="C2N" fromLane="0" toLane="0" dir="r" state="m"/>
+    <connection from="E2C" to="C2W" fromLane="0" toLane="0" dir="s" state="m"/>
+    <connection from="E2C" to="C2W" fromLane="1" toLane="1" dir="s" state="m"/>
+    <connection from="E2C" to="C2S" fromLane="1" toLane="1" dir="l" state="m"/>
+    <connection from="E2C" to="C2E" fromLane="1" toLane="1" dir="t" state="m"/>
+    <connection from="N2C" to="C2W" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from="N2C" to="C2S" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="N2C" to="C2S" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from="N2C" to="C2E" fromLane="1" toLane="1" dir="l" state="m"/>
+    <connection from="N2C" to="C2N" fromLane="1" toLane="1" dir="t" state="m"/>
+    <connection from="S2C" to="C2E" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from="S2C" to="C2N" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="S2C" to="C2N" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from="S2C" to="C2W" fromLane="1" toLane="1" dir="l" state="m"/>
+    <connection from="S2C" to="C2S" fromLane="1" toLane="1" dir="t" state="m"/>
+    <connection from="W2C" to="W2C.69.60" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="W2C" to="W2C.69.60" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from="W2C" to="W2C.69.60" fromLane="1" toLane="2" dir="s" state="M"/>
+    <connection from="W2C.69.60" to="C2S" fromLane="0" toLane="0" dir="r" state="m"/>
+    <connection from="W2C.69.60" to="C2E" fromLane="0" toLane="0" dir="s" state="m"/>
+    <connection from="W2C.69.60" to="C2E" fromLane="1" toLane="1" dir="s" state="m"/>
+    <connection from="W2C.69.60" to="C2N" fromLane="1" toLane="0" dir="l" state="m"/>
+    <connection from="W2C.69.60" to="C2N" fromLane="2" toLane="1" dir="l" state="m"/>
+    <connection from="W2C.69.60" to="C2W" fromLane="2" toLane="1" dir="t" state="m"/>
+
+</net>

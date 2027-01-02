@@ -1,0 +1,1 @@
+--no-internal-links --node-files=input_nodes.nod.xml --edge-files=input_edges.edg.xml --turn-lanes.threshold=2 --turn-lanes.junctions=J1,missingJ --output=net.net.xml
