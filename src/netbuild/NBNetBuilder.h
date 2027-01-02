@@ -203,6 +203,12 @@ public:
     /// @brief insertion geometry points to ensure maximum segment length between points
     static int addGeometrySegments(PositionVector& from, const PositionVector& cartesian, const double maxLength);
 
+    /// @brief Record an OSM turn constraint whose connecting edges may be joined into one junction.
+    void addJoinedTurnRestriction(const std::string& from, const std::string& to,
+                                  const std::vector<std::string>& via, const std::set<std::string>& viaNodes,
+                                  const std::string& id,
+                                  bool only, SVCPermissions exceptions);
+
     /// @brief whether netbuilding takes place in the context of netedit
     static bool runningNetedit();
 
@@ -254,6 +260,20 @@ protected:
     bool myNetworkHaveCrossings;
 
 private:
+    struct JoinedTurnRestriction {
+        std::string from;
+        std::string to;
+        std::vector<std::string> via;
+        std::set<std::string> viaNodes;
+        std::string id;
+        bool only;
+        SVCPermissions exceptions;
+    };
+    std::vector<JoinedTurnRestriction> myJoinedTurnRestrictions;
+
+    /// @brief Apply constraints represented by the completed junction connections.
+    void applyJoinedTurnRestrictions();
+
     /// @brief shift network so its lower left corner is at 0,0
     void moveToOrigin(GeoConvHelper& geoConvHelper, bool lefthand);
 
