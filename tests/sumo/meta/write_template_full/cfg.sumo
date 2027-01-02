@@ -528,6 +528,8 @@
     <mesoscopic>
         <mesosim value="false" type="BOOL" help="Enables mesoscopic simulation"/>
         <meso-ltm value="false" type="BOOL" help="Enables the meso-LTM (LIFT) model"/>
+        <meso-threads value="0" type="INT" help="Use up to this many threads for independent meso-LTM events (0 or 1 keeps serial processing)"/>
+        <meso-threads.partition-file value="" type="FILE" help="Load meso-LTM worker groups from the edge memberships of a TAZ file"/>
         <meso-edgelength value="98" type="FLOAT" help="Length of an edge segment in mesoscopic simulation"/>
         <meso-tauff value="1.13" type="TIME" help="Factor for calculating the net free-free headway time"/>
         <meso-taufj value="1.13" type="TIME" help="Factor for calculating the net free-jam headway time"/>

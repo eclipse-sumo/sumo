@@ -1037,6 +1037,11 @@ TraCI Server Options:
 Mesoscopic Options:
   --mesosim                            Enables mesoscopic simulation
   --meso-ltm                           Enables the meso-LTM (LIFT) model
+  --meso-threads INT                   Use up to this many threads for
+                                        independent meso-LTM events (0 or 1
+                                        keeps serial processing)
+  --meso-threads.partition-file FILE   Load meso-LTM worker groups from the
+                                        edge memberships of a TAZ file
   --meso-edgelength FLOAT              Length of an edge segment in mesoscopic
                                         simulation
   --meso-tauff TIME                    Factor for calculating the net free-free
