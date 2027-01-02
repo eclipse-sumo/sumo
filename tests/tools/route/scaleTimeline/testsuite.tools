@@ -1,3 +1,6 @@
+# Write a gzip-compressed route file
+gzip_output
+
 # Tests for <SUMO_DIST>/tools/scaleTimeline.py
 objects
 

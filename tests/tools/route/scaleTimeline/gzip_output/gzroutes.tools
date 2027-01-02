@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03 21:01:51.837380 by Eclipse SUMO scaleTimeLine.py v1_29_0+0009-35e5133e3090
+<configuration>
+    <route-files value="input_routes.rou.xml"/>
+    <output-file value="out.rou.xml.gz"/>
+    <timeline-list value="10,200"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <trip id="café" depart="5" from="a" to="b"/>
+    <trip id="café#1" depart="5" from="a" to="b"/>
+</routes>

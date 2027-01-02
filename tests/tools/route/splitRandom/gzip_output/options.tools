@@ -1,0 +1,1 @@
+-r input_routes.rou.xml -n 1 -a outA.rou.xml.gz -b outB.rou.xml.gz -s 42 tools/route/splitRandom.py

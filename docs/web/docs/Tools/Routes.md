@@ -246,6 +246,8 @@ increase or reduces traffic in a given route file by applying a timeline definit
 sumo/tools/route/scaleTimeLine.py -r 1d_flat.rou.xml -o 1d_timeline.rou.xml --timeline-list 3600,8,5,4,3,4,12,45,74,66,52,50,50,52,53,56,67,84,86,74,50,39,30,21,16
 ```
 
+Use a `.gz` suffix for **--output-file** to compress the output.
+
 The first value in the **timeline-list** defines the duration of one time interval and the following values define a percentage of the input traffic to be used for each time interval.
 
 
@@ -560,6 +562,8 @@ This tool splits a route file in two different route files
 ```
 python tools/route/splitRandom.py -r <route-file> -a <first output file> -b <second output file> -n <number of trips in second file>
 ```
+
+Use a `.gz` suffix on either or both output filenames to compress those files.
 
 # addTAZ.py
 
