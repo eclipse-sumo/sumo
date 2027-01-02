@@ -42,16 +42,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="-390623.43,-5819758.47" convBoundary="0.00,0.00,177.78,33.56" origBoundary="13.372213,52.501727,13.445697,52.541230" projParameter="+proj=utm +zone=33 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
 
     <edge id="188386313#1" from="cluster_21487242_2264199819_6583929458_6583929462_#2more" to="2694740947" name="Unter den Linden" priority="12" type="cycleway.lane|highway.primary" spreadType="center" shape="38.99,22.26 17.32,20.50 0.00,19.07">
-        <lane id="188386313#1_0" index="0" allow="pedestrian" speed="13.89" length="45.94" width="3.00" shape="38.69,25.95 17.02,24.19 -0.30,22.76">
+        <lane id="188386313#1_0" index="0" allow="pedestrian" speed="13.89" length="43.94" width="3.00" shape="38.69,25.95 17.02,24.19 -0.30,22.76">
             <param key="origId" value="188386313"/>
         </lane>
-        <lane id="188386313#1_1" index="1" allow="bicycle" speed="13.89" length="45.94" width="1.00" shape="38.85,23.95 17.18,22.19 -0.14,20.76">
+        <lane id="188386313#1_1" index="1" allow="bicycle" speed="13.89" length="43.94" width="1.00" shape="38.85,23.95 17.18,22.19 -0.14,20.76">
             <param key="origId" value="188386313"/>
         </lane>
-        <lane id="188386313#1_2" index="2" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship" speed="13.89" length="45.94" shape="39.02,21.86 17.35,20.10 0.03,18.67">
+        <lane id="188386313#1_2" index="2" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship" speed="13.89" length="43.94" shape="39.02,21.86 17.35,20.10 0.03,18.67">
             <param key="origId" value="188386313"/>
         </lane>
-        <lane id="188386313#1_3" index="3" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship" speed="13.89" length="45.94" shape="39.28,18.67 17.61,16.91 0.30,15.48">
+        <lane id="188386313#1_3" index="3" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship" speed="13.89" length="43.94" shape="39.28,18.67 17.61,16.91 0.30,15.48">
             <param key="origId" value="188386313"/>
         </lane>
         <param key="origFrom" value="6583929458"/>

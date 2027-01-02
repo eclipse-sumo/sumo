@@ -48,9 +48,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="23121445#5_1" index="1" disallow="pedestrian rail_urban rail rail_electric" speed="8.33" length="34.14" shape="6.72,46.63 17.71,28.65"/>
     </edge>
     <edge id="4067932" from="1472911019" to="cluster_1472911017_697323164" priority="9" type="highway.primary" spreadType="center" shape="89.54,62.18 22.66,23.68">
-        <lane id="4067932_0" index="0" allow="pedestrian" speed="13.89" length="81.03" width="3.00" shape="87.94,64.95 26.76,29.73"/>
-        <lane id="4067932_1" index="1" disallow="pedestrian rail_urban rail rail_electric" speed="13.89" length="81.03" shape="89.49,62.27 28.36,27.07"/>
-        <lane id="4067932_2" index="2" disallow="pedestrian rail_urban rail rail_electric" speed="13.89" length="81.03" shape="91.09,59.49 30.01,24.33"/>
+        <lane id="4067932_0" index="0" allow="pedestrian" speed="13.89" length="79.53" width="3.00" shape="87.94,64.95 26.76,29.73"/>
+        <lane id="4067932_1" index="1" disallow="pedestrian rail_urban rail rail_electric" speed="13.89" length="79.53" shape="89.49,62.27 28.36,27.07"/>
+        <lane id="4067932_2" index="2" disallow="pedestrian rail_urban rail rail_electric" speed="13.89" length="79.53" shape="91.09,59.49 30.01,24.33"/>
     </edge>
     <edge id="54048862#1" from="cluster_258127854_29194675" to="cluster_1472911017_697323164" priority="9" type="highway.primary" spreadType="center" shape="7.18,0.00 24.72,10.36 29.21,13.03">
         <lane id="54048862#1_0" index="0" allow="pedestrian" speed="13.89" length="34.52" width="3.00" shape="9.83,-4.01 23.74,4.20"/>
@@ -59,10 +59,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="54048862#1_3" index="3" disallow="pedestrian rail_urban rail rail_electric" speed="13.89" length="34.52" shape="5.37,4.39 19.69,12.85"/>
     </edge>
     <edge id="54048862#2" from="cluster_1472911017_697323164" to="29207821" priority="9" type="highway.primary" spreadType="center" shape="29.21,13.03 31.77,14.57 69.94,37.38 99.77,55.19">
-        <lane id="54048862#2_0" index="0" allow="pedestrian" speed="13.89" length="86.28" width="3.00" shape="37.27,12.26 72.40,33.26 102.23,51.07"/>
-        <lane id="54048862#2_1" index="1" disallow="pedestrian rail_urban rail rail_electric" speed="13.89" length="86.28" shape="35.67,14.92 70.81,35.92 100.64,53.73"/>
-        <lane id="54048862#2_2" index="2" disallow="pedestrian rail_urban rail rail_electric" speed="13.89" length="86.28" shape="34.02,17.66 69.17,38.67 99.00,56.48"/>
-        <lane id="54048862#2_3" index="3" disallow="pedestrian rail_urban rail rail_electric" speed="13.89" length="86.28" shape="32.37,20.40 67.53,41.41 97.36,59.23"/>
+        <lane id="54048862#2_0" index="0" allow="pedestrian" speed="13.89" length="84.78" width="3.00" shape="37.27,12.26 72.40,33.26 102.23,51.07"/>
+        <lane id="54048862#2_1" index="1" disallow="pedestrian rail_urban rail rail_electric" speed="13.89" length="84.78" shape="35.67,14.92 70.81,35.92 100.64,53.73"/>
+        <lane id="54048862#2_2" index="2" disallow="pedestrian rail_urban rail rail_electric" speed="13.89" length="84.78" shape="34.02,17.66 69.17,38.67 99.00,56.48"/>
+        <lane id="54048862#2_3" index="3" disallow="pedestrian rail_urban rail rail_electric" speed="13.89" length="84.78" shape="32.37,20.40 67.53,41.41 97.36,59.23"/>
     </edge>
     <edge id="61584187#0" from="cluster_1472911017_697323164" to="cluster_258127854_29194675" priority="9" type="highway.primary" spreadType="center" shape="22.77,23.74 0.00,13.11">
         <lane id="61584187#0_0" index="0" allow="pedestrian" speed="13.89" length="34.65" width="3.00" shape="14.69,23.50 -0.91,16.22"/>

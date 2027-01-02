@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6">
+  <!-- Road 1: straight 3-lane oneway with placement=right_of:1 (1.6 m shift) on middle way -->
+  <node id="1" lat="52.52000" lon="13.40000"/>
+  <node id="2" lat="52.52000" lon="13.40275"/>
+  <node id="3" lat="52.52000" lon="13.40550"/>
+  <node id="4" lat="52.52000" lon="13.40825"/>
+  <!-- Road 2: straight 3-lane oneway with placement=left_of:1 (4.8 m shift) across two consecutive ways -->
+  <node id="11" lat="52.52100" lon="13.40000"/>
+  <node id="12" lat="52.52100" lon="13.40275"/>
+  <node id="13" lat="52.52100" lon="13.404125"/>
+  <node id="14" lat="52.52100" lon="13.40550"/>
+  <node id="15" lat="52.52100" lon="13.40825"/>
+
+  <way id="101">
+    <nd ref="1"/><nd ref="2"/>
+    <tag k="highway" v="primary"/><tag k="oneway" v="yes"/><tag k="lanes" v="3"/>
+  </way>
+  <way id="102">
+    <nd ref="2"/><nd ref="3"/>
+    <tag k="highway" v="primary"/><tag k="oneway" v="yes"/><tag k="lanes" v="3"/>
+    <tag k="placement" v="right_of:1"/>
+  </way>
+  <way id="103">
+    <nd ref="3"/><nd ref="4"/>
+    <tag k="highway" v="primary"/><tag k="oneway" v="yes"/><tag k="lanes" v="3"/>
+  </way>
+
+  <way id="201">
+    <nd ref="11"/><nd ref="12"/>
+    <tag k="highway" v="primary"/><tag k="oneway" v="yes"/><tag k="lanes" v="3"/>
+  </way>
+  <way id="202">
+    <nd ref="12"/><nd ref="13"/>
+    <tag k="highway" v="primary"/><tag k="oneway" v="yes"/><tag k="lanes" v="3"/>
+    <tag k="placement" v="left_of:1"/>
+  </way>
+  <way id="203">
+    <nd ref="13"/><nd ref="14"/>
+    <tag k="highway" v="primary"/><tag k="oneway" v="yes"/><tag k="lanes" v="3"/>
+    <tag k="placement" v="left_of:1"/>
+  </way>
+  <way id="204">
+    <nd ref="14"/><nd ref="15"/>
+    <tag k="highway" v="primary"/><tag k="oneway" v="yes"/><tag k="lanes" v="3"/>
+  </way>
+</osm>

@@ -44,9 +44,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="E0_1" index="1" speed="13.89" length="102.25" shape="0.00,-1.60 96.00,-1.60"/>
     </edge>
     <edge id="E1" from="J1" to="J2" priority="-1">
-        <lane id="E1_0" index="0" allow="pedestrian" speed="13.89" length="108.65" shape="104.00,-8.00 200.00,-8.00"/>
-        <lane id="E1_1" index="1" speed="13.89" length="108.65" shape="104.00,-4.80 200.00,-4.80"/>
-        <lane id="E1_2" index="2" disallow="all" speed="13.89" length="108.65" shape="104.00,-1.60 200.00,-1.60"/>
+        <lane id="E1_0" index="0" allow="pedestrian" speed="13.89" length="102.25" shape="104.00,-8.00 200.00,-8.00"/>
+        <lane id="E1_1" index="1" speed="13.89" length="102.25" shape="104.00,-4.80 200.00,-4.80"/>
+        <lane id="E1_2" index="2" disallow="all" speed="13.89" length="102.25" shape="104.00,-1.60 200.00,-1.60"/>
     </edge>
 
     <junction id="J0" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-6.40"/>

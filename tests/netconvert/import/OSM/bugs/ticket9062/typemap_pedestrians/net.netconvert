@@ -102,9 +102,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="142575695_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="129.45" shape="607.09,462.31 605.18,460.40 585.83,441.14 545.53,401.26 527.17,383.21 520.32,376.48"/>
     </edge>
     <edge id="143308549#0" from="36268429" to="493585805" priority="11" type="highway.secondary" spreadType="center" shape="423.50,336.45 431.13,343.91">
-        <lane id="143308549#0_0" index="0" allow="pedestrian" speed="13.89" length="13.54" width="3.00" shape="425.74,334.16 433.27,341.52"/>
-        <lane id="143308549#0_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="13.54" shape="423.57,336.38 431.10,343.74"/>
-        <lane id="143308549#0_2" index="2" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="13.54" shape="421.33,338.66 428.86,346.03"/>
+        <lane id="143308549#0_0" index="0" allow="pedestrian" speed="13.89" length="12.04" width="3.00" shape="425.74,334.16 433.27,341.52"/>
+        <lane id="143308549#0_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="12.04" shape="423.57,336.38 431.10,343.74"/>
+        <lane id="143308549#0_2" index="2" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="12.04" shape="421.33,338.66 428.86,346.03"/>
     </edge>
     <edge id="143308549#1" from="493585805" to="4854982234" priority="11" type="highway.secondary" spreadType="center" shape="431.14,343.92 465.19,377.98 488.91,401.64 557.22,469.77">
         <lane id="143308549#1_0" index="0" allow="pedestrian" speed="13.89" length="179.92" width="3.00" shape="433.50,341.76 467.45,375.72 491.17,399.37 557.72,465.75"/>
@@ -117,8 +117,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="143308549#2_2" index="2" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="43.84" shape="556.80,473.74 574.16,491.12"/>
     </edge>
     <edge id="158236381" from="cluster_1652675097_1652675099_1704693785_2697454318_#10more" to="1704693804" priority="17" type="highway.service|railway.tram" spreadType="center" shape="595.66,511.58 648.00,543.58">
-        <lane id="158236381_0" index="0" allow="pedestrian" speed="13.89" length="79.37" width="2.00" shape="596.99,510.52 648.83,542.21"/>
-        <lane id="158236381_1" index="1" allow="bus delivery bicycle tram" speed="13.89" length="79.37" shape="595.65,512.74 647.48,544.43"/>
+        <lane id="158236381_0" index="0" allow="pedestrian" speed="13.89" length="78.38" width="2.00" shape="596.99,510.52 648.83,542.21"/>
+        <lane id="158236381_1" index="1" allow="bus delivery bicycle tram" speed="13.89" length="78.38" shape="595.65,512.74 647.48,544.43"/>
     </edge>
     <edge id="206889079#0" from="1704693810" to="2169462564" priority="17" type="railway.tram" spreadType="center">
         <lane id="206889079#0_0" index="0" allow="tram" speed="13.89" length="61.95" shape="645.30,547.24 592.71,514.74"/>
@@ -166,9 +166,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="52080655#2_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="67.28" width="2.17" shape="562.58,525.06 537.77,552.00" changeLeft="authority"/>
     </edge>
     <edge id="541676219" from="1525212345" to="3246050934" priority="11" type="highway.secondary" spreadType="center" shape="690.62,584.39 627.48,547.73">
-        <lane id="541676219_0" index="0" allow="pedestrian" speed="13.89" length="74.78" width="3.00" shape="689.01,587.16 629.32,552.50"/>
-        <lane id="541676219_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="74.78" shape="690.57,584.48 630.88,549.82"/>
-        <lane id="541676219_2" index="2" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="74.78" shape="692.18,581.71 632.48,547.05"/>
+        <lane id="541676219_0" index="0" allow="pedestrian" speed="13.89" length="73.28" width="3.00" shape="689.01,587.16 629.32,552.50"/>
+        <lane id="541676219_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="73.28" shape="690.57,584.48 630.88,549.82"/>
+        <lane id="541676219_2" index="2" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="73.28" shape="692.18,581.71 632.48,547.05"/>
     </edge>
     <edge id="617443817" from="5836660313" to="5836660312" priority="1" type="highway.footway" spreadType="center">
         <lane id="617443817_0" index="0" allow="pedestrian" speed="2.78" length="57.79" width="2.00" shape="622.58,486.17 657.52,444.48"/>
@@ -180,17 +180,17 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="617443819#1_0" index="0" allow="pedestrian" speed="2.78" length="15.15" width="2.00" shape="618.38,488.57 608.56,487.60"/>
     </edge>
     <edge id="670062912#1" from="cluster_1652675097_1652675099_1704693785_2697454318_#10more" to="6275106347" priority="11" type="highway.secondary" spreadType="center" shape="560.07,505.12 543.84,488.78 517.38,462.15 512.76,457.58 485.11,430.24 474.48,419.73 434.23,379.93 428.63,374.53 426.23,372.19">
-        <lane id="670062912#1_0" index="0" allow="pedestrian" speed="13.89" length="210.06" width="3.00" shape="557.94,507.23 541.71,490.89 515.25,464.27 510.65,459.71 483.00,432.37 472.37,421.86 432.12,382.07 426.54,376.69 424.13,374.34"/>
-        <lane id="670062912#1_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="210.06" width="3.00" shape="560.07,505.12 543.84,488.78 517.38,462.15 512.76,457.58 485.11,430.24 474.48,419.73 434.23,379.93 428.63,374.53 426.23,372.19"/>
-        <lane id="670062912#1_2" index="2" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="210.06" width="3.00" shape="562.20,503.01 545.97,486.67 519.51,460.03 514.87,455.45 487.22,428.11 476.59,417.60 436.34,377.79 430.72,372.37 428.32,370.04"/>
+        <lane id="670062912#1_0" index="0" allow="pedestrian" speed="13.89" length="208.57" width="3.00" shape="557.94,507.23 541.71,490.89 515.25,464.27 510.65,459.71 483.00,432.37 472.37,421.86 432.12,382.07 426.54,376.69 424.13,374.34"/>
+        <lane id="670062912#1_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="208.57" width="3.00" shape="560.07,505.12 543.84,488.78 517.38,462.15 512.76,457.58 485.11,430.24 474.48,419.73 434.23,379.93 428.63,374.53 426.23,372.19"/>
+        <lane id="670062912#1_2" index="2" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="208.57" width="3.00" shape="562.20,503.01 545.97,486.67 519.51,460.03 514.87,455.45 487.22,428.11 476.59,417.60 436.34,377.79 430.72,372.37 428.32,370.04"/>
     </edge>
     <edge id="767962950" from="7170324899" to="7170324898" priority="1" type="highway.footway" spreadType="center" shape="605.59,475.46 578.05,448.94 519.46,390.58 515.40,386.54">
         <lane id="767962950_0" index="0" allow="pedestrian" speed="2.78" length="126.66" width="2.00" shape="600.72,470.77 578.05,448.94 519.46,390.58 515.40,386.54"/>
     </edge>
     <edge id="976351540#1" from="cluster_1652675097_1652675099_1704693785_2697454318_#10more" to="9035154606" priority="11" type="highway.secondary" spreadType="center" shape="599.73,505.99 635.74,527.76">
-        <lane id="976351540#1_0" index="0" allow="pedestrian" speed="13.89" length="63.34" width="3.00" shape="601.39,503.25 637.40,525.02"/>
-        <lane id="976351540#1_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="63.34" shape="599.78,505.90 635.79,527.67"/>
-        <lane id="976351540#1_2" index="2" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="63.34" shape="598.13,508.64 634.14,530.41"/>
+        <lane id="976351540#1_0" index="0" allow="pedestrian" speed="13.89" length="61.84" width="3.00" shape="601.39,503.25 637.40,525.02"/>
+        <lane id="976351540#1_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="61.84" shape="599.78,505.90 635.79,527.67"/>
+        <lane id="976351540#1_2" index="2" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="61.84" shape="598.13,508.64 634.14,530.41"/>
     </edge>
 
     <tlLogic id="1906399893" type="static" programID="0" offset="0">

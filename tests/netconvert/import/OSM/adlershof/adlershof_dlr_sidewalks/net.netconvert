@@ -1312,8 +1312,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="142575692#3_1" index="1" disallow="pedestrian" speed="22.22" length="28.37" width="3.00" shape="4520.37,887.99 4511.99,905.09"/>
     </edge>
     <edge id="142575692#4" from="1560224319" to="664166127" priority="5" type="highway.unclassified" spreadType="center" shape="4511.75,907.83 4465.32,1000.59 4462.08,1007.74">
-        <lane id="142575692#4_0" index="0" allow="pedestrian" speed="22.22" length="112.78" width="2.00" shape="4512.01,910.66 4466.67,1001.24 4463.45,1008.36"/>
-        <lane id="142575692#4_1" index="1" disallow="pedestrian" speed="22.22" length="112.78" width="3.00" shape="4509.78,909.54 4464.42,1000.16 4461.17,1007.33"/>
+        <lane id="142575692#4_0" index="0" allow="pedestrian" speed="22.22" length="111.78" width="2.00" shape="4512.01,910.66 4466.67,1001.24 4463.45,1008.36"/>
+        <lane id="142575692#4_1" index="1" disallow="pedestrian" speed="22.22" length="111.78" width="3.00" shape="4509.78,909.54 4464.42,1000.16 4461.17,1007.33"/>
     </edge>
     <edge id="142575693#0" from="cluster_1789928382_664166124" to="1560224386" priority="5" type="highway.unclassified" spreadType="center" shape="4450.88,1000.00 4454.78,993.41 4483.43,939.39">
         <lane id="142575693#0_0" index="0" allow="pedestrian" speed="22.22" length="69.78" width="2.00" shape="4452.95,993.56 4453.47,992.68 4479.92,942.81"/>
@@ -1513,15 +1513,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <param key="ref" value="L 1081"/>
     </edge>
     <edge id="143308542#7" from="567607201" to="57343487" priority="7" type="highway.secondary" spreadType="center" shape="5007.99,998.99 5016.62,1007.47">
-        <lane id="143308542#7_0" index="0" allow="pedestrian" speed="13.89" length="14.95" width="3.00" shape="5010.34,996.82 5018.86,1005.19"/>
-        <lane id="143308542#7_1" index="1" disallow="pedestrian" speed="13.89" length="14.95" shape="5008.17,999.03 5016.69,1007.40"/>
-        <lane id="143308542#7_2" index="2" disallow="pedestrian" speed="13.89" length="14.95" shape="5005.93,1001.31 5014.45,1009.68"/>
+        <lane id="143308542#7_0" index="0" allow="pedestrian" speed="13.89" length="13.45" width="3.00" shape="5010.34,996.82 5018.86,1005.19"/>
+        <lane id="143308542#7_1" index="1" disallow="pedestrian" speed="13.89" length="13.45" shape="5008.17,999.03 5016.69,1007.40"/>
+        <lane id="143308542#7_2" index="2" disallow="pedestrian" speed="13.89" length="13.45" shape="5005.93,1001.31 5014.45,1009.68"/>
         <param key="ref" value="L 1081"/>
     </edge>
     <edge id="143308546#0" from="38918157" to="945141958" priority="7" type="highway.secondary" spreadType="center" shape="5000.55,1024.42 4991.93,1016.08">
-        <lane id="143308546#0_0" index="0" allow="pedestrian" speed="13.89" length="14.83" width="3.00" shape="4998.32,1026.72 4989.83,1018.50"/>
-        <lane id="143308546#0_1" index="1" disallow="pedestrian" speed="13.89" length="14.83" shape="5000.48,1024.49 4991.98,1016.27"/>
-        <lane id="143308546#0_2" index="2" disallow="pedestrian" speed="13.89" length="14.83" shape="5002.71,1022.19 4994.21,1013.97"/>
+        <lane id="143308546#0_0" index="0" allow="pedestrian" speed="13.89" length="13.33" width="3.00" shape="4998.32,1026.72 4989.83,1018.50"/>
+        <lane id="143308546#0_1" index="1" disallow="pedestrian" speed="13.89" length="13.33" shape="5000.48,1024.49 4991.98,1016.27"/>
+        <lane id="143308546#0_2" index="2" disallow="pedestrian" speed="13.89" length="13.33" shape="5002.71,1022.19 4994.21,1013.97"/>
         <param key="ref" value="L 1081"/>
     </edge>
     <edge id="143308546#1" from="945141958" to="671564358" priority="7" type="highway.secondary" spreadType="center" shape="4991.88,1016.04 4977.31,1000.74 4970.35,994.04 4963.82,987.30 4953.16,976.95 4913.42,938.02 4907.47,931.86 4887.29,911.33 4872.32,896.71 4859.56,885.10 4846.49,875.62 4825.53,862.81">
@@ -1814,8 +1814,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="152709214_0" index="0" allow="pedestrian delivery" speed="5.56" length="133.85" shape="4447.52,158.94 4442.87,153.93 4427.25,92.53 4412.50,92.83 4396.37,96.21 4391.37,99.96"/>
     </edge>
     <edge id="155586403" from="cluster_2222976660_35215926" to="1679818031" priority="4" type="highway.residential" spreadType="center" shape="3247.75,312.37 3193.74,213.74">
-        <lane id="155586403_0" index="0" allow="pedestrian" speed="8.33" length="113.79" width="2.00" shape="3242.64,306.38 3192.34,214.51"/>
-        <lane id="155586403_1" index="1" disallow="pedestrian" speed="8.33" length="113.79" shape="3244.92,305.13 3194.62,213.26"/>
+        <lane id="155586403_0" index="0" allow="pedestrian" speed="8.33" length="112.79" width="2.00" shape="3242.64,306.38 3192.34,214.51"/>
+        <lane id="155586403_1" index="1" disallow="pedestrian" speed="8.33" length="112.79" shape="3244.92,305.13 3194.62,213.26"/>
     </edge>
     <edge id="156071615#1" from="1685653117" to="846231382" priority="2" type="highway.service">
         <lane id="156071615#1_0" index="0" allow="pedestrian delivery" speed="5.56" length="48.21" shape="4495.10,866.26 4460.31,848.97"/>

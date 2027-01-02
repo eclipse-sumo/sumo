@@ -70,7 +70,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="-gneE35_0" index="0" speed="13.89" length="190.22" shape="1758.25,1142.55 1573.25,1114.68"/>
     </edge>
     <edge id="-gneE7" from="gneJ10" to="gneJ9" priority="1" shape="337.50,209.44 337.60,209.54">
-        <lane id="-gneE7_0" index="0" speed="13.89" length="0.28" shape="338.63,208.31 338.73,208.41"/>
+        <lane id="-gneE7_0" index="0" speed="13.89" length="0.14" shape="338.63,208.31 338.73,208.41"/>
     </edge>
     <edge id="-gneE8" from="gneJ11" to="gneJ10" priority="1">
         <lane id="-gneE8_0" index="0" speed="13.89" length="214.47" shape="128.60,213.70 338.83,207.80"/>
