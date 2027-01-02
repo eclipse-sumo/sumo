@@ -60,6 +60,12 @@ public:
     /// @brief check if current attribute row is valid
     bool isValueValid() const;
 
+    /// @brief show in the status bar that the given value is invalid
+    void showInvalidValueMessage(const std::string& value);
+
+    /// @brief clear the status bar if it still shows the invalid value message of this row and the given table uses the row
+    void clearInvalidValueMessage(const GNEAttributesEditorType* attributeTable);
+
     /// @brief check if current attribute row is shown
     bool isAttributeRowShown() const;
 
@@ -147,6 +153,9 @@ protected:
     /// @brief check if the given attribute is enabled
     bool isAttributeEnabled(const GNEAttributeProperties* attrProperty) const;
 
+    /// @brief check if the ID is already used by an element which shares the ID namespace of the edited element
+    bool isExistingID(const std::string& id) const;
+
 private:
     /// @brief pointer to attribute table parent
     GNEAttributesEditorType* myAttributeTable;
@@ -177,6 +186,9 @@ private:
 
     /// @brief Button for move lane down
     MFXButtonTooltip* myValueLaneDownButton = nullptr;
+
+    /// @brief invalid value message which this row has written into the status bar
+    std::string myInvalidValueMessage;
 
     /// @brief Invalidated copy constructor.
     GNEAttributesEditorRow(GNEAttributesEditorRow*) = delete;

@@ -199,6 +199,12 @@ public:
 
         /// @brief flag to check if current parameters are valid
         bool myCurrentParametersValid;
+
+        /// @brief invalid value message which has been written into the status bar
+        std::string myInvalidValueMessage;
+
+        /// @brief clear the status bar if it still shows the invalid value message
+        void clearInvalidValueMessage();
     };
 
     // ===========================================================================

@@ -1278,6 +1278,8 @@ GNEApplicationWindow::onCmdClose(FXObject* sender, FXSelector sel, void* ptr) {
                                (FXSELID(sel) == MID_GNE_TOOLBARFILE_RELOAD_SUMOCONFIG);
         // close all windows
         closeAllWindows(!reloading);
+        // clear the status bar, because its text refers to the closed network
+        setStatusBarText("");
         // add a separator to the log
         myMessageWindow->addSeparator();
         // hide all menu commands
@@ -2024,6 +2026,14 @@ void
 GNEApplicationWindow::setStatusBarText(const std::string& statusBarText) {
     myStatusbar->getStatusLine()->setText(statusBarText.c_str());
     myStatusbar->getStatusLine()->setNormalText(statusBarText.c_str());
+}
+
+
+void
+GNEApplicationWindow::clearStatusBarText(const std::string& statusBarText) {
+    if (myStatusbar->getStatusLine()->getNormalText() == statusBarText.c_str()) {
+        setStatusBarText("");
+    }
 }
 
 

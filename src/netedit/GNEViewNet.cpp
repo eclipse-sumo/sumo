@@ -902,6 +902,12 @@ GNEViewNet::setStatusBarText(const std::string& text) {
 }
 
 
+void
+GNEViewNet::clearStatusBarText(const std::string& text) {
+    myViewParent->getGNEAppWindows()->clearStatusBarText(text);
+}
+
+
 bool
 GNEViewNet::autoSelectNodes() {
     if (myLockManager.isObjectLocked(GLO_JUNCTION, false)) {

@@ -575,6 +575,9 @@ public:
     /// @brief set statusBar text
     void setStatusBarText(const std::string& text);
 
+    /// @brief clear the statusBar if it still shows the given text
+    void clearStatusBarText(const std::string& text);
+
     /// @brief whether to autoselect nodes or to lanes
     bool autoSelectNodes();
 
