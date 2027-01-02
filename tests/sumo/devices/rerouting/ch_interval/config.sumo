@@ -1,0 +1,5 @@
+[collate_file]
+ch_rebuilds:ch-rebuilds.txt
+
+[run_dependent_text]
+ch_rebuilds:^(?!Building Contraction Hierarchy).*
