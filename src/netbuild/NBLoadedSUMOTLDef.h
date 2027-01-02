@@ -219,6 +219,12 @@ private:
     /// @brief repair the plan if controlled nodes received pedestrian crossings
     void patchIfCrossingsAdded();
 
+    /// @brief whether a crossing from the sumo net was removed and another one without linkIndex was added
+    bool crossingsReplaced() const;
+
+    /// @brief remove the link indices of all crossings before rebuilding the logic
+    void resetCrossingIndices();
+
     /// @brief set of edges with shifted lane indices (to avoid shifting twice)
     std::set<NBEdge*> myShifted;
 
@@ -226,6 +232,8 @@ private:
     bool myReconstructAddedConnections;
     bool myReconstructRemovedConnections;
     bool myPhasesLoaded;
+    /// @brief whether the logic was rebuilt for the current crossings
+    bool myCrossingStatesCurrent;
 
     /** @brief Collects the edges for each tlIndex
      * @param[out] fromEdges The from-edge for each controlled tlIndex
