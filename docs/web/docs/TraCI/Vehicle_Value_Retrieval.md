@@ -289,6 +289,15 @@ Vehicles supports retrieval of device parameters using the [generic
 parameter retrieval
 call](../TraCI/GenericParameters.md#get_parameter).
 
+### Mesoscopic Vehicle Parameters
+
+In mesoscopic simulations, `getSegmentID` and `getSegmentIndex` identify the current segment. `getLaneIndex` gives the queue index and `getLastActionTime` gives the next scheduled event time in seconds. Two read-only parameters expose the remaining segment times through `vehicle.getParameter(vehID, key)`.
+
+- `meso.entryTime` gives the time in seconds when the vehicle entered its current segment, or -1 if it has no current segment.
+- `meso.blockTime` gives the time in seconds when the vehicle was blocked from leaving its current segment, or -1 if it is unblocked.
+
+The same five quantities appear in the [floating car data output](../Simulation/Output/FCDOutput.md).
+
 ### Supported Device Parameters
 
 - device.battery.energyConsumed
