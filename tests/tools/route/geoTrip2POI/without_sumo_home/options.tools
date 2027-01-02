@@ -1,0 +1,1 @@
+input_trips.trips.xml -o pois.add.xml --layer 150 tools/route/geoTrip2POI.py
