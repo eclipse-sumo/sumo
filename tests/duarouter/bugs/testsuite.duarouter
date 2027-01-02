@@ -87,3 +87,6 @@ ticket17689
 
 # ignore calibrator flows in additional files
 ticket18597
+
+# contraction hierarchy route to an edge with a self-connection
+ticket1374_contraction_loop

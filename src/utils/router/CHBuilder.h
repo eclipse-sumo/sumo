@@ -22,6 +22,7 @@
 #pragma once
 #include <config.h>
 
+#include <cstddef>
 #include <string>
 #include <functional>
 #include <vector>
@@ -115,6 +116,7 @@ public:
         const long startMillis = SysUtils::getCurrentMillis();
         // init queue
         std::vector<CHInfo*> queue; // max heap: edge to be contracted is front
+        queue.reserve(myCHInfos.size());
         // reset previous connections etc
         for (int i = 0; i < numEdges; i++) {
             myCHInfos[i].resetContractionState();
@@ -132,11 +134,20 @@ public:
             queue.push_back(&(myCHInfos[i]));
         }
         std::make_heap(queue.begin(), queue.end(), myCmp);
+        for (std::size_t i = 0; i < queue.size(); ++i) {
+            queue[i]->queueIndex = i;
+        }
         int contractionRank = 0;
         // contraction loop
         while (!queue.empty()) {
             while (tryUpdateFront(queue)) {}
             CHInfo* max = queue.front();
+            queue.front() = queue.back();
+            queue.pop_back();
+            if (!queue.empty()) {
+                queue.front()->queueIndex = 0;
+                updateQueue(queue, queue.front());
+            }
             max->rank = contractionRank;
 #ifdef CHRouter_DEBUG_CONTRACTION
             std::cout << "contracting '" << max->edge->getID() << "' with prio: " << max->priority << " (rank " << contractionRank << ")\n";
@@ -147,13 +158,17 @@ public:
             for (const CHConnection& con : max->followers) {
                 result->forwardUplinks[edgeID].push_back(Connection(con.target->edge->getNumericalID(), con.cost, con.permissions));
                 disconnect(con.target->approaching, max);
-                con.target->updatePriority(0);
+                if (con.target->rank < 0 && con.target->updatePriority(nullptr)) {
+                    updateQueue(queue, con.target);
+                }
             }
             // add incoming connections to the backward search
             for (const CHConnection& con : max->approaching) {
                 result->backwardUplinks[edgeID].push_back(Connection(con.target->edge->getNumericalID(), con.cost, con.permissions));
                 disconnect(con.target->followers, max);
-                con.target->updatePriority(0);
+                if (con.target->rank < 0 && con.target->updatePriority(nullptr)) {
+                    updateQueue(queue, con.target);
+                }
             }
             // add shortcuts to the net
             for (const Shortcut& s : max->shortcuts) {
@@ -164,20 +179,6 @@ public:
                 from->followers.push_back(CHConnection(to, s.cost, s.permissions, s.underlying));
                 to->approaching.push_back(CHConnection(from, s.cost, s.permissions, s.underlying));
             }
-            // if you need to debug the chrouter with MSVC uncomment the following line, hierarchy building will get slower and the hierarchy may change though
-            //std::make_heap(queue.begin(), queue.end(), myCmp);
-            // remove from queue
-            std::pop_heap(queue.begin(), queue.end(), myCmp);
-            queue.pop_back();
-            /*
-            if (contractionRank % 10000 == 0) {
-                // update all and rebuild queue
-                for (typename std::vector<CHInfo*>::iterator it = queue.begin(); it != queue.end(); ++it) {
-                    (*it)->updatePriority(mySPTree);
-                }
-                std::make_heap(queue.begin(), queue.end(), myCmp);
-            }
-            */
             contractionRank++;
         }
         // reporting
@@ -262,10 +263,17 @@ private:
 #endif
             shortcuts.clear();
             underlyingTotal = 0;
+            // A self-connection must not become a shortcut endpoint at this rank.
             for (const CHConnection& aInfo : approaching) {
+                if (aInfo.target == this) {
+                    continue;
+                }
                 // build shortest path tree in a fixed neighborhood
                 spTree->rebuildFrom(aInfo.target, this);
                 for (const CHConnection& fInfo : followers) {
+                    if (fInfo.target == this) {
+                        continue;
+                    }
                     const double viaCost = aInfo.cost + fInfo.cost;
                     const SVCPermissions viaPermissions = (aInfo.permissions & fInfo.permissions);
                     if (fInfo.target->traveltime > viaCost) {
@@ -348,6 +356,8 @@ private:
         const E* const edge;
         /// @brief The contraction priority
         double priority;
+        /// @brief Position in the contraction queue while the edge remains active
+        std::size_t queueIndex = 0;
         /// @brief The needed shortcuts
         std::vector<Shortcut> shortcuts;
         /// @brief priority subterms
@@ -463,6 +473,36 @@ private:
         assert(false);
     }
 
+    /// @brief Restore the heap after changing one queued priority or replacing the root.
+    void updateQueue(std::vector<CHInfo*>& queue, CHInfo* info) {
+        std::size_t position = info->queueIndex;
+        assert(position < queue.size() && queue[position] == info);
+        while (position > 0) {
+            const std::size_t parent = (position - 1) / 2;
+            if (!myCmp(queue[parent], info)) {
+                break;
+            }
+            queue[position] = queue[parent];
+            queue[position]->queueIndex = position;
+            position = parent;
+        }
+        while (position < queue.size() / 2) {
+            std::size_t child = 2 * position + 1;
+            if (child + 1 < queue.size() && myCmp(queue[child], queue[child + 1])) {
+                ++child;
+            }
+            if (!myCmp(info, queue[child])) {
+                break;
+            }
+            queue[position] = queue[child];
+            queue[position]->queueIndex = position;
+            position = child;
+        }
+        queue[position] = info;
+        info->queueIndex = position;
+    }
+
+
     /** @brief tries to update the priority of the first edge
      * @return whether updating changed the first edge
      */
@@ -473,13 +513,11 @@ private:
         std::cout << "updating '" << max->edge->getID() << "'\n";
         debugPrintQueue(queue);
 #endif
-        if (max->updatePriority(mySPTree)) {
-            std::pop_heap(queue.begin(), queue.end(), myCmp);
-            std::push_heap(queue.begin(), queue.end(), myCmp);
-            return true;
-        } else {
+        if (!max->updatePriority(mySPTree)) {
             return false;
         }
+        updateQueue(queue, max);
+        return true;
     }
 
 #ifdef CHRouter_DEBUG_CONTRACTION_QUEUE
