@@ -344,6 +344,9 @@ GUIDialog_ViewSettings::onCmdNameChange(FXObject*, FXSelector, void* ptr) {
     myEdgeScaleValuePanel->update(mySettings->edgeScaleValue);
     myHideMacroConnectors->setCheck(mySettings->hideConnectors);
     myShowLaneDirection->setCheck(mySettings->showLaneDirection);
+    if (myShowLaneIcons != nullptr) {
+        myShowLaneIcons->setCheck(mySettings->showLaneIcons);
+    }
     myShowSublanes->setCheck(mySettings->showSublanes);
     mySpreadSuperposed->setCheck(mySettings->spreadSuperposed);
     myDisableHideByZoom->setCheck(mySettings->disableHideByZoom);
@@ -627,6 +630,9 @@ GUIDialog_ViewSettings::onCmdColorChange(FXObject* sender, FXSelector, void* /*v
     tmpSettings.edgeScaleValue = myEdgeScaleValuePanel->getSettings();
     tmpSettings.hideConnectors = (myHideMacroConnectors->getCheck() != FALSE);
     tmpSettings.showLaneDirection = (myShowLaneDirection->getCheck() != FALSE);
+    if (myShowLaneIcons != nullptr) {
+        tmpSettings.showLaneIcons = (myShowLaneIcons->getCheck() != FALSE);
+    }
     tmpSettings.showSublanes = (myShowSublanes->getCheck() != FALSE);
     tmpSettings.spreadSuperposed = (mySpreadSuperposed->getCheck() != FALSE);
     tmpSettings.disableHideByZoom = (myDisableHideByZoom->getCheck() != FALSE);
@@ -2044,7 +2050,13 @@ GUIDialog_ViewSettings::buildStreetsFrame(FXTabBook* tabbook) {
 
     mySecondaryShape = new FXCheckButton(matrixLanes, TL("Secondary shape"), this, MID_SIMPLE_VIEW_COLORCHANGE);
     mySecondaryShape->setCheck(mySettings->secondaryShape);
-    new FXLabel(matrixLanes, " ", nullptr, GUIDesignViewSettingsLabel1);
+    if (mySettings->netedit) {
+        // netedit controls its icons with option disable-laneIcons, the label fills the row
+        new FXLabel(matrixLanes, " ", nullptr, GUIDesignViewSettingsLabel1);
+    } else {
+        myShowLaneIcons = new FXCheckButton(matrixLanes, TL("Show lane icons"), this, MID_SIMPLE_VIEW_COLORCHANGE);
+        myShowLaneIcons->setCheck(mySettings->showLaneIcons);
+    }
     if (!OptionsCont::getOptions().exists("alternative-net-file") ||
             !OptionsCont::getOptions().isSet("alternative-net-file")) {
         mySecondaryShape->disable();

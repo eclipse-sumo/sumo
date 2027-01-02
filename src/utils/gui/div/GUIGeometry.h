@@ -41,6 +41,14 @@ public:
     GUIGeometry(const PositionVector& shape, const std::vector<double>& shapeRotations,
                 const std::vector<double>& shapeLengths);
 
+    /// @brief compute the positions and rotations of the lane permission icons (every 15m, starting at 2m)
+    static void computeLaneIconGeometry(const PositionVector& shape, const double lateralOffset,
+                                        std::vector<Position>& positions, std::vector<double>& rotations);
+
+    /// @brief draw the icons of lanes which allow only pedestrians, bicycles or buses
+    static void drawLaneIcons(const SVCPermissions permissions, const std::vector<Position>& positions,
+                              const std::vector<double>& rotations, const double size);
+
     /// @brief update entire geometry
     void updateGeometry(const PositionVector& shape);
 

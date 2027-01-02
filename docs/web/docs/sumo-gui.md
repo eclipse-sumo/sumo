@@ -496,6 +496,16 @@ have the following meanings:
 - <span style="color:#000000; background:#000000">FOO</span> anything
   else
 
+### Lane icons
+
+sumo-gui can mark sidewalks, bike lanes and bus lanes with the icons that
+netedit uses. Activate *Show lane icons* in the *Streets* tab of the view
+settings dialog, or set `showLaneIcons="1"` on the `<edges>` element of a
+[GUI-settings file](#gui-settings_files). The icons are drawn every 15m on
+lanes which are longer than 4m and allow only pedestrians, only bicycles or
+only buses. They appear together with the turning arrows when zooming in, do
+not depend on the coloring scheme and are off by default.
+
 ### Color by *permission code*
 
 Each possible set of access combinations is represented by a unique

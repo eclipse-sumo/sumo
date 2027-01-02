@@ -583,6 +583,7 @@ GUIVisualizationSettings::GUIVisualizationSettings(FXApp* app, const std::string
     laneWidthExaggeration(1),
     laneMinSize(0),
     showLaneDirection(false),
+    showLaneIcons(false),
     showSublanes(true),
     spreadSuperposed(false),
     disableHideByZoom(app != nullptr ? app->reg().readBoolEntry("NETEDIT", "disableHideByZoom", true) == TRUE : false),
@@ -2115,6 +2116,7 @@ GUIVisualizationSettings::save(OutputDevice& dev) const {
     dev.writeAttr("widthExaggeration", laneWidthExaggeration);
     dev.writeAttr("minSize", laneMinSize);
     dev.writeAttr("showDirection", showLaneDirection);
+    dev.writeAttr("showLaneIcons", showLaneIcons);
     dev.writeAttr("showSublanes", showSublanes);
     dev.writeAttr("spreadSuperposed", spreadSuperposed);
     dev.writeAttr("disableHideByZoom", disableHideByZoom);
@@ -2473,6 +2475,9 @@ GUIVisualizationSettings::operator==(const GUIVisualizationSettings& v2) const {
         return false;
     }
     if (showLaneDirection != v2.showLaneDirection) {
+        return false;
+    }
+    if (showLaneIcons != v2.showLaneIcons) {
         return false;
     }
     if (showSublanes != v2.showSublanes) {

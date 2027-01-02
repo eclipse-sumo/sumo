@@ -788,6 +788,9 @@ public:
     /// @brief Whether to show direction indicators for lanes
     bool showLaneDirection;
 
+    /// @brief Whether to show permission icons on lanes (sumo-gui, netedit uses disableLaneIcons)
+    bool showLaneIcons;
+
     /// @brief Whether to show sublane boundaries
     bool showSublanes;
 

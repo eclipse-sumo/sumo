@@ -34,6 +34,7 @@
 #include <utils/gui/div/GLHelper.h>
 #include <utils/gui/div/GUIParameterTableWindow.h>
 #include <utils/gui/div/GUIGlobalSelection.h>
+#include <utils/gui/div/GUIGeometry.h>
 #include <utils/gui/globjects/GLIncludes.h>
 #include <utils/gui/globjects/GUIPolygon.h>
 #include <utils/gui/images/VClassIcons.h>
@@ -649,6 +650,9 @@ GUILane::drawGL(const GUIVisualizationSettings& s) const {
 
             GUINet* net = (GUINet*) MSNet::getInstance();
             bool mustDrawMarkings = false;
+            // geometry of the lane permission icons, set if the lane is drawn as a road
+            double laneOffset = 0;
+            double laneIconSize = 0;
             bool hiddenBidi = getBidiLane() != nullptr && myEdge->getNumericalID() > myEdge->getBidiEdge()->getNumericalID();
             const bool detailZoom = s.scale * exaggeration > 5;
             const bool drawDetails = (detailZoom || s.junctionSize.minSize == 0 || hasRailSignal);
@@ -729,6 +733,8 @@ GUILane::drawGL(const GUIVisualizationSettings& s) const {
                     offset += halfWidth * 0.5 * (MSGlobals::gLefthand ? -1 : 1);
                     halfWidth *= 0.4; // create visible gap
                 }
+                laneOffset = offset;
+                laneIconSize = 0.6 * myHalfLaneWidth * exaggeration * (spreadSuperposed ? 0.4 : 1);
                 if (shapeColors.size() > 0) {
                     GLHelper::drawBoxLines(baseShape, getShapeRotations(s2), getShapeLengths(s2), shapeColors, halfWidth * exaggeration, cornerDetail, offset);
                 } else {
@@ -760,6 +766,13 @@ GUILane::drawGL(const GUIVisualizationSettings& s) const {
                         if (!isCrossing || s.drawCrossingsAndWalkingareas) {
                             drawDirectionIndicators(exaggeration, spreadSuperposed, s.secondaryShape);
                         }
+                    }
+                    if (s.showLaneIcons && !isInternal && laneIconSize > 0
+                            && (myPermissions == SVC_PEDESTRIAN || myPermissions == SVC_BICYCLE || myPermissions == SVC_BUS)) {
+                        std::vector<Position> positions;
+                        std::vector<double> rotations;
+                        GUIGeometry::computeLaneIconGeometry(baseShape, laneOffset, positions, rotations);
+                        GUIGeometry::drawLaneIcons(myPermissions, positions, rotations, laneIconSize);
                     }
                     if (!isInternal || isCrossing
                             // controlled internal junction

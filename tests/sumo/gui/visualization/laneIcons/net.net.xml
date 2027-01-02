@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-26T10:43:59.760407+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="n.nod.xml"/>
+        <edge-files value="e.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="net.net.xml"/>
+    </output>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,60.00,0.00" origBoundary="0.00,0.00,60.00,0.00" projParameter="!"/>
+
+    <edge id="AB" from="A" to="B" priority="-1">
+        <lane id="AB_0" index="0" allow="pedestrian" speed="13.89" length="60.00" width="3.20" shape="0.00,-11.20 60.00,-11.20"/>
+        <lane id="AB_1" index="1" allow="bicycle" speed="13.89" length="60.00" shape="0.00,-8.00 60.00,-8.00"/>
+        <lane id="AB_2" index="2" allow="bus" speed="13.89" length="60.00" shape="0.00,-4.80 60.00,-4.80"/>
+        <lane id="AB_3" index="3" speed="13.89" length="60.00" shape="0.00,-1.60 60.00,-1.60"/>
+    </edge>
+
+    <junction id="A" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-12.80"/>
+    <junction id="B" type="dead_end" x="60.00" y="0.00" incLanes="AB_0 AB_1 AB_2 AB_3" intLanes="" shape="60.00,-12.80 60.00,0.00"/>
+
+</net>
