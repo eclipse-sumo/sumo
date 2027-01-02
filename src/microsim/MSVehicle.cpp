@@ -3797,10 +3797,17 @@ MSVehicle::processLinkApproaches(double& vSafe, double& vSafeMin, double& vSafeM
         if (link != nullptr && dpi.mySetRequest) {
 
             const LinkState ls = link->getState();
-            // vehicles should brake when running onto a yellow light if the distance allows to halt in front
-            const bool yellow = link->haveYellow();
             const bool canBrake = (dpi.myDistance > cfModel.brakeGap(myState.mySpeed, cfModel.getMaxDecel(), 0.)
                                    || (MSGlobals::gSemiImplicitEulerUpdate && myState.mySpeed < ACCEL2SPEED(cfModel.getMaxDecel())));
+            // a switch to 'right on red' is handled like yellow if the vehicle cannot stop anymore.
+            // The deceleration is the same as for yellow in planMoveInternal.
+            // The time limit keeps the mandatory stop for vehicles that arrive after the switch
+            const double yellowDecel = isRail() ? cfModel.getMaxDecel() : MAX2(MIN2(MSGlobals::gTLSYellowMinDecel, cfModel.getEmergencyDecel()), cfModel.getMaxDecel());
+            const bool switchedToStop = (ls == LINKSTATE_STOP && link->isTLSControlled() && !canBrake
+                                         && dpi.myDistance <= cfModel.brakeGap(myState.mySpeed, yellowDecel, 0.)
+                                         && SIMSTEP - link->getLastStateChange() < TIME2STEPS(myState.mySpeed / cfModel.getMaxDecel()));
+            // vehicles should brake when running onto a yellow light if the distance allows to halt in front
+            const bool yellow = link->haveYellow() || switchedToStop;
             assert(link->getLaneBefore() != nullptr);
             const bool beyondStopLine = dpi.myDistance < link->getLaneBefore()->getVehicleStopOffset(this);
             const bool ignoreRedLink = ignoreRed(link, canBrake) || beyondStopLine;

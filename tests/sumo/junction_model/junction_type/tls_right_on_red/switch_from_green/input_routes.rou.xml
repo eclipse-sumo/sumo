@@ -1,0 +1,20 @@
+<routes>
+    <vType id="DEFAULT_VEHTYPE" sigma="0" speedDev="0"/>
+    <vType id="low_decel" sigma="0" speedDev="0" decel="2"/>
+    <!-- cannot stop when the light switches from G to s -->
+    <vehicle id="cannot_stop" depart="0" departPos="9" departSpeed="max">
+        <route edges="EC CN"/>
+    </vehicle>
+    <!-- can still stop at the switch -->
+    <vehicle id="can_stop" depart="3" departSpeed="max">
+        <route edges="EC CN"/>
+    </vehicle>
+    <!-- arrives after the switch -->
+    <vehicle id="later" depart="20" departSpeed="max">
+        <route edges="EC CN"/>
+    </vehicle>
+    <!-- brakes for yellow with more than its own deceleration when the light switches from y to s -->
+    <vehicle id="brakes_at_yellow" type="low_decel" depart="40" departSpeed="max">
+        <route edges="EC CN"/>
+    </vehicle>
+</routes>

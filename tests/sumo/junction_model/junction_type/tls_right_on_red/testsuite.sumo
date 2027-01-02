@@ -1,5 +1,8 @@
 basic
 
+# switching from G to s while a vehicle cannot stop anymore
+switch_from_green
+
 # using linkstate 'g' instead of 's'
 no_stopping
 
