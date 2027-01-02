@@ -22,3 +22,12 @@ bikes_lefthand_matching_shift_center
 
 # mopeds make an indirect left turn and wait at the internal junction until the flow across gets the green light. 
 moped_indirect_left
+
+# the turning bicycle leaves its turn alignment on a shifted connection: the lateral movement is spread over the connection
+matching_shift_spread
+
+# as above, with several simulation steps per action step
+matching_shift_spread_actionstep
+
+# a neighbor leaves too little lateral space: the shortened movement is spread as well (default step length)
+matching_shift_spread_neighbor

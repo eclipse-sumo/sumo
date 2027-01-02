@@ -220,16 +220,24 @@ MSLCM_SL2015::wantsChangeSublane(
                                      neighLane, preb,
                                      lastBlocked, firstBlocked, latDist, maneuverDist, blocked);
 
+    const double wishedLatDist = latDist;
     result = keepLatGap(result, leaders, followers, blockers,
                         neighLeaders, neighFollowers, neighBlockers,
                         neighLane, laneOffset, latDist, maneuverDist, blocked);
 
     result |= getLCA(result, latDist);
+    // LCA_SUBLANE stems from alignment unless keepLatGap extended or reversed the request
+    const bool isAlignment = ((result & (LCA_SUBLANE | LCA_URGENT | LCA_TRACI)) == LCA_SUBLANE
+                              && latDist * wishedLatDist > 0 && fabs(latDist) <= fabs(wishedLatDist));
     // take into account lateral acceleration
 #if defined(DEBUG_MANEUVER) || defined(DEBUG_STATE)
     double latDistTmp = latDist;
 #endif
     latDist = SPEED2DIST(computeSpeedLat(latDist, maneuverDist, (result & LCA_URGENT) != 0));
+    if (isAlignment && latDist * maneuverDist > 0) {
+        const double maxDist = SPEED2DIST(getMaxSpeedLatTurnAlignment(maneuverDist));
+        latDist = MAX2(MIN2(latDist, maxDist), -maxDist);
+    }
 #if defined(DEBUG_MANEUVER) || defined(DEBUG_STATE)
     if (gDebugFlag2 && latDist != latDistTmp) {
         std::cout << SIMTIME << " veh=" << myVehicle.getID() << " maneuverDist=" << maneuverDist << " latDist=" << latDistTmp << " mySpeedPrev=" << mySpeedLat << " speedLat=" << DIST2SPEED(latDist) << " latDist2=" << latDist << "\n";
@@ -3618,6 +3626,10 @@ MSLCM_SL2015::computeSpeedLat(double latDist, double& maneuverDist, bool urgent)
         accelLat = MAX2(accelLat, 2 * edgeOverlap);
         maxSpeedLat = MAX2(maxSpeedLat, edgeOverlap);
     }
+    if (!myVehicle.isActive() && (myOwnState & (LCA_SUBLANE | LCA_URGENT | LCA_TRACI)) == LCA_SUBLANE) {
+        // continued alignment between action steps
+        maxSpeedLat = MIN2(maxSpeedLat, getMaxSpeedLatTurnAlignment(maneuverDist));
+    }
 
 #ifdef DEBUG_MANEUVER
     if (debugVehicle()) {
@@ -3779,6 +3791,26 @@ MSLCM_SL2015::getDesiredAlignment() const {
         }
     }
     return align;
+}
+
+
+double
+MSLCM_SL2015::getMaxSpeedLatTurnAlignment(double latDist) const {
+    const MSLane* const lane = myVehicle.getLane();
+    // a halting vehicle is not limited because it may have to clear the path of other vehicles
+    if (myTurnAlignmentDist > 0 && lane->isInternal() && myVehicle.getSpeed() > SUMO_const_haltingSpeed) {
+        const MSLink* const exitLink = lane->getLinkCont().front();
+        const LinkDirection turnDir = exitLink->getDirection();
+        if (turnDir != LinkDirection::STRAIGHT && turnDir != LinkDirection::NODIR) {
+            // distribute the lateral movement over the remaining length of the connection
+            const double speed = myVehicle.getSpeed();
+            const double remaining = lane->getLength() - myVehicle.getPositionOnLane() + exitLink->getInternalLengthsAfter();
+            // never reduce the lateral speed faster than the lateral deceleration permits
+            return MAX2(fabs(latDist) * speed / MAX3(remaining, SPEED2DIST(speed), POSITION_EPS),
+                        fabs(mySpeedLat) - ACCEL2SPEED(myAccelLat));
+        }
+    }
+    return std::numeric_limits<double>::max();
 }
 
 

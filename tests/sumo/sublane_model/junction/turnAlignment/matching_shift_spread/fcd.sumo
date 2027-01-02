@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-26T04:07:33.674080+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <fcd-output value="fcd.xml"/>
+        <fcd-output.attributes value="lane,pos,speed,posLat,speedLat"/>
+    </output>
+
+    <time>
+        <end value="30"/>
+        <step-length value="0.1"/>
+    </time>
+
+    <processing>
+        <lateral-resolution value="0.4"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <fcd_device>
+        <device.fcd.begin value="20"/>
+    </fcd_device>
+
+</sumoConfiguration>
+-->
+
+<fcd-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/fcd_file.xsd">
+    <timestep time="20.00">
+        <vehicle id="NE" speed="0.11" pos="7.86" lane="gneE4.85_0" posLat="3.47" speedLat="0.90"/>
+    </timestep>
+    <timestep time="20.10">
+        <vehicle id="NE" speed="0.23" pos="7.88" lane="gneE4.85_0" posLat="3.55" speedLat="0.80"/>
+    </timestep>
+    <timestep time="20.20">
+        <vehicle id="NE" speed="0.34" pos="7.92" lane="gneE4.85_0" posLat="3.62" speedLat="0.70"/>
+    </timestep>
+    <timestep time="20.30">
+        <vehicle id="NE" speed="0.44" pos="7.96" lane="gneE4.85_0" posLat="3.68" speedLat="0.60"/>
+    </timestep>
+    <timestep time="20.40">
+        <vehicle id="NE" speed="0.56" pos="8.02" lane="gneE4.85_0" posLat="3.73" speedLat="0.50"/>
+    </timestep>
+    <timestep time="20.50">
+        <vehicle id="NE" speed="0.65" pos="8.08" lane="gneE4.85_0" posLat="3.77" speedLat="0.40"/>
+    </timestep>
+    <timestep time="20.60">
+        <vehicle id="NE" speed="0.77" pos="8.16" lane="gneE4.85_0" posLat="3.81" speedLat="0.40"/>
+    </timestep>
+    <timestep time="20.70">
+        <vehicle id="NE" speed="0.87" pos="8.25" lane="gneE4.85_0" posLat="3.84" speedLat="0.30"/>
+    </timestep>
+    <timestep time="20.80">
+        <vehicle id="NE" speed="0.96" pos="8.34" lane="gneE4.85_0" posLat="3.86" speedLat="0.20"/>
+    </timestep>
+    <timestep time="20.90">
+        <vehicle id="NE" speed="1.06" pos="8.45" lane="gneE4.85_0" posLat="3.87" speedLat="0.10"/>
+    </timestep>
+    <timestep time="21.00">
+        <vehicle id="NE" speed="1.13" pos="8.56" lane="gneE4.85_0" posLat="3.87" speedLat="0.00"/>
+    </timestep>
+    <timestep time="21.10">
+        <vehicle id="NE" speed="1.21" pos="8.68" lane="gneE4.85_0" posLat="3.87" speedLat="0.00"/>
+    </timestep>
+    <timestep time="21.20">
+        <vehicle id="NE" speed="1.31" pos="8.81" lane="gneE4.85_0" posLat="3.87" speedLat="0.00"/>
+    </timestep>
+    <timestep time="21.30">
+        <vehicle id="NE" speed="1.39" pos="0.10" lane=":gneJ1_3_0" posLat="0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="21.40">
+        <vehicle id="NE" speed="1.49" pos="0.25" lane=":gneJ1_3_0" posLat="0.66" speedLat="-0.10"/>
+    </timestep>
+    <timestep time="21.50">
+        <vehicle id="NE" speed="1.56" pos="0.41" lane=":gneJ1_3_0" posLat="0.65" speedLat="-0.12"/>
+    </timestep>
+    <timestep time="21.60">
+        <vehicle id="NE" speed="1.67" pos="0.57" lane=":gneJ1_3_0" posLat="0.64" speedLat="-0.13"/>
+    </timestep>
+    <timestep time="21.70">
+        <vehicle id="NE" speed="1.76" pos="0.75" lane=":gneJ1_3_0" posLat="0.62" speedLat="-0.14"/>
+    </timestep>
+    <timestep time="21.80">
+        <vehicle id="NE" speed="1.87" pos="0.94" lane=":gneJ1_3_0" posLat="0.61" speedLat="-0.15"/>
+    </timestep>
+    <timestep time="21.90">
+        <vehicle id="NE" speed="1.96" pos="1.13" lane=":gneJ1_3_0" posLat="0.60" speedLat="-0.15"/>
+    </timestep>
+    <timestep time="22.00">
+        <vehicle id="NE" speed="2.03" pos="1.34" lane=":gneJ1_3_0" posLat="0.58" speedLat="-0.16"/>
+    </timestep>
+    <timestep time="22.10">
+        <vehicle id="NE" speed="2.11" pos="1.55" lane=":gneJ1_3_0" posLat="0.56" speedLat="-0.17"/>
+    </timestep>
+    <timestep time="22.20">
+        <vehicle id="NE" speed="2.18" pos="1.76" lane=":gneJ1_3_0" posLat="0.55" speedLat="-0.17"/>
+    </timestep>
+    <timestep time="22.30">
+        <vehicle id="NE" speed="2.25" pos="1.99" lane=":gneJ1_3_0" posLat="0.53" speedLat="-0.18"/>
+    </timestep>
+    <timestep time="22.40">
+        <vehicle id="NE" speed="2.32" pos="2.22" lane=":gneJ1_3_0" posLat="0.51" speedLat="-0.18"/>
+    </timestep>
+    <timestep time="22.50">
+        <vehicle id="NE" speed="2.43" pos="2.46" lane=":gneJ1_3_0" posLat="0.49" speedLat="-0.19"/>
+    </timestep>
+    <timestep time="22.60">
+        <vehicle id="NE" speed="2.53" pos="2.72" lane=":gneJ1_3_0" posLat="0.47" speedLat="-0.20"/>
+    </timestep>
+    <timestep time="22.70">
+        <vehicle id="NE" speed="2.62" pos="2.98" lane=":gneJ1_3_0" posLat="0.45" speedLat="-0.21"/>
+    </timestep>
+    <timestep time="22.80">
+        <vehicle id="NE" speed="2.70" pos="3.25" lane=":gneJ1_3_0" posLat="0.43" speedLat="-0.21"/>
+    </timestep>
+    <timestep time="22.90">
+        <vehicle id="NE" speed="2.82" pos="3.53" lane=":gneJ1_3_0" posLat="0.41" speedLat="-0.22"/>
+    </timestep>
+    <timestep time="23.00">
+        <vehicle id="NE" speed="2.90" pos="3.82" lane=":gneJ1_3_0" posLat="0.38" speedLat="-0.23"/>
+    </timestep>
+    <timestep time="23.10">
+        <vehicle id="NE" speed="2.98" pos="4.12" lane=":gneJ1_3_0" posLat="0.36" speedLat="-0.23"/>
+    </timestep>
+    <timestep time="23.20">
+        <vehicle id="NE" speed="3.08" pos="4.43" lane=":gneJ1_3_0" posLat="0.34" speedLat="-0.24"/>
+    </timestep>
+    <timestep time="23.30">
+        <vehicle id="NE" speed="3.15" pos="4.74" lane=":gneJ1_3_0" posLat="0.31" speedLat="-0.25"/>
+    </timestep>
+    <timestep time="23.40">
+        <vehicle id="NE" speed="3.24" pos="5.07" lane=":gneJ1_3_0" posLat="0.29" speedLat="-0.26"/>
+    </timestep>
+    <timestep time="23.50">
+        <vehicle id="NE" speed="3.30" pos="5.40" lane=":gneJ1_3_0" posLat="0.26" speedLat="-0.26"/>
+    </timestep>
+    <timestep time="23.60">
+        <vehicle id="NE" speed="3.37" pos="5.73" lane=":gneJ1_3_0" posLat="0.23" speedLat="-0.27"/>
+    </timestep>
+    <timestep time="23.70">
+        <vehicle id="NE" speed="3.44" pos="6.08" lane=":gneJ1_3_0" posLat="0.21" speedLat="-0.27"/>
+    </timestep>
+    <timestep time="23.80">
+        <vehicle id="NE" speed="3.54" pos="6.43" lane=":gneJ1_3_0" posLat="0.18" speedLat="-0.28"/>
+    </timestep>
+    <timestep time="23.90">
+        <vehicle id="NE" speed="3.63" pos="6.79" lane=":gneJ1_3_0" posLat="0.15" speedLat="-0.29"/>
+    </timestep>
+    <timestep time="24.00">
+        <vehicle id="NE" speed="3.73" pos="7.17" lane=":gneJ1_3_0" posLat="0.12" speedLat="-0.30"/>
+    </timestep>
+    <timestep time="24.10">
+        <vehicle id="NE" speed="3.82" pos="7.55" lane=":gneJ1_3_0" posLat="0.09" speedLat="-0.30"/>
+    </timestep>
+    <timestep time="24.20">
+        <vehicle id="NE" speed="3.88" pos="7.94" lane=":gneJ1_3_0" posLat="0.06" speedLat="-0.31"/>
+    </timestep>
+    <timestep time="24.30">
+        <vehicle id="NE" speed="3.99" pos="8.33" lane=":gneJ1_3_0" posLat="0.03" speedLat="-0.32"/>
+    </timestep>
+    <timestep time="24.40">
+        <vehicle id="NE" speed="4.08" pos="8.74" lane=":gneJ1_3_0" posLat="-0.01" speedLat="-0.32"/>
+    </timestep>
+    <timestep time="24.50">
+        <vehicle id="NE" speed="4.14" pos="9.16" lane=":gneJ1_3_0" posLat="-0.04" speedLat="-0.33"/>
+    </timestep>
+    <timestep time="24.60">
+        <vehicle id="NE" speed="4.23" pos="9.58" lane=":gneJ1_3_0" posLat="-0.07" speedLat="-0.34"/>
+    </timestep>
+    <timestep time="24.70">
+        <vehicle id="NE" speed="4.35" pos="10.01" lane=":gneJ1_3_0" posLat="-0.11" speedLat="-0.35"/>
+    </timestep>
+    <timestep time="24.80">
+        <vehicle id="NE" speed="4.46" pos="10.46" lane=":gneJ1_3_0" posLat="-0.14" speedLat="-0.36"/>
+    </timestep>
+    <timestep time="24.90">
+        <vehicle id="NE" speed="4.55" pos="10.92" lane=":gneJ1_3_0" posLat="-0.18" speedLat="-0.36"/>
+    </timestep>
+    <timestep time="25.00">
+        <vehicle id="NE" speed="4.62" pos="11.38" lane=":gneJ1_3_0" posLat="-0.22" speedLat="-0.37"/>
+    </timestep>
+    <timestep time="25.10">
+        <vehicle id="NE" speed="4.73" pos="11.85" lane=":gneJ1_3_0" posLat="-0.25" speedLat="-0.38"/>
+    </timestep>
+    <timestep time="25.20">
+        <vehicle id="NE" speed="4.80" pos="12.33" lane=":gneJ1_3_0" posLat="-0.29" speedLat="-0.39"/>
+    </timestep>
+    <timestep time="25.30">
+        <vehicle id="NE" speed="4.86" pos="12.82" lane=":gneJ1_3_0" posLat="-0.33" speedLat="-0.39"/>
+    </timestep>
+    <timestep time="25.40">
+        <vehicle id="NE" speed="4.94" pos="13.31" lane=":gneJ1_3_0" posLat="-0.37" speedLat="-0.40"/>
+    </timestep>
+    <timestep time="25.50">
+        <vehicle id="NE" speed="5.01" pos="13.81" lane=":gneJ1_3_0" posLat="-0.41" speedLat="-0.40"/>
+    </timestep>
+    <timestep time="25.60">
+        <vehicle id="NE" speed="5.10" pos="14.32" lane=":gneJ1_3_0" posLat="-0.45" speedLat="-0.41"/>
+    </timestep>
+    <timestep time="25.70">
+        <vehicle id="NE" speed="5.16" pos="14.84" lane=":gneJ1_3_0" posLat="-0.50" speedLat="-0.42"/>
+    </timestep>
+    <timestep time="25.80">
+        <vehicle id="NE" speed="5.25" pos="15.36" lane=":gneJ1_3_0" posLat="-0.54" speedLat="-0.43"/>
+    </timestep>
+    <timestep time="25.90">
+        <vehicle id="NE" speed="5.31" pos="15.89" lane=":gneJ1_3_0" posLat="-0.58" speedLat="-0.43"/>
+    </timestep>
+    <timestep time="26.00">
+        <vehicle id="NE" speed="5.41" pos="16.44" lane=":gneJ1_3_0" posLat="-0.61" speedLat="-0.33"/>
+    </timestep>
+    <timestep time="26.10">
+        <vehicle id="NE" speed="5.48" pos="16.98" lane=":gneJ1_3_0" posLat="-0.64" speedLat="-0.23"/>
+    </timestep>
+    <timestep time="26.20">
+        <vehicle id="NE" speed="5.55" pos="17.54" lane=":gneJ1_3_0" posLat="-0.65" speedLat="-0.13"/>
+    </timestep>
+    <timestep time="26.30">
+        <vehicle id="NE" speed="5.55" pos="0.54" lane="gneE5_0" posLat="-0.66" speedLat="-0.13"/>
+    </timestep>
+    <timestep time="26.40">
+        <vehicle id="NE" speed="5.55" pos="1.10" lane="gneE5_0" posLat="-0.67" speedLat="-0.03"/>
+    </timestep>
+    <timestep time="26.50">
+        <vehicle id="NE" speed="5.50" pos="1.65" lane="gneE5_0" posLat="-0.67" speedLat="-0.09"/>
+    </timestep>
+    <timestep time="26.60">
+        <vehicle id="NE" speed="5.55" pos="2.20" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="26.70">
+        <vehicle id="NE" speed="5.53" pos="2.76" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="26.80">
+        <vehicle id="NE" speed="5.52" pos="3.31" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="26.90">
+        <vehicle id="NE" speed="5.55" pos="3.86" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="27.00">
+        <vehicle id="NE" speed="5.52" pos="4.42" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="27.10">
+        <vehicle id="NE" speed="5.51" pos="4.97" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="27.20">
+        <vehicle id="NE" speed="5.55" pos="5.52" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="27.30">
+        <vehicle id="NE" speed="5.54" pos="6.08" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="27.40">
+        <vehicle id="NE" speed="5.54" pos="6.63" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="27.50">
+        <vehicle id="NE" speed="5.53" pos="7.18" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="27.60">
+        <vehicle id="NE" speed="5.50" pos="7.73" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="27.70">
+        <vehicle id="NE" speed="5.55" pos="8.29" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="27.80">
+        <vehicle id="NE" speed="5.55" pos="8.84" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="27.90">
+        <vehicle id="NE" speed="5.51" pos="9.39" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="28.00">
+        <vehicle id="NE" speed="5.53" pos="9.95" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="28.10">
+        <vehicle id="NE" speed="5.50" pos="10.50" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="28.20">
+        <vehicle id="NE" speed="5.53" pos="11.05" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="28.30">
+        <vehicle id="NE" speed="5.53" pos="11.60" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="28.40">
+        <vehicle id="NE" speed="5.53" pos="12.16" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="28.50">
+        <vehicle id="NE" speed="5.52" pos="12.71" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="28.60">
+        <vehicle id="NE" speed="5.50" pos="13.26" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="28.70">
+        <vehicle id="NE" speed="5.52" pos="13.81" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="28.80">
+        <vehicle id="NE" speed="5.55" pos="14.37" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="28.90">
+        <vehicle id="NE" speed="5.52" pos="14.92" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="29.00">
+        <vehicle id="NE" speed="5.50" pos="15.47" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="29.10">
+        <vehicle id="NE" speed="5.50" pos="16.02" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="29.20">
+        <vehicle id="NE" speed="5.54" pos="16.57" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="29.30">
+        <vehicle id="NE" speed="5.52" pos="17.12" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="29.40">
+        <vehicle id="NE" speed="5.53" pos="17.68" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="29.50">
+        <vehicle id="NE" speed="5.52" pos="18.23" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="29.60">
+        <vehicle id="NE" speed="5.54" pos="18.78" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="29.70">
+        <vehicle id="NE" speed="5.55" pos="19.34" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="29.80">
+        <vehicle id="NE" speed="5.51" pos="19.89" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+    <timestep time="29.90">
+        <vehicle id="NE" speed="5.53" pos="20.44" lane="gneE5_0" posLat="-0.67" speedLat="0.00"/>
+    </timestep>
+</fcd-export>

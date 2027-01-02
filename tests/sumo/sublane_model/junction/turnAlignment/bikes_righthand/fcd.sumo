@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-12-05T11:00:02.009525+01:00 by Eclipse SUMO sumo v1_25_0+0234-9128c7df7d2
+<!-- generated on 2026-12-26T04:07:33.504435+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -30,6 +30,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <processing>
         <lateral-resolution value="0.4"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
     </processing>
 
@@ -1113,274 +1115,274 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="NW" x="21.58" y="81.85" angle="173.45" type="bike" speed="0.87" pos="10.54" lane="gneE4.85_0" slope="0.00"/>
     </timestep>
     <timestep time="22.60">
-        <vehicle id="NE" x="25.26" y="79.17" angle="171.68" type="bike" speed="2.57" pos="2.81" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="25.27" y="79.17" angle="171.43" type="bike" speed="2.57" pos="2.81" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="19.87" y="78.67" angle="170.59" type="bike" speed="2.61" pos="2.83" lane=":gneJ1_1_0" slope="0.00"/>
         <vehicle id="NW" x="21.58" y="81.75" angle="173.81" type="bike" speed="0.99" pos="10.64" lane="gneE4.85_0" slope="0.00"/>
     </timestep>
     <timestep time="22.70">
-        <vehicle id="NE" x="25.24" y="78.89" angle="173.67" type="bike" speed="2.66" pos="3.08" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="25.26" y="78.90" angle="172.93" type="bike" speed="2.66" pos="3.08" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="19.91" y="78.40" angle="170.59" type="bike" speed="2.68" pos="3.10" lane=":gneJ1_1_0" slope="0.00"/>
         <vehicle id="NW" x="21.59" y="81.64" angle="173.82" type="bike" speed="1.07" pos="10.75" lane="gneE4.85_0" slope="0.00"/>
     </timestep>
     <timestep time="22.80">
-        <vehicle id="NE" x="25.22" y="78.61" angle="175.66" type="bike" speed="2.75" pos="3.35" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="25.26" y="78.62" angle="174.22" type="bike" speed="2.75" pos="3.35" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="20.00" y="78.00" angle="169.95" type="bike" speed="2.77" pos="3.38" lane=":gneJ1_1_0" slope="0.00"/>
-        <vehicle id="NW" x="21.63" y="81.87" angle="172.66" type="bike" speed="1.16" pos="0.08" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="21.61" y="81.87" angle="173.21" type="bike" speed="1.16" pos="0.08" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="22.90">
-        <vehicle id="NE" x="25.19" y="78.31" angle="177.61" type="bike" speed="2.86" pos="3.64" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="25.26" y="78.32" angle="175.33" type="bike" speed="2.86" pos="3.64" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="20.10" y="77.73" angle="168.05" type="bike" speed="2.85" pos="3.66" lane=":gneJ1_1_0" slope="0.00"/>
-        <vehicle id="NW" x="21.64" y="81.74" angle="173.20" type="bike" speed="1.22" pos="0.20" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="21.60" y="81.75" angle="174.59" type="bike" speed="1.22" pos="0.20" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="23.00">
-        <vehicle id="NE" x="24.93" y="78.48" angle="185.56" type="bike" speed="2.94" pos="3.93" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="25.02" y="78.56" angle="183.33" type="bike" speed="2.94" pos="3.93" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="20.21" y="77.46" angle="166.09" type="bike" speed="2.95" pos="3.96" lane=":gneJ1_1_0" slope="0.00"/>
-        <vehicle id="NW" x="21.65" y="81.61" angle="173.53" type="bike" speed="1.30" pos="0.33" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="21.58" y="81.62" angle="176.05" type="bike" speed="1.30" pos="0.33" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="23.10">
-        <vehicle id="NE" x="25.04" y="78.19" angle="179.18" type="bike" speed="3.02" pos="4.23" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="25.16" y="78.28" angle="176.07" type="bike" speed="3.02" pos="4.23" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="20.32" y="77.17" angle="164.06" type="bike" speed="3.04" pos="4.26" lane=":gneJ1_1_0" slope="0.00"/>
-        <vehicle id="NW" x="21.67" y="81.46" angle="173.73" type="bike" speed="1.42" pos="0.48" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="21.55" y="81.48" angle="177.61" type="bike" speed="1.42" pos="0.48" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="23.20">
-        <vehicle id="NE" x="25.16" y="77.88" angle="172.43" type="bike" speed="3.12" pos="4.54" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="25.31" y="78.00" angle="168.39" type="bike" speed="3.12" pos="4.54" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="20.43" y="76.88" angle="161.99" type="bike" speed="3.11" pos="4.57" lane=":gneJ1_1_0" slope="0.00"/>
-        <vehicle id="NW" x="21.70" y="81.30" angle="173.80" type="bike" speed="1.51" pos="0.63" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="21.53" y="81.33" angle="179.26" type="bike" speed="1.51" pos="0.63" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="23.30">
-        <vehicle id="NE" x="25.28" y="77.57" angle="165.72" type="bike" speed="3.19" pos="4.86" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="25.45" y="77.71" angle="160.70" type="bike" speed="3.19" pos="4.86" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="20.55" y="76.58" angle="159.87" type="bike" speed="3.20" pos="4.89" lane=":gneJ1_1_0" slope="0.00"/>
-        <vehicle id="NW" x="21.72" y="81.13" angle="174.46" type="bike" speed="1.59" pos="0.79" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="21.50" y="81.17" angle="180.97" type="bike" speed="1.59" pos="0.79" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="23.40">
-        <vehicle id="NE" x="25.41" y="77.25" angle="159.25" type="bike" speed="3.28" pos="5.19" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="25.60" y="77.41" angle="153.32" type="bike" speed="3.28" pos="5.19" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="20.66" y="76.27" angle="159.07" type="bike" speed="3.31" pos="5.23" lane=":gneJ1_1_0" slope="0.00"/>
-        <vehicle id="NW" x="21.74" y="80.95" angle="175.36" type="bike" speed="1.71" pos="0.96" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="21.48" y="81.01" angle="182.78" type="bike" speed="1.71" pos="0.96" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="23.50">
-        <vehicle id="NE" x="25.54" y="76.93" angle="156.63" type="bike" speed="3.34" pos="5.53" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="25.76" y="77.10" angle="151.81" type="bike" speed="3.34" pos="5.53" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="20.79" y="75.95" angle="159.07" type="bike" speed="3.39" pos="5.57" lane=":gneJ1_1_0" slope="0.00"/>
-        <vehicle id="NW" x="21.74" y="80.77" angle="176.78" type="bike" speed="1.79" pos="1.14" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="21.45" y="80.83" angle="184.65" type="bike" speed="1.79" pos="1.14" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="23.60">
-        <vehicle id="NE" x="25.67" y="76.60" angle="156.88" type="bike" speed="3.41" pos="5.87" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="25.92" y="76.79" angle="152.09" type="bike" speed="3.41" pos="5.87" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="20.91" y="75.62" angle="159.07" type="bike" speed="3.50" pos="5.92" lane=":gneJ1_1_0" slope="0.00"/>
-        <vehicle id="NW" x="21.74" y="80.58" angle="178.72" type="bike" speed="1.89" pos="1.32" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="21.42" y="80.64" angle="186.59" type="bike" speed="1.89" pos="1.32" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="23.70">
-        <vehicle id="NE" x="25.81" y="76.26" angle="157.00" type="bike" speed="3.48" pos="6.22" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="26.08" y="76.48" angle="152.33" type="bike" speed="3.48" pos="6.22" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="21.04" y="75.29" angle="159.07" type="bike" speed="3.56" pos="6.27" lane=":gneJ1_1_0" slope="0.00"/>
-        <vehicle id="NW" x="21.72" y="80.38" angle="181.10" type="bike" speed="1.98" pos="1.52" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="21.39" y="80.45" angle="188.58" type="bike" speed="1.98" pos="1.52" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="23.80">
-        <vehicle id="NE" x="25.96" y="75.92" angle="157.00" type="bike" speed="3.58" pos="6.57" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="26.24" y="76.15" angle="152.52" type="bike" speed="3.58" pos="6.57" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="21.16" y="74.97" angle="159.23" type="bike" speed="3.67" pos="6.64" lane=":gneJ1_1_0" slope="0.00"/>
-        <vehicle id="NW" x="21.69" y="80.18" angle="181.60" type="bike" speed="2.05" pos="1.73" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="21.36" y="80.24" angle="187.91" type="bike" speed="2.05" pos="1.73" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="23.90">
-        <vehicle id="NE" x="26.11" y="75.57" angle="156.91" type="bike" speed="3.67" pos="6.94" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="26.41" y="75.82" angle="152.67" type="bike" speed="3.67" pos="6.94" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="21.28" y="74.61" angle="159.84" type="bike" speed="3.78" pos="7.02" lane=":gneJ1_1_0" slope="0.00"/>
-        <vehicle id="NW" x="21.65" y="79.97" angle="182.87" type="bike" speed="2.17" pos="1.94" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="21.32" y="80.03" angle="188.06" type="bike" speed="2.17" pos="1.94" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="24.00">
-        <vehicle id="NE" x="26.26" y="75.22" angle="156.75" type="bike" speed="3.77" pos="7.32" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="26.58" y="75.47" angle="152.79" type="bike" speed="3.77" pos="7.32" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="21.40" y="74.24" angle="160.47" type="bike" speed="3.89" pos="7.41" lane=":gneJ1_1_0" slope="0.00"/>
-        <vehicle id="NW" x="21.60" y="79.75" angle="184.01" type="bike" speed="2.25" pos="2.17" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="21.29" y="79.81" angle="188.18" type="bike" speed="2.25" pos="2.17" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="24.10">
-        <vehicle id="NE" x="26.50" y="74.97" angle="151.67" type="bike" speed="3.86" pos="7.70" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="26.68" y="75.36" angle="149.27" type="bike" speed="3.86" pos="7.70" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="21.53" y="73.85" angle="161.12" type="bike" speed="4.00" pos="7.81" lane=":gneJ1_1_0" slope="0.00"/>
-        <vehicle id="NW" x="21.56" y="79.52" angle="185.04" type="bike" speed="2.34" pos="2.40" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="21.25" y="79.57" angle="188.30" type="bike" speed="2.34" pos="2.40" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="24.20">
-        <vehicle id="NE" x="26.82" y="74.71" angle="144.68" type="bike" speed="3.93" pos="8.10" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="27.00" y="75.12" angle="141.59" type="bike" speed="3.93" pos="8.10" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="21.66" y="73.46" angle="161.62" type="bike" speed="4.10" pos="8.22" lane=":gneJ1_1_0" slope="0.00"/>
-        <vehicle id="NW" x="21.73" y="79.89" angle="180.15" type="bike" speed="2.44" pos="2.65" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="21.50" y="80.09" angle="178.76" type="bike" speed="2.44" pos="2.65" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="24.30">
-        <vehicle id="NE" x="27.14" y="74.46" angle="137.83" type="bike" speed="4.03" pos="8.50" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="27.34" y="74.88" angle="134.06" type="bike" speed="4.03" pos="8.50" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="21.79" y="73.06" angle="161.62" type="bike" speed="4.18" pos="8.63" lane=":gneJ1_1_0" slope="0.00"/>
-        <vehicle id="NW" x="21.57" y="79.70" angle="188.49" type="bike" speed="2.52" pos="2.90" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="21.34" y="79.89" angle="187.71" type="bike" speed="2.52" pos="2.90" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="24.40">
-        <vehicle id="NE" x="27.48" y="74.20" angle="131.30" type="bike" speed="4.12" pos="8.91" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="27.67" y="74.63" angle="126.95" type="bike" speed="4.12" pos="8.91" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="21.93" y="72.65" angle="161.62" type="bike" speed="4.30" pos="9.06" lane=":gneJ1_1_0" slope="0.00"/>
-        <vehicle id="NW" x="21.40" y="79.50" angle="197.55" type="bike" speed="2.63" pos="3.16" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="21.18" y="79.69" angle="197.75" type="bike" speed="2.63" pos="3.16" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="24.50">
-        <vehicle id="NE" x="27.82" y="73.93" angle="128.63" type="bike" speed="4.18" pos="9.33" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="28.02" y="74.38" angle="126.21" type="bike" speed="4.18" pos="9.33" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="22.06" y="72.24" angle="161.62" type="bike" speed="4.37" pos="9.50" lane=":gneJ1_1_0" slope="0.00"/>
-        <vehicle id="NW" x="21.22" y="79.29" angle="207.11" type="bike" speed="2.74" pos="3.44" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="21.01" y="79.47" angle="208.45" type="bike" speed="2.74" pos="3.44" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="24.60">
-        <vehicle id="NE" x="28.16" y="73.66" angle="128.36" type="bike" speed="4.28" pos="9.76" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="28.37" y="74.12" angle="126.25" type="bike" speed="4.28" pos="9.76" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="22.21" y="71.81" angle="161.62" type="bike" speed="4.47" pos="9.95" lane=":gneJ1_1_0" slope="0.00"/>
-        <vehicle id="NW" x="21.03" y="79.08" angle="216.58" type="bike" speed="2.81" pos="3.72" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="20.83" y="79.25" angle="218.91" type="bike" speed="2.81" pos="3.72" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="24.70">
-        <vehicle id="NE" x="28.52" y="73.39" angle="128.06" type="bike" speed="4.39" pos="10.20" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="28.73" y="73.85" angle="126.28" type="bike" speed="4.39" pos="10.20" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="22.26" y="71.50" angle="163.29" type="bike" speed="4.54" pos="10.40" lane=":gneJ1_1_0" slope="0.00"/>
-        <vehicle id="NW" x="20.84" y="78.86" angle="225.66" type="bike" speed="2.91" pos="4.01" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="20.65" y="79.02" angle="228.60" type="bike" speed="2.91" pos="4.01" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="24.80">
-        <vehicle id="NE" x="28.89" y="73.11" angle="127.75" type="bike" speed="4.50" pos="10.65" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="29.10" y="73.58" angle="126.31" type="bike" speed="4.50" pos="10.65" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="22.32" y="71.04" angle="166.91" type="bike" speed="4.60" pos="10.86" lane=":gneJ1_1_0" slope="0.00"/>
-        <vehicle id="NW" x="20.65" y="78.63" angle="219.00" type="bike" speed="2.99" pos="4.31" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="20.47" y="78.79" angle="218.35" type="bike" speed="2.99" pos="4.31" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="24.90">
-        <vehicle id="NE" x="29.27" y="72.83" angle="127.47" type="bike" speed="4.59" pos="11.10" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="29.48" y="73.30" angle="126.34" type="bike" speed="4.59" pos="11.10" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="22.38" y="70.57" angle="170.61" type="bike" speed="4.69" pos="11.33" lane=":gneJ1_1_0" slope="0.00"/>
-        <vehicle id="NW" x="20.45" y="78.40" angle="219.32" type="bike" speed="3.11" pos="4.62" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="20.27" y="78.55" angle="218.39" type="bike" speed="3.11" pos="4.62" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="25.00">
-        <vehicle id="NE" x="29.94" y="72.55" angle="123.24" type="bike" speed="4.67" pos="11.57" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="29.99" y="73.06" angle="123.28" type="bike" speed="4.67" pos="11.57" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="22.43" y="70.09" angle="173.15" type="bike" speed="4.80" pos="11.81" lane=":gneJ1_1_0" slope="0.00"/>
-        <vehicle id="NW" x="20.68" y="78.54" angle="214.92" type="bike" speed="3.20" pos="4.94" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="20.59" y="78.74" angle="211.87" type="bike" speed="3.20" pos="4.94" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="25.10">
-        <vehicle id="NE" x="30.41" y="72.42" angle="117.65" type="bike" speed="4.78" pos="12.05" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="30.46" y="72.91" angle="118.09" type="bike" speed="4.78" pos="12.05" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="22.49" y="69.60" angle="173.15" type="bike" speed="4.91" pos="12.30" lane=":gneJ1_1_0" slope="0.00"/>
-        <vehicle id="NW" x="20.38" y="78.41" angle="223.49" type="bike" speed="3.30" pos="5.27" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="20.30" y="78.60" angle="221.13" type="bike" speed="3.30" pos="5.27" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="25.20">
-        <vehicle id="NE" x="30.88" y="72.30" angle="111.98" type="bike" speed="4.84" pos="12.53" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="30.93" y="72.76" angle="112.96" type="bike" speed="4.84" pos="12.53" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="22.55" y="69.11" angle="173.15" type="bike" speed="4.99" pos="12.80" lane=":gneJ1_1_0" slope="0.00"/>
-        <vehicle id="NW" x="20.06" y="78.28" angle="232.65" type="bike" speed="3.38" pos="5.61" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="19.99" y="78.46" angle="231.08" type="bike" speed="3.38" pos="5.61" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="25.30">
-        <vehicle id="NE" x="31.36" y="72.19" angle="105.46" type="bike" speed="4.91" pos="13.02" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="31.40" y="72.61" angle="107.76" type="bike" speed="4.91" pos="13.02" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="22.61" y="68.60" angle="173.15" type="bike" speed="5.06" pos="13.31" lane=":gneJ1_1_0" slope="0.00"/>
-        <vehicle id="NW" x="19.75" y="78.15" angle="241.98" type="bike" speed="3.44" pos="5.95" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="19.68" y="78.31" angle="241.12" type="bike" speed="3.44" pos="5.95" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="25.40">
-        <vehicle id="NE" x="31.85" y="72.09" angle="104.31" type="bike" speed="4.98" pos="13.52" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="31.89" y="72.46" angle="107.65" type="bike" speed="4.98" pos="13.52" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="22.67" y="68.09" angle="173.15" type="bike" speed="5.14" pos="13.82" lane=":gneJ1_1_0" slope="0.00"/>
-        <vehicle id="NW" x="19.42" y="78.01" angle="251.03" type="bike" speed="3.52" pos="6.30" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="19.36" y="78.16" angle="250.68" type="bike" speed="3.52" pos="6.30" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="25.50">
-        <vehicle id="NE" x="32.35" y="72.00" angle="103.13" type="bike" speed="5.05" pos="14.03" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="32.38" y="72.31" angle="107.17" type="bike" speed="5.05" pos="14.03" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="22.74" y="67.57" angle="173.15" type="bike" speed="5.20" pos="14.34" lane=":gneJ1_1_0" slope="0.00"/>
-        <vehicle id="NW" x="19.09" y="77.87" angle="246.73" type="bike" speed="3.58" pos="6.66" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="19.03" y="78.01" angle="244.90" type="bike" speed="3.58" pos="6.66" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="25.60">
-        <vehicle id="NE" x="32.85" y="71.90" angle="102.29" type="bike" speed="5.14" pos="14.54" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="32.88" y="72.18" angle="106.43" type="bike" speed="5.14" pos="14.54" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="22.79" y="67.12" angle="173.31" type="bike" speed="5.28" pos="0.08" lane="gneE1_0" slope="0.00"/>
-        <vehicle id="NW" x="18.76" y="77.72" angle="246.81" type="bike" speed="3.68" pos="7.03" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="18.70" y="77.86" angle="244.90" type="bike" speed="3.68" pos="7.03" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="25.70">
-        <vehicle id="NE" x="33.37" y="71.82" angle="101.33" type="bike" speed="5.20" pos="15.06" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="33.39" y="72.06" angle="105.54" type="bike" speed="5.20" pos="15.06" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="22.79" y="66.58" angle="175.45" type="bike" speed="5.34" pos="0.61" lane="gneE1_0" slope="0.00"/>
-        <vehicle id="NW" x="18.41" y="77.58" angle="246.86" type="bike" speed="3.77" pos="7.41" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="18.36" y="77.70" angle="244.90" type="bike" speed="3.77" pos="7.41" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="25.80">
-        <vehicle id="NE" x="33.89" y="71.74" angle="100.30" type="bike" speed="5.29" pos="15.59" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="33.91" y="71.94" angle="104.54" type="bike" speed="5.29" pos="15.59" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="22.80" y="66.04" angle="177.64" type="bike" speed="5.44" pos="1.15" lane="gneE1_0" slope="0.00"/>
-        <vehicle id="NW" x="18.40" y="77.58" angle="247.02" type="bike" speed="3.87" pos="7.79" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="18.39" y="77.69" angle="244.79" type="bike" speed="3.87" pos="7.79" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="25.90">
-        <vehicle id="NE" x="34.42" y="71.68" angle="99.24" type="bike" speed="5.36" pos="16.13" lane=":gneJ1_3_0" slope="0.00"/>
+        <vehicle id="NE" x="34.44" y="71.82" angle="103.83" type="bike" speed="5.36" pos="16.13" lane=":gneJ1_3_0" slope="0.00"/>
         <vehicle id="NS" x="22.81" y="65.49" angle="179.29" type="bike" speed="5.51" pos="1.71" lane="gneE1_0" slope="0.00"/>
-        <vehicle id="NW" x="18.00" y="77.53" angle="252.49" type="bike" speed="3.99" pos="8.19" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="17.99" y="77.63" angle="250.38" type="bike" speed="3.99" pos="8.19" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="26.00">
-        <vehicle id="NE" x="35.11" y="71.65" angle="96.82" type="bike" speed="5.45" pos="0.30" lane="gneE2_0" slope="0.00"/>
+        <vehicle id="NE" x="35.11" y="71.74" angle="101.64" type="bike" speed="5.45" pos="0.30" lane="gneE2_0" slope="0.00"/>
         <vehicle id="NS" x="22.81" y="64.93" angle="179.29" type="bike" speed="5.53" pos="2.26" lane="gneE1_0" slope="0.00"/>
-        <vehicle id="NW" x="17.59" y="77.49" angle="258.14" type="bike" speed="4.09" pos="8.60" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="17.59" y="77.56" angle="255.78" type="bike" speed="4.09" pos="8.60" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="26.10">
-        <vehicle id="NE" x="35.66" y="71.64" angle="94.43" type="bike" speed="5.51" pos="0.85" lane="gneE2_0" slope="0.00"/>
+        <vehicle id="NE" x="35.66" y="71.70" angle="98.69" type="bike" speed="5.51" pos="0.85" lane="gneE2_0" slope="0.00"/>
         <vehicle id="NS" x="22.82" y="64.38" angle="179.29" type="bike" speed="5.55" pos="2.81" lane="gneE1_0" slope="0.00"/>
-        <vehicle id="NW" x="17.18" y="77.44" angle="263.83" type="bike" speed="4.17" pos="9.02" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="17.18" y="77.49" angle="261.25" type="bike" speed="4.17" pos="9.02" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="26.20">
-        <vehicle id="NE" x="36.21" y="71.64" angle="91.85" type="bike" speed="5.54" pos="1.41" lane="gneE2_0" slope="0.00"/>
+        <vehicle id="NE" x="36.21" y="71.68" angle="95.71" type="bike" speed="5.54" pos="1.41" lane="gneE2_0" slope="0.00"/>
         <vehicle id="NS" x="22.83" y="63.83" angle="179.29" type="bike" speed="5.51" pos="3.37" lane="gneE1_0" slope="0.00"/>
-        <vehicle id="NW" x="16.76" y="77.40" angle="263.74" type="bike" speed="4.28" pos="9.45" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="16.75" y="77.42" angle="260.88" type="bike" speed="4.28" pos="9.45" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="26.30">
-        <vehicle id="NE" x="36.76" y="71.64" angle="90.53" type="bike" speed="5.50" pos="1.96" lane="gneE2_0" slope="0.00"/>
+        <vehicle id="NE" x="36.76" y="71.66" angle="93.78" type="bike" speed="5.50" pos="1.96" lane="gneE2_0" slope="0.00"/>
         <vehicle id="NS" x="22.83" y="63.28" angle="179.29" type="bike" speed="5.50" pos="3.92" lane="gneE1_0" slope="0.00"/>
-        <vehicle id="NW" x="16.32" y="77.35" angle="263.75" type="bike" speed="4.34" pos="9.88" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="16.32" y="77.36" angle="261.13" type="bike" speed="4.34" pos="9.88" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="26.40">
-        <vehicle id="NE" x="37.31" y="71.64" angle="90.28" type="bike" speed="5.50" pos="2.51" lane="gneE2_0" slope="0.00"/>
+        <vehicle id="NE" x="37.31" y="71.65" angle="92.77" type="bike" speed="5.50" pos="2.51" lane="gneE2_0" slope="0.00"/>
         <vehicle id="NS" x="22.84" y="62.72" angle="179.29" type="bike" speed="5.55" pos="4.47" lane="gneE1_0" slope="0.00"/>
-        <vehicle id="NW" x="15.88" y="77.30" angle="263.76" type="bike" speed="4.46" pos="10.33" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="15.88" y="77.30" angle="261.69" type="bike" speed="4.46" pos="10.33" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="26.50">
-        <vehicle id="NE" x="37.87" y="71.65" angle="90.11" type="bike" speed="5.55" pos="3.06" lane="gneE2_0" slope="0.00"/>
+        <vehicle id="NE" x="37.87" y="71.65" angle="91.74" type="bike" speed="5.55" pos="3.06" lane="gneE2_0" slope="0.00"/>
         <vehicle id="NS" x="22.85" y="62.17" angle="179.29" type="bike" speed="5.55" pos="5.03" lane="gneE1_0" slope="0.00"/>
-        <vehicle id="NW" x="15.43" y="77.25" angle="263.77" type="bike" speed="4.54" pos="10.78" lane=":gneJ1_0_0" slope="0.00"/>
+        <vehicle id="NW" x="15.43" y="77.25" angle="262.18" type="bike" speed="4.54" pos="10.78" lane=":gneJ1_0_0" slope="0.00"/>
     </timestep>
     <timestep time="26.60">
-        <vehicle id="NE" x="38.42" y="71.65" angle="90.00" type="bike" speed="5.55" pos="3.62" lane="gneE2_0" slope="0.00"/>
+        <vehicle id="NE" x="38.42" y="71.65" angle="91.29" type="bike" speed="5.55" pos="3.62" lane="gneE2_0" slope="0.00"/>
         <vehicle id="NS" x="22.85" y="61.61" angle="179.29" type="bike" speed="5.54" pos="5.58" lane="gneE1_0" slope="0.00"/>
-        <vehicle id="NW" x="15.09" y="77.21" angle="263.70" type="bike" speed="4.64" pos="0.04" lane="gneE5_0" slope="0.00"/>
+        <vehicle id="NW" x="15.09" y="77.21" angle="262.57" type="bike" speed="4.64" pos="0.04" lane="gneE5_0" slope="0.00"/>
     </timestep>
     <timestep time="26.70">
-        <vehicle id="NE" x="38.97" y="71.65" angle="89.93" type="bike" speed="5.50" pos="4.17" lane="gneE2_0" slope="0.00"/>
+        <vehicle id="NE" x="38.97" y="71.65" angle="90.78" type="bike" speed="5.50" pos="4.17" lane="gneE2_0" slope="0.00"/>
         <vehicle id="NS" x="22.86" y="61.06" angle="179.29" type="bike" speed="5.54" pos="6.13" lane="gneE1_0" slope="0.00"/>
-        <vehicle id="NW" x="14.62" y="77.21" angle="265.49" type="bike" speed="4.75" pos="0.52" lane="gneE5_0" slope="0.00"/>
+        <vehicle id="NW" x="14.62" y="77.21" angle="264.69" type="bike" speed="4.75" pos="0.52" lane="gneE5_0" slope="0.00"/>
     </timestep>
     <timestep time="26.80">
-        <vehicle id="NE" x="39.52" y="71.65" angle="89.89" type="bike" speed="5.51" pos="4.72" lane="gneE2_0" slope="0.00"/>
+        <vehicle id="NE" x="39.52" y="71.65" angle="90.44" type="bike" speed="5.51" pos="4.72" lane="gneE2_0" slope="0.00"/>
         <vehicle id="NS" x="22.87" y="60.51" angle="179.29" type="bike" speed="5.53" pos="6.69" lane="gneE1_0" slope="0.00"/>
-        <vehicle id="NW" x="14.13" y="77.20" angle="267.32" type="bike" speed="4.85" pos="1.00" lane="gneE5_0" slope="0.00"/>
+        <vehicle id="NW" x="14.13" y="77.20" angle="266.76" type="bike" speed="4.85" pos="1.00" lane="gneE5_0" slope="0.00"/>
     </timestep>
     <timestep time="26.90">
-        <vehicle id="NE" x="40.08" y="71.65" angle="89.86" type="bike" speed="5.54" pos="5.27" lane="gneE2_0" slope="0.00"/>
+        <vehicle id="NE" x="40.08" y="71.65" angle="90.22" type="bike" speed="5.54" pos="5.27" lane="gneE2_0" slope="0.00"/>
         <vehicle id="NS" x="22.88" y="59.95" angle="179.29" type="bike" speed="5.51" pos="7.24" lane="gneE1_0" slope="0.00"/>
-        <vehicle id="NW" x="13.64" y="77.20" angle="269.17" type="bike" speed="4.91" pos="1.49" lane="gneE5_0" slope="0.00"/>
+        <vehicle id="NW" x="13.64" y="77.20" angle="268.78" type="bike" speed="4.91" pos="1.49" lane="gneE5_0" slope="0.00"/>
     </timestep>
     <timestep time="27.00">
-        <vehicle id="NE" x="40.63" y="71.66" angle="89.84" type="bike" speed="5.52" pos="5.82" lane="gneE2_0" slope="0.00"/>
+        <vehicle id="NE" x="40.63" y="71.66" angle="90.08" type="bike" speed="5.52" pos="5.82" lane="gneE2_0" slope="0.00"/>
         <vehicle id="NS" x="22.88" y="59.40" angle="179.29" type="bike" speed="5.53" pos="7.79" lane="gneE1_0" slope="0.00"/>
-        <vehicle id="NW" x="13.14" y="77.19" angle="269.34" type="bike" speed="4.99" pos="1.99" lane="gneE5_0" slope="0.00"/>
+        <vehicle id="NW" x="13.14" y="77.19" angle="269.07" type="bike" speed="4.99" pos="1.99" lane="gneE5_0" slope="0.00"/>
     </timestep>
     <timestep time="27.10">
-        <vehicle id="NE" x="41.18" y="71.66" angle="89.83" type="bike" speed="5.50" pos="6.37" lane="gneE2_0" slope="0.00"/>
+        <vehicle id="NE" x="41.18" y="71.66" angle="89.98" type="bike" speed="5.50" pos="6.37" lane="gneE2_0" slope="0.00"/>
         <vehicle id="NS" x="22.89" y="58.85" angle="179.29" type="bike" speed="5.51" pos="8.34" lane="gneE1_0" slope="0.00"/>
-        <vehicle id="NW" x="12.64" y="77.19" angle="269.34" type="bike" speed="5.05" pos="2.50" lane="gneE5_0" slope="0.00"/>
+        <vehicle id="NW" x="12.64" y="77.19" angle="269.16" type="bike" speed="5.05" pos="2.50" lane="gneE5_0" slope="0.00"/>
     </timestep>
     <timestep time="27.20">
-        <vehicle id="NE" x="41.73" y="71.66" angle="89.82" type="bike" speed="5.54" pos="6.93" lane="gneE2_0" slope="0.00"/>
+        <vehicle id="NE" x="41.73" y="71.66" angle="89.92" type="bike" speed="5.54" pos="6.93" lane="gneE2_0" slope="0.00"/>
         <vehicle id="NS" x="22.90" y="58.30" angle="179.29" type="bike" speed="5.50" pos="8.89" lane="gneE1_0" slope="0.00"/>
-        <vehicle id="NW" x="12.12" y="77.18" angle="269.34" type="bike" speed="5.15" pos="3.01" lane="gneE5_0" slope="0.00"/>
+        <vehicle id="NW" x="12.12" y="77.18" angle="269.22" type="bike" speed="5.15" pos="3.01" lane="gneE5_0" slope="0.00"/>
     </timestep>
     <timestep time="27.30">
-        <vehicle id="NE" x="42.29" y="71.66" angle="89.81" type="bike" speed="5.55" pos="7.48" lane="gneE2_0" slope="0.00"/>
+        <vehicle id="NE" x="42.29" y="71.66" angle="89.88" type="bike" speed="5.55" pos="7.48" lane="gneE2_0" slope="0.00"/>
         <vehicle id="NS" x="22.90" y="57.75" angle="179.29" type="bike" speed="5.52" pos="9.45" lane="gneE1_0" slope="0.00"/>
-        <vehicle id="NW" x="11.60" y="77.17" angle="269.34" type="bike" speed="5.24" pos="3.54" lane="gneE5_0" slope="0.00"/>
+        <vehicle id="NW" x="11.60" y="77.17" angle="269.26" type="bike" speed="5.24" pos="3.54" lane="gneE5_0" slope="0.00"/>
     </timestep>
     <timestep time="27.40">
-        <vehicle id="NE" x="42.84" y="71.66" angle="89.81" type="bike" speed="5.55" pos="8.04" lane="gneE2_0" slope="0.00"/>
+        <vehicle id="NE" x="42.84" y="71.66" angle="89.85" type="bike" speed="5.55" pos="8.04" lane="gneE2_0" slope="0.00"/>
         <vehicle id="NS" x="22.91" y="57.20" angle="179.29" type="bike" speed="5.50" pos="10.00" lane="gneE1_0" slope="0.00"/>
-        <vehicle id="NW" x="11.07" y="77.17" angle="269.34" type="bike" speed="5.31" pos="4.07" lane="gneE5_0" slope="0.00"/>
+        <vehicle id="NW" x="11.07" y="77.17" angle="269.28" type="bike" speed="5.31" pos="4.07" lane="gneE5_0" slope="0.00"/>
     </timestep>
     <timestep time="27.50">
-        <vehicle id="NE" x="43.40" y="71.67" angle="89.81" type="bike" speed="5.55" pos="8.59" lane="gneE2_0" slope="0.00"/>
+        <vehicle id="NE" x="43.40" y="71.67" angle="89.83" type="bike" speed="5.55" pos="8.59" lane="gneE2_0" slope="0.00"/>
         <vehicle id="NS" x="22.92" y="56.64" angle="179.29" type="bike" speed="5.54" pos="10.55" lane="gneE1_0" slope="0.00"/>
-        <vehicle id="NW" x="10.53" y="77.16" angle="269.34" type="bike" speed="5.39" pos="4.61" lane="gneE5_0" slope="0.00"/>
+        <vehicle id="NW" x="10.53" y="77.16" angle="269.30" type="bike" speed="5.39" pos="4.61" lane="gneE5_0" slope="0.00"/>
     </timestep>
     <timestep time="27.60">
-        <vehicle id="NE" x="43.95" y="71.67" angle="89.80" type="bike" speed="5.55" pos="9.15" lane="gneE2_0" slope="0.00"/>
+        <vehicle id="NE" x="43.95" y="71.67" angle="89.82" type="bike" speed="5.55" pos="9.15" lane="gneE2_0" slope="0.00"/>
         <vehicle id="NS" x="22.92" y="56.09" angle="179.29" type="bike" speed="5.55" pos="11.10" lane="gneE1_0" slope="0.00"/>
-        <vehicle id="NW" x="9.98" y="77.16" angle="269.34" type="bike" speed="5.49" pos="5.15" lane="gneE5_0" slope="0.00"/>
+        <vehicle id="NW" x="9.98" y="77.16" angle="269.32" type="bike" speed="5.49" pos="5.15" lane="gneE5_0" slope="0.00"/>
     </timestep>
     <timestep time="27.70">
-        <vehicle id="NE" x="44.50" y="71.67" angle="89.80" type="bike" speed="5.51" pos="9.70" lane="gneE2_0" slope="0.00"/>
+        <vehicle id="NE" x="44.50" y="71.67" angle="89.82" type="bike" speed="5.51" pos="9.70" lane="gneE2_0" slope="0.00"/>
         <vehicle id="NS" x="22.93" y="55.54" angle="179.29" type="bike" speed="5.51" pos="11.66" lane="gneE1_0" slope="0.00"/>
-        <vehicle id="NW" x="9.43" y="77.15" angle="269.34" type="bike" speed="5.50" pos="5.70" lane="gneE5_0" slope="0.00"/>
+        <vehicle id="NW" x="9.43" y="77.15" angle="269.32" type="bike" speed="5.50" pos="5.70" lane="gneE5_0" slope="0.00"/>
     </timestep>
     <timestep time="27.80">
-        <vehicle id="NE" x="45.06" y="71.67" angle="89.80" type="bike" speed="5.52" pos="10.25" lane="gneE2_0" slope="0.00"/>
+        <vehicle id="NE" x="45.06" y="71.67" angle="89.81" type="bike" speed="5.52" pos="10.25" lane="gneE2_0" slope="0.00"/>
         <vehicle id="NS" x="22.94" y="54.99" angle="179.29" type="bike" speed="5.50" pos="12.21" lane="gneE1_0" slope="0.00"/>
-        <vehicle id="NW" x="8.88" y="77.14" angle="269.34" type="bike" speed="5.51" pos="6.25" lane="gneE5_0" slope="0.00"/>
+        <vehicle id="NW" x="8.88" y="77.14" angle="269.33" type="bike" speed="5.51" pos="6.25" lane="gneE5_0" slope="0.00"/>
     </timestep>
     <timestep time="27.90">
-        <vehicle id="NE" x="45.61" y="71.67" angle="89.80" type="bike" speed="5.53" pos="10.80" lane="gneE2_0" slope="0.00"/>
+        <vehicle id="NE" x="45.61" y="71.67" angle="89.81" type="bike" speed="5.53" pos="10.80" lane="gneE2_0" slope="0.00"/>
         <vehicle id="NS" x="22.94" y="54.44" angle="179.29" type="bike" speed="5.51" pos="12.76" lane="gneE1_0" slope="0.00"/>
-        <vehicle id="NW" x="8.33" y="77.14" angle="269.34" type="bike" speed="5.50" pos="6.80" lane="gneE5_0" slope="0.00"/>
+        <vehicle id="NW" x="8.33" y="77.14" angle="269.33" type="bike" speed="5.50" pos="6.80" lane="gneE5_0" slope="0.00"/>
     </timestep>
     <timestep time="28.00">
         <vehicle id="NE" x="46.16" y="71.67" angle="89.80" type="bike" speed="5.50" pos="11.35" lane="gneE2_0" slope="0.00"/>

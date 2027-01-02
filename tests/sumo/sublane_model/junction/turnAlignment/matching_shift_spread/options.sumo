@@ -1,0 +1,5 @@
+--no-step-log --net-file=net.net.xml -r input_routes.rou.xml
+--lateral-resolution 0.4
+--step-length 0.1
+--fcd-output fcd.xml --fcd-output.attributes lane,pos,speed,posLat,speedLat
+--device.fcd.begin 20 -e 30
