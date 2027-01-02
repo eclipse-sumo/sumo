@@ -25,3 +25,9 @@ overtaking_right_emergency
 
 # do not overtake on designated bus stops
 busstop
+
+# overtaking on the right is allowed while driving on an acceleration lane
+overtaking_right_accel_lane
+
+# merging from an acceleration lane past a slower leader on the left
+overtaking_right_accel_lane_merge

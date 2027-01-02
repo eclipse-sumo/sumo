@@ -1,0 +1,10 @@
+<routes>
+    <vType id="slow" sigma="0" speedDev="0" maxSpeed="23"/>
+    <vType id="fast" sigma="0" speedDev="0"/>
+    <flow id="platoon" type="slow" begin="0" end="12" period="2" departPos="2900" departSpeed="max">
+        <route edges="beg2 merge end"/>
+    </flow>
+    <vehicle id="ramp" type="fast" depart="7" departPos="200" departSpeed="max">
+        <route edges="onRamp merge offRamp"/>
+    </vehicle>
+</routes>
