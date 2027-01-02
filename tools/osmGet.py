@@ -86,6 +86,12 @@ NORTH_AMERICA = [
 
 
 def readCompressed(options, urls, context, query, roadTypesJSON, getShapes, filename):
+    nodeQuery = query
+    if options.selection_polygon:
+        bounds = " ".join("%s %s" % (lat, lon) for lon, lat in options.vertices)
+        query += '<polygon-query bounds="%s"/>' % bounds
+        # A standalone node query must intersect the polygon with the current tile.
+        nodeQuery = '<query type="node">%s</query>' % query
     # generate query string for each road-type category
     queryStringNode = []
 
@@ -160,7 +166,7 @@ def readCompressed(options, urls, context, query, roadTypesJSON, getShapes, file
         <item from="waysBB4"/>
         <item from="relsBB4"/>
     </union>
-    """ % ("\n".join(queryStringNode), query)
+    """ % ("\n".join(queryStringNode), nodeQuery)
 
     elif queryStringNode:
         unionQueryString = """
@@ -185,7 +191,7 @@ def readCompressed(options, urls, context, query, roadTypesJSON, getShapes, file
     <union>
         <item/>
         <recurse type="way-node"/>
-    </union>""" % query
+    </union>""" % nodeQuery
 
     finalQuery = """<osm-script timeout="240" element-limit="1073741824">
         %s
@@ -249,6 +255,21 @@ def readCompressed(options, urls, context, query, roadTypesJSON, getShapes, file
             raise
 
 
+def parseSelectionPolygon(value):
+    try:
+        vertices = [tuple(map(float, point.split(","))) for point in value.split()]
+        if len(set(vertices)) >= 3 and all(-180 <= x <= 180 and -90 <= y <= 90 for x, y in vertices):
+            # Translate to the first corner to retain precision for small polygons.
+            x0, y0 = vertices[0]
+            area = sum((x - x0) * (v - y0) - (u - x0) * (y - y0)
+                       for (x, y), (u, v) in zip(vertices, vertices[1:]))
+            if area != 0:
+                return vertices
+    except ValueError:
+        pass
+    raise ValueError("--selection-polygon requires at least three lon,lat vertices enclosing an area.")
+
+
 def get_options(args):
     optParser = sumolib.options.ArgumentParser(description="Get network from OpenStreetMap")
     optParser.add_argument("-p", "--prefix", category="output", default="osm", help="for output file")
@@ -261,6 +282,8 @@ def get_options(args):
     optParser.add_argument("-a", "--area", type=int, help="area id to retrieve")
     optParser.add_argument("-x", "--polygon", category="processing",
                            help="calculate bounding box from polygon data in file")
+    optParser.add_argument("--selection-polygon", category="input",
+                           help="retrieve a polygon given as space-separated lon,lat pairs")
     optParser.add_argument("-u", "--url", default="dressel,dressel-na,hpi,oapi,pcoffee",
                            help="Download from the given Overpass server(s)")
     optParser.add_argument("-w", "--wikidata", action="store_true",
@@ -283,7 +306,14 @@ def get_options(args):
     optParser.add_argument("-v", "--verbose", action="store_true",
                            default=False, help="tell me what you are doing")
     options = optParser.parse_args(args=args)
-    if not options.bbox and not options.area and not options.polygon:
+    if options.selection_polygon is not None:
+        if options.bbox or options.area or options.polygon:
+            optParser.error("--selection-polygon supplies its own download boundary.")
+        try:
+            options.vertices = parseSelectionPolygon(options.selection_polygon)
+        except ValueError as e:
+            optParser.error(str(e))
+    elif not options.bbox and not options.area and not options.polygon:
         optParser.error("At least one of 'bbox' and 'area' and 'polygon' has to be set.")
     if options.bbox:
         west, south, east, north = [float(v) for v in options.bbox.split(',')]
@@ -294,6 +324,8 @@ def get_options(args):
 
 def get(args=None):
     options = get_options(args)
+    if options.selection_polygon:
+        west, south, east, north = sumolib.shapes.polygon.getBoundingBox(options.vertices)
     if options.polygon:
         west = 1e400
         south = 1e400
@@ -343,7 +375,7 @@ def get(args=None):
             options.area += 3600000000
         readCompressed(options, urls, context, '<area-query ref="%s"/>' %
                        options.area, roadTypesJSON, options.shapes, options.prefix + "_city" + suffix)
-    if options.bbox or options.polygon:
+    if options.bbox or options.polygon or options.selection_polygon:
         if options.tiles == 1:
             readCompressed(options, urls, context,
                            '<bbox-query n="%s" s="%s" w="%s" e="%s"/>' % (north, south, west, east),

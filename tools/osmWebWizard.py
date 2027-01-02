@@ -204,12 +204,17 @@ class Builder(object):
         # output name for the net file, will be used by osmBuild, randomTrips and sumo-gui
         self.filename("net", ".net.xml.gz")
 
-        if self.data.get("coords") is None:
+        if self.data.get("coords") is None and self.data.get("selectionPolygon") is None:
             # fixed input testing mode
             self.files["osm"] = self.data['osm']
         else:
             self.report(self.TL("Downloading map data"))
-            osmArgs = ["-b=" + (",".join(map(str, self.data["coords"]))), "-p", self.prefix, "-d", self.tmp, "-z"]
+            osmArgs = ["-p", self.prefix, "-d", self.tmp, "-z"]
+            if self.data.get("selectionPolygon") is not None:
+                osmGet.parseSelectionPolygon(self.data["selectionPolygon"])
+                osmArgs.append("--selection-polygon=" + self.data["selectionPolygon"])
+            else:
+                osmArgs.append("-b=" + ",".join(map(str, self.data["coords"])))
             if self.data.get("poly"):
                 osmArgs.append("--shapes")
             if self.data.get("osmMirror"):
@@ -738,9 +743,11 @@ def get_parser():
     parser.add_argument("--osm-file", dest="osmFile", fix_path=True, type=parser.file,
                         help="use input file from path.")
     parser.add_argument("--test-output", dest="testOutputDir",
-                        help="Run non-interactively on '--osm-file' or '--bbox' and " +
+                        help="Run non-interactively on an OSM file, bounding box or polygon and "
                         "write output to the given directory.")
-    parser.add_argument("--bbox", help="bounding box to retrieve in geo coordinates west,south,east,north.")
+    area = parser.add_mutually_exclusive_group()
+    area.add_argument("--bbox", help="bounding box to retrieve in geo coordinates west,south,east,north.")
+    area.add_argument("--selection-polygon", help="download a polygon given as space-separated lon,lat pairs")
     parser.add_argument("-o", "--output", dest="outputDir",
                         help="Write output to the given folder rather than creating a name based on the timestamp")
     parser.add_argument("--address", default="", help="Address for the web socket or server.")
@@ -798,7 +805,7 @@ def options_to_data(options):
             if mode:
                 ptModes[mode] = True
     osmFile = options.osmFile
-    if osmFile is None and options.bbox is None:
+    if osmFile is None and options.bbox is None and options.selection_polygon is None:
         osmFile = "osm_bbox.osm.xml"
     data = {
         "begin": options.begin,
@@ -813,6 +820,7 @@ def options_to_data(options):
         "verbose": options.verbose,
         "carOnlyNetwork": options.carOnlyNetwork,
         "coords": options.bbox.split(",") if options.bbox else None,
+        "selectionPolygon": options.selection_polygon,
         "options": options.netconvert_options,
     }
     if osmFile is not None:
@@ -834,7 +842,9 @@ def options_to_data(options):
 
 def data_to_args(data, baseDir=None):
     args = []
-    if data.get("coords"):
+    if data.get("selectionPolygon"):
+        args.append("--selection-polygon=" + data["selectionPolygon"])
+    elif data.get("coords"):
         args.append("--bbox=" + ",".join(map(str, data["coords"])))
     elif data.get("osm"):
         osmPath = data["osm"]
@@ -895,7 +905,8 @@ def data_to_args(data, baseDir=None):
 def main(options):
     if options.port is None:
         options.port = DEFAULT_PORT if options.remote else 0
-    if options.testOutputDir is not None or options.bbox is not None or options.osmFile is not None:
+    if any(value is not None for value in (options.testOutputDir, options.bbox, options.selection_polygon,
+                                           options.osmFile)):
         data = options_to_data(options)
         builder = Builder(data, True)
         builder.build()
