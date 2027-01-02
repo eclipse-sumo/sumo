@@ -5,5 +5,8 @@ activitygen-example
 activitygen-example_v
 no_gates
 
+# Sampled departures before the simulation start are omitted.
+departure_variation_at_start
+
 # Checks how mode choice works
 mode_choice

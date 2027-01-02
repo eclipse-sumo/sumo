@@ -1,0 +1,15 @@
+<city>
+    <general inhabitants="30" households="15" childrenAgeLimit="18" retirementAgeLimit="66" carRate="1" unemploymentRate="0" footDistanceLimit="0" incomingTraffic="0" outgoingTraffic="0" laborDemand="1"/>
+    <parameters carPreference="1" meanTimePerKmInCity="6" freeTimeActivityRate="0" uniformRandomTraffic="0" departureVariation="300"/>
+    <population>
+        <bracket beginAge="30" endAge="60" peopleNbr="30"/>
+    </population>
+    <workHours>
+        <opening hour="90" proportion="1"/>
+        <closing hour="3600" proportion="1"/>
+    </workHours>
+    <streets>
+        <street edge="e01t11" population="30" workPosition="0"/>
+        <street edge="e44t51" population="0" workPosition="30"/>
+    </streets>
+</city>
