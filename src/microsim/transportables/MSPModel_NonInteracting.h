@@ -22,6 +22,7 @@
 
 #include <string>
 #include <limits>
+#include <utility>
 #include <utils/common/SUMOTime.h>
 #include <utils/common/Command.h>
 #include "MSPerson.h"
@@ -63,6 +64,9 @@ public:
 
     /// @brief remove the specified person from the pedestrian simulation
     void remove(MSTransportableStateAdapter* state);
+
+    /// @brief Get the endpoints of a straight-line container transhipment.
+    static std::pair<Position, Position> getTranshipEndpoints(const MSStageMoving& stage);
 
     /// @brief whether movements on intersections are modelled
     bool usingInternalLanes() {
