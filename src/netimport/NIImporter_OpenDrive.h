@@ -109,6 +109,7 @@ protected:
         OPENDRIVE_TAG_CONNECTION,
         OPENDRIVE_TAG_LANELINK,
         OPENDRIVE_TAG_WIDTH,
+        OPENDRIVE_TAG_BORDER,
         OPENDRIVE_TAG_SPEED,
         OPENDRIVE_TAG_ELEVATION,
         OPENDRIVE_TAG_GEOREFERENCE,
@@ -343,6 +344,7 @@ protected:
         double width; //The lane's maximum width
         SVCPermissions permission; //!< The access permissions (set in post-processing)
         std::vector<OpenDriveWidth> widthData;
+        std::vector<OpenDriveWidth> borderData; //!< outer lane border, used if there is no width data
     };
 
 
@@ -767,6 +769,12 @@ protected:
 
     static void sanitizeWidths(OpenDriveEdge* e);
     static void sanitizeWidths(std::vector<OpenDriveLane>& lanes, double length);
+
+    /// @brief derive width records for the lanes that are only described by border records
+    static void computeWidthsFromBorders(OpenDriveLaneSection& sec, const std::string& roadID);
+
+    /// @brief return the record that is valid at the given position, rewritten to start there
+    static OpenDriveWidth getRecordAt(const std::vector<OpenDriveWidth>& records, double s);
 
     static void setStraightConnections(std::vector<OpenDriveLane>& lanes);
     static void recomputeWidths(OpenDriveLaneSection& sec, double start, double end, double sectionStart, double sectionEnd);

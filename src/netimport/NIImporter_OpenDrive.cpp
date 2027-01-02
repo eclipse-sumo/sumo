@@ -24,6 +24,8 @@
 #include <config.h>
 #include <string>
 #include <cmath>
+#include <algorithm>
+#include <set>
 #include <iterator>
 #include <utils/xml/SUMOSAXHandler.h>
 #include <utils/common/UtilExceptions.h>
@@ -106,6 +108,7 @@ SequentialStringBijection::Entry NIImporter_OpenDrive::openDriveTags[] = {
     { "connection",       NIImporter_OpenDrive::OPENDRIVE_TAG_CONNECTION },
     { "laneLink",         NIImporter_OpenDrive::OPENDRIVE_TAG_LANELINK },
     { "width",            NIImporter_OpenDrive::OPENDRIVE_TAG_WIDTH },
+    { "border",           NIImporter_OpenDrive::OPENDRIVE_TAG_BORDER },
     { "speed",            NIImporter_OpenDrive::OPENDRIVE_TAG_SPEED },
     { "elevation",        NIImporter_OpenDrive::OPENDRIVE_TAG_ELEVATION },
     { "geoReference",     NIImporter_OpenDrive::OPENDRIVE_TAG_GEOREFERENCE },
@@ -2627,6 +2630,18 @@ NIImporter_OpenDrive::myStartElement(int element,
             }
         }
         break;
+        case OPENDRIVE_TAG_BORDER: {
+            // object outlines have <border> elements as well
+            if (myElementStack.size() >= 2 && myElementStack[myElementStack.size() - 1] == OPENDRIVE_TAG_LANE) {
+                const double s = attrs.get<double>(OPENDRIVE_ATTR_SOFFSET, myCurrentEdge.id.c_str(), ok);
+                const double a = attrs.get<double>(OPENDRIVE_ATTR_A, myCurrentEdge.id.c_str(), ok);
+                const double b = attrs.get<double>(OPENDRIVE_ATTR_B, myCurrentEdge.id.c_str(), ok);
+                const double c = attrs.get<double>(OPENDRIVE_ATTR_C, myCurrentEdge.id.c_str(), ok);
+                const double d = attrs.get<double>(OPENDRIVE_ATTR_D, myCurrentEdge.id.c_str(), ok);
+                myCurrentEdge.laneSections.back().lanesByDir[myCurrentLaneDirection].back().borderData.push_back(OpenDriveWidth(s, a, b, c, d));
+            }
+        }
+        break;
         case OPENDRIVE_TAG_ACCESS: {
             if (myElementStack.size() >= 2 && myElementStack[myElementStack.size() - 1] == OPENDRIVE_TAG_LANE) {
                 const double pos = attrs.get<double>(OPENDRIVE_ATTR_SOFFSET, myCurrentEdge.id.c_str(), ok);
@@ -2808,6 +2823,7 @@ NIImporter_OpenDrive::myEndElement(int element) {
         }
         break;
         case OPENDRIVE_TAG_LANESECTION: {
+            computeWidthsFromBorders(myCurrentEdge.laneSections.back(), myCurrentEdge.id);
             myCurrentEdge.laneSections.back().buildLaneMapping(myTypeContainer);
         }
         break;
@@ -2911,6 +2927,82 @@ operator<(const NIImporter_OpenDrive::Connection& c1, const NIImporter_OpenDrive
     }
     return c1.toLane < c2.toLane;
 }
+
+void
+NIImporter_OpenDrive::computeWidthsFromBorders(OpenDriveLaneSection& sec, const std::string& roadID) {
+    for (const OpenDriveXMLTag dir : {
+                OPENDRIVE_TAG_LEFT, OPENDRIVE_TAG_RIGHT
+            }) {
+        std::vector<OpenDriveLane>& lanes = sec.lanesByDir[dir];
+        // lane ids are positive on the left and negative on the right
+        const int side = dir == OPENDRIVE_TAG_LEFT ? 1 : -1;
+        // borders are t-coordinates, so they are negative on the right. Files that omit this sign are
+        // recognized by the outermost border because the width of a single lane may start with 0
+        double outermost = 0;
+        for (const OpenDriveLane& l : lanes) {
+            for (const OpenDriveWidth& r : l.borderData) {
+                if (fabs(r.a) > fabs(outermost)) {
+                    outermost = r.a;
+                }
+            }
+        }
+        const int sign = side * outermost < -POSITION_EPS ? -side : side;
+        // without rounding, a lane that is exactly as wide as the minimum width (5.3 - 3.5) could be treated as narrower
+        const auto getWidth = [sign](double outer, double inner) {
+            return sign * std::round((outer - inner) * 1e12) / 1e12;
+        };
+        for (OpenDriveLane& l : lanes) {
+            // width records take precedence over border records
+            if (!l.widthData.empty() || l.borderData.empty()) {
+                continue;
+            }
+            // the border of the center lane is 0
+            std::vector<OpenDriveWidth> inner(1, OpenDriveWidth(0, 0, 0, 0, 0));
+            const int innerID = l.id - side;
+            if (innerID != 0) {
+                const auto it = std::find_if(lanes.begin(), lanes.end(), [innerID](const OpenDriveLane & other) {
+                    return other.id == innerID;
+                });
+                if (it == lanes.end() || it->borderData.empty()) {
+                    WRITE_WARNINGF(TL("Ignoring border of lane '%' in road '%' because the next inner lane has no border."), l.id, roadID);
+                    continue;
+                }
+                inner = it->borderData;
+            }
+            // a new width record starts wherever one of the two borders changes
+            std::set<double> starts;
+            for (const OpenDriveWidth& r : l.borderData) {
+                starts.insert(r.s);
+            }
+            for (const OpenDriveWidth& r : inner) {
+                starts.insert(r.s);
+            }
+            // the width is undefined before both borders are defined
+            starts.erase(starts.begin(), starts.lower_bound(MAX2(l.borderData.front().s, inner.front().s)));
+            for (const double s : starts) {
+                const OpenDriveWidth o = getRecordAt(l.borderData, s);
+                const OpenDriveWidth i = getRecordAt(inner, s);
+                const double a = getWidth(o.a, i.a);
+                l.width = MAX2(l.width, a);
+                l.widthData.push_back(OpenDriveWidth(s, a, getWidth(o.b, i.b), getWidth(o.c, i.c), getWidth(o.d, i.d)));
+            }
+        }
+    }
+}
+
+
+NIImporter_OpenDrive::OpenDriveWidth
+NIImporter_OpenDrive::getRecordAt(const std::vector<OpenDriveWidth>& records, double s) {
+    // records are sorted by their start position
+    int index = 0;
+    while (index + 1 < (int)records.size() && records[index + 1].s <= s) {
+        index++;
+    }
+    const OpenDriveWidth& r = records[index];
+    const double ds = s - r.s;
+    return OpenDriveWidth(s, r.computeAt(s), r.b + 2 * r.c * ds + 3 * r.d * ds * ds, r.c + 3 * r.d * ds, r.d);
+}
+
 
 void
 NIImporter_OpenDrive::sanitizeWidths(OpenDriveEdge* e) {
