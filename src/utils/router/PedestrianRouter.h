@@ -193,6 +193,54 @@ public:
     }
 
 
+    /// @brief Check a fixed turn when a sidewalk leads into a walking area.
+    bool canCrossWalkingArea(const E* from, bool fromForward, const E* to, bool toForward) const {
+        if (!myPedNet->hasBothDirections(from) || !myPedNet->hasBothDirections(to)) {
+            return true;
+        }
+        const auto& fromDirections = myPedNet->getBothDirections(from);
+        const auto& toDirections = myPedNet->getBothDirections(to);
+        const _IntermodalEdge* const source = fromForward ? fromDirections.first : fromDirections.second;
+        const _IntermodalEdge* const target = toForward ? toDirections.first : toDirections.second;
+        std::vector<const _IntermodalEdge*> pending;
+        for (const _IntermodalEdge* next : source->getSuccessors()) {
+            if (next->getEdge() != nullptr && next->getEdge()->isWalkingArea()) {
+                // The simulation can bypass a short walking area.
+                if (next->getLength() <= POSITION_EPS) {
+                    return true;
+                }
+                pending.push_back(next);
+            }
+        }
+        if (pending.empty()) {
+            return true;
+        }
+
+        // The simulation can fall back to a direct lane connection.
+        const L* const fromLane = getSidewalk<E, L>(fromForward ? from : to);
+        const L* const toLane = getSidewalk<E, L>(fromForward ? to : from);
+        const auto& links = fromLane->getOutgoingViaLanes();
+        if (std::any_of(links.begin(), links.end(), [toLane](const auto& link) {
+            return link.first == toLane;
+        })) {
+            return true;
+        }
+
+        for (size_t i = 0; i < pending.size(); ++i) {
+            for (const _IntermodalEdge* next : pending[i]->getSuccessors()) {
+                if (next == target) {
+                    return true;
+                }
+                const E* const edge = next->getEdge();
+                if (edge != nullptr && (edge->isWalkingArea() || edge->isCrossing() || edge->isInternal())
+                        && std::find(pending.begin(), pending.end(), next) == pending.end()) {
+                    pending.push_back(next);
+                }
+            }
+        }
+        return false;
+    }
+
 private:
     const bool myAmClone;
     _InternalRouter* myInternalRouter;

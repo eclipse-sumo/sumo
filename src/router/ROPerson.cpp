@@ -479,24 +479,32 @@ ROPerson::computeRoute(const RORouterProvider& provider,
                 if (edges.size() > 1) {
                     const ROEdge* failPrev = nullptr;
                     const ROEdge* failNext = nullptr;
-                    auto canWalk = [&](bool startForward) -> bool {
-                        const RONode* junction = startForward ? edges.front()->getToJunction() : edges.front()->getFromJunction();
+                    auto canWalk = [&](bool forward) -> bool {
+                        const RONode* junction = forward ? edges.front()->getToJunction() : edges.front()->getFromJunction();
                         for (size_t i = 1; i < edges.size(); ++i) {
                             const ROEdge* const prev = edges[i - 1];
                             const ROEdge* const cur = edges[i];
                             if (cur == prev || cur->isTazConnector() || prev->isTazConnector()) {
+                                forward = true;
                                 junction = cur->getToJunction();
-                            } else if (junction != nullptr && cur->getFromJunction() == junction) {
-                                junction = cur->getToJunction();
-                            } else if (junction != nullptr && cur->getToJunction() == junction) {
-                                junction = cur->getFromJunction();
-                            } else {
+                                continue;
+                            }
+                            const bool nextForward = junction != nullptr && cur->getFromJunction() == junction;
+                            const bool nextBackward = junction != nullptr && cur->getToJunction() == junction;
+                            const bool checkWalkingArea = svc == SVC_PEDESTRIAN
+                                && prev->isNormal() && cur->isNormal()
+                                && prev->getFromJunction() != prev->getToJunction()
+                                && cur->getFromJunction() != cur->getToJunction();
+                            if ((!nextForward && !nextBackward)
+                                    || (checkWalkingArea && !provider.getPedestrianRouter().canCrossWalkingArea(prev, forward, cur, nextForward))) {
                                 if (failPrev == nullptr) {
                                     failPrev = prev;
                                     failNext = cur;
                                 }
                                 return false;
                             }
+                            forward = nextForward;
+                            junction = forward ? cur->getToJunction() : cur->getFromJunction();
                         }
                         return true;
                     };
