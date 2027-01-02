@@ -39,12 +39,12 @@ def get_options(args=None):
     ap = sumolib.options.ArgumentParser(
         description="Map detector locations to a network and write inductionLoop-definitions")
     ap.add_argument("-n", "--net-file", dest="netfile", category="input", type=ap.net_file,
-                    help="define the net file (mandatory)")
-    ap.add_argument("-d", "--detector-file", dest="detfile", category="input", type=ap.file,
+                    required=True, help="define the net file (mandatory)")
+    ap.add_argument("-d", "--detector-file", dest="detfile", category="input", required=True, type=ap.file,
                     help="csv input file with detector ids and coordinates")
     ap.add_argument("--delimiter", default=";",
                     help="the field separator of the detector input file")
-    ap.add_argument("-o", "--output-file", dest="outfile", category="output", type=ap.file,
+    ap.add_argument("-o", "--output-file", dest="outfile", category="output", required=True, type=ap.file,
                     help="define the output file for generated mapped detectors")
     ap.add_argument("--poi-output", category="output", type=ap.file, dest="poiOut",
                     help="file to write the input stop coordinates to")
@@ -68,12 +68,7 @@ def get_options(args=None):
                     help='If set, an induction loop is placed on each lane of the target edges.')
     ap.add_argument("-v", "--verbose", action="store_true", default=False,
                     help="tell me what you are doing")
-    options = ap.parse_args(args=args)
-    if not options.netfile or not options.detfile or not options.outfile:
-        ap.print_help()
-        sys.exit(1)
-
-    return options
+    return ap.parse_args(args=args)
 
 
 def main():
