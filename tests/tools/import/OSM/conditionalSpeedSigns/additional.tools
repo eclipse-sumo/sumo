@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-13 11:02:53.725418 by Eclipse SUMO osmVariableSpeedSigns.py v1.28.0
+<configuration>
+    <osm-file value="osm.xml"/>
+    <net-file value="input_net.net.xml"/>
+    <output-file value="out.add.xml"/>
+    <end value="86700"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <variableSpeedSign id="osmVSS_-100" lanes="-100_0">
+        <step time="600" speed="10"/>
+        <step time="900" speed="5"/>
+        <step time="1500" speed="-1"/>
+    </variableSpeedSign>
+    <variableSpeedSign id="osmVSS_-200" lanes="-200_0">
+        <step time="0" speed="12.5"/>
+        <step time="600" speed="-1"/>
+        <step time="85800" speed="12.5"/>
+        <step time="86700" speed="-1"/>
+    </variableSpeedSign>
+    <variableSpeedSign id="osmVSS_-500" lanes="-500_0">
+        <step time="2400" speed="10"/>
+        <step time="2640" speed="-1"/>
+        <step time="3000" speed="10"/>
+        <step time="3240" speed="-1"/>
+    </variableSpeedSign>
+    <variableSpeedSign id="osmVSS_100" lanes="100_0">
+        <step time="720" speed="4.4704"/>
+        <step time="960" speed="-1"/>
+    </variableSpeedSign>
+    <variableSpeedSign id="osmVSS_500" lanes="500_0">
+        <step time="2400" speed="10"/>
+        <step time="2520" speed="5"/>
+        <step time="2580" speed="10"/>
+        <step time="2640" speed="-1"/>
+        <step time="3000" speed="10"/>
+        <step time="3240" speed="-1"/>
+    </variableSpeedSign>
+    <variableSpeedSign id="osmVSS_600" lanes="600_0">
+        <step time="43200" speed="8.3333333"/>
+        <step time="46800" speed="-1"/>
+    </variableSpeedSign>
+</additional>
