@@ -285,6 +285,11 @@ public:
         // NaN sentinel: the deadband always passes, so the flip reaches the
         // metric at the next barrier even though the speed table did not move
         myAppliedEffort[id] = std::numeric_limits<double>::quiet_NaN();
+        invalidateAll();
+    }
+
+    /// @brief A routing constraint changed for one or more vehicle types.
+    void invalidateAll() {
         myFullFillsPending = 2;
         myMetricStale.store(true, std::memory_order_release);
     }

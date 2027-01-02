@@ -646,6 +646,8 @@ public:
     }
 
 
+    void setParameter(const std::string& key, const std::string& value);
+
     const SUMOVTypeParameter& getParameter() const {
         return myParameter;
     }
