@@ -54,6 +54,13 @@ class InductionLoopDomain(Domain):
         """
         return self._getUniversal(tc.VAR_POSITION, loopID)
 
+    def getLength(self, loopID):
+        """getLength(string) -> double
+
+        Returns the configured detector length in meters.
+        """
+        return self._getUniversal(tc.VAR_LENGTH, loopID)
+
     def getLaneID(self, loopID):
         """getLaneID(string) -> string
 

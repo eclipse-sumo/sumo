@@ -44,7 +44,7 @@
 // ===========================================================================
 MEInductLoop::MEInductLoop(const std::string& id,
                            MESegment* s,
-                           double positionInMeters,
+                           double positionInMeters, double length,
                            const std::string name, const std::string& vTypes,
                            const std::string& nextEdges,
                            int detectPersons) :
@@ -52,6 +52,7 @@ MEInductLoop::MEInductLoop(const std::string& id,
     myName(name),
     mySegment(s),
     myPosition(positionInMeters),
+    myLength(length),
     myMeanData(nullptr, mySegment->getLength(), false, nullptr) {
     myMeanData.setDescription("inductionLoop_" + id);
     s->addDetector(&myMeanData);

@@ -1,6 +1,9 @@
 # Tests the inductionloop API
 inductionloop
 
+# retrieve and subscribe to the length of point and finite-length detectors
+length
+
 # test virtual detection
 override
 
