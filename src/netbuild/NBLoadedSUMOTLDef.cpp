@@ -322,7 +322,6 @@ NBLoadedSUMOTLDef::shiftTLConnectionLaneIndex(NBEdge* edge, int offset, int thre
 
 void
 NBLoadedSUMOTLDef::patchIfCrossingsAdded() {
-    const int size = myTLLogic->getNumLinks();
     int noLinksAll = 0;
     for (NBConnectionVector::const_iterator it = myControlledLinks.begin(); it != myControlledLinks.end(); it++) {
         const NBConnection& c = *it;
@@ -352,8 +351,8 @@ NBLoadedSUMOTLDef::patchIfCrossingsAdded() {
             // collect edges
             EdgeVector fromEdges(numNormalLinks, (NBEdge*)nullptr);
             EdgeVector toEdges(numNormalLinks, (NBEdge*)nullptr);
-            std::vector<int> fromLanes(size, 0);
-            collectEdgeVectors(fromEdges, toEdges, fromLanes);
+            NBConnectionVector additionalLinks;
+            collectEdgeVectors(fromEdges, toEdges, additionalLinks);
             const std::string crossingDefaultState(crossings.size(), 'r');
 
             // rebuild the logic (see NBOwnTLDef.cpp::myCompute)
@@ -363,7 +362,7 @@ NBLoadedSUMOTLDef::patchIfCrossingsAdded() {
             for (const auto& phase : phases) {
                 const std::string state = phase.state.substr(0, numNormalLinks) + crossingDefaultState;
                 NBOwnTLDef::addPedestrianPhases(newLogic, phase.duration, phase.minDur, phase.maxDur, phase.earliestEnd, phase.latestEnd,
-                                                state, crossings, fromEdges, toEdges);
+                                                state, crossings, fromEdges, toEdges, additionalLinks);
             }
             NBOwnTLDef::addPedestrianScramble(newLogic, noLinksAll, TIME2STEPS(10), brakingTime, crossings, fromEdges, toEdges);
 
@@ -377,7 +376,7 @@ NBLoadedSUMOTLDef::patchIfCrossingsAdded() {
 
 
 void
-NBLoadedSUMOTLDef::collectEdgeVectors(EdgeVector& fromEdges, EdgeVector& toEdges, std::vector<int>& fromLanes) const {
+NBLoadedSUMOTLDef::collectEdgeVectors(EdgeVector& fromEdges, EdgeVector& toEdges, NBConnectionVector& additionalLinks) const {
     assert(fromEdges.size() > 0);
     assert(fromEdges.size() == toEdges.size());
     const int size = (int)fromEdges.size();
@@ -389,9 +388,12 @@ NBLoadedSUMOTLDef::collectEdgeVectors(EdgeVector& fromEdges, EdgeVector& toEdges
                 throw ProcessError("Invalid linkIndex " + toString(c.getTLIndex()) + " for traffic light '" + getID() +
                                    "' with " + toString(size) + " links.");
             }
-            fromEdges[c.getTLIndex()] = c.getFrom();
-            toEdges[c.getTLIndex()] = c.getTo();
-            fromLanes[c.getTLIndex()] = c.getFromLane();
+            if (fromEdges[c.getTLIndex()] == nullptr) {
+                fromEdges[c.getTLIndex()] = c.getFrom();
+                toEdges[c.getTLIndex()] = c.getTo();
+            } else {
+                additionalLinks.push_back(c);
+            }
         }
     }
 }

@@ -22,6 +22,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
 #include <vector>
 #include <cassert>
 #include <iterator>
@@ -897,13 +898,14 @@ NBOwnTLDef::hasCrossing(const NBEdge* from, const NBEdge* to, const std::vector<
 std::string
 NBOwnTLDef::addPedestrianPhases(NBTrafficLightLogic* logic, const SUMOTime greenTime, const SUMOTime minDur, const SUMOTime maxDur,
                                 const SUMOTime earliestEnd, const SUMOTime latestEnd,
-                                std::string state, const std::vector<NBNode::Crossing*>& crossings, const EdgeVector& fromEdges, const EdgeVector& toEdges) {
+                                std::string state, const std::vector<NBNode::Crossing*>& crossings, const EdgeVector& fromEdges, const EdgeVector& toEdges,
+                                const NBConnectionVector& additionalLinks) {
     // compute based on length of the crossing if not set by the user
     const SUMOTime pedClearingTime = TIME2STEPS(OptionsCont::getOptions().getInt("tls.crossing-clearance.time"));
     // compute if not set by user: must be able to reach the middle of the second "Richtungsfahrbahn"
     const SUMOTime minPedTime = TIME2STEPS(OptionsCont::getOptions().getInt("tls.crossing-min.time"));
     const std::string orig = state;
-    state = patchStateForCrossings(state, crossings, fromEdges, toEdges);
+    state = patchStateForCrossings(state, crossings, fromEdges, toEdges, additionalLinks);
     if (orig == state) {
         // add step
         logic->addStep(greenTime, state, minDur, maxDur, earliestEnd, latestEnd);
@@ -948,23 +950,29 @@ NBOwnTLDef::addPedestrianPhases(NBTrafficLightLogic* logic, const SUMOTime green
 
 
 std::string
-NBOwnTLDef::patchStateForCrossings(const std::string& state, const std::vector<NBNode::Crossing*>& crossings, const EdgeVector& fromEdges, const EdgeVector& toEdges) {
+NBOwnTLDef::patchStateForCrossings(const std::string& state, const std::vector<NBNode::Crossing*>& crossings, const EdgeVector& fromEdges, const EdgeVector& toEdges,
+                                    const NBConnectionVector& additionalLinks) {
     std::string result = state;
     for (const NBNode::Crossing* cross : crossings) {
-        bool isForbidden = false;
-        for (int i2 = 0; i2 < (int)fromEdges.size() && !isForbidden; ++i2) {
-            // only check connections at this crossings node
-            if (fromEdges[i2] != 0 && toEdges[i2] != 0 && fromEdges[i2]->getToNode() == cross->node) {
-                for (EdgeVector::const_iterator it = cross->edges.begin(); it != cross->edges.end(); ++it) {
-                    const NBEdge* edge = *it;
-                    const LinkDirection i2dir = cross->node->getDirection(fromEdges[i2], toEdges[i2]);
-                    if (state[i2] != 'r' && state[i2] != 's' && (edge == fromEdges[i2] ||
-                            (edge == toEdges[i2] && (i2dir == LinkDirection::STRAIGHT || i2dir == LinkDirection::PARTLEFT || i2dir == LinkDirection::PARTRIGHT)))) {
-                        isForbidden = true;
-                        break;
-                    }
-                }
+        const auto conflicts = [&](const NBEdge* from, const NBEdge* to, int index) {
+            if (from == nullptr || to == nullptr || from->getToNode() != cross->node
+                    || state[index] == 'r' || state[index] == 's') {
+                return false;
             }
+            const LinkDirection dir = cross->node->getDirection(from, to);
+            return std::any_of(cross->edges.begin(), cross->edges.end(), [&](const NBEdge* edge) {
+                return edge == from || (edge == to && (dir == LinkDirection::STRAIGHT
+                        || dir == LinkDirection::PARTLEFT || dir == LinkDirection::PARTRIGHT));
+            });
+        };
+        bool isForbidden = false;
+        for (int i = 0; i < (int)fromEdges.size() && !isForbidden; ++i) {
+            isForbidden = conflicts(fromEdges[i], toEdges[i], i);
+        }
+        if (!isForbidden) {
+            isForbidden = std::any_of(additionalLinks.begin(), additionalLinks.end(), [&](const NBConnection& link) {
+                return conflicts(link.getFrom(), link.getTo(), link.getTLIndex());
+            });
         }
         const int i1 = cross->tlLinkIndex;
         assert(i1 >= 0 && i1 < (int)result.size());
@@ -990,20 +998,24 @@ NBOwnTLDef::patchStateForCrossings(const std::string& state, const std::vector<N
 
     // correct behaviour for roads that are in conflict with a pedestrian crossing
     assert(fromEdges.size() <= result.size());
-    for (int i1 = 0; i1 < (int)fromEdges.size(); ++i1) {
-        if (result[i1] == 'G') {
-            for (const NBNode::Crossing* cross : crossings) {
-                const int i2 = cross->tlLinkIndex;
-                const int i3 = cross->tlLinkIndex2;
-                if (fromEdges[i1] != 0 && toEdges[i1] != 0 && fromEdges[i1]->getToNode() == cross->node) {
-                    if ((result[i2] == 'G' || (i3 >= 0 && result[i3] == 'G'))
-                            && cross->node->mustBrakeForCrossing(fromEdges[i1], toEdges[i1], *cross)) {
-                        result[i1] = 'g';
-                        break;
-                    }
-                }
+    const auto checkYield = [&](const NBEdge* from, const NBEdge* to, int index) {
+        if (result[index] != 'G' || from == nullptr || to == nullptr) {
+            return;
+        }
+        for (const NBNode::Crossing* cross : crossings) {
+            if (from->getToNode() == cross->node
+                    && (result[cross->tlLinkIndex] == 'G' || (cross->tlLinkIndex2 >= 0 && result[cross->tlLinkIndex2] == 'G'))
+                    && cross->node->mustBrakeForCrossing(from, to, *cross)) {
+                result[index] = 'g';
+                break;
             }
         }
+    };
+    for (int i = 0; i < (int)fromEdges.size(); ++i) {
+        checkYield(fromEdges[i], toEdges[i], i);
+    }
+    for (const NBConnection& link : additionalLinks) {
+        checkYield(link.getFrom(), link.getTo(), link.getTLIndex());
     }
     return result;
 }
