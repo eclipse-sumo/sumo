@@ -17,8 +17,14 @@
 ///
 // The representation of a pt platform
 /****************************************************************************/
+#include <utility>
 #include "NBPTPlatform.h"
 NBPTPlatform::NBPTPlatform(Position position, double d): myPos(position), myLength(d) {
+}
+
+
+NBPTPlatform::NBPTPlatform(PositionVector shape):
+    myPos(shape.getCentroid()), myLength(0), myShape(std::move(shape)) {
 }
 
 
@@ -31,10 +37,24 @@ NBPTPlatform::getPos() const {
 void
 NBPTPlatform::reshiftPosition(const double offsetX, const double offsetY) {
     myPos.add(offsetX, offsetY, 0);
+    myShape.add(offsetX, offsetY, 0);
+}
+
+
+void
+NBPTPlatform::mirrorX() {
+    myPos.mul(1, -1);
+    myShape.mirrorX();
 }
 
 
 double
 NBPTPlatform::getLength() const {
     return myLength;
+}
+
+
+const PositionVector&
+NBPTPlatform::getShape() const {
+    return myShape;
 }

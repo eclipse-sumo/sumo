@@ -178,7 +178,7 @@ Loading route-files incrementally from '/home/micha/.texttest/tmp/dynamic_gui.23
 Loading route-files incrementally from '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/test/osm_pt.rou.xml'
 Loading done.
 Simulation version v1_29_0+0819-a43b644d62ef started with time: 0.00.
-Simulation ended at time: 3651.00.
+Simulation ended at time: 3638.00.
 Reason: All vehicles have left the simulation.
 Performance:
  Duration: 13.98s
@@ -189,36 +189,35 @@ Vehicles:
  Inserted: 457
  Running: 0
  Waiting: 0
- Emergency Braking: 1
 Persons:
  Inserted: 190
  Running: 0
 Statistics (avg of 370):
- RouteLength: 1921.41
- Speed: 7.60
- Duration: 353.60
- WaitingTime: 73.71
- TimeLoss: 117.31
- DepartDelay: 9.89
+ RouteLength: 1921.83
+ Speed: 7.64
+ Duration: 352.65
+ WaitingTime: 72.70
+ TimeLoss: 115.55
+ DepartDelay: 10.47
 Bike Statistics (avg of 87):
  RouteLength: 1608.06
- Speed: 4.25
- Duration: 387.37
- WaitingTime: 45.11
- TimeLoss: 82.37
+ Speed: 4.24
+ Duration: 387.46
+ WaitingTime: 45.18
+ TimeLoss: 82.52
  DepartDelay: 0.48
-Pedestrian Statistics (avg of 462 walks):
- RouteLength: 255.78
- Duration: 214.33
- TimeLoss: 28.71
-Ride Statistics (avg of 183 rides):
- WaitingTime: 121.26
- RouteLength: 879.81
- Duration: 121.43
- Bus: 72
- Train: 104
- Aborted: 7
-DijkstraRouter answered 7098 queries and explored 11.17 edges on average.
-DijkstraRouter spent 0.15s answering queries (0.02ms on average).
-DijkstraRouter answered 296 queries and explored 639.77 edges on average.
-DijkstraRouter spent 0.69s answering queries (2.34ms on average).
+Pedestrian Statistics (avg of 469 walks):
+ RouteLength: 251.24
+ Duration: 210.99
+ TimeLoss: 28.52
+Ride Statistics (avg of 189 rides):
+ WaitingTime: 125.80
+ RouteLength: 864.67
+ Duration: 120.54
+ Bus: 77
+ Train: 108
+ Aborted: 4
+DijkstraRouter answered 7221 queries and explored 11.47 edges on average.
+DijkstraRouter spent 0.06s answering queries (0.01ms on average).
+DijkstraRouter answered 296 queries and explored 639.90 edges on average.
+DijkstraRouter spent 0.35s answering queries (1.17ms on average).

@@ -21,6 +21,7 @@
 #include <config.h>
 
 #include <memory>
+#include <optional>
 #include <string>
 #include <utils/common/Parameterised.h>
 #include <utils/geom/Position.h>
@@ -168,9 +169,14 @@ public:
     void setOrigEdgeId(const std::string& origEdgeId) {
         myOrigEdgeId = origEdgeId;
     }
-    void setPTStopLength(double ptStopLength) {
-        myPTStopLength = ptStopLength;
-    }
+    /// @brief Use the selected platform for stop placement.
+    void setPlatform(const NBPTPlatform& platform);
+
+    /// @brief Return the selected platform or the candidate closest to the stop.
+    const NBPTPlatform* getPlatform() const;
+
+    /// @brief Keep polygon placement when creating a corresponding stop on another edge.
+    void copyPlatformShape(const NBPTStop& stop);
 
 private:
     SumoXMLTag myTag;
@@ -204,6 +210,7 @@ private:
     bool myIsPlatform;
 
     std::vector<NBPTPlatform> myPlatformCands;
+    std::optional<NBPTPlatform> myPlatform;
     bool myIsMultipleStopPositions;
     long long int myAreaID;
     double myGivenStartPos;

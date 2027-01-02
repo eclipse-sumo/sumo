@@ -1,0 +1,77 @@
+<osm version="0.6">
+    <node id="1" lat="52.00000" lon="13.00000"/>
+    <node id="2" lat="52.00000" lon="13.00045"/>
+    <node id="3" lat="52.00000" lon="13.00047">
+        <tag k="name" v="Clipped Platform"/>
+        <tag k="public_transport" v="stop_position"/>
+        <tag k="bus" v="yes"/>
+    </node>
+    <node id="4" lat="52.00000" lon="13.00120"/>
+    <node id="5" lat="51.99996" lon="13.00022"/>
+    <node id="6" lat="51.99996" lon="13.000485"/>
+    <node id="7" lat="51.99992" lon="13.000485"/>
+    <node id="8" lat="51.99992" lon="13.00022"/>
+    <node id="9" lat="52.00200" lon="13.00000"/>
+    <node id="10" lat="52.00200" lon="13.00060">
+        <tag k="name" v="Short Platform"/>
+        <tag k="public_transport" v="stop_position"/>
+        <tag k="bus" v="yes"/>
+    </node>
+    <node id="11" lat="52.00200" lon="13.00120"/>
+    <node id="12" lat="52.00196" lon="13.000590"/>
+    <node id="13" lat="52.00196" lon="13.000625"/>
+    <node id="14" lat="52.00192" lon="13.000625"/>
+    <node id="15" lat="52.00192" lon="13.000590"/>
+    <way id="100">
+        <nd ref="1"/>
+        <nd ref="2"/>
+        <tag k="highway" v="residential"/>
+        <tag k="oneway" v="yes"/>
+    </way>
+    <way id="101">
+        <nd ref="2"/>
+        <nd ref="3"/>
+        <nd ref="4"/>
+        <tag k="highway" v="residential"/>
+        <tag k="oneway" v="yes"/>
+    </way>
+    <way id="102">
+        <nd ref="9"/>
+        <nd ref="10"/>
+        <nd ref="11"/>
+        <tag k="highway" v="residential"/>
+        <tag k="oneway" v="yes"/>
+    </way>
+    <way id="200">
+        <nd ref="5"/>
+        <nd ref="6"/>
+        <nd ref="7"/>
+        <nd ref="8"/>
+        <nd ref="5"/>
+        <tag k="area" v="yes"/>
+        <tag k="bus" v="yes"/>
+        <tag k="public_transport" v="platform"/>
+    </way>
+    <way id="201">
+        <nd ref="12"/>
+        <nd ref="13"/>
+        <nd ref="14"/>
+        <nd ref="15"/>
+        <nd ref="12"/>
+        <tag k="area" v="yes"/>
+        <tag k="bus" v="yes"/>
+        <tag k="public_transport" v="platform"/>
+    </way>
+    <relation id="300">
+        <member type="node" ref="3" role="stop"/>
+        <member type="way" ref="200" role="platform"/>
+        <tag k="type" v="public_transport"/>
+        <tag k="public_transport" v="stop_area"/>
+    </relation>
+    <relation id="301">
+        <member type="node" ref="10" role="stop"/>
+        <member type="way" ref="201" role="platform"/>
+        <tag k="type" v="public_transport"/>
+        <tag k="public_transport" v="stop_area"/>
+    </relation>
+</osm>
