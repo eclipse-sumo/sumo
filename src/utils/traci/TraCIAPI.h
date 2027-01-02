@@ -487,6 +487,7 @@ public:
         void setPhaseName(const std::string& tlsID, const std::string& name) const;
         void setProgram(const std::string& tlsID, const std::string& programID) const;
         void setPhaseDuration(const std::string& tlsID, double phaseDuration) const;
+        void setPhaseTotalDuration(const std::string& tlsID, int index, double duration) const;
         void setProgramLogic(const std::string& tlsID, const libsumo::TraCILogic& logic) const;
 
         // aliases for backward compatibility

@@ -217,6 +217,16 @@ TrafficLight::setPhaseDuration(const std::string& tlsID, const double phaseDurat
 
 
 void
+TrafficLight::setPhaseTotalDuration(const std::string& tlsID, int index, double duration) {
+    tcpip::Storage content;
+    StoHelp::writeCompound(content, 2);
+    StoHelp::writeTypedInt(content, index);
+    StoHelp::writeTypedDouble(content, duration);
+    Dom::set(libsumo::TL_PHASE_TOTAL_DURATION, tlsID, &content);
+}
+
+
+void
 TrafficLight::setProgramLogic(const std::string& tlsID, const libsumo::TraCILogic& logic) {
     tcpip::Storage content;
     const bool withOffset = logic.offset != 0.;

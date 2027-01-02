@@ -32,3 +32,6 @@ actuated_conditions
 
 # Overwrite signal program with TraCI-generated phases twice
 setLogic_repeated
+
+# Change one phase in the active program (#10621)
+phase_total_duration

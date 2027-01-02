@@ -48,3 +48,6 @@ getSpentDuration3
 
 # getNextSwitch of a rail signal must not access its deleted initial switch command
 railsignal_getNextSwitch
+
+# Change one phase in the active program (#10621)
+phase_total_duration

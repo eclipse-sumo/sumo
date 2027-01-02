@@ -46,7 +46,7 @@ TraCIServerAPI_TrafficLight::processSet(TraCIServer& server, tcpip::Storage& inp
             && variable != libsumo::VAR_NAME
             && variable != libsumo::TL_CONSTRAINT_REMOVE
             && variable != libsumo::TL_CONSTRAINT_UPDATE
-            && variable != libsumo::TL_CONSTRAINT_ADD
+            && variable != libsumo::TL_CONSTRAINT_ADD && variable != libsumo::TL_PHASE_TOTAL_DURATION
             && variable != libsumo::VAR_PARAMETER) {
         return server.writeErrorStatusCmd(libsumo::CMD_SET_TL_VARIABLE, "Change TLS State: unsupported variable " + toHex(variable, 2) + " specified", outputStorage);
     }
@@ -66,6 +66,13 @@ TraCIServerAPI_TrafficLight::processSet(TraCIServer& server, tcpip::Storage& inp
             case libsumo::TL_PHASE_DURATION:
                 libsumo::TrafficLight::setPhaseDuration(id, StoHelp::readTypedDouble(inputStorage, "The phase duration must be given as a double."));
                 break;
+            case libsumo::TL_PHASE_TOTAL_DURATION: {
+                StoHelp::readCompound(inputStorage, 2, "Expected a phase index and a duration.");
+                const int index = StoHelp::readTypedInt(inputStorage, "The phase index must be an integer.");
+                const double duration = StoHelp::readTypedDouble(inputStorage, "The phase duration must be a double.");
+                libsumo::TrafficLight::setPhaseTotalDuration(id, index, duration);
+                break;
+            }
             case libsumo::TL_RED_YELLOW_GREEN_STATE:
                 libsumo::TrafficLight::setRedYellowGreenState(id, StoHelp::readTypedString(inputStorage, "The phase must be given as a string."));
                 break;

@@ -1841,6 +1841,19 @@ TraCIAPI::TrafficLightScope::setPhaseDuration(const std::string& tlsID, double p
 }
 
 void
+TraCIAPI::TrafficLightScope::setPhaseTotalDuration(const std::string& tlsID, int index, double duration) const {
+    tcpip::Storage content;
+    content.writeUnsignedByte(libsumo::TYPE_COMPOUND);
+    content.writeInt(2);
+    content.writeUnsignedByte(libsumo::TYPE_INTEGER);
+    content.writeInt(index);
+    content.writeUnsignedByte(libsumo::TYPE_DOUBLE);
+    content.writeDouble(duration);
+    myParent.createCommand(libsumo::CMD_SET_TL_VARIABLE, libsumo::TL_PHASE_TOTAL_DURATION, tlsID, &content);
+    myParent.processSet(libsumo::CMD_SET_TL_VARIABLE);
+}
+
+void
 TraCIAPI::TrafficLightScope::setProgramLogic(const std::string& tlsID, const libsumo::TraCILogic& logic) const {
     tcpip::Storage content;
     const bool withOffset = logic.offset != 0.;
