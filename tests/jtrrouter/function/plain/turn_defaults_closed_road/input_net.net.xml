@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-25T08:13:34.833690+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="n.xml"/>
+        <edge-files value="e.xml"/>
+    </input>
+
+    <output>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-internal-links value="true"/>
+    </junctions>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,200.00,0.00" origBoundary="0.00,0.00,200.00,0.00" projParameter="!"/>
+
+    <edge id="AB" from="A" to="B" priority="-1">
+        <lane id="AB_0" index="0" speed="13.89" length="100.00" shape="0.00,-1.60 98.50,-1.60"/>
+    </edge>
+    <edge id="BA" from="B" to="A" priority="-1">
+        <lane id="BA_0" index="0" speed="13.89" length="100.00" shape="98.50,1.60 0.00,1.60"/>
+    </edge>
+    <edge id="BC" from="B" to="C" priority="-1">
+        <lane id="BC_0" index="0" allow="bus" speed="13.89" length="100.00" shape="101.50,-1.60 200.00,-1.60"/>
+    </edge>
+
+    <junction id="A" type="priority" x="0.00" y="0.00" incLanes="BA_0" intLanes="" shape="0.00,0.00 0.00,3.20 0.00,0.00">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="B" type="priority" x="100.00" y="0.00" incLanes="AB_0" intLanes="" shape="101.50,0.00 101.50,-3.20 98.50,-3.20 98.50,3.20">
+        <request index="0" response="00" foes="00"/>
+        <request index="1" response="00" foes="00"/>
+    </junction>
+    <junction id="C" type="dead_end" x="200.00" y="0.00" incLanes="BC_0" intLanes="" shape="200.00,-3.20 200.00,0.00"/>
+
+    <connection from="AB" to="BC" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="AB" to="BA" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from="BA" to="AB" fromLane="0" toLane="0" dir="t" state="M"/>
+
+</net>

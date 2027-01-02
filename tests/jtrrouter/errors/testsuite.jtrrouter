@@ -46,3 +46,6 @@ unknown_vType
 
 # unknown vType should be replaced by DEFAULT_VEHTYPE when ignoring errors
 unknown_vType_ignore
+
+# turn-defaults need three or four values
+turn_defaults_count

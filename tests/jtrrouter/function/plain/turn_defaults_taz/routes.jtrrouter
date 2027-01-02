@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-25T08:10:21.385927+00:00 by Eclipse SUMO jtrrouter v1_29_0+0853-8cea183e440
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<jtrrouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/jtrrouterConfiguration.xsd">
+
+    <input>
+        <net-file value="input_net.net.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+        <route-files value="input_flows.flows.xml"/>
+    </input>
+
+    <output>
+        <output-file value="routes.rou.xml"/>
+        <write-license value="true"/>
+    </output>
+
+    <processing>
+        <with-taz value="true"/>
+        <turn-defaults value="30,50,20"/>
+        <sink-edges value="beg2right,middle,beg2left,-beg,-left2end,-middle,-right2end,end"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <no-step-log value="true"/>
+    </report>
+
+</jtrrouterConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle id="0.0" depart="0.00" fromTaz="orig" toTaz="dest">
+        <route edges="-end -right2end"/>
+    </vehicle>
+    <vehicle id="0.1" depart="0.01" fromTaz="orig" toTaz="dest">
+        <route edges="beg middle"/>
+    </vehicle>
+    <vehicle id="0.2" depart="0.02" fromTaz="orig" toTaz="dest">
+        <route edges="-end -left2end"/>
+    </vehicle>
+    <vehicle id="0.3" depart="0.03" fromTaz="orig" toTaz="dest">
+        <route edges="-end -left2end"/>
+    </vehicle>
+    <vehicle id="0.4" depart="0.04" fromTaz="orig" toTaz="dest">
+        <route edges="beg beg2left"/>
+    </vehicle>
+    <vehicle id="0.5" depart="0.05" fromTaz="orig" toTaz="dest">
+        <route edges="beg middle"/>
+    </vehicle>
+    <vehicle id="0.6" depart="0.06" fromTaz="orig" toTaz="dest">
+        <route edges="beg middle"/>
+    </vehicle>
+    <vehicle id="0.7" depart="0.07" fromTaz="orig" toTaz="dest">
+        <route edges="-end -middle"/>
+    </vehicle>
+    <vehicle id="0.8" depart="0.08" fromTaz="orig" toTaz="dest">
+        <route edges="beg beg2left"/>
+    </vehicle>
+    <vehicle id="0.9" depart="0.09" fromTaz="orig" toTaz="dest">
+        <route edges="beg middle"/>
+    </vehicle>
+    <vehicle id="0.10" depart="0.10" fromTaz="orig" toTaz="dest">
+        <route edges="beg middle"/>
+    </vehicle>
+    <vehicle id="0.11" depart="0.11" fromTaz="orig" toTaz="dest">
+        <route edges="beg middle"/>
+    </vehicle>
+    <vehicle id="0.12" depart="0.12" fromTaz="orig" toTaz="dest">
+        <route edges="-end -right2end"/>
+    </vehicle>
+    <vehicle id="0.13" depart="0.13" fromTaz="orig" toTaz="dest">
+        <route edges="-end -middle"/>
+    </vehicle>
+    <vehicle id="0.14" depart="0.14" fromTaz="orig" toTaz="dest">
+        <route edges="beg beg2right"/>
+    </vehicle>
+    <vehicle id="0.15" depart="0.15" fromTaz="orig" toTaz="dest">
+        <route edges="beg middle"/>
+    </vehicle>
+    <vehicle id="0.16" depart="0.16" fromTaz="orig" toTaz="dest">
+        <route edges="-end -left2end"/>
+    </vehicle>
+    <vehicle id="0.17" depart="0.17" fromTaz="orig" toTaz="dest">
+        <route edges="-end -left2end"/>
+    </vehicle>
+    <vehicle id="0.18" depart="0.18" fromTaz="orig" toTaz="dest">
+        <route edges="-end -middle"/>
+    </vehicle>
+    <vehicle id="0.19" depart="0.19" fromTaz="orig" toTaz="dest">
+        <route edges="beg beg2right"/>
+    </vehicle>
+    <vehicle id="0.20" depart="0.20" fromTaz="orig" toTaz="dest">
+        <route edges="beg"/>
+    </vehicle>
+    <vehicle id="0.21" depart="0.21" fromTaz="orig" toTaz="dest">
+        <route edges="beg beg2right"/>
+    </vehicle>
+    <vehicle id="0.22" depart="0.22" fromTaz="orig" toTaz="dest">
+        <route edges="beg middle"/>
+    </vehicle>
+    <vehicle id="0.23" depart="0.23" fromTaz="orig" toTaz="dest">
+        <route edges="beg beg2left"/>
+    </vehicle>
+    <vehicle id="0.24" depart="0.24" fromTaz="orig" toTaz="dest">
+        <route edges="beg middle"/>
+    </vehicle>
+    <vehicle id="0.25" depart="0.25" fromTaz="orig" toTaz="dest">
+        <route edges="-end -middle"/>
+    </vehicle>
+    <vehicle id="0.26" depart="0.26" fromTaz="orig" toTaz="dest">
+        <route edges="-end"/>
+    </vehicle>
+    <vehicle id="0.27" depart="0.27" fromTaz="orig" toTaz="dest">
+        <route edges="-end -middle"/>
+    </vehicle>
+    <vehicle id="0.28" depart="0.28" fromTaz="orig" toTaz="dest">
+        <route edges="beg middle"/>
+    </vehicle>
+    <vehicle id="0.29" depart="0.29" fromTaz="orig" toTaz="dest">
+        <route edges="beg"/>
+    </vehicle>
+    <vehicle id="0.30" depart="0.30" fromTaz="orig" toTaz="dest">
+        <route edges="beg middle"/>
+    </vehicle>
+    <vehicle id="0.31" depart="0.31" fromTaz="orig" toTaz="dest">
+        <route edges="beg beg2right"/>
+    </vehicle>
+    <vehicle id="0.32" depart="0.32" fromTaz="orig" toTaz="dest">
+        <route edges="beg middle"/>
+    </vehicle>
+    <vehicle id="0.33" depart="0.33" fromTaz="orig" toTaz="dest">
+        <route edges="-end -left2end"/>
+    </vehicle>
+    <vehicle id="0.34" depart="0.34" fromTaz="orig" toTaz="dest">
+        <route edges="beg"/>
+    </vehicle>
+    <vehicle id="0.35" depart="0.35" fromTaz="orig" toTaz="dest">
+        <route edges="beg middle"/>
+    </vehicle>
+    <vehicle id="0.36" depart="0.36" fromTaz="orig" toTaz="dest">
+        <route edges="beg middle"/>
+    </vehicle>
+    <vehicle id="0.37" depart="0.37" fromTaz="orig" toTaz="dest">
+        <route edges="beg beg2right"/>
+    </vehicle>
+    <vehicle id="0.38" depart="0.38" fromTaz="orig" toTaz="dest">
+        <route edges="beg beg2right"/>
+    </vehicle>
+    <vehicle id="0.39" depart="0.39" fromTaz="orig" toTaz="dest">
+        <route edges="-end -middle"/>
+    </vehicle>
+    <vehicle id="0.40" depart="0.40" fromTaz="orig" toTaz="dest">
+        <route edges="beg beg2right"/>
+    </vehicle>
+    <vehicle id="0.41" depart="0.41" fromTaz="orig" toTaz="dest">
+        <route edges="-end -middle"/>
+    </vehicle>
+    <vehicle id="0.42" depart="0.42" fromTaz="orig" toTaz="dest">
+        <route edges="-end -middle"/>
+    </vehicle>
+    <vehicle id="0.43" depart="0.43" fromTaz="orig" toTaz="dest">
+        <route edges="beg beg2left"/>
+    </vehicle>
+    <vehicle id="0.44" depart="0.44" fromTaz="orig" toTaz="dest">
+        <route edges="-end -middle"/>
+    </vehicle>
+    <vehicle id="0.45" depart="0.45" fromTaz="orig" toTaz="dest">
+        <route edges="beg"/>
+    </vehicle>
+    <vehicle id="0.46" depart="0.46" fromTaz="orig" toTaz="dest">
+        <route edges="beg middle"/>
+    </vehicle>
+    <vehicle id="0.47" depart="0.47" fromTaz="orig" toTaz="dest">
+        <route edges="beg beg2left"/>
+    </vehicle>
+    <vehicle id="0.48" depart="0.48" fromTaz="orig" toTaz="dest">
+        <route edges="-end"/>
+    </vehicle>
+    <vehicle id="0.49" depart="0.49" fromTaz="orig" toTaz="dest">
+        <route edges="beg middle"/>
+    </vehicle>
+    <vehicle id="0.50" depart="0.50" fromTaz="orig" toTaz="dest">
+        <route edges="-end -middle"/>
+    </vehicle>
+    <vehicle id="0.51" depart="0.51" fromTaz="orig" toTaz="dest">
+        <route edges="-end -middle"/>
+    </vehicle>
+    <vehicle id="0.52" depart="0.52" fromTaz="orig" toTaz="dest">
+        <route edges="-end -middle"/>
+    </vehicle>
+    <vehicle id="0.53" depart="0.53" fromTaz="orig" toTaz="dest">
+        <route edges="beg middle"/>
+    </vehicle>
+    <vehicle id="0.54" depart="0.54" fromTaz="orig" toTaz="dest">
+        <route edges="-end -left2end"/>
+    </vehicle>
+    <vehicle id="0.55" depart="0.55" fromTaz="orig" toTaz="dest">
+        <route edges="beg middle"/>
+    </vehicle>
+    <vehicle id="0.56" depart="0.56" fromTaz="orig" toTaz="dest">
+        <route edges="-end -middle"/>
+    </vehicle>
+    <vehicle id="0.57" depart="0.57" fromTaz="orig" toTaz="dest">
+        <route edges="-end -left2end"/>
+    </vehicle>
+    <vehicle id="0.58" depart="0.58" fromTaz="orig" toTaz="dest">
+        <route edges="-end -left2end"/>
+    </vehicle>
+    <vehicle id="0.59" depart="0.59" fromTaz="orig" toTaz="dest">
+        <route edges="-end -middle"/>
+    </vehicle>
+    <vehicle id="0.60" depart="0.60" fromTaz="orig" toTaz="dest">
+        <route edges="beg beg2right"/>
+    </vehicle>
+    <vehicle id="0.61" depart="0.61" fromTaz="orig" toTaz="dest">
+        <route edges="beg middle"/>
+    </vehicle>
+    <vehicle id="0.62" depart="0.62" fromTaz="orig" toTaz="dest">
+        <route edges="-end -right2end"/>
+    </vehicle>
+    <vehicle id="0.63" depart="0.63" fromTaz="orig" toTaz="dest">
+        <route edges="beg"/>
+    </vehicle>
+    <vehicle id="0.64" depart="0.64" fromTaz="orig" toTaz="dest">
+        <route edges="beg middle"/>
+    </vehicle>
+    <vehicle id="0.65" depart="0.65" fromTaz="orig" toTaz="dest">
+        <route edges="beg middle"/>
+    </vehicle>
+    <vehicle id="0.66" depart="0.66" fromTaz="orig" toTaz="dest">
+        <route edges="beg middle"/>
+    </vehicle>
+    <vehicle id="0.67" depart="0.67" fromTaz="orig" toTaz="dest">
+        <route edges="-end -middle"/>
+    </vehicle>
+    <vehicle id="0.68" depart="0.68" fromTaz="orig" toTaz="dest">
+        <route edges="-end -left2end"/>
+    </vehicle>
+    <vehicle id="0.69" depart="0.69" fromTaz="orig" toTaz="dest">
+        <route edges="-end -middle"/>
+    </vehicle>
+    <vehicle id="0.70" depart="0.70" fromTaz="orig" toTaz="dest">
+        <route edges="-end"/>
+    </vehicle>
+    <vehicle id="0.71" depart="0.71" fromTaz="orig" toTaz="dest">
+        <route edges="beg beg2right"/>
+    </vehicle>
+    <vehicle id="0.72" depart="0.72" fromTaz="orig" toTaz="dest">
+        <route edges="-end"/>
+    </vehicle>
+    <vehicle id="0.73" depart="0.73" fromTaz="orig" toTaz="dest">
+        <route edges="beg"/>
+    </vehicle>
+    <vehicle id="0.74" depart="0.74" fromTaz="orig" toTaz="dest">
+        <route edges="beg middle"/>
+    </vehicle>
+    <vehicle id="0.75" depart="0.75" fromTaz="orig" toTaz="dest">
+        <route edges="-end -middle"/>
+    </vehicle>
+    <vehicle id="0.76" depart="0.76" fromTaz="orig" toTaz="dest">
+        <route edges="beg beg2right"/>
+    </vehicle>
+    <vehicle id="0.77" depart="0.77" fromTaz="orig" toTaz="dest">
+        <route edges="-end"/>
+    </vehicle>
+    <vehicle id="0.78" depart="0.78" fromTaz="orig" toTaz="dest">
+        <route edges="beg middle"/>
+    </vehicle>
+    <vehicle id="0.79" depart="0.79" fromTaz="orig" toTaz="dest">
+        <route edges="-end -middle"/>
+    </vehicle>
+    <vehicle id="0.80" depart="0.80" fromTaz="orig" toTaz="dest">
+        <route edges="beg beg2left"/>
+    </vehicle>
+    <vehicle id="0.81" depart="0.81" fromTaz="orig" toTaz="dest">
+        <route edges="-end -middle"/>
+    </vehicle>
+    <vehicle id="0.82" depart="0.82" fromTaz="orig" toTaz="dest">
+        <route edges="-end -middle"/>
+    </vehicle>
+    <vehicle id="0.83" depart="0.83" fromTaz="orig" toTaz="dest">
+        <route edges="-end -right2end"/>
+    </vehicle>
+    <vehicle id="0.84" depart="0.84" fromTaz="orig" toTaz="dest">
+        <route edges="beg beg2left"/>
+    </vehicle>
+    <vehicle id="0.85" depart="0.85" fromTaz="orig" toTaz="dest">
+        <route edges="beg beg2right"/>
+    </vehicle>
+    <vehicle id="0.86" depart="0.86" fromTaz="orig" toTaz="dest">
+        <route edges="beg middle"/>
+    </vehicle>
+    <vehicle id="0.87" depart="0.87" fromTaz="orig" toTaz="dest">
+        <route edges="beg beg2left"/>
+    </vehicle>
+    <vehicle id="0.88" depart="0.88" fromTaz="orig" toTaz="dest">
+        <route edges="beg middle"/>
+    </vehicle>
+    <vehicle id="0.89" depart="0.89" fromTaz="orig" toTaz="dest">
+        <route edges="-end -left2end"/>
+    </vehicle>
+    <vehicle id="0.90" depart="0.90" fromTaz="orig" toTaz="dest">
+        <route edges="-end -left2end"/>
+    </vehicle>
+    <vehicle id="0.91" depart="0.91" fromTaz="orig" toTaz="dest">
+        <route edges="-end -left2end"/>
+    </vehicle>
+    <vehicle id="0.92" depart="0.92" fromTaz="orig" toTaz="dest">
+        <route edges="beg beg2right"/>
+    </vehicle>
+    <vehicle id="0.93" depart="0.93" fromTaz="orig" toTaz="dest">
+        <route edges="beg beg2right"/>
+    </vehicle>
+    <vehicle id="0.94" depart="0.94" fromTaz="orig" toTaz="dest">
+        <route edges="-end -middle"/>
+    </vehicle>
+    <vehicle id="0.95" depart="0.95" fromTaz="orig" toTaz="dest">
+        <route edges="beg beg2left"/>
+    </vehicle>
+    <vehicle id="0.96" depart="0.96" fromTaz="orig" toTaz="dest">
+        <route edges="beg beg2right"/>
+    </vehicle>
+    <vehicle id="0.97" depart="0.97" fromTaz="orig" toTaz="dest">
+        <route edges="beg"/>
+    </vehicle>
+    <vehicle id="0.98" depart="0.98" fromTaz="orig" toTaz="dest">
+        <route edges="beg"/>
+    </vehicle>
+    <vehicle id="0.99" depart="0.99" fromTaz="orig" toTaz="dest">
+        <route edges="-end -right2end"/>
+    </vehicle>
+</routes>

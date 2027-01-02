@@ -110,14 +110,26 @@ public:
     }
 
 private:
+    /** @brief Returns the default probability of each follower
+     *
+     * Followers which prohibit the vehicle have the probability 0.
+     *
+     * @param[in] veh The vehicle to compute the probabilities for (nullptr to ignore permissions)
+     * @return The (not normalized) probabilities in the order of myFollowingEdges
+     */
+    std::vector<double> getDefaultProbs(const ROVehicle* const veh) const;
+
     /// @brief Definition of a map that stores the probabilities of using a certain follower over time
     typedef std::map<ROJTREdge*, ValueTimeLine<double>*, ComparatorIdLess> FollowerUsageCont;
 
     /// @brief Storage for the probabilities of using a certain follower over time
     FollowerUsageCont myFollowingDefs;
 
-    /// @brief The defaults for turnings
-    std::vector<double> myParsedTurnings;
+    /// @brief The default values for turning right, going straight, turning left and (optionally) turning around
+    std::vector<double> myTurnDefaults;
+
+    /// @brief The turn direction of each follower as index into the turn defaults
+    std::map<const ROEdge*, int> myTurnIndices;
 
     /// @brief the flows departing from this edge in the given time
     //ValueTimeLine<int> mySourceFlows;

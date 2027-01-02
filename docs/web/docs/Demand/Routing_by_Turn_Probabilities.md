@@ -64,13 +64,27 @@ description is to use default values. The parameter **--turn-defaults (-T) <TURN
 describe the default ratios that will be used for all junctions for all
 time steps. <TURN_DEFAULTS\> is a list of doubles, separated by a ','. To
 achieve the same behavior as in the example above, use **--turn-defaults 20,70,10**. The values
-will be applied to an edge's following edges beginning at the right edge
-(20%) and ending at the leftmost edge (10%). As the number of possible
-followers changes for different edges, the values are resampled for
-edges which number of following edges differs from the number of given
-turning probability defaults. Given **--turn-defaults 20,70,10** a vehicle using an edge that has
-two followers would use the follower to the right with 55% probability,
-the one to the left with 45%.
+are the probabilities for turning right, going straight and turning left.
+An optional fourth value gives the probability for turnarounds and is 0 if omitted.
+Any other number of values is an error.
+
+jtrrouter reads the direction of each following edge from the connections of the network.
+Partially right and partially left connections count as right and left.
+Following edges which are closed to the vehicle class are ignored.
+The remaining following edges with the same direction split its value equally.
+The values are normalized over the directions that the vehicle can use.
+Given **--turn-defaults 20,70,10**, a vehicle on an edge that only allows turning right or left
+turns right with a probability of 67% and left with a probability of 33%.
+
+A following edge with the value 0 is not used by the turn defaults.
+The exception is a vehicle for which all directions that it may use have the value 0.
+This can happen if the edge lacks the other directions or if they are closed to the vehicle class.
+The vehicle then chooses among its allowed following edges with equal probability,
+and turns around only if there is no other allowed following edge.
+
+[TAZ](Importing_O/D_Matrices.md#describing_the_taz) connectors have no direction.
+Each one gets the share that results from spreading the values evenly over all successors
+of the edge in network order. The rules above distribute the remaining share among the following edges.
 
 ### Automatic generation of turn definitions
 

@@ -45,15 +45,15 @@ SPDX-License-Identifier: EPL-2.0
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
     <vType id="standard_car" speedFactor="1.20"/>
     <vehicle id="a.0" type="standard_car" depart="0.00" departLane="random">
-        <route edges="beg middle -left2end -left -beg2left beg2right right -right -beg2right -beg"/>
+        <route edges="beg middle end -end -middle -beg"/>
     </vehicle>
     <vehicle id="b.0" type="standard_car" depart="50.00" departLane="random">
-        <route edges="beg middle -right2end right2end -left2end -left left left2end -middle beg2right right -right -beg2right beg2left -beg2left -beg"/>
+        <route edges="beg beg2left left left2end -right2end -right -beg2right -beg"/>
     </vehicle>
     <vehicle id="c.0" type="standard_car" depart="100.00" departLane="random">
-        <route edges="beg middle -left2end left2end -right2end -right -beg2right beg2left left -left -beg2left beg2right right right2end end -end -middle -beg"/>
+        <route edges="beg middle end -end -left2end -left -beg2left -beg"/>
     </vehicle>
     <vehicle id="d.0" type="standard_car" depart="200.00" departLane="random">
-        <route edges="beg middle end -end -left2end left2end -middle beg2right right -right -beg2right -beg"/>
+        <route edges="beg middle -right2end -right -beg2right beg2left left left2end end -end -middle -beg"/>
     </vehicle>
 </routes>
