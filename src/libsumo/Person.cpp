@@ -655,6 +655,13 @@ Person::convertTraCIStage(const TraCIStage& stage, const std::string personID) {
                 } else {
                     arrivalPos = to->getLength();
                 }
+            } else {
+                if (fabs(arrivalPos) > to->getLength()) {
+                    throw TraCIException("Invalid arrivalPos for driving stage of person '" + personID + "'.");
+                }
+                if (arrivalPos < 0) {
+                    arrivalPos += to->getLength();
+                }
             }
             return new MSStageDriving(nullptr, to, bs, arrivalPos, 0.0, StringTokenizer(stage.line).getVector());
         }

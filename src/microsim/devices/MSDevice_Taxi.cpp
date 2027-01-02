@@ -70,6 +70,7 @@ int MSDevice_Taxi::myMaxCapacity(0);
 int MSDevice_Taxi::myMaxContainerCapacity(0);
 std::map<SUMOVehicleClass, std::string> MSDevice_Taxi::myTaxiTypes;
 SUMOTime MSDevice_Taxi::myNextDispatchTime(-1);
+bool MSDevice_Taxi::myAllCustomersErased(false);
 std::map<std::string, MSDevice_Taxi*> MSDevice_Taxi::myStateLoadedCustomers;
 std::map<std::string, MSDevice_Taxi*> MSDevice_Taxi::myStateLoadedReservations;
 
@@ -304,14 +305,31 @@ MSDevice_Taxi::cleanup() {
     }
     myDispatchCommand = nullptr;
     myTaxiTypes.clear();
+    myAllCustomersErased = false;
 }
 
 
 void
 MSDevice_Taxi::allCustomersErased() {
+    myAllCustomersErased = true;
     for (MSDevice_Taxi* taxi : myFleet) {
         // disable taskSwap
         taxi->myState = EMPTY;
+    }
+}
+
+
+void
+MSDevice_Taxi::removeReservationRef(const Reservation* res) {
+    for (MSDevice_Taxi* taxi : myFleet) {
+        taxi->myCurrentReservations.erase(res);
+        for (auto it = taxi->myLastDispatch.begin(); it != taxi->myLastDispatch.end();) {
+            if (*it == res) {
+                it = taxi->myLastDispatch.erase(it);
+            } else {
+                ++it;
+            }
+        }
     }
 }
 
@@ -396,6 +414,19 @@ MSDevice_Taxi::~MSDevice_Taxi() {
     for (MSDevice_Taxi* taxi : myFleet) {
         myMaxCapacity = MAX2(myMaxCapacity, taxi->getHolder().getVehicleType().getPersonCapacity());
         myMaxContainerCapacity = MAX2(myMaxContainerCapacity, taxi->getHolder().getVehicleType().getContainerCapacity());
+    }
+    if (myDispatcher != nullptr && !myCurrentReservations.empty()) {
+        const bool simShutdown = !MSNet::hasInstance()
+                                 || (!MSNet::getInstance()->hasPersons() && !MSNet::getInstance()->hasContainers());
+        std::set<const MSTransportable*> onBoard;
+        if (!simShutdown) {
+            const std::vector<MSTransportable*>& onBoardP = myHolder.getPersons();
+            const std::vector<MSTransportable*>& onBoardC = myHolder.getContainers();
+            onBoard.insert(onBoardP.begin(), onBoardP.end());
+            onBoard.insert(onBoardC.begin(), onBoardC.end());
+        }
+        myDispatcher->removeTaxi(this, simShutdown, onBoard);
+        myCurrentReservations.clear();
     }
     delete myIdleAlgorithm;
 }
@@ -671,13 +702,14 @@ MSDevice_Taxi::cancelCustomer(const MSTransportable* t) {
     myCustomers.erase(t);
     // check whether a single reservation has been fulfilled or another customer is part of the reservation
     for (auto resIt = myCurrentReservations.begin(); resIt != myCurrentReservations.end();) {
-        bool fulfilled = false;
-        if ((*resIt)->persons.size() == 1 && (*resIt)->persons.count(t) != 0) {
-            // the reservation contains only the customer
-            fulfilled = true;
+        Reservation* res = const_cast<Reservation*>(*resIt);
+        for (auto pIt = res->persons.begin(); pIt != res->persons.end(); ++pIt) {
+            if (*pIt == t) {
+                res->persons.erase(pIt);
+                break;
+            }
         }
-        if (fulfilled) {
-            const Reservation* res = *resIt;
+        if (res->persons.empty()) {
             // remove reservation from the current dispatch
             for (auto it = myLastDispatch.begin(); it != myLastDispatch.end();) {
                 if (*it == res) {
@@ -936,12 +968,13 @@ MSDevice_Taxi::customerEntered(const MSTransportable* t) {
 
 
 void
-MSDevice_Taxi::customerArrived(const MSTransportable* person) {
+MSDevice_Taxi::customerArrived(const MSTransportable* person, bool vehicleArrived) {
+    const bool skipActions = vehicleArrived || myAllCustomersErased;
     myCustomersServed++;
     myCustomers.erase(person);
     if (myHolder.getPersonNumber() == 0 && myHolder.getContainerNumber() == 0) {
         myState &= ~OCCUPIED;
-        if (myHolder.getStops().size() > 1 && (myState & PICKUP) == 0) {
+        if (!skipActions && myHolder.getStops().size() > 1 && (myState & PICKUP) == 0) {
             WRITE_WARNINGF(TL("All customers left vehicle '%' at time=% but there are % remaining stops"),
                            myHolder.getID(), time2string(SIMSTEP), myHolder.getStops().size() - 1);
             while (myHolder.getStops().size() > 1) {
@@ -949,33 +982,33 @@ MSDevice_Taxi::customerArrived(const MSTransportable* person) {
             }
         }
     }
-    if (isEmpty()) {
-        // cleanup
-        for (const Reservation* res : myCurrentReservations) {
-            myDispatcher->fulfilledReservation(res);
+    for (auto resIt = myCurrentReservations.begin(); resIt != myCurrentReservations.end();) {
+        Reservation* res = const_cast<Reservation*>(*resIt);
+        for (auto pIt = res->persons.begin(); pIt != res->persons.end(); ++pIt) {
+            if (*pIt == person) {
+                res->persons.erase(pIt);
+                break;
+            }
         }
-        myCurrentReservations.clear();
+        bool fulfilled = true;
+        for (const MSTransportable* t : res->persons) {
+            if (myCustomers.count(t) != 0) {
+                fulfilled = false;
+                break;
+            }
+        }
+        if (fulfilled) {
+            resIt = myCurrentReservations.erase(resIt);
+            myDispatcher->fulfilledReservation(res);
+        } else {
+            ++resIt;
+        }
+    }
+    if (isEmpty() && myCurrentReservations.empty() && !skipActions) {
         checkTaskSwap();
         if (isEmpty()) {
             if (MSGlobals::gUseMesoSim && MSNet::getInstance()->getCurrentTimeStep() < myServiceEnd) {
                 myIdleAlgorithm->idle(this);
-            }
-        }
-    } else {
-        // check whether a single reservation has been fulfilled
-        for (auto resIt = myCurrentReservations.begin(); resIt != myCurrentReservations.end();) {
-            bool fulfilled = true;
-            for (const MSTransportable* t : (*resIt)->persons) {
-                if (myCustomers.count(t) != 0) {
-                    fulfilled = false;
-                    break;
-                }
-            }
-            if (fulfilled) {
-                myDispatcher->fulfilledReservation(*resIt);
-                resIt = myCurrentReservations.erase(resIt);
-            } else {
-                ++resIt;
             }
         }
     }

@@ -312,7 +312,7 @@ MSStageDriving::registerWaiting(MSTransportable* transportable, SUMOTime now) {
     // check if the ride can be conducted and reserve it
     if (MSDevice_Taxi::isReservation(getLines())) {
         const MSEdge* to = getDestination();
-        double toPos = getArrivalPos();
+        double toPos = getReservationArrivalPos(transportable);
         if ((to->getPermissions() & SVC_TAXI) == 0 && getDestinationStop() != nullptr) {
             // try to find usable access edge
             for (const auto& access : getDestinationStop()->getAllAccessPos()) {
@@ -489,6 +489,17 @@ MSStageDriving::getArrivalPos() const {
 }
 
 
+double
+MSStageDriving::getReservationArrivalPos(const MSTransportable* t) const {
+    if (unspecifiedArrivalPos() && t->getParameter().wasSet(VEHPARS_ARRIVALPOS_SET)
+            && t->getNumRemainingStages() > 0 && this == t->getNextStage(t->getNumRemainingStages() - 1)) {
+        return MAX2(0.0, SUMOVehicleParameter::interpretEdgePos(t->getParameter().arrivalPos, getDestination()->getLength(),
+                    SUMO_ATTR_ARRIVALPOS, t->getID(), true));
+    }
+    return getArrivalPos();
+}
+
+
 const std::string
 MSStageDriving::setArrived(MSNet* net, MSTransportable* transportable, SUMOTime now, const bool vehicleArrived) {
     MSStage::setArrived(net, transportable, now, vehicleArrived);
@@ -591,7 +602,7 @@ MSStageDriving::abort(MSTransportable* t) {
                                       MSNet::getInstance()->getPersonControl() :
                                       MSNet::getInstance()->getContainerControl());
         tc.abortWaitingForVehicle(t);
-        MSDevice_Taxi::removeReservation(t, getLines(), myWaitingEdge, myWaitingPos, myDestination, getArrivalPos(), myGroup);
+        MSDevice_Taxi::removeReservation(t, getLines(), myWaitingEdge, myWaitingPos, myDestination, getReservationArrivalPos(t), myGroup);
         myDestination = myWaitingEdge;
         myDestinationStop = myOriginStop;
         myArrivalPos = myWaitingPos;
@@ -705,7 +716,7 @@ MSStageDriving::loadState(MSTransportable* transportable, std::istringstream& st
 SUMOTime
 MSStageDriving::BookReservation::execute(SUMOTime currentTime) {
     MSDevice_Taxi::addReservation(myTransportable, myStage->getLines(), currentTime, currentTime, myEarliestPickupTime,
-                                  myStage->myOrigin, myStage->myWaitingPos, myStage->myOriginStop, myStage->getDestination(), myStage->getArrivalPos(), myStage->myDestinationStop, myStage->myGroup);
+                                  myStage->myOrigin, myStage->myWaitingPos, myStage->myOriginStop, myStage->getDestination(), myStage->getReservationArrivalPos(myTransportable), myStage->myDestinationStop, myStage->myGroup);
     return 0; // do not repeat
 }
 

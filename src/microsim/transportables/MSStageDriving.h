@@ -73,6 +73,9 @@ public:
     /// @brief return default value for undefined arrivalPos
     double getArrivalPos() const;
 
+    /// @brief return arrivalPos used for taxi reservations (respecting person arrivalPos on final stage)
+    double getReservationArrivalPos(const MSTransportable* t) const;
+
     /// abort this stage (TraCI)
     void abort(MSTransportable* t);
 
