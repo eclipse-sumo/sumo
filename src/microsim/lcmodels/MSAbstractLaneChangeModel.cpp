@@ -1125,8 +1125,60 @@ MSAbstractLaneChangeModel::getExtraReservation(int bestLaneOffset, double neighE
 }
 
 
+bool
+MSAbstractLaneChangeModel::isParkingEgressBlocker(const MSVehicle* blocked, double laDist) const {
+    if (blocked == nullptr || !blocked->isParking()) {
+        return false;
+    }
+    if (myVehicle.nextStopDist() < std::numeric_limits<double>::max()
+            && myVehicle.getNextStop().lane == myVehicle.getLane()
+            && myVehicle.nextStopDist() <= MAX2(laDist, blocked->getVehicleType().getLengthWithGap())) {
+        return false;
+    }
+    const double blockedFront = blocked->getPositionOnLane();
+    const double blockedBack = blockedFront - blocked->getVehicleType().getLength();
+    const double gap = blockedBack - myVehicle.getPositionOnLane() - myVehicle.getVehicleType().getMinGap();
+    if (gap > POSITION_EPS) {
+        const double checkDist = MAX2(laDist, myVehicle.getCarFollowModel().brakeGap(myVehicle.getSpeed()) + myVehicle.getVehicleType().getLengthWithGap());
+        return gap <= checkDist;
+    }
+    return myVehicle.getBackPositionOnLane() <= blockedFront + blocked->getVehicleType().getMinGap()
+           && myVehicle.getPositionOnLane() >= blockedBack - myVehicle.getVehicleType().getMinGap();
+}
+
+
+int
+MSAbstractLaneChangeModel::slowDownForBlockedVehicle(MSVehicle* blocked, int state, double cooperativeSpeed) {
+    // if this vehicle is blocking someone in front, we maybe decelerate to let it in
+    if (blocked != nullptr) {
+        const double gap = blocked->getPositionOnLane() - blocked->getVehicleType().getLength()
+                           - myVehicle.getPositionOnLane() - myVehicle.getVehicleType().getMinGap();
+        const bool isParking = blocked->isParking();
+        if (gap > (isParking ? 0. : POSITION_EPS)) {
+            const bool isSlow = myVehicle.getSpeed() < getCarFollowModel().getMaxDecel();
+            if (isSlow || (isParking && cooperativeSpeed > 0)) {
+                const double helpSpeed = getCarFollowModel().followSpeed(
+                                             &myVehicle, myVehicle.getSpeed(),
+                                             MAX2(0., gap - POSITION_EPS), blocked->getSpeed(),
+                                             blocked->getCarFollowModel().getMaxDecel());
+                if (isSlow || helpSpeed >= getCarFollowModel().minNextSpeed(myVehicle.getSpeed(), &myVehicle)) {
+                    if (blocked->getSpeed() < SUMO_const_haltingSpeed) {
+                        state |= LCA_AMBACKBLOCKER_STANDING;
+                    } else {
+                        state |= LCA_AMBACKBLOCKER;
+                    }
+                    addLCSpeedAdvice(helpSpeed, LCA_CHANGE_TO_HELP);
+                }
+            }
+        }
+    }
+    return state;
+}
+
+
 double
-MSAbstractLaneChangeModel::getCooperativeHelpSpeed(const MSLane* lane, double distToLaneEnd) const {
+MSAbstractLaneChangeModel::getCooperativeHelpSpeed(const MSLane* lane, double distToLaneEnd, double wantedSpeed) const {
+    double result = std::numeric_limits<double>::max();
     if (myCooperativeHelpTime >= 0) {
         std::pair<double, SUMOTime> backAndWaiting = lane->getEdge().getLastBlocked(lane->getIndex());
         if (backAndWaiting.second >= myCooperativeHelpTime) {
@@ -1149,11 +1201,33 @@ MSAbstractLaneChangeModel::getCooperativeHelpSpeed(const MSLane* lane, double di
                 //}
                 if (stopSpeed >= myVehicle.getCarFollowModel().minNextSpeed(myVehicle.getSpeed(), &myVehicle)) {
                     // regular braking is helpful
-                    return stopSpeed;
+                    result = stopSpeed;
                 }
             }
         }
     }
-    // do not restrict speed
-    return std::numeric_limits<double>::max();
+    const double coopWeight = MAX2(0.0, MIN2(1.0, getCooperativeSpeed()));
+    if (coopWeight > 0 && !lane->getParkingVehicles().empty()) {
+        for (const MSVehicle* pv : lane->getBlockedParkingVehicles()) {
+            const double rawGap = distToLaneEnd - lane->getLength() + pv->getBackPositionOnLane() - myVehicle.getVehicleType().getMinGap();
+            if (rawGap > 0) {
+                if (myVehicle.getLane() != lane && myVehicle.getLane()->isInternal()
+                        && rawGap - POSITION_EPS < distToLaneEnd - lane->getLength()) {
+                    // avoid stopping inside an upstream intersection
+                    continue;
+                }
+                const double stopSpeed = myVehicle.getCarFollowModel().stopSpeed(&myVehicle, myVehicle.getSpeed(), MAX2(0., rawGap - POSITION_EPS));
+                if (myVehicle.getSpeed() < myVehicle.getCarFollowModel().getMaxDecel()
+                        || stopSpeed >= myVehicle.getCarFollowModel().minNextSpeed(myVehicle.getSpeed(), &myVehicle)) {
+                    const double helpSpeed = wantedSpeed < std::numeric_limits<double>::max()
+                                             ? stopSpeed * coopWeight + (1.0 - coopWeight) * wantedSpeed
+                                             : stopSpeed;
+                    result = MIN2(result, helpSpeed);
+                }
+                break;
+            }
+        }
+    }
+    // do not restrict speed if result == max
+    return result;
 }

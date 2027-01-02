@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-10T17:07:43.401935+05:30 by Eclipse SUMO sumo 0860eac43
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <lanechange-output value="lanechanges.xml"/>
+        <stop-output value="stopinfos.xml"/>
+    </output>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<lanechanges>
+    <change id="stream.0" type="car" time="16.00" from="beg_0" to="beg_1" dir="1" speed="12.03" pos="189.83" reason="cooperative|urgent" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="22.17" origLeaderSecureGap="17.10" origLeaderSpeed="0.50"/>
+    <change id="stream.1" type="car" time="16.00" from="beg_0" to="beg_1" dir="1" speed="12.60" pos="162.60" reason="cooperative|urgent" leaderGap="22.23" leaderSecureGap="13.73" leaderSpeed="12.03" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="49.40" origLeaderSecureGap="24.30" origLeaderSpeed="0.50"/>
+    <change id="stream.3" type="car" time="70.00" from="beg_0" to="beg_1" dir="1" speed="0.50" pos="220.00" reason="cooperative|urgent" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="3.00" origLeaderSecureGap="0.50" origLeaderSpeed="0.50"/>
+    <change id="stream.4" type="car" time="70.00" from="beg_0" to="beg_1" dir="1" speed="0.50" pos="212.00" reason="cooperative|urgent" leaderGap="3.00" leaderSecureGap="0.50" leaderSpeed="0.50" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="11.00" origLeaderSecureGap="0.50" origLeaderSpeed="0.50"/>
+    <change id="stream.5" type="car" time="70.00" from="beg_0" to="beg_1" dir="1" speed="0.50" pos="203.99" reason="cooperative|urgent" leaderGap="3.00" leaderSecureGap="0.50" leaderSpeed="0.50" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="19.00" origLeaderSecureGap="0.50" origLeaderSpeed="0.50"/>
+    <change id="stream.6" type="car" time="70.00" from="beg_0" to="beg_1" dir="1" speed="0.50" pos="195.99" reason="cooperative|urgent" leaderGap="3.00" leaderSecureGap="0.50" leaderSpeed="0.50" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="27.00" origLeaderSecureGap="0.50" origLeaderSpeed="0.50"/>
+    <change id="stream.7" type="car" time="70.00" from="beg_0" to="beg_1" dir="1" speed="0.50" pos="187.99" reason="cooperative|urgent" leaderGap="3.00" leaderSecureGap="0.50" leaderSpeed="0.50" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="35.01" origLeaderSecureGap="0.50" origLeaderSpeed="0.50"/>
+</lanechanges>
