@@ -23,6 +23,7 @@
 #include <netedit/GNEUndoList.h>
 #include <netedit/GNEViewParent.h>
 #include <netedit/changes/GNEChange_Crossing.h>
+#include <netedit/dialogs/GNECrossingPedestriansDialog.h>
 #include <netedit/elements/network/GNECrossing.h>
 #include <netedit/frames/network/GNECreateEdgeFrame.h>
 #include <utils/foxtools/MFXDynamicLabel.h>
@@ -454,6 +455,9 @@ GNECrossingFrame::CreateCrossing::CreateCrossing(GNECrossingFrame* crossingFrame
     // Create groupbox for create crossings
     myCreateCrossingButton = GUIDesigns::buildFXButton(getCollapsableFrame(), TL("Create crossing"), "", "", 0, this, MID_GNE_CREATE, GUIDesignButton);
     myCreateCrossingButton->disable();
+    // the check button follows the button to keep its position in the tab order
+    myDisablePedestriansDialog = new FXCheckButton(getCollapsableFrame(), TL("Disable pedestrian dialog"), nullptr, 0, GUIDesignCheckButton);
+    myDisablePedestriansDialog->setTipText(TL("Don't ask about crossed edges which permit pedestrians on all lanes"));
 }
 
 
@@ -464,16 +468,41 @@ long
 GNECrossingFrame::CreateCrossing::onCmdCreateCrossing(FXObject*, FXSelector, void*) {
     // First check that current parameters are valid
     if (myCrossingFrameParent->myCrossingParameters->isCurrentParametersValid()) {
+        GNEJunction* junction = myCrossingFrameParent->myEdgeSelector->getCurrentJunction();
+        const auto crossingEdges = myCrossingFrameParent->myCrossingParameters->getCrossingEdges();
         // iterate over junction's crossing to find duplicated crossings
-        if (myCrossingFrameParent->myEdgeSelector->getCurrentJunction()->getNBNode()->checkCrossingDuplicated(myCrossingFrameParent->myCrossingParameters->getCrossingEdges()) == false) {
+        if (junction->getNBNode()->checkCrossingDuplicated(crossingEdges) == false) {
+            // netbuild discards crossings over edges without a lane that prohibits pedestrians
+            bool askUser = false;
+            for (const NBEdge* const edge : crossingEdges) {
+                askUser |= (edge->getFirstNonPedestrianLaneIndex(NBNode::FORWARD) < 0) && ((edge->getPermissions() & ~SVC_PEDESTRIAN) != 0);
+            }
+            auto solution = GNECrossingPedestriansDialog::Solution::NONE;
+            if (askUser && (myDisablePedestriansDialog->getCheck() == FALSE)) {
+                const GNECrossingPedestriansDialog dialog(myCrossingFrameParent->getViewNet()->getViewParent()->getGNEAppWindows());
+                if (dialog.getResult() != GNEDialog::Result::ACCEPT) {
+                    return 1;
+                }
+                solution = dialog.getSolution();
+            }
+            // group the changes of the edges and the new crossing in a single undo step
+            myCrossingFrameParent->myViewNet->getUndoList()->begin(GUIIcon::CROSSING, TL("create crossing"));
+            if (solution != GNECrossingPedestriansDialog::Solution::NONE) {
+                separatePedestrians(crossingEdges,
+                                    solution == GNECrossingPedestriansDialog::Solution::PROHIBIT_SAME_TYPE ||
+                                    solution == GNECrossingPedestriansDialog::Solution::ADD_SIDEWALKS_SAME_TYPE,
+                                    solution == GNECrossingPedestriansDialog::Solution::ADD_SIDEWALKS ||
+                                    solution == GNECrossingPedestriansDialog::Solution::ADD_SIDEWALKS_SAME_TYPE);
+            }
             // create new crossing
-            myCrossingFrameParent->myViewNet->getUndoList()->add(new GNEChange_Crossing(myCrossingFrameParent->myEdgeSelector->getCurrentJunction(),
-                    myCrossingFrameParent->myCrossingParameters->getCrossingEdges(),
+            myCrossingFrameParent->myViewNet->getUndoList()->add(new GNEChange_Crossing(junction,
+                    crossingEdges,
                     myCrossingFrameParent->myCrossingParameters->getCrossingWidth(),
                     myCrossingFrameParent->myCrossingParameters->getCrossingPriority(),
                     -1, -1,
                     PositionVector::EMPTY,
                     false, true), true);
+            myCrossingFrameParent->myViewNet->getUndoList()->end();
             // clear selected edges
             myCrossingFrameParent->myEdgeSelector->onCmdClearSelection(0, 0, 0);
             // update default create edge option
@@ -483,6 +512,43 @@ GNECrossingFrame::CreateCrossing::onCmdCreateCrossing(FXObject*, FXSelector, voi
         }
     }
     return 1;
+}
+
+
+void
+GNECrossingFrame::CreateCrossing::separatePedestrians(const std::vector<NBEdge*>& crossedEdges, const bool sameType, const bool addSidewalks) {
+    GNENet* net = myCrossingFrameParent->getViewNet()->getNet();
+    GNEUndoList* undoList = myCrossingFrameParent->getViewNet()->getUndoList();
+    std::set<std::string> edgeIDs;
+    std::set<std::string> edgeTypes;
+    for (const NBEdge* const edge : crossedEdges) {
+        edgeIDs.insert(edge->getID());
+        // edges without a type are considered to have the same (empty) type
+        if (sameType) {
+            edgeTypes.insert(edge->getTypeID());
+        }
+    }
+    for (const auto& edge : net->getAttributeCarriers()->getEdges()) {
+        // other edges which forbid pedestrians on all lanes (i.e. motorways or railways) remain unchanged
+        const NBEdge* const nbEdge = edge.second->getNBEdge();
+        if ((edgeTypes.count(nbEdge->getTypeID()) > 0) && ((nbEdge->getPermissions() & SVC_PEDESTRIAN) != 0)) {
+            edgeIDs.insert(edge.first);
+        }
+    }
+    for (const auto& edgeID : edgeIDs) {
+        GNEEdge* edge = net->getAttributeCarriers()->retrieveEdge(edgeID);
+        for (const auto& lane : edge->getChildLanes()) {
+            const SVCPermissions permissions = edge->getNBEdge()->getPermissions(lane->getIndex());
+            // pedestrian-only lanes remain unchanged
+            if (((permissions & SVC_PEDESTRIAN) != 0) && (permissions != SVC_PEDESTRIAN)) {
+                lane->setAttribute(SUMO_ATTR_ALLOW, getVehicleClassNames(permissions & ~SVC_PEDESTRIAN), undoList);
+            }
+        }
+        if (addSidewalks) {
+            // does nothing if the edge already has a sidewalk
+            net->addRestrictedLane(SVC_PEDESTRIAN, edge, -1, undoList);
+        }
+    }
 }
 
 

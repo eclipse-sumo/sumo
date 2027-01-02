@@ -230,11 +230,21 @@ public:
         FOX_CONSTRUCTOR(CreateCrossing)
 
     private:
+        /**@brief prohibit pedestrians on the lanes which they share with vehicles and optionally add sidewalks
+         * @param crossedEdges edges of the new crossing
+         * @param sameType also modify all edges which permit pedestrians and have the type of a crossed edge
+         * @param addSidewalks add a sidewalk to every modified edge which lacks one
+         */
+        void separatePedestrians(const std::vector<NBEdge*>& crossedEdges, const bool sameType, const bool addSidewalks);
+
         /// @brief pointer to crossingFrame parent
         GNECrossingFrame* myCrossingFrameParent;
 
         /// @field FXButton for create Crossing
         FXButton* myCreateCrossingButton;
+
+        /// @brief CheckButton for disabling the dialog about pedestrians on crossed edges
+        FXCheckButton* myDisablePedestriansDialog;
     };
 
     // ===========================================================================

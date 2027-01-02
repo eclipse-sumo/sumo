@@ -17,6 +17,8 @@ set(netedit_dialogs_SRCS
    GNEColorDialog.h
    GNECrashDialog.cpp
    GNECrashDialog.h
+   GNECrossingPedestriansDialog.cpp
+   GNECrossingPedestriansDialog.h
    GNEDialog.cpp
    GNEDialog.h
    GNEGeometryPointDialog.cpp

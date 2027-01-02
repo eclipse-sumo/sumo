@@ -295,6 +295,9 @@ private:
     /// @brief process createCrossing function
     void createCrossing() const;
 
+    /// @brief process crossingPedestrianDialog function
+    void crossingPedestrianDialog();
+
     /// @brief process modifyCrossingDefaultValue function
     void modifyCrossingDefaultValue() const;
 
