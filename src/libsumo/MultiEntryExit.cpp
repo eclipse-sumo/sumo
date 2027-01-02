@@ -113,6 +113,12 @@ MultiEntryExit::getLastStepVehicleIDs(const std::string& detID) {
 }
 
 
+std::vector<std::string>
+MultiEntryExit::getLastStepPassedVehicleIDs(const std::string& detID) {
+    return getDetector(detID)->getLastStepPassedVehicleIDs();
+}
+
+
 int
 MultiEntryExit::getLastStepHaltingNumber(const std::string& detID) {
     return getDetector(detID)->getCurrentHaltingNumber();
@@ -190,6 +196,8 @@ MultiEntryExit::handleVariable(const std::string& objID, const int variable, Var
             return wrapper->wrapDouble(objID, variable, getLastStepMeanSpeed(objID));
         case LAST_STEP_VEHICLE_ID_LIST:
             return wrapper->wrapStringList(objID, variable, getLastStepVehicleIDs(objID));
+        case LAST_STEP_PASSED_VEHICLE_ID_LIST:
+            return wrapper->wrapStringList(objID, variable, getLastStepPassedVehicleIDs(objID));
         case LAST_STEP_VEHICLE_HALTING_NUMBER:
             return wrapper->wrapInt(objID, variable, getLastStepHaltingNumber(objID));
         case VAR_LAST_INTERVAL_TRAVELTIME:

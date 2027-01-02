@@ -48,6 +48,7 @@ public:
     static int getLastStepVehicleNumber(const std::string& detID);
     static double getLastStepMeanSpeed(const std::string& detID);
     static std::vector<std::string> getLastStepVehicleIDs(const std::string& detID);
+    static std::vector<std::string> getLastStepPassedVehicleIDs(const std::string& detID);
     static int getLastStepHaltingNumber(const std::string& detID);
 
     static double getLastIntervalMeanTravelTime(const std::string& detID);

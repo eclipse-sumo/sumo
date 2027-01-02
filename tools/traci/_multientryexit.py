@@ -81,6 +81,14 @@ class MultiEntryExitDomain(Domain):
         """
         return self._getUniversal(tc.LAST_STEP_VEHICLE_ID_LIST, detID)
 
+    def getLastStepPassedVehicleIDs(self, detID):
+        """getLastStepPassedVehicleIDs(string) -> tuple(string)
+
+        Returns one vehicle ID per completed passage in the last simulation step, sorted by ID.
+        A passage ends when the rear of a vehicle crosses an exit.
+        """
+        return self._getUniversal(tc.LAST_STEP_PASSED_VEHICLE_ID_LIST, detID)
+
     def getLastStepHaltingNumber(self, detID):
         """getLastStepHaltingNumber(string) -> integer
 
