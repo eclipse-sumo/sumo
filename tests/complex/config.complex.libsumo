@@ -4,8 +4,8 @@ errors:UserWarning: Parameter order has changed {LINES 2}
 errors:UserWarning: Call to deprecated function {LINES 2}
 errors:Quitting (on error).
 errors:^Error: A network was not yet constructed.
-errors:raise FatalTraCIError("Connection already closed.")
-errors:traci.exceptions.FatalTraCIError: Connection already closed.{REPLACE libsumo.libsumo.FatalTraCIError: A network was not yet constructed.}
+errors:raise FatalTraCIError("Not connected.")
+errors:traci.exceptions.FatalTraCIError: Not connected.{REPLACE libsumo.libsumo.FatalTraCIError: A network was not yet constructed.}
 # once #11214 has been fixed we should use a REPLACE instead of the next two lines
 errors:Requested command not implemented (0xac): GUI
 errors:GUI is not running
