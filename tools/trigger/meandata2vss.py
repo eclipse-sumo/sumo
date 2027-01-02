@@ -68,7 +68,7 @@ def main():
                     continue
             speed *= options.scale
             edge_intervals[edge.id].append((interval.begin, interval.end, speed))
-    with open(options.outfile, 'w') as outf:
+    with sumolib.openz(options.outfile, 'w') as outf:
         sumolib.xml.writeHeader(outf, root="additional", options=options)
         for edge, times in edge_intervals.items():
             num_lanes = net.getEdge(edge).getLaneNumber() if net else 1
