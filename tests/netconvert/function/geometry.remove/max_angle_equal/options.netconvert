@@ -1,0 +1,2 @@
+-n input_nodes.nod.xml -e input_edges.edg.xml --no-internal-links
+--geometry.remove --geometry.remove.max-angle 90

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="AB" from="A" to="B"/>
+    <edge id="BC" from="B" to="C"/>
+    <edge id="CD" from="C" to="D"/>
+    <edge id="DE" from="D" to="E"/>
+    <edge id="-AB" from="B" to="A"/>
+    <edge id="-BC" from="C" to="B"/>
+    <edge id="-CD" from="D" to="C"/>
+    <edge id="-DE" from="E" to="D"/>
+</edges>
