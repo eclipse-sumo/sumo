@@ -1,0 +1,63 @@
+<routes>
+    <!-- the two stops on E2 require a loop before any other edge is reached -->
+    <trip id="unreachable" depart="0" from="E2" to="E0">
+        <stop lane="E2_0" endPos="80" duration="1"/>
+        <stop lane="E2_0" endPos="50" duration="1"/>
+        <stop lane="E3_0" endPos="50" duration="1"/>
+    </trip>
+    <!-- the unreachable stop lies between two visits of E2 -->
+    <trip id="unreachableStop" depart="0" from="E2" to="E2">
+        <stop lane="E2_0" endPos="80" duration="1"/>
+        <stop lane="E2_0" endPos="50" duration="1"/>
+        <stop lane="E3_0" endPos="50" duration="1"/>
+        <stop lane="E0_0" endPos="50" duration="1"/>
+    </trip>
+    <!-- the route has the loop and enters the dead end E1 later -->
+    <vehicle id="loopBeforeDeadEnd" depart="0">
+        <route edges="E2 E3 E4 E5 E2 E3 E4 E5 E1 E3"/>
+        <stop lane="E2_0" endPos="80" duration="1"/>
+        <stop lane="E2_0" endPos="50" duration="1"/>
+    </vehicle>
+    <!-- the route has the loop with a gap in it -->
+    <vehicle id="loopWithGap" depart="0">
+        <route edges="E2 E3 E1 E4 E5 E2 E3"/>
+        <stop lane="E2_0" endPos="80" duration="1"/>
+        <stop lane="E2_0" endPos="50" duration="1"/>
+    </vehicle>
+    <!-- the repeated E3 is still the same visit of the edge and the loop follows later -->
+    <vehicle id="repeatedEdge" depart="0">
+        <route edges="E3 E4 E5 E2 E3 E3 E4 E5 E2 E3"/>
+        <stop lane="E2_0" endPos="80" duration="1"/>
+        <stop lane="E3_0" endPos="50" duration="1"/>
+        <stop lane="E3_0" endPos="20" duration="1"/>
+    </vehicle>
+    <!-- the route lacks the loop and then enters the dead end E1 -->
+    <vehicle id="missingLoop" depart="0">
+        <route edges="E2 E3 E4 E5 E1 E3"/>
+        <stop lane="E2_0" endPos="80" duration="1"/>
+        <stop lane="E2_0" endPos="50" duration="1"/>
+    </vehicle>
+    <!-- the route lacks the loop and has a gap that counts as a detour -->
+    <vehicle id="missingLoopDetour" depart="0">
+        <route edges="E2 E3 E5 E3 E4"/>
+        <stop lane="E2_0" endPos="80" duration="1"/>
+        <stop lane="E2_0" endPos="50" duration="1"/>
+    </vehicle>
+    <!-- the first stop on E2 has a jump -->
+    <trip id="unreachableAfterJump" depart="0" from="E2" to="E0">
+        <stop lane="E2_0" endPos="80" duration="1" jump="5"/>
+        <stop lane="E2_0" endPos="50" duration="1"/>
+    </trip>
+    <!-- the jump replaces the loop -->
+    <trip id="jumpInsteadOfLoop" depart="0" from="E2" to="E5">
+        <stop lane="E2_0" endPos="80" duration="1" jump="5"/>
+        <stop lane="E2_0" endPos="50" duration="1"/>
+        <stop lane="E4_0" endPos="50" duration="1"/>
+    </trip>
+    <!-- the jump starts after the loop -->
+    <trip id="jumpAfterLoop" depart="0" from="E2" to="E5">
+        <stop lane="E2_0" endPos="80" duration="1"/>
+        <stop lane="E2_0" endPos="50" duration="1" jump="5"/>
+        <stop lane="E4_0" endPos="50" duration="1"/>
+    </trip>
+</routes>

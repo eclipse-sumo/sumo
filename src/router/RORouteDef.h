@@ -160,7 +160,7 @@ public:
 protected:
     /// @brief backtrack to last mandatory edge and route to next mandatory
     static bool backTrack(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
-                          ConstROEdgeVector::const_iterator& i, int lastMandatory, const ROEdge* nextMandatory,
+                          ConstROEdgeVector::const_iterator& i, ConstROEdgeVector::const_iterator nextTarget, int lastMandatory,
                           ConstROEdgeVector& newEdges, const ROVehicle& veh, SUMOTime begin);
 
     /// @brief backtrack in single-edge increments before falling back to mandatory edges
