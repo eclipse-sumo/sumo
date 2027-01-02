@@ -24,6 +24,7 @@
 #pragma once
 #include <config.h>
 
+#include <memory>
 #include <string>
 #include <vector>
 #include <utils/common/RGBColor.h>
@@ -526,4 +527,8 @@ protected:
 
     bool myHaveWarnedAboutEigen = false;
     bool myParkingAreaCapacitySet = false;
+
+private:
+    class RerouterLoader;
+    std::unique_ptr<RerouterLoader> myRerouterLoader;
 };
