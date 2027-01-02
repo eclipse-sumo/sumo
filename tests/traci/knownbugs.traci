@@ -1,0 +1,8 @@
+[Retry transient TraCI server port conflicts]
+search_string:Error: tcpip::Socket::accept() Unable to create listening socket: Address already in use
+use_regexp:0
+search_file:errors
+ignore_other_errors:1
+full_description:TraCI server port was taken before startup (#8327).
+rerun_count:1
+rerun_only:1
