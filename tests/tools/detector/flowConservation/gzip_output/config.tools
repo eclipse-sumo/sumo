@@ -1,0 +1,5 @@
+[collate_file]
+csv:flow.csv.gz
+
+[collate_script]
+csv:$SUMO_HOME/tests/unzip.py
