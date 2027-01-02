@@ -206,6 +206,8 @@ enum SumoXMLTag {
     SUMO_TAG_TLLOGIC,
     /// @brief a single phase description
     SUMO_TAG_PHASE,
+    /// @brief an edge relation defining a position in a traffic light phase
+    SUMO_TAG_SIGNAL_GROUP,
     /// @brief a condition for phase switching
     SUMO_TAG_CONDITION,
     /// @brief a conditional variable assignment for phase switching
