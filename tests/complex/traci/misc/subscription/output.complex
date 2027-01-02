@@ -93,6 +93,7 @@ Subscribing to inductionloop.VAR_LAST_INTERVAL_SPEED.
 Subscribing to inductionloop.VAR_LAST_INTERVAL_OCCUPANCY.
 Subscribing to inductionloop.VAR_LAST_INTERVAL_IDS.
 Subscribing to inductionloop.VAR_LAST_INTERVAL_NUMBER.
+Subscribing to inductionloop.LAST_NET_TIME_GAP.
 Subscribing to inductionloop.LAST_STEP_LENGTH.
 Subscribing to inductionloop.LAST_STEP_MEAN_SPEED.
 Subscribing to inductionloop.LAST_STEP_OCCUPANCY.
@@ -672,6 +673,7 @@ Could not add subscription. Get Vehicle Type Variable: unsupported variable 0x80
                      40: -1.0,
                      41: 0,
                      42: (),
+                     43: -1.0,
                      62: ('3o_0', ''),
                      66: 11.15,
                      81: '1si_2',

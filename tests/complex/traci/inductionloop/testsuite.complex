@@ -16,5 +16,7 @@ persons_walk_wrongType
 # Tests the inductionloop API, detector for persons is on walkingArea
 persons_internalDet
 
+# Net time gaps from interpolated front and rear detection times
+net_time_gap
 # Use interpolated position across a mesoscopic segment boundary
 meso_interpolated_gap
