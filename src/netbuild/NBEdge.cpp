@@ -4152,8 +4152,26 @@ NBEdge::append(NBEdge* e) {
     if (e->getLength() > myLength) {
         // possibly some lane attributes differ (when using option geometry.remove.min-length)
         // make sure to use the attributes from the longer edge
+        // expandableBy does not compare type, preferred and friction, so only replace them
+        // (and the other attributes below) if min-length applies to this pair of edges
+        const double minLength = OptionsCont::getOptions().getFloat("geometry.remove.min-length");
+        const bool useMinLength = getLoadedLength() < minLength || e->getLoadedLength() < minLength;
         for (int i = 0; i < (int)myLanes.size(); i++) {
             myLanes[i].width = e->myLanes[i].width;
+            if (useMinLength) {
+                myLanes[i].permissions = e->myLanes[i].permissions;
+                myLanes[i].preferred = e->myLanes[i].preferred;
+                myLanes[i].changeLeft = e->myLanes[i].changeLeft;
+                myLanes[i].changeRight = e->myLanes[i].changeRight;
+                myLanes[i].friction = e->myLanes[i].friction;
+                myLanes[i].type = e->myLanes[i].type;
+            }
+        }
+        if (useMinLength) {
+            myPriority = e->myPriority;
+            myType = e->myType;
+            myRoutingType = e->myRoutingType;
+            myFriction = e->myFriction;
         }
         // defined name prevails over undefined name of shorter road
         if (myStreetName == "") {
