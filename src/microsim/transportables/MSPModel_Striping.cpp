@@ -2361,6 +2361,8 @@ MSPModel_Striping::PState::moveToXY(MSPerson* p, Position pos, MSLane* lane, dou
         }
         if (!lane->getEdge().isNormal()) {
             myStage->moveToNextEdge(myPerson, t, myDir, &lane->getEdge());
+        } else {
+            myStage->leaveInternalEdge(myPerson);
         }
 
         myLane = lane;

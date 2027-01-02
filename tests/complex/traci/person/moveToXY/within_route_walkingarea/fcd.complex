@@ -70,21 +70,21 @@
         <person id="p0" x="2.76" y="4.55" angle="0.00" type="ped" speed="1.40" pos="1.17" edge=":gneJ0_w0" slope="0.00"/>
     </timestep>
     <timestep time="15.00">
-        <person id="p0" x="2.24" y="5.95" angle="0.00" type="ped" speed="1.49" pos="0.70" edge=":gneJ0_w0" slope="0.00"/>
+        <person id="p0" x="2.24" y="5.95" angle="0.00" type="ped" speed="1.49" pos="0.70" edge="gneE0" slope="0.00"/>
     </timestep>
     <timestep time="16.00">
-        <person id="p0" x="2.24" y="7.35" angle="0.00" type="ped" speed="1.40" pos="2.10" edge=":gneJ0_w0" slope="0.00"/>
+        <person id="p0" x="2.24" y="7.35" angle="0.00" type="ped" speed="1.40" pos="2.10" edge="gneE0" slope="0.00"/>
     </timestep>
     <timestep time="17.00">
-        <person id="p0" x="2.24" y="8.75" angle="0.00" type="ped" speed="1.40" pos="3.50" edge=":gneJ0_w0" slope="0.00"/>
+        <person id="p0" x="2.24" y="8.75" angle="0.00" type="ped" speed="1.40" pos="3.50" edge="gneE0" slope="0.00"/>
     </timestep>
     <timestep time="18.00">
-        <person id="p0" x="2.24" y="10.15" angle="0.00" type="ped" speed="1.40" pos="4.90" edge=":gneJ0_w0" slope="0.00"/>
+        <person id="p0" x="2.24" y="10.15" angle="0.00" type="ped" speed="1.40" pos="4.90" edge="gneE0" slope="0.00"/>
     </timestep>
     <timestep time="19.00">
-        <person id="p0" x="2.24" y="11.55" angle="0.00" type="ped" speed="1.40" pos="6.30" edge=":gneJ0_w0" slope="0.00"/>
+        <person id="p0" x="2.24" y="11.55" angle="0.00" type="ped" speed="1.40" pos="6.30" edge="gneE0" slope="0.00"/>
     </timestep>
     <timestep time="20.00">
-        <person id="p0" x="2.24" y="12.95" angle="0.00" type="ped" speed="1.40" pos="7.70" edge=":gneJ0_w0" slope="0.00"/>
+        <person id="p0" x="2.24" y="12.95" angle="0.00" type="ped" speed="1.40" pos="7.70" edge="gneE0" slope="0.00"/>
     </timestep>
 </fcd-export>
