@@ -114,27 +114,37 @@ RONet::RONet() :
 }
 
 
+namespace {
+bool
+isRetainedFlowScheduled(const SUMOVehicleParameter* flow) {
+    return flow != nullptr && flow->repetitionsDone == flow->repetitionNumber;
+}
+
+void
+deleteInternalVehicleRoute(const RORoutable* routable, NamedObjectCont<RORouteDef*>& routes) {
+    const auto* vehicle = dynamic_cast<const ROVehicle*>(routable);
+    auto* route = vehicle == nullptr ? nullptr : vehicle->getRouteDefinition();
+    if (route != nullptr && route->getID()[0] == '!') {
+        // Vehicle copies can have the same ID as an unrelated route in the dictionary.
+        if (routes.get(route->getID()) == route) {
+            routes.remove(route->getID());
+        } else {
+            delete route;
+        }
+    }
+}
+}
+
+
 RONet::~RONet() {
     for (const auto& routables : myRoutables) {
         for (RORoutable* const r : routables.second) {
-            const ROVehicle* const veh = dynamic_cast<const ROVehicle*>(r);
-            // delete routes and the vehicle
-            if (veh != nullptr && veh->getRouteDefinition()->getID()[0] == '!') {
-                if (!myRoutes.remove(veh->getRouteDefinition()->getID())) {
-                    delete veh->getRouteDefinition();
-                }
-            }
+            deleteInternalVehicleRoute(r, myRoutes);
             delete r;
         }
     }
     for (const RORoutable* const r : myPTVehicles) {
-        const ROVehicle* const veh = dynamic_cast<const ROVehicle*>(r);
-        // delete routes and the vehicle
-        if (veh != nullptr && veh->getRouteDefinition()->getID()[0] == '!') {
-            if (!myRoutes.remove(veh->getRouteDefinition()->getID())) {
-                delete veh->getRouteDefinition();
-            }
-        }
+        deleteInternalVehicleRoute(r, myRoutes);
         delete r;
     }
     myRoutables.clear();
@@ -510,8 +520,9 @@ RONet::addVTypeDistribution(const std::string& id, RandomDistributor<SUMOVTypePa
 
 bool
 RONet::addVehicle(const std::string& id, ROVehicle* veh) {
-    if (myVehIDs.find(id) == myVehIDs.end()) {
-        myVehIDs[id] = veh->getParameter().departProcedure == DepartDefinition::TRIGGERED ? -1 : veh->getDepartureTime();
+    const bool retainedFlow = myKeepFlows && veh->isPartOfFlow();
+    const SUMOTime depart = veh->getParameter().departProcedure == DepartDefinition::TRIGGERED ? -1 : veh->getDepartureTime();
+    if (retainedFlow || myVehIDs.emplace(id, depart).second) {
 
         if (veh->isPublicTransport()) {
             if (!veh->isPartOfFlow()) {
@@ -532,7 +543,8 @@ RONet::addVehicle(const std::string& id, ROVehicle* veh) {
 
 bool
 RONet::knowsVehicle(const std::string& id) const {
-    return myVehIDs.find(id) != myVehIDs.end();
+    const auto* flow = myKeepFlows ? myFlows.get(id) : nullptr;
+    return myVehIDs.count(id) != 0 || isRetainedFlowScheduled(flow);
 }
 
 
@@ -547,9 +559,12 @@ RONet::getDeparture(const std::string& vehID) const {
     auto it = myVehIDs.find(vehID);
     if (it != myVehIDs.end()) {
         return it->second;
-    } else {
-        throw ProcessError(TLF("Requesting departure time for unknown vehicle '%'", vehID));
     }
+    const auto* flow = myKeepFlows ? myFlows.get(vehID) : nullptr;
+    if (isRetainedFlowScheduled(flow)) {
+        return flow->departProcedure == DepartDefinition::TRIGGERED ? -1 : MAX2(SUMOTime(0), flow->depart);
+    }
+    throw ProcessError(TLF("Requesting departure time for unknown vehicle '%'", vehID));
 }
 
 
@@ -837,7 +852,12 @@ RONet::saveAndRemoveRoutesUntil(OptionsCont& options, const RORouterProvider& pr
             if (lastTime != routableTime && lastTime != -1) {
                 // report writing progress
                 if (options.getInt("stats-period") >= 0 && ((int)routableTime % options.getInt("stats-period")) == 0) {
-                    WRITE_MESSAGE("Read: " + toString(myVehIDs.size()) + ",  Discarded: " + toString(myDiscardedRouteNo) + ",  Written: " + toString(myWrittenRouteNo));
+                    const auto retainedFlows = myKeepFlows ? std::count_if(myFlows.begin(), myFlows.end(),
+                    [](const auto &item) {
+                        return isRetainedFlowScheduled(item.second);
+                    }) : 0;
+                    WRITE_MESSAGE("Read: " + toString(myVehIDs.size() + retainedFlows) + ",  Discarded: "
+                                  + toString(myDiscardedRouteNo) + ",  Written: " + toString(myWrittenRouteNo));
                 }
             }
             lastTime = routableTime;
@@ -853,13 +873,7 @@ RONet::saveAndRemoveRoutesUntil(OptionsCont& options, const RORouterProvider& pr
                 }
                 // we need to keep individual public transport vehicles but not the flows
                 if (!r->isPublicTransport() || r->isPartOfFlow()) {
-                    // delete routes and the vehicle
-                    const ROVehicle* const veh = dynamic_cast<const ROVehicle*>(r);
-                    if (veh != nullptr && veh->getRouteDefinition()->getID()[0] == '!') {
-                        if (r->isPartOfFlow() || !myRoutes.remove(veh->getRouteDefinition()->getID())) {
-                            delete veh->getRouteDefinition();
-                        }
-                    }
+                    deleteInternalVehicleRoute(r, myRoutes);
                     delete r;
                 }
             }

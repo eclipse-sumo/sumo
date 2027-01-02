@@ -70,3 +70,7 @@ repeat_cycletime
 
 # Tests for false user input
 errors
+
+# Vehicles and flows sharing a public ID use their own route definitions.
+shared_flow_vehicle_id
+shared_flow_vehicle_id_kept
