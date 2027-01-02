@@ -1,0 +1,9 @@
+## PC
+| SUMO emission class | HBEFA subsegment | HBEFA subsegment ID | fleet share 2022 | error CO2 | error CO | error HC | error FC | error NOx | error PM | error FC_MJ |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| PC_petrol_ltECE | PC petrol <ECE | 111900 | 0.0332% | 5.41% | 26.38% | 7.35% | 5.41% | 17.23% | 66.33%, 3.07% | - |
+| PC_BEV | PC BEV | 153901 | 1.5055% | - | - | - | - | - | -, 3.09% | 5.04% |
+## HGV
+| SUMO emission class | HBEFA subsegment | HBEFA subsegment ID | fleet share 2022 | error CO2 | error CO | error HC | error FC | error NOx | error PM | error FC_MJ |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| HGV_CNG_le7_5t_Euro-VI | HGV CNG <=7,5t Euro-VI | 1433160 | - | 6.17% | 6.17% | 6.17% | 6.17% | 6.17% | 6.17% | - |
