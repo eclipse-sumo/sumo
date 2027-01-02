@@ -164,6 +164,11 @@ public:
     /// @brief Joins loaded junction clusters (see NIXMLNodesHandler)
     int joinLoadedClusters(NBDistrictCont& dc, NBEdgeCont& ec, NBTrafficLightLogicCont& tlc);
 
+    /// @brief Records an imported pedestrian crossing for automatic junction joining
+    void markPedestrianCrossing(const NBNode* node) {
+        myPedestrianCrossings.insert(node);
+    }
+
     /// @brief Joins junctions that are very close together
     int joinJunctions(double maxDist, NBDistrictCont& dc, NBEdgeCont& ec, NBTrafficLightLogicCont& tlc, NBPTStopCont& sc);
 
@@ -458,6 +463,9 @@ private:
 
     /// @brief set of node ids which should not be joined
     std::set<std::string> myJoinExclusions;
+
+    /// @brief Imported pedestrian crossing nodes considered during automatic joining
+    std::set<const NBNode*> myPedestrianCrossings;
 
     /// @brief loaded sets of node ids to join (cleared after use)
     std::vector<JoinCluster> myClusters2Join;
