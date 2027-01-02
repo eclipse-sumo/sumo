@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-04-22T13:18:48.269828+01:00 by Eclipse SUMO sumo v1_26_0+1325-6ed019ab451
+<!-- generated on 2026-12-07T01:49:38.484711+00:00 by Eclipse SUMO sumo v1_29_0+0074-6ecfa7b9691c
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -47,7 +47,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <vehicle id="trip_0" type="taxi" depart="0.00">
         <routeDistribution>
             <route replacedOnEdge="A0B0" reason="taxi:prepare_dispatch" replacedAtTime="0.00" probability="0" edges="A0B0 B0C0"/>
-            <route replacedOnEdge="A0B0" reason="taxi:dispatch" replacedAtTime="0.00" probability="0" edges="A0B0 C1C2 B0C0"/>
             <route edges="A0B0 B0C0 C0C1 C1C2 C2B2 B2B1 B1B0 B0C0"/>
         </routeDistribution>
         <stop lane="C1C2_1" startPos="0.00" endPos="5.00" duration="0.00" triggered="person" parking="0" permitted="p0" actType="pickup p0 (0)"/>

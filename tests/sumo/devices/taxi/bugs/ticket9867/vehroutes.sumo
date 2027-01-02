@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-04-23T10:51:36.619039+01:00 by Eclipse SUMO sumo v1_26_0+1336-682400df945
+<!-- generated on 2026-12-07T01:49:38.333694+00:00 by Eclipse SUMO sumo v1_29_0+0074-6ecfa7b9691c
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -42,7 +42,6 @@
         <routeDistribution>
             <route replacedOnEdge="A2B2" reason="taxi:idling:randomCircling" replacedAtTime="0.00" probability="0" edges="A2B2 B2C2"/>
             <route replacedOnEdge="A2B2" reason="taxi:prepare_dispatch" replacedAtTime="10.00" probability="0" edges="A2B2 B2C2 C2C1"/>
-            <route replacedOnEdge="A2B2" reason="taxi:dispatch" replacedAtTime="10.00" probability="0" edges="A2B2 A2B2 B2C2"/>
             <route replacedOnEdge="B2C2" replacedOnIndex="5" reason="taxi:idling:randomCircling" replacedAtTime="188.00" probability="0" edges="A2B2 B2B1 B1A1 A1A2 A2B2 B2C2"/>
             <route replacedOnEdge="C2B2" replacedOnIndex="8" reason="taxi:idling:randomCircling" replacedAtTime="212.00" probability="0" edges="A2B2 B2B1 B1A1 A1A2 A2B2 B2C2 C2C1 C1C2 C2B2 B2B1"/>
             <route replacedOnEdge="C2B2" replacedOnIndex="8" reason="taxi:idling:randomCircling" replacedAtTime="225.00" probability="0" edges="A2B2 B2B1 B1A1 A1A2 A2B2 B2C2 C2C1 C1C2 C2B2 B2B1 B1B0"/>

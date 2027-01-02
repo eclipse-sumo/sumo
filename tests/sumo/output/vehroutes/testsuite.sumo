@@ -123,3 +123,6 @@ auto_trip
 # Testing error cases
 errors
 write_unfinished_stops
+
+# filter invalid recorded routes unless requested
+invalid_routes

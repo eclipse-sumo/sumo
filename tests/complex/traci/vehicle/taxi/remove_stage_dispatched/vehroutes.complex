@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-04-20T21:50:54.453634+01:00 by Eclipse SUMO sumo v1_26_0+1298-78b4792f1d4
+<!-- generated on 2026-12-07T01:49:56.139643+00:00 by Eclipse SUMO sumo v1_29_0+0074-6ecfa7b9691c
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -29,7 +29,7 @@
     </taxi_device>
 
     <traci_server>
-        <remote-port value="37665"/>
+        <remote-port value="39465"/>
     </traci_server>
 
 </sumoConfiguration>
@@ -44,7 +44,6 @@
     <vehicle id="taxi_0" type="taxi" depart="0.00">
         <routeDistribution>
             <route replacedOnEdge="A0A1" reason="taxi:prepare_dispatch" replacedAtTime="2.00" probability="0" edges="A0A1"/>
-            <route replacedOnEdge="A0A1" reason="taxi:dispatch" replacedAtTime="2.00" probability="0" edges="A0A1 D2D3 C1D1"/>
             <route replacedOnEdge="A0A1" reason="taxi:prepare_dispatch" replacedAtTime="3.00" probability="0" edges="A0A1 A1B1 B1B2 B2C2 C2D2 D2D3 D3C3 C3C2 C2C1 C1D1"/>
             <route edges="A0A1"/>
         </routeDistribution>
