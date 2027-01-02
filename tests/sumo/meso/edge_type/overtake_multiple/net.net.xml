@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-02T02:05:15.434143+00:00 by Eclipse SUMO netconvert v1.28.0-0000000000
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="nodes.nod.xml"/>
+        <edge-files value="edges.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,400.00,0.00" origBoundary="0.00,0.00,400.00,0.00" projParameter="!"/>
+
+    <edge id=":merge_0" function="internal">
+        <lane id=":merge_0_0" index="0" speed="25.00" length="8.40" shape="46.00,-1.60 48.46,-2.10 50.00,-3.20 51.54,-4.30 54.00,-4.80"/>
+        <lane id=":merge_0_1" index="1" speed="25.00" length="8.40" shape="46.00,-1.60 54.00,-1.60"/>
+    </edge>
+    <edge id=":split_0" function="internal">
+        <lane id=":split_0_0" index="0" speed="25.00" length="0.10" shape="350.00,-4.80 350.00,-4.80"/>
+        <lane id=":split_0_1" index="1" speed="25.00" length="0.10" shape="350.00,-1.60 350.00,-1.60"/>
+    </edge>
+
+    <edge id="launch" from="start" to="merge" priority="-1">
+        <lane id="launch_0" index="0" speed="25.00" length="46.00" shape="0.00,-1.60 46.00,-1.60"/>
+    </edge>
+    <edge id="passing" from="merge" to="split" priority="-1">
+        <lane id="passing_0" index="0" speed="25.00" length="296.00" shape="54.00,-4.80 350.00,-4.80"/>
+        <lane id="passing_1" index="1" speed="25.00" length="296.00" shape="54.00,-1.60 350.00,-1.60"/>
+    </edge>
+    <edge id="tail" from="split" to="end" priority="-1">
+        <lane id="tail_0" index="0" speed="25.00" length="50.00" shape="350.00,-4.80 400.00,-4.80"/>
+        <lane id="tail_1" index="1" speed="25.00" length="50.00" shape="350.00,-1.60 400.00,-1.60"/>
+    </edge>
+
+    <junction id="end" type="dead_end" x="400.00" y="0.00" incLanes="tail_0 tail_1" intLanes="" shape="400.00,-6.40 400.00,0.00"/>
+    <junction id="merge" type="priority" x="50.00" y="0.00" incLanes="launch_0" intLanes=":merge_0_0 :merge_0_1" shape="54.00,0.00 54.00,-6.40 50.97,-5.57 49.03,-4.03 47.79,-3.44 46.00,-3.20 46.00,0.00">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="split" type="priority" x="350.00" y="0.00" incLanes="passing_0 passing_1" intLanes=":split_0_0 :split_0_1" shape="350.00,0.00 350.00,-6.40 350.00,0.00">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="start" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-3.20"/>
+
+    <connection from="launch" to="passing" fromLane="0" toLane="0" via=":merge_0_0" dir="s" state="M"/>
+    <connection from="launch" to="passing" fromLane="0" toLane="1" via=":merge_0_1" dir="s" state="M"/>
+    <connection from="passing" to="tail" fromLane="0" toLane="0" via=":split_0_0" dir="s" state="M"/>
+    <connection from="passing" to="tail" fromLane="1" toLane="1" via=":split_0_1" dir="s" state="M"/>
+
+    <connection from=":merge_0" to="passing" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":merge_0" to="passing" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":split_0" to="tail" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":split_0" to="tail" fromLane="1" toLane="1" dir="s" state="M"/>
+
+</net>

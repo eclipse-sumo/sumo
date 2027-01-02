@@ -1,13 +1,13 @@
-Loading net-file from 'net.net.xml' ... done (1ms).
+Loading net-file from 'net.net.xml' ... done ((TIME)).
 Loading route-files incrementally from 'input_routes.rou.xml'
 Loading done.
-Simulation version v1_28_0+0630-7f30b9d5c9f started with time: 0.00.
+Simulation started with time: 0.00.
 Simulation ended at time: 72.00.
 Reason: All vehicles have left the simulation.
 Statistics (avg of 7):
  RouteLength: 200.00
- Speed: 3.16
- Duration: 63.28
+ Speed: 3.74
+ Duration: 56.57
  WaitingTime: 0.02
- TimeLoss: 33.48
+ TimeLoss: 26.65
  DepartDelay: 0.00
