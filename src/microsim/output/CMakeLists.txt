@@ -38,6 +38,8 @@ set(microsim_output_STAT_SRCS
    MSChargingStationExport.h
    MSStopOut.cpp
    MSStopOut.h
+   MSWaitingOut.cpp
+   MSWaitingOut.h
    MSEmissionExport.cpp
    MSEmissionExport.h
    MSVTKExport.cpp

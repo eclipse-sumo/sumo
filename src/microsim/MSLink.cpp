@@ -1075,6 +1075,124 @@ MSLink::opened(SUMOTime arrivalTime, double arrivalSpeed, double leaveSpeed, dou
 }
 
 
+const SUMOTrafficObject*
+MSLink::getBlockingFoe(SUMOTime arrivalTime, double arrivalSpeed, double leaveSpeed, double vehicleLength,
+                       double impatience, double decel, SUMOTime waitingTime, double posLat,
+                       const SUMOTrafficObject* ego, double dist) const {
+    if (haveRed()) {
+        return nullptr;
+    }
+    if (isCont() && MSGlobals::gUsingInternalLanes) {
+        return nullptr;
+    }
+    const SUMOTime leaveTime = getLeaveTime(arrivalTime, arrivalSpeed, leaveSpeed, vehicleLength);
+    if (MSGlobals::gLateralResolution > 0) {
+        for (const MSLink* foeLink : mySublaneFoeLinks) {
+            for (const auto& it : foeLink->myApproachingVehicles) {
+                const SUMOVehicle* foe = it.first;
+                if (((posLat < foe->getLateralPositionOnLane() + it.second.latOffset && myLane->getIndex() > foeLink->myLane->getIndex())
+                        || (posLat > foe->getLateralPositionOnLane() + it.second.latOffset && myLane->getIndex() < foeLink->myLane->getIndex()))
+                        && (arrivalTime > it.second.arrivalTime
+                            || (arrivalTime == it.second.arrivalTime && posLat > foe->getLateralPositionOnLane()))) {
+                    if (blockedByFoe(foe, it.second, arrivalTime, leaveTime, arrivalSpeed, leaveSpeed, false,
+                                     impatience, decel, waitingTime, ego)) {
+                        return foe;
+                    }
+                }
+            }
+        }
+        const int lhSign = MSGlobals::gLefthand ? -1 : 1;
+        for (const MSLink* foeLink : mySublaneFoeLinks2) {
+            for (const auto& it : foeLink->myApproachingVehicles) {
+                const SUMOVehicle* foe = it.first;
+                const double egoWidth = ego == nullptr ? 1.8 : ego->getVehicleType().getWidth();
+                if (!lateralOverlap(posLat, egoWidth, foe->getLateralPositionOnLane() + it.second.latOffset, foe->getVehicleType().getWidth())
+                        && (((myDirection == LinkDirection::RIGHT || myDirection == LinkDirection::PARTRIGHT)
+                             && (posLat * lhSign > (foe->getLateralPositionOnLane() + it.second.latOffset) * lhSign))
+                            || ((myDirection == LinkDirection::LEFT || myDirection == LinkDirection::PARTLEFT)
+                                && (posLat * lhSign < (foe->getLateralPositionOnLane() + it.second.latOffset) * lhSign)))) {
+                    if (blockedByFoe(foe, it.second, arrivalTime, leaveTime, arrivalSpeed, leaveSpeed, false,
+                                     impatience, decel, waitingTime, ego)) {
+                        return foe;
+                    }
+                }
+            }
+        }
+    }
+    if ((havePriority()
+            || lastWasContState(LINKSTATE_TL_GREEN_MAJOR)
+            || (isExitLinkAfterInternalJunction() && getCorrespondingEntryLink()->getState() == LINKSTATE_TL_GREEN_MAJOR))
+            && myState != LINKSTATE_ZIPPER) {
+        return nullptr;
+    }
+    if (myState == LINKSTATE_ALLWAY_STOP && waitingTime < TIME2STEPS(ego == nullptr ? TS : ego->getVehicleType().getParameter().getJMParam(SUMO_ATTR_JM_ALLWAYSTOP_WAIT, TS))) {
+        return nullptr;
+    } else if (myState == LINKSTATE_STOP && waitingTime < TIME2STEPS(ego == nullptr ? TS : ego->getVehicleType().getParameter().getJMParam(SUMO_ATTR_JM_STOPSIGN_WAIT, TS))) {
+        return nullptr;
+    }
+    if (myLane->getBidiLane() != nullptr) {
+        MSLane* bidi = myLane->getBidiLane();
+        if (bidi->getVehicleNumber() > 0) {
+            const MSLane::VehCont& vehs = bidi->getVehiclesSecure();
+            const SUMOTrafficObject* oncoming = vehs.empty() ? nullptr : vehs.back();
+            bidi->releaseVehicles();
+            if (oncoming != nullptr) {
+                return oncoming;
+            }
+        }
+        for (auto ili : bidi->getIncomingLanes()) {
+            if (ili.lane->getEdge().getPriority() > myLaneBefore->getEdge().getPriority()
+                    || (ili.lane->getEdge().getPriority() == myLaneBefore->getEdge().getPriority()
+                        && ili.lane->getID() > myLaneBefore->getID())) {
+                for (const auto& it : ili.viaLink->myApproachingVehicles) {
+                    if (it.first != ego && !ignoreFoe(ego, it.first)
+                            && ili.viaLink->blockedByFoe(it.first, it.second, arrivalTime, leaveTime, arrivalSpeed, leaveSpeed, false,
+                                                         0, decel, 0, ego)) {
+                        return it.first;
+                    }
+                }
+            }
+        }
+    }
+    const std::vector<MSLink*>& foeLinks = (myOffFoeLinks == nullptr || getCorrespondingEntryLink()->getState() != LINKSTATE_ALLWAY_STOP) ? myFoeLinks : *myOffFoeLinks;
+    const bool lastWasContRed = lastWasContState(LINKSTATE_TL_RED);
+    for (const MSLink* const link : foeLinks) {
+        if (MSGlobals::gUseMesoSim && link->haveRed()) {
+            continue;
+        }
+        for (const auto& it : link->myApproachingVehicles) {
+            if (it.first != ego
+                    && !ignoreFoe(ego, it.first)
+                    && (!lastWasContRed || it.first->getSpeed() > SUMO_const_haltingSpeed)
+                    && link->blockedByFoe(it.first, it.second, arrivalTime, leaveTime, arrivalSpeed, leaveSpeed, myLane == link->getLane(),
+                                          impatience, decel, waitingTime, ego)) {
+                return it.first;
+            }
+        }
+        if (link->myApproachingPersons != nullptr && !link->haveRed()) {
+            const SUMOTime lookAhead = (ego == nullptr
+                                        ? myLookaheadTime
+                                        : TIME2STEPS(ego->getVehicleType().getParameter().getJMParam(SUMO_ATTR_JM_TIMEGAP_MINOR, STEPS2TIME(myLookaheadTime))));
+            const MSPerson* bestPerson = nullptr;
+            for (const auto& it : *link->myApproachingPersons) {
+                if (!ignoreFoe(ego, it.first)
+                        && !((arrivalTime > it.second.leavingTime + lookAhead) || (leaveTime + lookAhead < it.second.arrivalTime))) {
+                    if (ego == nullptr || dist > ego->getVehicleType().getCarFollowModel().brakeGap(ego->getSpeed(), ego->getVehicleType().getCarFollowModel().getMaxDecel(), 0)) {
+                        if (bestPerson == nullptr || it.first->getID() < bestPerson->getID()) {
+                            bestPerson = it.first;
+                        }
+                    }
+                }
+            }
+            if (bestPerson != nullptr) {
+                return bestPerson;
+            }
+        }
+    }
+    return nullptr;
+}
+
+
 bool
 MSLink::blockedAtTime(SUMOTime arrivalTime, SUMOTime leaveTime, double arrivalSpeed, double leaveSpeed,
                       bool sameTargetLane, double impatience, double decel, SUMOTime waitingTime,

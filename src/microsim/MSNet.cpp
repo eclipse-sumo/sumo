@@ -90,6 +90,7 @@
 #include <microsim/output/MSXMLRawOut.h>
 #include <microsim/output/MSAmitranTrajectories.h>
 #include <microsim/output/MSStopOut.h>
+#include <microsim/output/MSWaitingOut.h>
 #include <microsim/transportables/MSPModel.h>
 #include <microsim/transportables/MSPerson.h>
 #include <microsim/traffic_lights/MSTrafficLightLogic.h>
@@ -775,6 +776,12 @@ MSNet::closeSimulation(SUMOTime start, const std::string& reason) {
     if (MSStopOut::active() && OptionsCont::getOptions().getBool("stop-output.write-unfinished")) {
         MSStopOut::getInstance()->generateOutputForUnfinished();
     }
+    if (MSWaitingOut::active()) {
+        MSWaitingOut::getInstance()->flush();
+        if (OptionsCont::getOptions().getBool("waiting-output.write-unfinished")) {
+            MSWaitingOut::getInstance()->generateOutputForUnfinished();
+        }
+    }
     MSDevice_Vehroutes::writePendingOutput(OptionsCont::getOptions().getBool("vehroute-output.write-unfinished"));
     if (OptionsCont::getOptions().getBool("tripinfo-output.write-unfinished")) {
         MSDevice_Tripinfo::generateOutputForUnfinished();
@@ -1078,6 +1085,7 @@ MSNet::clearAll() {
     MSDevice_SSM::cleanup();
     MSDevice_ToC::cleanup();
     MSStopOut::cleanup();
+    MSWaitingOut::cleanup();
     MSRailSignalConstraint::cleanup();
     MSRailSignalControl::cleanup();
     MSDriveWay::cleanup();
@@ -1145,6 +1153,9 @@ MSNet::clearState(const SUMOTime step, bool quickReload) {
     MSRoutingEngine::clearState();
     MSRailSignalControl::clearState();
     MSDriveWay::clearState();
+    if (MSWaitingOut::active()) {
+        MSWaitingOut::getInstance()->clearState();
+    }
     myStep = step;
     MSGlobals::gClearState = false;
 }
@@ -1304,6 +1315,9 @@ MSNet::writeOutput() {
 
     if (OptionsCont::getOptions().isSet("collision-output")) {
         writeCollisions();
+    }
+    if (MSWaitingOut::active()) {
+        MSWaitingOut::getInstance()->flush();
     }
 }
 

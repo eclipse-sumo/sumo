@@ -49,6 +49,7 @@
 #include <microsim/devices/MSDevice.h>
 #include <microsim/devices/MSDevice_Vehroutes.h>
 #include <microsim/output/MSStopOut.h>
+#include <microsim/output/MSWaitingOut.h>
 #include <microsim/traffic_lights/MSRailSignalControl.h>
 #include <utils/common/RandHelper.h>
 #include <utils/sysframe/SystemFrame.h>
@@ -332,6 +333,11 @@ MSFrame::fillOptions() {
     oc.addDescription("stop-output", "Output", TL("Record stops and loading/unloading of passenger and containers for all vehicles into FILE"));
     oc.doRegister("stop-output.write-unfinished", new Option_Bool(false));
     oc.addDescription("stop-output.write-unfinished", "Output", TL("Write stop output for stops which have not ended at simulation end"));
+
+    oc.doRegister("waiting-output", new Option_FileName());
+    oc.addDescription("waiting-output", "Output", TL("Record waiting episodes and their reasons for all vehicles into FILE"));
+    oc.doRegister("waiting-output.write-unfinished", new Option_Bool(false));
+    oc.addDescription("waiting-output.write-unfinished", "Output", TL("Write waiting output for waiting episodes which have not ended at simulation end"));
 
     oc.doRegister("collision-output", new Option_FileName());
     oc.addDescription("collision-output", "Output", TL("Write collision information into FILE"));
@@ -937,6 +943,7 @@ MSFrame::buildStreams() {
     OptionsCont::createDeviceByOption("bt-output", "bt-output");
     OptionsCont::createDeviceByOption("lanechange-output", "lanechanges");
     OptionsCont::createDeviceByOption("stop-output", "stops", "stopinfo_file.xsd");
+    OptionsCont::createDeviceByOption("waiting-output", "waitings", "waiting_file.xsd");
     OptionsCont::createDeviceByOption("collision-output", "collisions", "collision_file.xsd");
     OptionsCont::createDeviceByOption("statistic-output", "statistics", "statistic_file.xsd");
     OptionsCont::createDeviceByOption("deadlock-output", "additional", "additional_file.xsd");
@@ -947,6 +954,7 @@ MSFrame::buildStreams() {
 
     MSDevice_Vehroutes::init();
     MSStopOut::init();
+    MSWaitingOut::init();
 }
 
 

@@ -1,0 +1,2 @@
+--no-step-log --no-duration-log --net-file=net4.net.xml --routes=input_routes.rou.xml
+--waiting-output waitings.xml

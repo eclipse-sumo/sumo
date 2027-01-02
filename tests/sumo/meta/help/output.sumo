@@ -204,6 +204,11 @@ Output Options:
                                         vehicles into FILE
   --stop-output.write-unfinished       Write stop output for stops which have
                                         not ended at simulation end
+  --waiting-output FILE                Record waiting episodes and their
+                                        reasons for all vehicles into FILE
+  --waiting-output.write-unfinished    Write waiting output for waiting
+                                        episodes which have not ended at
+                                        simulation end
   --collision-output FILE              Write collision information into FILE
   --edgedata-output FILE               Write aggregated traffic statistics for
                                         all edges into FILE
