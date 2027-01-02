@@ -206,4 +206,7 @@ carNoRoute
 # person must transfer between trains of the same line
 pt_looped_need_transfer
 car_between_stops
+
+# route-cost output for a person starting a car trip from a TAZ
+taz_route_cost
 errors
