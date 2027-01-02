@@ -154,6 +154,9 @@ protected:
     GUILane* getLaneUnderCursor() override;
 
 private:
+    /// @brief the maximum distance from its position to which a vehicle on the road or parking is drawn
+    double getMaxVehicleReach() const;
+
     GUIGlID myTrackedID;
 
     /// @brief whether game mode was set to 'tls'

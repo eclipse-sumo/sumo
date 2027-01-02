@@ -1086,6 +1086,9 @@ public:
     /// @brief flag to force draw for rectangle selection (see drawForRectangleSelection)
     bool forceDrawForRectangleSelection;
 
+    /// @brief scale of the visible view while drawing for selection (0 if unknown), used for constant size objects
+    double visibleScale;
+
     /// @brief flag for disable dotted contours in netedit
     bool disableDottedContours;
 

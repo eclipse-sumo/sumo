@@ -349,9 +349,11 @@ double
 GUIVisualizationSizeSettings::getExaggeration(const GUIVisualizationSettings& s, const GUIGlObject* o, double factor) const {
     // declare exaggeration final
     double exaggerationFinal;
+    // the viewport only covers the clicked area while drawing for selection, objects must keep their visible size
+    const double scale = s.drawForRectangleSelection && s.visibleScale > 0 ? s.visibleScale : s.scale;
     /// @note should look normal-sized at zoom 1000
     if (constantSize && (!constantSizeSelected || (o == nullptr) || gSelected.isSelected(o))) {
-        exaggerationFinal = MAX2(exaggeration, exaggeration * factor / s.scale);
+        exaggerationFinal = MAX2(exaggeration, exaggeration * factor / scale);
     } else if (!constantSizeSelected || (o == nullptr) || gSelected.isSelected(o)) {
         exaggerationFinal = exaggeration;
     } else {
@@ -673,6 +675,7 @@ GUIVisualizationSettings::GUIVisualizationSettings(FXApp* app, const std::string
     drawForViewObjectsHandler(false),
     drawForRectangleSelection(false),
     forceDrawForRectangleSelection(false),
+    visibleScale(0),
     disableDottedContours(false),
     geometryIndices(false, 50, RGBColor(255, 0, 128, 255)),
     secondaryShape(false),
