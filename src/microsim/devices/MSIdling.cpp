@@ -220,7 +220,27 @@ MSIdling_TaxiStand::idle(MSDevice_Taxi* taxi) {
         lastStop = &veh.getStop((int)veh.getStops().size() - 1);
     }
     if (lastStop == nullptr || lastStop->parkingarea == nullptr) {
-        const MSParkingArea* pa = dynamic_cast<MSParkingArea*>(rerouteDef->parkProbs.getVals().front().first);
+        MSParkingArea* pa = nullptr;
+        for (const auto& cand : rerouteDef->parkProbs.getVals()) {
+            if (cand.first->accepts(&veh)) {
+                pa = dynamic_cast<MSParkingArea*>(cand.first);
+                break;
+            }
+        }
+        if (pa == nullptr) {
+            if (!myHaveWarned) {
+                WRITE_WARNINGF(TL("Could not determine taxi stand for vehicle '%' at time=%"), veh.getID(), time2string(SIMSTEP));
+                myHaveWarned = true;
+            }
+            return;
+        }
+        const int stopIndex = (int)veh.getStops().size();
+        bool newDestination = false;
+        ConstMSEdgeVector newRoute;
+        MSParkingArea* alt = myRerouter->rerouteParkingArea(rerouteDef, veh, newDestination, newRoute, pa, stopIndex);
+        if (alt != nullptr) {
+            pa = alt;
+        }
         SUMOVehicleParameter::Stop stop;
         stop.lane = pa->getLane().getID();
         stop.startPos = pa->getBeginLanePosition();
@@ -234,13 +254,12 @@ MSIdling_TaxiStand::idle(MSDevice_Taxi* taxi) {
         stop.actType = "idling";
         stop.parkingarea = pa->getID();
         stop.parking = ParkingType::OFFROAD;
-        stop.index = (int)veh.getStops().size();
+        stop.index = stopIndex;
         std::string error;
         if (!veh.insertStop(stop.index, stop, "taxi:taxistand", false, error)) {
             WRITE_WARNING("Stop insertion failed for idling taxi '" + veh.getID() + "' (" + error + ").");
-        } else {
-            //std::cout << SIMTIME << " taxistandsVeh=" << veh.getID() << "  driving to parkingArea " << pa->getID() << "\n";
-            myRerouter->triggerRouting(veh, MSMoveReminder::NOTIFICATION_PARKING_REROUTE);
+        } else if (pa->isReservable()) {
+            pa->addSpaceReservation(&veh);
         }
     } else if (!MSGlobals::gUseMesoSim) {
         //std::cout << SIMTIME << " taxistandsVeh=" << veh.getID() << "  already driving to parkingArea\n";

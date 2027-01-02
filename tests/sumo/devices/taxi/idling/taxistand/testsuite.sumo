@@ -30,3 +30,6 @@ queued_station_idling
 
 # on idling pick the closest taxi stand, stands on edges with different lengths
 queued_station_idling2
+
+# idling taxi with initial stop skips visibly full first stand
+initialStop_full

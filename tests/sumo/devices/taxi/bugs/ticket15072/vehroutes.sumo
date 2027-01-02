@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-15T02:25:21.095458+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c142
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml.gz"/>
+        <route-files value="input_trips.trips.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <vehroute-output value="vehroutes.xml"/>
+        <vehroute-output.write-unfinished value="true"/>
+        <stop-output value="stopinfos.xml"/>
+        <stop-output.write-unfinished value="true"/>
+    </output>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <taxi_device>
+        <device.taxi.idle-algorithm value="taxistand"/>
+    </taxi_device>
+
+</sumoConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <person id="p1" depart="0.00" arrival="544.00">
+        <ride from="-1939" to="-1606" arrivalPos="58.98" lines="taxi"/>
+    </person>
+
+    <vehicle id="bike0" type="bike_bicycle" depart="0.00" departLane="0" departPos="70.00">
+        <routeDistribution>
+            <route replacedOnEdge="1940" reason="taxi:prepare_dispatch" replacedAtTime="0.00" probability="0" edges="1940"/>
+            <route replacedOnEdge="1940" reason="taxi:dispatch" replacedAtTime="0.00" probability="0" edges="1940 -1939 -1606"/>
+            <route replacedOnEdge="-1606" replacedOnIndex="14" reason="taxi:taxistand" replacedAtTime="545.00" probability="0" edges="1940 -1940 1939 -1939 -1785 -1777 -214 -92 -60 58 -592 -68 199 338 -1606"/>
+            <route edges="1940 -1940 1939 -1939 -1785 -1777 -214 -92 -60 58 -592 -68 199 338 -1606 1606 -338 -199 68 592 -58 60 92 214 1777 1785 1940 1956 -196 -172 -148 144 -15 3 -71 202 338 -1606"/>
+        </routeDistribution>
+        <stop lane="-1939_0" startPos="0.00" endPos="1.60" duration="0.00" triggered="person" parking="1" permitted="p1" actType="pickup p1 (0)"/>
+        <stop lane="-1606_0" startPos="58.98" endPos="58.98" duration="60.00" parking="1" actType="dropOff p1 (0)"/>
+        <stop parkingArea="parkingLot" actType="idling"/>
+    </vehicle>
+
+    <vehicle id="bike1" type="bike_bicycle" depart="0.00" departLane="0" departPos="90.00">
+        <route edges="474"/>
+        <stop parkingArea="parkingLot2" triggered="person"/>
+    </vehicle>
+
+</routes>
