@@ -45,9 +45,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <meandata xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/meandata_file.xsd">
-    <interval begin="0.00" end="330.00" id="DEFAULT_EDGEDATA">
-        <edge id="A0right0" sampledSeconds="601.90" traveltime="6.02" overlapTraveltime="6.38" density="21.82" overlapDensity="21.82" laneDensity="21.82" occupancy="10.91" waitingTime="0.00" timeLoss="0.03" speed="13.89" speedRelative="1.00" departed="0" arrived="100" entered="100" left="0" laneChangedFrom="0" laneChangedTo="0" flow="1090.91" distance="8360.00"/>
-        <edge id="bottom0A0" sampledSeconds="1870.17" traveltime="37.40" overlapTraveltime="39.64" density="67.79" overlapDensity="67.79" laneDensity="22.60" occupancy="11.30" waitingTime="103.23" timeLoss="1569.23" speed="2.24" speedRelative="0.16" departed="50" arrived="0" entered="0" left="50" laneChangedFrom="0" laneChangedTo="0" flow="545.45" distance="4180.00"/>
-        <edge id="left0A0" sampledSeconds="2907.78" traveltime="58.16" overlapTraveltime="61.63" density="105.40" overlapDensity="105.40" laneDensity="35.13" occupancy="17.57" waitingTime="205.21" timeLoss="2606.85" speed="1.44" speedRelative="0.10" departed="50" arrived="0" entered="0" left="50" laneChangedFrom="0" laneChangedTo="0" flow="545.45" distance="4180.00"/>
+    <interval begin="0.00" end="332.00" id="DEFAULT_EDGEDATA">
+        <edge id="A0right0" sampledSeconds="601.90" traveltime="6.02" overlapTraveltime="6.38" density="21.69" overlapDensity="21.69" laneDensity="21.69" occupancy="10.84" waitingTime="0.00" timeLoss="0.03" speed="13.89" speedRelative="1.00" departed="0" arrived="100" entered="100" left="0" laneChangedFrom="0" laneChangedTo="0" flow="1084.34" distance="8360.00"/>
+        <edge id="bottom0A0" sampledSeconds="1870.17" traveltime="37.40" overlapTraveltime="39.64" density="67.38" overlapDensity="67.38" laneDensity="22.46" occupancy="11.23" waitingTime="103.23" timeLoss="1569.23" speed="2.24" speedRelative="0.16" departed="50" arrived="0" entered="0" left="50" laneChangedFrom="0" laneChangedTo="0" flow="542.17" distance="4180.00"/>
+        <edge id="left0A0" sampledSeconds="2911.38" traveltime="58.23" overlapTraveltime="61.71" density="104.90" overlapDensity="104.90" laneDensity="34.97" occupancy="17.48" waitingTime="205.21" timeLoss="2610.45" speed="1.44" speedRelative="0.10" departed="50" arrived="0" entered="0" left="50" laneChangedFrom="0" laneChangedTo="0" flow="542.17" distance="4180.00"/>
     </interval>
 </meandata>
