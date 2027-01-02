@@ -42,3 +42,6 @@ merger_as_reference_vehicle
 
 # Vehicle on the left lane is is used as reference vehicle but is removed during gap creation process.
 reference_vehicle_removed
+
+# Standard and legacy missing values request the same gap control.
+missing_values

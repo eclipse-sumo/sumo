@@ -1170,9 +1170,10 @@ class VehicleDomain(VTypeDomain):
         using the given change rate. Similarly, the given space headway is applied gradually
         to achieve a minimal spatial gap.
         The vehicle is commanded to keep the increased headway for
-        the given duration once its target value is attained. The maximal value for the
-        deceleration can be given to prevent harsh braking due to the change of tau. If maxDecel=-1,
-        the limit determined by the CF model is used.
+        the given duration once its target value is attained. Pass INVALID_DOUBLE_VALUE
+        or -1 for duration to keep the gap without a time limit. Either value also keeps
+        the current time headway when passed as newTimeHeadway and uses the car-following
+        model's braking limit when passed as maxDecel.
         A vehicle ID for a reference vehicle can optionally be given, otherwise, the gap is created with
         respect to the current leader on the ego vehicle's current lane.
         Note that this does only affect the following behavior regarding the current leader and does

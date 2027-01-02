@@ -228,29 +228,31 @@ TraCIServerAPI_Vehicle::processSet(TraCIServer& server, tcpip::Storage& inputSto
                     return server.writeErrorStatusCmd(libsumo::CMD_SET_VEHICLE_VARIABLE, "Create gap needs a compound object description of five or six items.", outputStorage);
                 }
                 const double newTimeHeadway = StoHelp::readTypedDouble(inputStorage, "The first create gap parameter must be the new desired time headway (tau) given as a double.");
-                double newSpaceHeadway = StoHelp::readTypedDouble(inputStorage, "The second create gap parameter must be the new desired space headway given as a double.");
+                const double newSpaceHeadway = StoHelp::readTypedDouble(inputStorage, "The second create gap parameter must be the new desired space headway given as a double.");
                 const double duration = StoHelp::readTypedDouble(inputStorage, "The third create gap parameter must be the duration given as a double.");
                 const double changeRate = StoHelp::readTypedDouble(inputStorage, "The fourth create gap parameter must be the change rate given as a double.");
                 const double maxDecel = StoHelp::readTypedDouble(inputStorage, "The fifth create gap parameter must be the maximal braking rate given as a double.");
 
-                if (newTimeHeadway == -1 && newSpaceHeadway == -1 && duration == -1 && changeRate == -1 && maxDecel == -1) {
+                const auto isMissing = [](double value) {
+                    return value == -1 || value == libsumo::INVALID_DOUBLE_VALUE;
+                };
+                if (isMissing(newTimeHeadway) && isMissing(newSpaceHeadway) && isMissing(duration)
+                        && isMissing(changeRate) && isMissing(maxDecel)) {
                     libsumo::Vehicle::deactivateGapControl(id);
                 } else {
-                    if (newTimeHeadway <= 0) {
-                        if (newTimeHeadway != -1) {
-                            return server.writeErrorStatusCmd(libsumo::CMD_SET_VEHICLE_VARIABLE, "The value for the new desired time headway (tau) must be positive for create gap", outputStorage);
-                        } // else if == -1: keep vehicles current headway, see libsumo::Vehicle::openGap
+                    if (newTimeHeadway <= 0 && !isMissing(newTimeHeadway)) {
+                        return server.writeErrorStatusCmd(libsumo::CMD_SET_VEHICLE_VARIABLE, "The value for the new desired time headway (tau) must be positive for create gap", outputStorage);
                     }
                     if (newSpaceHeadway < 0) {
                         return server.writeErrorStatusCmd(libsumo::CMD_SET_VEHICLE_VARIABLE, "The value for the new desired space headway must be non-negative for create gap", outputStorage);
                     }
-                    if ((duration < 0 && duration != -1)  || SIMTIME + duration > STEPS2TIME(SUMOTime_MAX - DELTA_T)) {
+                    if ((duration < 0 && !isMissing(duration)) || SIMTIME + duration > STEPS2TIME(SUMOTime_MAX - DELTA_T)) {
                         return server.writeErrorStatusCmd(libsumo::CMD_SET_VEHICLE_VARIABLE, "Invalid time interval for create gap", outputStorage);
                     }
                     if (changeRate <= 0) {
                         return server.writeErrorStatusCmd(libsumo::CMD_SET_VEHICLE_VARIABLE, "The value for the change rate must be positive for the openGap command", outputStorage);
                     }
-                    if (maxDecel <= 0 && maxDecel != -1 && maxDecel != libsumo::INVALID_DOUBLE_VALUE) {
+                    if (maxDecel <= 0 && !isMissing(maxDecel)) {
                         return server.writeErrorStatusCmd(libsumo::CMD_SET_VEHICLE_VARIABLE, "The value for the maximal braking rate must be positive for the openGap command", outputStorage);
                     } // else if <= 0: don't limit cf model's suggested brake rate, see libsumo::Vehicle::openGap
                     std::string refVehID = "";
