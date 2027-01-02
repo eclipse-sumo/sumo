@@ -87,9 +87,14 @@ MSLaneChanger::ChangeElem::ChangeElem(MSLane* _lane) :
     lastStopped(nullptr),
     ahead(_lane->getWidth()),
     aheadNext(_lane->getWidth(), nullptr, 0.),
-    zipperDist(0),
     lastBlockedBackPos(-1),
     lastBlockedWaitingTime(-1) {
+}
+
+
+double
+MSLaneChanger::ChangeElem::getZipperDist() const {
+    double zipperDist = 0;
     if (lane->isInternal()) {
         for (auto ili : lane->getIncomingLanes()) {
             if (ili.viaLink->getState() == LINKSTATE_ZIPPER) {
@@ -106,6 +111,7 @@ MSLaneChanger::ChangeElem::ChangeElem(MSLane* _lane) :
             }
         }
     }
+    return zipperDist;
 }
 
 void
@@ -987,14 +993,14 @@ MSLaneChanger::checkChange(
         // ensure that merging is safe for any upcoming zipper links after changing
         double targetZipperDist = 0;
         if (laneOffset == 0) {
-            targetZipperDist = myCandi->zipperDist;
+            targetZipperDist = myCandi->getZipperDist();
         } else if (laneOffset == 1) {
             if ((myCandi + 1) != myChanger.end()) {
-                targetZipperDist = (myCandi + 1)->zipperDist;
+                targetZipperDist = (myCandi + 1)->getZipperDist();
             }
         } else if (laneOffset == -1) {
             if (myCandi > myChanger.begin()) {
-                targetZipperDist = (myCandi - 1)->zipperDist;
+                targetZipperDist = (myCandi - 1)->getZipperDist();
             }
         }
         if (vehicle->unsafeLinkAhead(targetLane, targetZipperDist)) {

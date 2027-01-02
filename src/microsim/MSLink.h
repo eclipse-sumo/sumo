@@ -364,12 +364,14 @@ public:
      * @param[in] waitingTime The waiting time of the checking vehicle
      * @param[in] collectFoes If a vector is passed the return value is always False, instead all blocking foes are collected and inserted into this vector
      * @param[in] lastWasContRed Whether the link which is checked, is an internal junction link where the entry has red
+     * @param[in] zipperMerge Whether the checking vehicle entered the junction via a link with state 'Z' (only relevant if this link has signal state 'Z')
      * @return Whether this link is blocked
      * @note Since this needs to be called without a SUMOVehicle (TraCI), we cannot simply pass the checking vehicle itself
      **/
     bool blockedAtTime(SUMOTime arrivalTime, SUMOTime leaveTime, double arrivalSpeed, double leaveSpeed,
                        bool sameTargetLane, double impatience, double decel, SUMOTime waitingTime,
-                       BlockingFoes* collectFoes = nullptr, const SUMOTrafficObject* ego = nullptr, bool lastWasContRed = false, double dist = -1) const;
+                       BlockingFoes* collectFoes = nullptr, const SUMOTrafficObject* ego = nullptr, bool lastWasContRed = false, double dist = -1,
+                       bool zipperMerge = true) const;
 
 
     /** @brief Returns the information whether a vehicle is approaching on one of the link's foe streams
@@ -534,7 +536,11 @@ public:
      * @return The foe-visibility-distance
      */
     double getFoeVisibilityDistance() const {
-        return myFoeVisibilityDistance;
+        if (myFoeVisibilityDistance >= 0) {
+            return myFoeVisibilityDistance;
+        }
+        // unset: the default depends on the current state which traffic lights may change
+        return myState == LINKSTATE_ZIPPER ? 100 : 4.5;
     }
 
     double getDistToFoePedCrossing() const {
@@ -772,7 +778,7 @@ private:
     bool blockedByFoe(const SUMOVehicle* veh, const ApproachingVehicleInformation& avi,
                       SUMOTime arrivalTime, SUMOTime leaveTime, double arrivalSpeed, double leaveSpeed,
                       bool sameTargetLane, double impatience, double decel, SUMOTime waitingTime,
-                      const SUMOTrafficObject* ego) const;
+                      const SUMOTrafficObject* ego, bool zipperMerge = true) const;
 
     /// @brief figure out whether the cont status remains in effect when switching off the tls
     bool checkContOff() const;

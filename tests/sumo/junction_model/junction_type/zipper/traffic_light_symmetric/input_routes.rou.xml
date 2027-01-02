@@ -1,0 +1,5 @@
+<routes>
+    <vType id="t" sigma="0" speedDev="0"/>
+    <flow id="a" type="t" begin="0" number="5" period="3" from="AC" to="CD" departSpeed="max"/>
+    <flow id="b" type="t" begin="0" number="5" period="3" from="BC" to="CD" departSpeed="max"/>
+</routes>

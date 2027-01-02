@@ -1,0 +1,6 @@
+<nodes>
+    <node id="A" x="0" y="100"/>
+    <node id="B" x="0" y="-100"/>
+    <node id="C" x="100" y="0" type="zipper"/>
+    <node id="D" x="200" y="0"/>
+</nodes>

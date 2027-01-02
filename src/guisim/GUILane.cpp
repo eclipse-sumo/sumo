@@ -397,7 +397,8 @@ GUILane::drawLinkRule(const GUIVisualizationSettings& s, const GUINet& net, cons
 
         switch (link->getState()) {
             case LINKSTATE_ALLWAY_STOP:
-            case LINKSTATE_STOP: {
+            case LINKSTATE_STOP:
+            case LINKSTATE_ZIPPER: {
                 // might be a traffic light link
                 int tlID = net.getLinkTLID(link);
                 GLHelper::pushName(tlID != 0 ? tlID : getGlID());

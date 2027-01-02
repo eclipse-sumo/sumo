@@ -1,0 +1,5 @@
+<connections>
+    <connection from="WC" to="CE" fromLane="0" toLane="0"/>
+    <connection from="WC" to="CE" fromLane="1" toLane="0"/>
+    <connection from="EC" to="CS" fromLane="0" toLane="0"/>
+</connections>

@@ -234,6 +234,7 @@ GUIJunctionWrapper::getColorValue(const GUIVisualizationSettings& /* s */, int a
         case 2:
             switch (myJunction.getType()) {
                 case SumoXMLNodeType::TRAFFIC_LIGHT:
+                case SumoXMLNodeType::TRAFFIC_LIGHT_ZIPPER:
                     return 0;
                 case SumoXMLNodeType::TRAFFIC_LIGHT_NOJUNCTION:
                     return 1;

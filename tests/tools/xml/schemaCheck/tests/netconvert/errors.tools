@@ -1,4 +1,4 @@
-netconvert/import/XML/errors/phase_state_invalid/input_plain.tll.xml:26:0:ERROR:SCHEMASV:SCHEMAV_CVC_PATTERN_VALID: Element 'phase', attribute 'state': [facet 'pattern'] The value 'g0' is not accepted by the pattern '[ruyYgGoOs]+'.
+netconvert/import/XML/errors/phase_state_invalid/input_plain.tll.xml:26:0:ERROR:SCHEMASV:SCHEMAV_CVC_PATTERN_VALID: Element 'phase', attribute 'state': [facet 'pattern'] The value 'g0' is not accepted by the pattern '[ruyYgGoOsZ]+'.
 netconvert/import/XML/errors/node_id_invalid/input_nodes.nod.xml:7:0:ERROR:SCHEMASV:SCHEMAV_CVC_PATTERN_VALID: Element 'node', attribute 'id': [facet 'pattern'] The value 'broken id' is not accepted by the pattern '[^ \t\n\r|\\;,']+'.
 netconvert/import/XML/errors/node_id_invalid/input_nodes.nod.xml:7:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element 'node', attribute 'id': Warning: No precomputed value available, the value was either invalid or something strange happened.
 netconvert/import/XML/errors/node_id_invalid/input_nodes.nod.xml:7:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element 'node': Not all fields of key identity-constraint 'nodeKey' evaluate to a node.

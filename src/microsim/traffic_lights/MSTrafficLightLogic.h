@@ -105,6 +105,9 @@ public:
     /// @brief initialize optional meso penalties
     void initMesoTLSPenalties();
 
+    /// @brief whether the links at the given index allow state 'Z' (none of them is a crossing or belongs to another junction type than traffic_light_zipper)
+    bool isZipperIndex(int index) const;
+
     /// @brief Destructor
     virtual ~MSTrafficLightLogic();
 

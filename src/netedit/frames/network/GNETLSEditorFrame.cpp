@@ -1800,7 +1800,8 @@ GNETLSEditorFrame::TLSPrograms::createTLS(GNEJunction* junction) {
     // check conditions
     if (junction == nullptr) {
         throw ProcessError("junction cannot be null");
-    } else if (junction->getAttribute(SUMO_ATTR_TYPE) != toString(SumoXMLNodeType::TRAFFIC_LIGHT)) {
+    } else if (junction->getAttribute(SUMO_ATTR_TYPE) != toString(SumoXMLNodeType::TRAFFIC_LIGHT)
+               && junction->getAttribute(SUMO_ATTR_TYPE) != toString(SumoXMLNodeType::TRAFFIC_LIGHT_ZIPPER)) {
         // set junction as TLS
         junction->setAttribute(SUMO_ATTR_TYPE, toString(SumoXMLNodeType::TRAFFIC_LIGHT), myTLSEditorParent->getViewNet()->getUndoList());
     } else if (junction->getNBNode()->isTLControlled()) {
@@ -2470,7 +2471,7 @@ GNETLSEditorFrame::TLSPhases::buildDefaultPhase(const int row) {
     bool haveGreen = false;
     bool haveYellow = false;
     for (const auto& linkStateChar : state) {
-        if ((linkStateChar == LINKSTATE_TL_GREEN_MAJOR) || (linkStateChar == LINKSTATE_TL_GREEN_MINOR)) {
+        if ((linkStateChar == LINKSTATE_TL_GREEN_MAJOR) || (linkStateChar == LINKSTATE_TL_GREEN_MINOR) || (linkStateChar == LINKSTATE_ZIPPER)) {
             haveGreen = true;
         } else if ((linkStateChar == LINKSTATE_TL_YELLOW_MAJOR) || (linkStateChar == LINKSTATE_TL_YELLOW_MINOR)) {
             haveYellow = true;
@@ -2491,7 +2492,7 @@ GNETLSEditorFrame::TLSPhases::buildDefaultPhase(const int row) {
         myTLSEditorParent->myEditedDef->setParticipantsInformation();
         duration = TIME2STEPS(myTLSEditorParent->myEditedDef->computeBrakingTime(neteditOptions.getFloat("tls.yellow.min-decel")));
         for (int i = 0; i < (int)state.size(); i++) {
-            if ((state[i] == LINKSTATE_TL_GREEN_MAJOR) || (state[i] == LINKSTATE_TL_GREEN_MINOR)) {
+            if ((state[i] == LINKSTATE_TL_GREEN_MAJOR) || (state[i] == LINKSTATE_TL_GREEN_MINOR) || (state[i] == LINKSTATE_ZIPPER)) {
                 if (crossingIndices.count(i) == 0) {
                     state[i] = LINKSTATE_TL_YELLOW_MINOR;
                 } else {
@@ -2513,8 +2514,8 @@ GNETLSEditorFrame::TLSPhases::buildDefaultPhase(const int row) {
         const int nextIndex = (myPhaseTable->getNumRows() > newIndex) ? newIndex : 0;
         const std::string state2 = myPhaseTable->getItemText(nextIndex, (TLSStatic ? 2 : 4));
         for (int i = 0; i < (int)state.size(); i++) {
-            if (((oldState[i] == LINKSTATE_TL_GREEN_MAJOR) || (oldState[i] == LINKSTATE_TL_GREEN_MINOR)) &&
-                    ((state2[i] == LINKSTATE_TL_GREEN_MAJOR) || (state2[i] == LINKSTATE_TL_GREEN_MINOR))) {
+            if (((oldState[i] == LINKSTATE_TL_GREEN_MAJOR) || (oldState[i] == LINKSTATE_TL_GREEN_MINOR) || (oldState[i] == LINKSTATE_ZIPPER)) &&
+                    ((state2[i] == LINKSTATE_TL_GREEN_MAJOR) || (state2[i] == LINKSTATE_TL_GREEN_MINOR) || (state2[i] == LINKSTATE_ZIPPER))) {
                 state[i] = oldState[i];
             }
         }
@@ -2563,6 +2564,9 @@ GNETLSEditorFrame::TLSPhases::setState(const int col, const int row, const std::
     const auto& phase = myTLSEditorParent->getPhase(row);
     // declare new state. If value is empty, use previous value (reset)
     const auto newState = value.empty() ? phase.state : value;
+    if (!myTLSEditorParent->myEditedDef->isValidZipperState(newState)) {
+        return false;
+    }
     // insert phase
     try {
         myTLSEditorParent->myEditedDef->getLogic()->addStep(phase.duration, newState, phase.next, phase.name, row);

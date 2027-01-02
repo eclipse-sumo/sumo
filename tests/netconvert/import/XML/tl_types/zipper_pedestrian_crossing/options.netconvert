@@ -1,0 +1,1 @@
+-n input_plain.nod.xml -e input_plain.edg.xml --sidewalks.guess --sidewalks.guess.min-speed 0 --crossings.guess

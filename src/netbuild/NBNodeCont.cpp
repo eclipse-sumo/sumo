@@ -2655,6 +2655,7 @@ NBNodeCont::printBuiltNodesStatistics() const {
                 break;
             case SumoXMLNodeType::TRAFFIC_LIGHT:
             case SumoXMLNodeType::TRAFFIC_LIGHT_RIGHT_ON_RED:
+            case SumoXMLNodeType::TRAFFIC_LIGHT_ZIPPER:
             case SumoXMLNodeType::TRAFFIC_LIGHT_NOJUNCTION:
                 ++numTrafficLightJunctions;
                 break;

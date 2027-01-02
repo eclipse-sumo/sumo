@@ -30,3 +30,21 @@ off_allwayStop
 
 # see #16338
 major_left_minor_right
+
+# zipper state Z in a signal plan at a traffic_light_zipper junction
+zipper
+
+# state Z is rejected at a junction of type traffic_light
+zipper_wrong_type
+
+# removing an edge leaves an unused index with state Z
+zipper_removed_edge
+
+# a minor green link needs an internal junction to yield to crossing links with state Z
+zipper_minor_green
+
+# changing the type to actuated sets minDur and maxDur for phases with state Z
+zipper_actuated
+
+# merging links use off state Z also if there is a pedestrian crossing
+zipper_pedestrian_crossing

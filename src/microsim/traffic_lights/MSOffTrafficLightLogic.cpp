@@ -68,6 +68,7 @@ MSOffTrafficLightLogic::rebuildPhase() {
         bool foundMajor = false;
         bool foundMinor = false;
         bool foundAllwayStop = false;
+        bool foundZipper = false;
         for (const MSLink* l : myLinks[i]) {
             /// @note. all links for the same index should have the same
             if (l->getOffState() == LINKSTATE_TL_OFF_BLINKING) {
@@ -76,6 +77,8 @@ MSOffTrafficLightLogic::rebuildPhase() {
                 foundMajor = true;
             } else if (l->getOffState() == LINKSTATE_ALLWAY_STOP) {
                 foundAllwayStop = true;
+            } else if (l->getOffState() == LINKSTATE_ZIPPER) {
+                foundZipper = true;
             } else {
                 WRITE_WARNINGF(TL("Invalid 'off'-state for link % at junction '%'"), toString(l->getIndex()), l->getJunction()->getID());
             }
@@ -83,7 +86,7 @@ MSOffTrafficLightLogic::rebuildPhase() {
         if (foundMajor && foundMinor) {
             WRITE_WARNINGF(TL("Inconsistent 'off'-states for linkIndex % at tlLogic '%'"), toString(i), getID());
         }
-        state += toString(foundAllwayStop ? LINKSTATE_ALLWAY_STOP : (foundMinor ? LINKSTATE_TL_OFF_BLINKING : LINKSTATE_TL_OFF_NOSIGNAL));
+        state += toString(foundAllwayStop ? LINKSTATE_ALLWAY_STOP : (foundMinor ? LINKSTATE_TL_OFF_BLINKING : (foundZipper ? LINKSTATE_ZIPPER : LINKSTATE_TL_OFF_NOSIGNAL)));
     }
     for (MSTrafficLightLogic::Phases::const_iterator i = myPhaseDefinition.begin(); i != myPhaseDefinition.end(); ++i) {
         delete *i;

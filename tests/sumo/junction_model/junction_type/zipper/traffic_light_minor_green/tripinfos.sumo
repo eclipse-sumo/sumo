@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-25T23:37:42.496698+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <tripinfo-output value="tripinfos.xml"/>
+    </output>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+    <tripinfo id="merge.0" depart="0.00" departLane="WC_0" departPos="5.10" departSpeed="13.89" departDelay="0.00" arrival="30.00" arrivalLane="CE_0" arrivalPos="196.00" arrivalSpeed="13.09" duration="30.00" routeLength="395.17" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="1.30" rerouteNo="0" devices="tripinfo_merge.0 routing_merge.0" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="merge.1" depart="3.00" departLane="WC_1" departPos="5.10" departSpeed="13.89" departDelay="0.00" arrival="33.00" arrivalLane="CE_0" arrivalPos="196.00" arrivalSpeed="12.62" duration="30.00" routeLength="395.17" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="1.47" rerouteNo="0" devices="tripinfo_merge.1 routing_merge.1" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="merge.2" depart="6.00" departLane="WC_1" departPos="5.10" departSpeed="13.89" departDelay="0.00" arrival="36.00" arrivalLane="CE_0" arrivalPos="196.00" arrivalSpeed="13.06" duration="30.00" routeLength="395.17" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="1.42" rerouteNo="0" devices="tripinfo_merge.2 routing_merge.2" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="merge.3" depart="9.00" departLane="WC_1" departPos="5.10" departSpeed="13.89" departDelay="0.00" arrival="39.00" arrivalLane="CE_0" arrivalPos="196.00" arrivalSpeed="12.79" duration="30.00" routeLength="395.17" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="1.44" rerouteNo="0" devices="tripinfo_merge.3 routing_merge.3" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="merge.4" depart="12.00" departLane="WC_1" departPos="5.10" departSpeed="13.89" departDelay="0.00" arrival="43.00" arrivalLane="CE_0" arrivalPos="196.00" arrivalSpeed="13.77" duration="31.00" routeLength="395.17" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="1.60" rerouteNo="0" devices="tripinfo_merge.4 routing_merge.4" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="left.0" depart="0.00" departLane="EC_0" departPos="5.10" departSpeed="13.89" departDelay="0.00" arrival="45.00" arrivalLane="CS_0" arrivalPos="89.60" arrivalSpeed="12.65" duration="45.00" routeLength="295.53" waitingTime="18.00" waitingCount="1" stopTime="0.00" timeLoss="22.45" rerouteNo="0" devices="tripinfo_left.0 routing_left.0" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="merge.5" depart="15.00" departLane="WC_0" departPos="5.10" departSpeed="13.89" departDelay="0.00" arrival="45.00" arrivalLane="CE_0" arrivalPos="196.00" arrivalSpeed="13.24" duration="30.00" routeLength="395.17" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="1.24" rerouteNo="0" devices="tripinfo_merge.5 routing_merge.5" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="merge.6" depart="18.00" departLane="WC_0" departPos="5.10" departSpeed="13.89" departDelay="0.00" arrival="48.00" arrivalLane="CE_0" arrivalPos="196.00" arrivalSpeed="12.67" duration="30.00" routeLength="395.17" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="1.45" rerouteNo="0" devices="tripinfo_merge.6 routing_merge.6" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="left.1" depart="5.00" departLane="EC_0" departPos="5.10" departSpeed="13.89" departDelay="0.00" arrival="54.00" arrivalLane="CS_0" arrivalPos="89.60" arrivalSpeed="13.85" duration="49.00" routeLength="295.53" waitingTime="16.00" waitingCount="2" stopTime="0.00" timeLoss="26.19" rerouteNo="0" devices="tripinfo_left.1 routing_left.1" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="gap.0" depart="26.00" departLane="WC_0" departPos="5.10" departSpeed="13.89" departDelay="0.00" arrival="56.00" arrivalLane="CE_0" arrivalPos="196.00" arrivalSpeed="13.29" duration="30.00" routeLength="395.17" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="1.21" rerouteNo="0" devices="tripinfo_gap.0 routing_gap.0" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="left.2" depart="10.00" departLane="EC_0" departPos="5.10" departSpeed="13.89" departDelay="0.00" arrival="61.00" arrivalLane="CS_0" arrivalPos="89.60" arrivalSpeed="13.51" duration="51.00" routeLength="295.53" waitingTime="13.00" waitingCount="3" stopTime="0.00" timeLoss="28.60" rerouteNo="0" devices="tripinfo_left.2 routing_left.2" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="gap.1" depart="34.00" departLane="WC_1" departPos="5.10" departSpeed="13.89" departDelay="0.00" arrival="64.00" arrivalLane="CE_0" arrivalPos="196.00" arrivalSpeed="12.90" duration="30.00" routeLength="395.17" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="1.42" rerouteNo="0" devices="tripinfo_gap.1 routing_gap.1" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="left.3" depart="15.00" departLane="EC_0" departPos="5.10" departSpeed="13.89" departDelay="0.00" arrival="69.00" arrivalLane="CS_0" arrivalPos="89.60" arrivalSpeed="13.89" duration="54.00" routeLength="295.53" waitingTime="13.00" waitingCount="4" stopTime="0.00" timeLoss="31.15" rerouteNo="0" devices="tripinfo_left.3 routing_left.3" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="gap.2" depart="42.00" departLane="WC_1" departPos="5.10" departSpeed="13.89" departDelay="0.00" arrival="72.00" arrivalLane="CE_0" arrivalPos="196.00" arrivalSpeed="12.79" duration="30.00" routeLength="395.17" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="1.54" rerouteNo="0" devices="tripinfo_gap.2 routing_gap.2" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="gap.3" depart="50.00" departLane="WC_1" departPos="5.10" departSpeed="13.89" departDelay="0.00" arrival="86.00" arrivalLane="CE_0" arrivalPos="196.00" arrivalSpeed="13.70" duration="36.00" routeLength="395.17" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="7.39" rerouteNo="0" devices="tripinfo_gap.3 routing_gap.3" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="gap.4" depart="58.00" departLane="WC_1" departPos="5.10" departSpeed="13.89" departDelay="0.00" arrival="88.00" arrivalLane="CE_0" arrivalPos="196.00" arrivalSpeed="12.95" duration="30.00" routeLength="395.17" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="1.47" rerouteNo="0" devices="tripinfo_gap.4 routing_gap.4" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
+</tripinfos>

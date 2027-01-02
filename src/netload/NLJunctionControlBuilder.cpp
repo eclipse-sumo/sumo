@@ -129,6 +129,7 @@ NLJunctionControlBuilder::closeJunction(const std::string& basePath) {
             break;
         case SumoXMLNodeType::TRAFFIC_LIGHT:
         case SumoXMLNodeType::TRAFFIC_LIGHT_RIGHT_ON_RED:
+        case SumoXMLNodeType::TRAFFIC_LIGHT_ZIPPER:
         case SumoXMLNodeType::RIGHT_BEFORE_LEFT:
         case SumoXMLNodeType::LEFT_BEFORE_RIGHT:
         case SumoXMLNodeType::PRIORITY:

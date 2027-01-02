@@ -313,7 +313,7 @@ GUITrafficLightLogicWrapper::drawGL(const GUIVisualizationSettings& s) const {
             return;
         }
         const std::string& curState = myTLLogic.getCurrentPhaseDef().getState();
-        if (curState.find_first_of("gG") == std::string::npos) {
+        if (curState.find_first_of("gGZ") == std::string::npos) {
             // no link is 'green' at the moment. find those that turn green next
             const MSTrafficLightLogic::Phases& phases = myTLLogic.getPhases();
             int curPhaseIdx = myTLLogic.getCurrentPhaseIndex();
@@ -322,8 +322,7 @@ GUITrafficLightLogicWrapper::drawGL(const GUIVisualizationSettings& s) const {
             while (phaseIdx != curPhaseIdx) {
                 const std::string& state = phases[phaseIdx]->getState();
                 for (int linkIdx = 0; linkIdx < (int)state.size(); linkIdx++) {
-                    if ((LinkState)state[linkIdx] == LINKSTATE_TL_GREEN_MINOR ||
-                            (LinkState)state[linkIdx] == LINKSTATE_TL_GREEN_MAJOR) {
+                    if (MSPhaseDefinition::isGreen(state[linkIdx])) {
                         nextGreen.push_back(linkIdx);
                     }
                 }

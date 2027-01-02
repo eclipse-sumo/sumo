@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,300.00,0.00" origBoundary="0.00,0.00,300.00,0.00" projParameter="!"/>
+
+    <edge id=":C_0" function="internal">
+        <lane id=":C_0_0" index="0" speed="13.89" length="8.38" shape="196.00,-4.80 198.30,-4.30 200.00,-3.20 201.70,-2.10 204.00,-1.60"/>
+        <lane id=":C_0_1" index="1" speed="13.89" length="8.38" shape="196.00,-1.60 204.00,-1.60"/>
+    </edge>
+
+    <edge id="AC" from="A" to="C" priority="-1">
+        <lane id="AC_0" index="0" speed="13.89" length="196.00" shape="0.00,-4.80 196.00,-4.80"/>
+        <lane id="AC_1" index="1" speed="13.89" length="196.00" shape="0.00,-1.60 196.00,-1.60"/>
+    </edge>
+    <edge id="CD" from="C" to="D" priority="-1">
+        <lane id="CD_0" index="0" speed="13.89" length="96.00" shape="204.00,-1.60 300.00,-1.60"/>
+    </edge>
+
+    <tlLogic id="C" type="static" programID="0" offset="0">
+        <phase duration="82" state="gG"/>
+        <phase duration="3"  state="yy"/>
+        <phase duration="5"  state="rr"/>
+    </tlLogic>
+
+    <junction id="A" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-6.40"/>
+    <junction id="C" type="traffic_light_zipper" x="200.00" y="0.00" incLanes="AC_0 AC_1" intLanes=":C_0_0 :C_0_1" shape="204.00,0.00 204.00,-3.20 200.97,-4.03 199.03,-5.57 197.79,-6.16 196.00,-6.40 196.00,0.00">
+        <request index="0" response="10" foes="10" cont="0"/>
+        <request index="1" response="01" foes="01" cont="0"/>
+    </junction>
+    <junction id="D" type="dead_end" x="300.00" y="0.00" incLanes="CD_0" intLanes="" shape="300.00,-3.20 300.00,0.00"/>
+
+    <connection from="AC" to="CD" fromLane="0" toLane="0" via=":C_0_0" tl="C" linkIndex="0" dir="s" state="Z"/>
+    <connection from="AC" to="CD" fromLane="1" toLane="0" via=":C_0_1" tl="C" linkIndex="1" dir="s" state="Z"/>
+
+    <connection from=":C_0" to="CD" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":C_0" to="CD" fromLane="1" toLane="0" dir="s" state="M"/>
+
+</net>

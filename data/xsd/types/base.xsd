@@ -202,7 +202,7 @@
         <xsd:attribute name="state" use="required">
             <xsd:simpleType>
                 <xsd:restriction base="xsd:string">
-                    <xsd:pattern value="[ruyYgGoOs]+"/>
+                    <xsd:pattern value="[ruyYgGoOsZ]+"/>
                 </xsd:restriction>
             </xsd:simpleType>
         </xsd:attribute>
@@ -337,6 +337,7 @@
             <xsd:enumeration value="zipper"/>
             <xsd:enumeration value="rail_crossing"/>
             <xsd:enumeration value="traffic_light_right_on_red"/>
+            <xsd:enumeration value="traffic_light_zipper"/>
             <xsd:enumeration value="district"/>
             <xsd:enumeration value="unknown"/>
         </xsd:restriction>

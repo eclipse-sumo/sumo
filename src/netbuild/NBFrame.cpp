@@ -896,6 +896,7 @@ NBFrame::checkOptions(OptionsCont& oc) {
         if (type != toString(SumoXMLNodeType::TRAFFIC_LIGHT) &&
                 type != toString(SumoXMLNodeType::TRAFFIC_LIGHT_NOJUNCTION) &&
                 type != toString(SumoXMLNodeType::TRAFFIC_LIGHT_RIGHT_ON_RED) &&
+                type != toString(SumoXMLNodeType::TRAFFIC_LIGHT_ZIPPER) &&
                 type != toString(SumoXMLNodeType::PRIORITY) &&
                 type != toString(SumoXMLNodeType::PRIORITY_STOP) &&
                 type != toString(SumoXMLNodeType::ALLWAY_STOP) &&
@@ -911,6 +912,7 @@ NBFrame::checkOptions(OptionsCont& oc) {
                         toString(SumoXMLNodeType::TRAFFIC_LIGHT) + ", " +
                         toString(SumoXMLNodeType::TRAFFIC_LIGHT_NOJUNCTION) + ", " +
                         toString(SumoXMLNodeType::TRAFFIC_LIGHT_RIGHT_ON_RED) + ", " +
+                        toString(SumoXMLNodeType::TRAFFIC_LIGHT_ZIPPER) + ", " +
                         toString(SumoXMLNodeType::PRIORITY) + ", " +
                         toString(SumoXMLNodeType::PRIORITY_STOP) + ", " +
                         toString(SumoXMLNodeType::ALLWAY_STOP) + ", " +

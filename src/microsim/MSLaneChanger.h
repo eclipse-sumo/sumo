@@ -65,6 +65,9 @@ public:
         /// @brief Register that vehicle belongs to Changer Item to after LC decisions
         void registerHop(MSVehicle* vehicle);
 
+        /// @brief visibility distance to the closest zipper link that may be encountered when driving on this lane (traffic lights may change the link state)
+        double getZipperDist() const;
+
         ///@brief the leader vehicle for the current change candidate
         MSVehicle*                lead;
         ///@brief the lane corresponding to this ChangeElem (the current change candidate is on this lane)
@@ -98,9 +101,6 @@ public:
 
         /// vehicles that cannot be stored in ahead because they are outside the lane bounds
         std::vector<MSVehicle*>  outsideBounds;
-
-        /// visibility distance to the closest zipper link that may be encountered when driving on this lane
-        double zipperDist;
 
         /// the back position of the last blocked vehicle that wants to change to this lane
         double lastBlockedBackPos;

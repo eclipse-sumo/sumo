@@ -176,6 +176,18 @@ public:
         name = _name;
     }
 
+    /// @brief whether the given signal state gives priority ('G') or lets vehicles merge as equals ('Z')
+    static inline bool isMajorGreen(int state) {
+        return state == LINKSTATE_TL_GREEN_MAJOR || state == LINKSTATE_ZIPPER;
+    }
+
+
+    /// @brief whether vehicles may pass at the given signal state without stopping ('G', 'g' or 'Z')
+    static inline bool isGreen(int state) {
+        return isMajorGreen(state) || state == LINKSTATE_TL_GREEN_MINOR;
+    }
+
+
     /** @brief Returns whether this phase is a pure "green" phase
      *
      * "pure green" means in this case that at least one stream has green
@@ -184,7 +196,7 @@ public:
      * @return Whether this phase is a "pure green" phase
      */
     bool isGreenPhase() const {
-        if (myState.find_first_of("gG") == std::string::npos) {
+        if (myState.find_first_of("gGZ") == std::string::npos) {
             return false;
         }
         if (myState.find_first_of("yY") != std::string::npos) {

@@ -97,7 +97,8 @@ NBTrafficLightLogic::addStep(const SUMOTime duration, const std::string& state, 
                            " does not match declared number of links " + toString(myNumLinks));
     }
     // check state contents
-    const std::string::size_type illegal = state.find_first_not_of(SUMOXMLDefinitions::ALLOWED_TLS_LINKSTATES);
+    // 'Z' depends on the junction type and is checked by NBLoadedSUMOTLDef
+    const std::string::size_type illegal = state.find_first_not_of(SUMOXMLDefinitions::ALLOWED_TLS_LINKSTATES + (char)LINKSTATE_ZIPPER);
     if (std::string::npos != illegal) {
         throw ProcessError(TLF("When adding phase: illegal character '%' in state", toString(state[illegal])));
     }

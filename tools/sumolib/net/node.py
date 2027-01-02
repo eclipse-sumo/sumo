@@ -223,7 +223,7 @@ class Node:
 
     def getMaxTLLinkIndex(self):
         idx = []
-        if self.getType() == 'traffic_light':
+        if self.getType() in ('traffic_light', 'traffic_light_zipper'):
             for conn in self.getConnections():
                 idx.append(conn.getTLLinkIndex())
             return (max(idx))

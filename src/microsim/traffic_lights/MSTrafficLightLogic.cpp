@@ -28,6 +28,7 @@
 #include <microsim/MSLink.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSEventControl.h>
+#include <microsim/MSJunction.h>
 #include <microsim/MSJunctionLogic.h>
 #include <microsim/MSNet.h>
 #include <microsim/MSEdge.h>
@@ -137,6 +138,22 @@ MSTrafficLightLogic::MSTrafficLightLogic(MSTLLogicControl& tlcontrol, const std:
 }
 
 
+bool
+MSTrafficLightLogic::isZipperIndex(int index) const {
+    if (index >= (int)myLinks.size()) {
+        // unused indices have no effect
+        return true;
+    }
+    for (const MSLink* const link : myLinks[index]) {
+        if (link->getJunction() == nullptr || link->getJunction()->getType() != SumoXMLNodeType::TRAFFIC_LIGHT_ZIPPER
+                || link->getLane()->isCrossing() || link->getLaneBefore()->isCrossing()) {
+            return false;
+        }
+    }
+    return true;
+}
+
+
 void
 MSTrafficLightLogic::init(NLDetectorBuilder&) {
     const Phases& phases = getPhases();
@@ -175,17 +192,21 @@ MSTrafficLightLogic::init(NLDetectorBuilder&) {
                     haveWarnedAboutUnusedStates = true;
                 }
                 // detect illegal states
-                const std::string::size_type illegal = state1.find_first_not_of(SUMOXMLDefinitions::ALLOWED_TLS_LINKSTATES);
+                std::string::size_type illegal = state1.find_first_not_of(SUMOXMLDefinitions::ALLOWED_TLS_LINKSTATES);
+                while (std::string::npos != illegal && state1[illegal] == LINKSTATE_ZIPPER && isZipperIndex((int)illegal)) {
+                    illegal = state1.find_first_not_of(SUMOXMLDefinitions::ALLOWED_TLS_LINKSTATES, illegal + 1);
+                }
                 if (std::string::npos != illegal) {
+                    const std::string hint = state1[illegal] != LINKSTATE_ZIPPER ? "" :
+                                             " ('Z' is only permitted for connections at junctions of type 'traffic_light_zipper')";
                     throw ProcessError("Illegal character '" + toString(state1[illegal]) + "' in tlLogic '" + getID()
-                                       + "', program '" + getProgramID() + "' in phase " + toString(i));
+                                       + "', program '" + getProgramID() + "' in phase " + toString(i) + hint);
                 }
                 // warn about transitions from green to red without intermediate yellow
                 bool haveWarned = false;
                 for (int j = 0; j < (int)MIN3(state1.size(), state2.size(), myLanes.size()) && !haveWarned; ++j) {
                     if ((LinkState)state2[j] == LINKSTATE_TL_RED
-                            && ((LinkState)state1[j] == LINKSTATE_TL_GREEN_MAJOR
-                                || (LinkState)state1[j] == LINKSTATE_TL_GREEN_MINOR)) {
+                            && MSPhaseDefinition::isGreen(state1[j])) {
                         for (LaneVector::const_iterator it = myLanes[j].begin(); it != myLanes[j].end(); ++it) {
                             if ((*it)->getPermissions() != SVC_PEDESTRIAN) {
                                 if (getLogicType() != TrafficLightType::NEMA) {
@@ -208,7 +229,7 @@ MSTrafficLightLogic::init(NLDetectorBuilder&) {
         const std::string& state = phases[i]->getState();
         for (int j = 0; j < (int)state.size(); ++j) {
             LinkState ls = (LinkState)state[j];
-            if (ls == LINKSTATE_TL_GREEN_MAJOR || ls == LINKSTATE_TL_GREEN_MINOR || ls == LINKSTATE_TL_OFF_BLINKING || ls == LINKSTATE_TL_OFF_NOSIGNAL || ls == LINKSTATE_STOP) {
+            if (MSPhaseDefinition::isGreen(ls) || ls == LINKSTATE_TL_OFF_BLINKING || ls == LINKSTATE_TL_OFF_NOSIGNAL || ls == LINKSTATE_STOP) {
                 foundGreen[j] = true;
             }
         }

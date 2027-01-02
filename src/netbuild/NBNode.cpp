@@ -1178,7 +1178,7 @@ NBNode::computeLogic(const NBEdgeCont& ec) {
             // yep -> make it untcontrolled, warn
             delete myRequest;
             myRequest = nullptr;
-            if (myType == SumoXMLNodeType::TRAFFIC_LIGHT) {
+            if (myType == SumoXMLNodeType::TRAFFIC_LIGHT || myType == SumoXMLNodeType::TRAFFIC_LIGHT_ZIPPER) {
                 myType = SumoXMLNodeType::TRAFFIC_LIGHT_NOJUNCTION;
             } else {
                 myType = SumoXMLNodeType::NOJUNCTION;
@@ -1467,7 +1467,7 @@ NBNode::computeLanes2Lanes() {
     }
     // special case d):
     //  one in, one out, the outgoing has one lane less and node has type 'zipper'
-    if (myIncomingEdges.size() == 1 && myOutgoingEdges.size() == 1 && myType == SumoXMLNodeType::ZIPPER) {
+    if (myIncomingEdges.size() == 1 && myOutgoingEdges.size() == 1 && isZipper()) {
         NBEdge* in = myIncomingEdges[0];
         NBEdge* out = myOutgoingEdges[0];
         // check if it's not the turnaround
@@ -2711,6 +2711,10 @@ NBNode::getLinkState(const NBEdge* incoming, const NBEdge* outgoing, int fromLan
         if (getRightOfWay() == RightOfWay::ALLWAYSTOP) {
             return LINKSTATE_ALLWAY_STOP;
         }
+        if (myType == SumoXMLNodeType::TRAFFIC_LIGHT_ZIPPER && mustBrake(incoming, outgoing, fromLane, toLane, false)) {
+            // conflicting links yield to each other (also without merging) and would deadlock with state 'o'
+            return LINKSTATE_ZIPPER;
+        }
         return mustBrake(incoming, outgoing, fromLane, toLane, true) ? LINKSTATE_TL_OFF_BLINKING : LINKSTATE_TL_OFF_NOSIGNAL;
     }
     if (outgoing == nullptr) { // always off
@@ -2723,7 +2727,7 @@ NBNode::getLinkState(const NBEdge* incoming, const NBEdge* outgoing, int fromLan
     if (myType == SumoXMLNodeType::ALLWAY_STOP) {
         return LINKSTATE_ALLWAY_STOP; // all drive, first one to arrive may drive first
     }
-    if (myType == SumoXMLNodeType::ZIPPER && zipperConflict(incoming, outgoing, fromLane, toLane)) {
+    if (isZipper() && zipperConflict(incoming, outgoing, fromLane, toLane)) {
         return LINKSTATE_ZIPPER;
     }
     if (!mayDefinitelyPass
@@ -4404,7 +4408,8 @@ bool
 NBNode::isTrafficLight(SumoXMLNodeType type) {
     return type == SumoXMLNodeType::TRAFFIC_LIGHT
            || type == SumoXMLNodeType::TRAFFIC_LIGHT_NOJUNCTION
-           || type == SumoXMLNodeType::TRAFFIC_LIGHT_RIGHT_ON_RED;
+           || type == SumoXMLNodeType::TRAFFIC_LIGHT_RIGHT_ON_RED
+           || type == SumoXMLNodeType::TRAFFIC_LIGHT_ZIPPER;
 }
 
 

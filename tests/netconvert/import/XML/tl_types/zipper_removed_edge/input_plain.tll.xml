@@ -1,0 +1,7 @@
+<tlLogics>
+    <tlLogic id="C" type="static" programID="0" offset="0">
+        <phase duration="42" state="ZZ"/>
+        <phase duration="3"  state="yy"/>
+        <phase duration="20" state="rr"/>
+    </tlLogic>
+</tlLogics>

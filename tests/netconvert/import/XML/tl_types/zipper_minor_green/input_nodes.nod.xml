@@ -1,0 +1,6 @@
+<nodes>
+    <node id="W" x="0" y="0"/>
+    <node id="S" x="200" y="-100"/>
+    <node id="C" x="200" y="0" type="traffic_light_zipper"/>
+    <node id="E" x="400" y="0"/>
+</nodes>

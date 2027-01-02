@@ -48,3 +48,39 @@ highspeed2
 
 # see #17624 (only a single edge and the speed difference comes from starting conditions instead of turning speed limit)
 highspeed_laneDrop
+
+# zipper state at a traffic light, two approaches merge alternately
+traffic_light
+
+# state Z is rejected at a junction of type traffic_light
+traffic_light_wrong_type
+
+# vehicles with state Z do not wait at an internal junction
+traffic_light_internal_junction
+
+# an actuated program extends a phase with state Z
+traffic_light_actuated
+
+# merging links use state Z when the traffic light is switched off
+traffic_light_off
+
+# crossing links also use state Z when the traffic light is switched off
+traffic_light_off_crossing
+
+# state Z influences lane changing in the same way as junction type zipper
+traffic_light_lane_drop
+
+# an opposing left turn with minor green yields to merging vehicles with state Z
+traffic_light_minor_green
+
+# a link with state s yields to a merging link with state Z
+traffic_light_stop
+
+# queues on both approaches start in the same step when the signal switches from r to Z
+traffic_light_symmetric
+
+# vehicles on two edges with equal lane index start at the same distance to the junction
+symmetric_start
+
+# without internal lanes, the vehicle that yields must not follow the first vehicle in the same step
+symmetric_start_no_internal

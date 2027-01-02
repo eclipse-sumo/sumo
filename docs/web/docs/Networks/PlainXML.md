@@ -101,7 +101,7 @@ certain meaning and value range:
 | **x**           | float                                                                                                                                                                                                                     | The x-position of the node on the plane in meters                                                                                                  |
 | **y**           | float                                                                                                                                                                                                                     | The y-position of the node on the plane in meters                                                                                                  |
 | z               | float                                                                                                                                                                                                                     | The z-position of the node on the plane in meters                                                                                                  |
-| type            | enum ( "priority", "traffic_light", "right_before_left", "left_before_right", "unregulated", "priority_stop", "traffic_light_unregulated", "allway_stop", "rail_signal", "zipper", "traffic_light_right_on_red", "rail_crossing") | An optional type for the node                                                                                                                      |
+| type            | enum ( "priority", "traffic_light", "right_before_left", "left_before_right", "unregulated", "priority_stop", "traffic_light_unregulated", "allway_stop", "rail_signal", "zipper", "traffic_light_right_on_red", "traffic_light_zipper", "rail_crossing") | An optional type for the node                                                                                                                      |
 | tlType          | enum ( **"static"**, "actuated", "delay_based")                                                                                                                                                                                              | An optional type for the [traffic light algorithm](../Simulation/Traffic_Lights.md#type_actuated)
 | tlLayout        | enum (  **"opposites"**, "incoming", "alternateOneWay")                                                                                                                                                                                              | An optional layout for the traffic light plan (see below)
 | tl              | id (string)                                                                                                                                                                                                               | An optional id for the traffic light program. Nodes with the same tl-value will be joined into a single program                                    |
@@ -207,6 +207,11 @@ error and will yield in a program stop:
 - `zipper`: This junction connects edges
   where the number of lanes decreases and traffic needs to merge
   [zipper-style (late merging)](https://en.wikipedia.org/wiki/Merge_%28traffic%29).
+- `traffic_light_zipper`: This junction is controlled by a traffic light as for type
+  *traffic_light* but uses the right-of-way rules of type *zipper*. Its
+  signal plans may use [state `Z`](../Simulation/Traffic_Lights.md#signal_state_definitions)
+  to let merging vehicles perform zipper merging. Generated signal plans are
+  the same as for type *traffic_light* and do not contain `Z`.
 - `rail_crossing`: This junction models a
   rail road crossing. It will allow trains to pass unimpeded and will
   restrict vehicles via traffic signals when a train is approaching.
@@ -265,7 +270,7 @@ roundabout always get the right of way over the edges incoming from
 the outside.
 - When [two lanes from the same edge approach the same target lane](#multiple_connections_from_the_same_edge_to_the_same_target_lane),
 the right of way depends on the node type:
-  - If the type is *zipper*, then both lanes will react
+  - If the type is *zipper* (or *traffic_light_zipper* while both links have signal state `Z`), then both lanes will react
     symmetrically to each other and vehicles perform [zipper merging](https://en.wikipedia.org/wiki/Merge_%28traffic%29).
   - Otherwise, the left lane will have priority while the right lane
     will yield.

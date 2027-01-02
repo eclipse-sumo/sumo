@@ -1049,7 +1049,20 @@ MSLink::opened(SUMOTime arrivalTime, double arrivalSpeed, double leaveSpeed, dou
         }
     }
     const bool lastWasContRed = lastWasContState(LINKSTATE_TL_RED);
+    const bool zipperMerge = getCorrespondingEntryLink()->getState() == LINKSTATE_ZIPPER;
+    const bool lastWasZipper = isInternalJunctionLink() && zipperMerge;
     for (const MSLink* const link : foeLinks) {
+        if (lastWasZipper && !link->getLane()->isCrossing()) {
+            // merging vehicles adapt their speed. Only pedestrians require waiting at the internal junction
+            continue;
+        }
+        if (myState == LINKSTATE_ZIPPER) {
+            // only links with equal rights merge as in a zipper. Links with a yielding signal state have to wait
+            const LinkState foeState = link->getCorrespondingEntryLink()->getState();
+            if (foeState == LINKSTATE_TL_GREEN_MINOR || foeState == LINKSTATE_STOP || foeState == LINKSTATE_TL_OFF_BLINKING) {
+                continue;
+            }
+        }
         if (MSGlobals::gUseMesoSim) {
             if (link->haveRed()) {
                 continue;
@@ -1064,7 +1077,7 @@ MSLink::opened(SUMOTime arrivalTime, double arrivalSpeed, double leaveSpeed, dou
         }
 #endif
         if (link->blockedAtTime(arrivalTime, leaveTime, arrivalSpeed, leaveSpeed, myLane == link->getLane(),
-                                impatience, decel, waitingTime, collectFoes, ego, lastWasContRed, dist)) {
+                                impatience, decel, waitingTime, collectFoes, ego, lastWasContRed, dist, zipperMerge)) {
             return false;
         }
     }
@@ -1078,7 +1091,7 @@ MSLink::opened(SUMOTime arrivalTime, double arrivalSpeed, double leaveSpeed, dou
 bool
 MSLink::blockedAtTime(SUMOTime arrivalTime, SUMOTime leaveTime, double arrivalSpeed, double leaveSpeed,
                       bool sameTargetLane, double impatience, double decel, SUMOTime waitingTime,
-                      BlockingFoes* collectFoes, const SUMOTrafficObject* ego, bool lastWasContRed, double dist) const {
+                      BlockingFoes* collectFoes, const SUMOTrafficObject* ego, bool lastWasContRed, double dist, bool zipperMerge) const {
     for (const auto& it : myApproachingVehicles) {
 #ifdef MSLink_DEBUG_OPENED
         if (gDebugFlag1) {
@@ -1102,7 +1115,7 @@ MSLink::blockedAtTime(SUMOTime arrivalTime, SUMOTime leaveTime, double arrivalSp
                 && !ignoreFoe(ego, it.first)
                 && (!lastWasContRed || it.first->getSpeed() > SUMO_const_haltingSpeed)
                 && blockedByFoe(it.first, it.second, arrivalTime, leaveTime, arrivalSpeed, leaveSpeed, sameTargetLane,
-                                impatience, decel, waitingTime, ego)) {
+                                impatience, decel, waitingTime, ego, zipperMerge)) {
             if (collectFoes == nullptr) {
                 return true;
             } else {
@@ -1166,7 +1179,7 @@ bool
 MSLink::blockedByFoe(const SUMOVehicle* veh, const ApproachingVehicleInformation& avi,
                      SUMOTime arrivalTime, SUMOTime leaveTime, double arrivalSpeed, double leaveSpeed,
                      bool sameTargetLane, double impatience, double decel, SUMOTime waitingTime,
-                     const SUMOTrafficObject* ego) const {
+                     const SUMOTrafficObject* ego, bool zipperMerge) const {
 #ifdef MSLink_DEBUG_OPENED
     if (gDebugFlag1) {
         std::stringstream stream; // to reduce output interleaving from different threads
@@ -1225,7 +1238,8 @@ MSLink::blockedByFoe(const SUMOVehicle* veh, const ApproachingVehicleInformation
     }
 
 
-    const SUMOTime lookAhead = (myState == LINKSTATE_ZIPPER
+    // vehicles that yield to a stream with signal state 'Z' need the same gap as for 'G'
+    const SUMOTime lookAhead = (myState == LINKSTATE_ZIPPER && (zipperMerge || !isTLSControlled())
                                 ? myLookaheadTimeZipper
                                 : (ego == nullptr
                                    ? myLookaheadTime
@@ -1340,8 +1354,10 @@ MSLink::computeFoeArrivalTimeBraking(SUMOTime arrivalTime, const SUMOVehicle* fo
 
 bool
 MSLink::hasApproachingFoe(SUMOTime arrivalTime, SUMOTime leaveTime, double speed, double decel) const {
+    const bool zipperMerge = getCorrespondingEntryLink()->getState() == LINKSTATE_ZIPPER;
     for (const MSLink* const link : myFoeLinks) {
-        if (link->blockedAtTime(arrivalTime, leaveTime, speed, speed, myLane == link->getLane(), 0, decel, 0)) {
+        if (link->blockedAtTime(arrivalTime, leaveTime, speed, speed, myLane == link->getLane(), 0, decel, 0,
+                                nullptr, nullptr, false, -1, zipperMerge)) {
             return true;
         }
     }
@@ -1383,7 +1399,7 @@ MSLink::setTLState(LinkState state, SUMOTime t) {
         myLastStateChange = t;
     }
     myState = state;
-    if (haveGreen()) {
+    if (haveGreen() || myState == LINKSTATE_ZIPPER) {
         myLastGreenState = myState;
     }
 }
@@ -1397,6 +1413,10 @@ MSLink::setTLLogic(const MSTrafficLightLogic* logic) {
 
 bool
 MSLink::isCont() const {
+    if (myState == LINKSTATE_ZIPPER) {
+        // merging vehicles adapt their speed instead of waiting at the internal junction
+        return false;
+    }
     // when a traffic light is switched off minor roads have their cont status revoked
     return (myState == LINKSTATE_TL_OFF_BLINKING || myState == LINKSTATE_ALLWAY_STOP || myState == LINKSTATE_STOP) ? myAmContOff : myAmCont;
 }
@@ -2222,12 +2242,11 @@ MSLink::getZipperSpeed(const MSVehicle* ego, const double dist, double vSafe,
                        SUMOTime arrivalTime,
                        const BlockingFoes* foes) const {
     if (myFoeLinks.size() == 0) {
-        // link should have LINKSTATE_MAJOR in this case
-        assert(false);
+        // a traffic light may set 'Z' for a link that has no foes
         return vSafe;
     }
     const double brakeGap = ego->getCarFollowModel().brakeGap(vSafe, ego->getCarFollowModel().getMaxDecel(), TS);
-    if (dist > MAX2(myFoeVisibilityDistance, brakeGap)) {
+    if (dist > MAX2(getFoeVisibilityDistance(), brakeGap)) {
 #ifdef DEBUG_ZIPPER
         const SUMOTime now = MSNet::getInstance()->getCurrentTimeStep();
         DEBUGOUT(DEBUG_COND_ZIPPER, SIMTIME << " getZipperSpeed ego=" << ego->getID()
@@ -2260,6 +2279,7 @@ MSLink::getZipperSpeed(const MSVehicle* ego, const double dist, double vSafe,
             for (MSLink* fl : myFoeLinks) {
                 aviPtr = fl->getApproachingPtr(foe);
                 if (aviPtr != nullptr) {
+                    foeLink = fl;
                     break;
                 }
             }
@@ -2271,12 +2291,17 @@ MSLink::getZipperSpeed(const MSVehicle* ego, const double dist, double vSafe,
         const double foeDist = (foe->isActive() ? avi.dist : MAX2(0.0, avi.dist -
                                 STEPS2TIME(MSNet::getInstance()->getCurrentTimeStep() - foe->getLastActionTime()) * avi.speed));
 
+        // the foe may already have moved in this step so its current lane cannot be used to resolve ties
+        const MSLane* const foeLaneBefore = foeLink->getLaneBefore();
         if (    // ignore vehicles that arrive after us (unless they are ahead and we could easily brake for them)
             ((avi.arrivalTime > arrivalTime) && !couldBrakeForLeader(dist, foeDist, ego, foe)) ||
             // also ignore vehicles that are behind us and are able to brake for us
             couldBrakeForLeader(foeDist, dist, foe, ego) ||
-            // resolve ties by lane index
-            (avi.arrivalTime == arrivalTime && foeDist == dist && ego->getLane()->getIndex() < foe->getLane()->getIndex())) {
+            // resolve ties by lane index (and by lane when approaching from different edges)
+            (avi.arrivalTime == arrivalTime && foeDist == dist
+             && (myLaneBefore->getIndex() < foeLaneBefore->getIndex()
+                 || (myLaneBefore->getIndex() == foeLaneBefore->getIndex()
+                     && myLaneBefore->getNumericalID() < foeLaneBefore->getNumericalID())))) {
 #ifdef DEBUG_ZIPPER
             if (DEBUG_COND_ZIPPER) std::cout
                         << "    ignoring foe=" << foe->getID()
