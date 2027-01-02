@@ -31,13 +31,13 @@ jobs:
   build:
     if: github.event_name != 'schedule' || github.repository == 'eclipse-sumo/sumo'
     runs-on: ${{ matrix.os }}
-    # the dependencies are preinstalled in the images built by docker.yml
+    # the dependencies are preinstalled in the images built by docker-deps.yml
     container: ghcr.io/${{ github.repository }}-deps-ubuntu-${{ matrix.os == 'ubuntu-24.04' && '24.04' || '26.04' }}:main
     # the nightly Sonar build takes up to 150 min, everything else less than 70 min
     timeout-minutes: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 180 || 100 }}
     env:
       # the SonarQube analysis only runs in the scheduled or manual full gcc build
-      SONAR: ${{ matrix.os == 'ubuntu-latest' && matrix.build_type == 'full' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && matrix.compiler == 'gcc' }}
+      SONAR: ${{ matrix.os == 'ubuntu-26.04' && matrix.build_type == 'full' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && matrix.compiler == 'gcc' }}
     strategy:
       # Allow all other matrix-jobs to continue running, even if one of the jobs fails
       fail-fast: false
@@ -46,12 +46,12 @@ jobs:
       matrix: >-
         ${{ fromJSON(github.event_name == 'pull_request' &&
         '{"include": [
-          {"os": "ubuntu-latest", "build_type": "full", "compiler": "gcc"},
-          {"os": "ubuntu-latest", "build_type": "minimal", "compiler": "clang"}
+          {"os": "ubuntu-26.04", "build_type": "full", "compiler": "gcc"},
+          {"os": "ubuntu-26.04", "build_type": "minimal", "compiler": "clang"}
         ]}' ||
         (github.event.schedule == '20 20 * * 1' && '{"os": ["ubuntu-24.04"],
           "build_type": ["full"], "compiler": ["gcc"]}') ||
-        '{"os": ["ubuntu-latest", "ubuntu-26.04-arm"],
+        '{"os": ["ubuntu-26.04", "ubuntu-26.04-arm"],
           "build_type": ["full", "minimal"],
           "compiler": ["gcc", "clang"]}') }}
 
@@ -132,7 +132,7 @@ jobs:
   test:
     needs: build
     runs-on: ${{ matrix.os }}
-    # the dependencies are preinstalled in the images built by docker.yml
+    # the dependencies are preinstalled in the images built by docker-deps.yml
     container: ghcr.io/${{ github.repository }}-deps-ubuntu-${{ matrix.os == 'ubuntu-24.04' && '24.04' || '26.04' }}:main
     timeout-minutes: 100
     strategy:
@@ -142,16 +142,16 @@ jobs:
       # the weekly schedule only tests the ubuntu 24.04 build
       matrix: >-
         ${{ fromJSON(github.event_name == 'pull_request' &&
-        '{"os": ["ubuntu-latest"],
+        '{"os": ["ubuntu-26.04"],
           "compiler": ["gcc"],
           "shard": ["complex", "tools-traci", "other", "extra"]}' ||
         (github.event.schedule == '20 20 * * 1' && '{"os": ["ubuntu-24.04"],
           "compiler": ["gcc"],
           "shard": ["complex", "tools-traci", "other", "extra"]}') ||
-        '{"os": ["ubuntu-latest", "ubuntu-26.04-arm"],
+        '{"os": ["ubuntu-26.04", "ubuntu-26.04-arm"],
           "compiler": ["gcc", "clang"],
           "shard": ["complex", "tools-traci", "other"],
-          "include": [{"os": "ubuntu-latest", "compiler": "gcc", "shard": "extra"}]}') }}
+          "include": [{"os": "ubuntu-26.04", "compiler": "gcc", "shard": "extra"}]}') }}
 
     steps:
     - name: Downloading build

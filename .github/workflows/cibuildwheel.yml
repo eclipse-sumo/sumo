@@ -128,7 +128,7 @@ jobs:
           CIBW_ENVIRONMENT_WINDOWS: >-
             CMAKE_GENERATOR=Ninja PATH="D:\\a\\sumo\\sumo\\bin;$PATH"
             ${{ steps.ccache.outcome == 'failure' && 'SKBUILD_CMAKE_ARGS=-DCCACHE_SUPPORT=OFF' || '' }}
-          # the image built by docker.yml already contains the dependencies, so before-all has nothing to do
+          # the image built by docker-deps.yml already contains the dependencies, so before-all has nothing to do
           CIBW_MANYLINUX_X86_64_IMAGE: ghcr.io/${{ github.repository }}-deps-${{ matrix.manylinux }}:main
           CIBW_MANYLINUX_AARCH64_IMAGE: ghcr.io/${{ github.repository }}-deps-${{ matrix.manylinux }}:main
           CIBW_BEFORE_ALL_LINUX: "true"
@@ -146,7 +146,7 @@ jobs:
         if: ${{ startsWith(matrix.os, 'ubuntu') }}
         uses: pypa/cibuildwheel@v4.4.0
         env:
-          # the image built by docker.yml already contains the dependencies, so before-all has nothing to do
+          # the image built by docker-deps.yml already contains the dependencies, so before-all has nothing to do
           CIBW_MANYLINUX_X86_64_IMAGE: ghcr.io/${{ github.repository }}-deps-${{ matrix.manylinux }}:main
           CIBW_MANYLINUX_AARCH64_IMAGE: ghcr.io/${{ github.repository }}-deps-${{ matrix.manylinux }}:main
           CIBW_BEFORE_ALL_LINUX: "true"
@@ -166,7 +166,7 @@ jobs:
           CIBW_ENVIRONMENT_WINDOWS: >-
             CMAKE_GENERATOR=Ninja PATH="D:\\a\\sumo\\sumo\\bin;$PATH"
             ${{ steps.ccache.outcome == 'failure' && 'SKBUILD_CMAKE_ARGS=-DCCACHE_SUPPORT=OFF' || '' }}
-          # the image built by docker.yml already contains the dependencies, so before-all has nothing to do
+          # the image built by docker-deps.yml already contains the dependencies, so before-all has nothing to do
           CIBW_MANYLINUX_X86_64_IMAGE: ghcr.io/${{ github.repository }}-deps-${{ matrix.manylinux }}:main
           CIBW_MANYLINUX_AARCH64_IMAGE: ghcr.io/${{ github.repository }}-deps-${{ matrix.manylinux }}:main
           CIBW_BEFORE_ALL_LINUX: "true"

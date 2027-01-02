@@ -5,54 +5,36 @@ on:
     paths:
       - '.github/workflows/docker.yml'
       - 'build_config/docker/Dockerfile.ubuntu.git'
-      - 'build_config/docker/Dockerfile.deps'
-      - 'build_config/install_dependencies.sh'
-      - 'build_config/build_req_deb.txt'
-      - 'build_config/tools_req_deb.txt'
     branches:
       - 'main'
     tags:
       - '*'
   workflow_dispatch:
-  schedule:
-    - cron:  '30 0 * * *'
+  # the sumo image uses the same dependencies as the deps image, so rebuild it after the deps images (nightly, on changes)
+  workflow_run:
+    workflows: [docker-deps]
+    types: [completed]
+    branches: [main]
 
 env:
   REGISTRY: ghcr.io
 
 jobs:
   build:
-    if: github.event_name != 'schedule' || github.repository == 'eclipse-sumo/sumo'
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     strategy:
       fail-fast: false
       matrix:
-        image: [sumo, deps-ubuntu-26.04, deps-ubuntu-24.04, deps-manylinux]
         platform: [linux/amd64, linux/arm64]
         include:
           - platform: linux/amd64
             pair: linux-amd64
-            runs-on: ubuntu-latest
+            runs-on: ubuntu-26.04
             arch: x86_64
           - platform: linux/arm64
             pair: linux-arm64
-            runs-on: ubuntu-24.04-arm
+            runs-on: ubuntu-26.04-arm
             arch: aarch64
-          - image: sumo
-            image_name: ${{ github.repository }}
-            file: build_config/docker/Dockerfile.ubuntu.git
-          - image: deps-ubuntu-26.04
-            image_name: ${{ github.repository }}-deps-ubuntu-26.04
-            file: build_config/docker/Dockerfile.deps
-            base_image: ubuntu:26.04
-          - image: deps-ubuntu-24.04
-            image_name: ${{ github.repository }}-deps-ubuntu-24.04
-            file: build_config/docker/Dockerfile.deps
-            base_image: ubuntu:24.04
-          - image: deps-manylinux
-            image_name: ${{ github.repository }}-deps-manylinux_2_28
-            file: build_config/docker/Dockerfile.deps
-            # the manylinux images are specific to the architecture
-            base_image: quay.io/pypa/manylinux_2_28
     runs-on: ${{ matrix.runs-on }}
     permissions:
       contents: read
@@ -76,18 +58,18 @@ jobs:
         id: meta
         uses: docker/metadata-action@v6
         with:
-          images: ${{ env.REGISTRY }}/${{ matrix.image_name }}
+          images: ${{ env.REGISTRY }}/${{ github.repository }}
 
       - name: Build and push by digest
         id: build
         uses: docker/build-push-action@v7
         with:
           context: .
-          file: ${{ matrix.file }}
+          file: build_config/docker/Dockerfile.ubuntu.git
           platforms: ${{ matrix.platform }}
-          build-args: base_image=${{ matrix.image == 'deps-manylinux' && format('{0}_{1}', matrix.base_image, matrix.arch) || matrix.base_image }}
+          build-args: deps_image=${{ env.REGISTRY }}/${{ github.repository }}-deps-ubuntu-26.04:main
           labels: ${{ steps.meta.outputs.labels }}
-          outputs: type=image,name=${{ env.REGISTRY }}/${{ matrix.image_name }},push-by-digest=true,name-canonical=true,push=true
+          outputs: type=image,name=${{ env.REGISTRY }}/${{ github.repository }},push-by-digest=true,name-canonical=true,push=true
 
       - name: Export digest
         run: |
@@ -98,26 +80,14 @@ jobs:
       - name: Upload digest
         uses: actions/upload-artifact@v7
         with:
-          name: digests-${{ matrix.image }}-${{ matrix.pair }}
+          name: digests-sumo-${{ matrix.pair }}
           path: /tmp/digests/*
           if-no-files-found: error
           retention-days: 1
 
   merge:
     needs: build
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - image: sumo
-            image_name: ${{ github.repository }}
-          - image: deps-ubuntu-26.04
-            image_name: ${{ github.repository }}-deps-ubuntu-26.04
-          - image: deps-ubuntu-24.04
-            image_name: ${{ github.repository }}-deps-ubuntu-24.04
-          - image: deps-manylinux
-            image_name: ${{ github.repository }}-deps-manylinux_2_28
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
       packages: write
@@ -126,7 +96,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           path: /tmp/digests
-          pattern: digests-${{ matrix.image }}-*
+          pattern: digests-sumo-*
           merge-multiple: true
 
       - name: Set up Docker Buildx
@@ -143,40 +113,25 @@ jobs:
         id: meta
         uses: docker/metadata-action@v6
         with:
-          images: ${{ env.REGISTRY }}/${{ matrix.image_name }}
+          images: ${{ env.REGISTRY }}/${{ github.repository }}
 
       - name: Create manifest list and push
         working-directory: /tmp/digests
         run: |
           docker buildx imagetools create \
             $(jq -cr '.tags | map("-t " + .) | join(" ")' <<< "$DOCKER_METADATA_OUTPUT_JSON") \
-            $(printf '${{ env.REGISTRY }}/${{ matrix.image_name }}@sha256:%s ' *)
+            $(printf '${{ env.REGISTRY }}/${{ github.repository }}@sha256:%s ' *)
         env:
           DOCKER_METADATA_OUTPUT_JSON: ${{ steps.meta.outputs.json }}
 
       - name: Inspect image
-        run: docker buildx imagetools inspect ${{ env.REGISTRY }}/${{ matrix.image_name }}:${{ steps.meta.outputs.version }}
+        run: docker buildx imagetools inspect ${{ env.REGISTRY }}/${{ github.repository }}:${{ steps.meta.outputs.version }}
 
   smoke-test:
     needs: merge
     strategy:
-      fail-fast: false
       matrix:
-        os: [ubuntu-latest, ubuntu-24.04-arm]
-        image: [sumo, deps-ubuntu-26.04, deps-ubuntu-24.04, deps-manylinux]
-        include:
-          - image: sumo
-            image_name: ${{ github.repository }}
-            command: sumo --version
-          - image: deps-ubuntu-26.04
-            image_name: ${{ github.repository }}-deps-ubuntu-26.04
-            command: bash -c "cmake --version && find /usr/local -name 'libjupedsim*' | grep -q ."
-          - image: deps-ubuntu-24.04
-            image_name: ${{ github.repository }}-deps-ubuntu-24.04
-            command: bash -c "cmake --version && find /usr/local -name 'libjupedsim*' | grep -q ."
-          - image: deps-manylinux
-            image_name: ${{ github.repository }}-deps-manylinux_2_28
-            command: bash -c "cmake --version && find /usr/local -name 'libjupedsim*' | grep -q ."
+        os: [ubuntu-26.04, ubuntu-26.04-arm]
     runs-on: ${{ matrix.os }}
 
     steps:
@@ -184,5 +139,5 @@ jobs:
       - run: |
           docker run --rm \
             -v "${{ github.workspace }}:/work" -w /work \
-            ${{ env.REGISTRY }}/${{ matrix.image_name }}:main \
-            ${{ matrix.command }}
+            ${{ env.REGISTRY }}/${{ github.repository }}:main \
+            sumo --version
