@@ -1,0 +1,1 @@
+Could not generate POIs from 'input_stops.xml': Network does not provide geo-projection or pyproj not installed.
