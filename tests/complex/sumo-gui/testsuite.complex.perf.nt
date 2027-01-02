@@ -1,0 +1,4 @@
+pyautogui_start_stop
+
+# Toggle the traffic scale in the SUMO GUI toolbar
+traffic_scale_toggle
