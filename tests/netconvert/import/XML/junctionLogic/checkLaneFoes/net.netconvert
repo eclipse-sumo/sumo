@@ -202,14 +202,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 
-    <junction id=":C_20_0" type="internal" x="99.09" y="105.17" incLanes=":C_3_0 SC_0 SC_1" intLanes=":C_6_0 :C_6_1 :C_8_0 :C_9_0 :C_10_0 :C_11_0 :C_11_1 :C_16_0 :C_16_1 :C_18_0"/>
-    <junction id=":C_21_0" type="internal" x="99.20" y="109.20" incLanes=":C_4_0 EC_0 SC_0 SC_1 WC_1" intLanes=":C_5_0 :C_11_0 :C_11_1 :C_18_0"/>
-    <junction id=":C_22_0" type="internal" x="105.17" y="100.91" incLanes=":C_8_0 WC_0 WC_1" intLanes=":C_1_0 :C_1_1 :C_3_0 :C_11_0 :C_11_1 :C_13_0 :C_14_0 :C_15_0 :C_16_0 :C_16_1"/>
-    <junction id=":C_23_0" type="internal" x="109.20" y="100.80" incLanes=":C_9_0 NC_1 SC_0 WC_0 WC_1" intLanes=":C_3_0 :C_10_0 :C_16_0 :C_16_1"/>
-    <junction id=":C_24_0" type="internal" x="100.91" y="94.83" incLanes=":C_13_0 NC_0 NC_1" intLanes=":C_0_0 :C_1_0 :C_1_1 :C_6_0 :C_6_1 :C_8_0 :C_16_0 :C_16_1 :C_18_0 :C_19_0"/>
-    <junction id=":C_25_0" type="internal" x="100.80" y="90.80" incLanes=":C_14_0 EC_1 NC_0 NC_1 WC_0" intLanes=":C_1_0 :C_1_1 :C_8_0 :C_15_0"/>
-    <junction id=":C_26_0" type="internal" x="94.83" y="99.09" incLanes=":C_18_0 EC_0 EC_1" intLanes=":C_1_0 :C_1_1 :C_3_0 :C_4_0 :C_5_0 :C_6_0 :C_6_1 :C_11_0 :C_11_1 :C_13_0"/>
-    <junction id=":C_27_0" type="internal" x="90.80" y="99.20" incLanes=":C_19_0 EC_0 EC_1 NC_0 SC_1" intLanes=":C_0_0 :C_6_0 :C_6_1 :C_13_0"/>
+    <junction id=":C_20_0" type="internal" x="99.09" y="105.17" incLanes=":C_3_0 SC_0 SC_1" intLanes=":C_6_0 :C_6_1 :C_8_0 :C_9_0 :C_11_0 :C_11_1 :C_16_1 :C_18_0"/>
+    <junction id=":C_21_0" type="internal" x="99.20" y="109.20" incLanes=":C_4_0 SC_1 WC_1" intLanes=":C_11_1 :C_18_0"/>
+    <junction id=":C_22_0" type="internal" x="105.17" y="100.91" incLanes=":C_8_0 WC_0 WC_1" intLanes=":C_1_1 :C_3_0 :C_11_0 :C_11_1 :C_13_0 :C_14_0 :C_16_0 :C_16_1"/>
+    <junction id=":C_23_0" type="internal" x="109.20" y="100.80" incLanes=":C_9_0 NC_1 WC_1" intLanes=":C_3_0 :C_16_1"/>
+    <junction id=":C_24_0" type="internal" x="100.91" y="94.83" incLanes=":C_13_0 NC_0 NC_1" intLanes=":C_1_0 :C_1_1 :C_6_1 :C_8_0 :C_16_0 :C_16_1 :C_18_0 :C_19_0"/>
+    <junction id=":C_25_0" type="internal" x="100.80" y="90.80" incLanes=":C_14_0 EC_1 NC_1" intLanes=":C_1_1 :C_8_0"/>
+    <junction id=":C_26_0" type="internal" x="94.83" y="99.09" incLanes=":C_18_0 EC_0 EC_1" intLanes=":C_1_0 :C_1_1 :C_3_0 :C_4_0 :C_6_0 :C_6_1 :C_11_1 :C_13_0"/>
+    <junction id=":C_27_0" type="internal" x="90.80" y="99.20" incLanes=":C_19_0 EC_1 SC_1" intLanes=":C_6_1 :C_13_0"/>
 
     <connection from="CE" to="EC" fromLane="1" toLane="1" via=":E_0_0" dir="t" state="M"/>
     <connection from="CN" to="NC" fromLane="1" toLane="1" via=":N_0_0" dir="t" state="M"/>

@@ -19,3 +19,6 @@ rightOfWay_edgePriority_option
 # do not declare foes when the target lanes are conflict-free and intended for a dedicated vehicle class (so a conflict via sudden lane changing is unlikely) 
 # even though the edges are in conflict
 laneFoes_dedicated
+
+# ensure --check-lane-foes.all also applies to internal junctions (refs #2614)
+checkLaneFoes_internal_junction

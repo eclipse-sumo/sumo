@@ -2381,6 +2381,16 @@ NBNode::bidiConflict(const NBEdge* from, const NBEdge::Connection& con,
     return myRequest->bidiConflict(from, con, prohibitorFrom, prohibitorCon, foes);
 }
 
+
+bool
+NBNode::laneConflict(const NBEdge* from, const NBEdge* to, int toLane,
+                     const NBEdge* prohibitorFrom, const NBEdge* prohibitorTo, int prohibitorToLane) const {
+    if (myRequest == nullptr) {
+        return true;
+    }
+    return myRequest->laneConflict(from, to, toLane, prohibitorFrom, prohibitorTo, prohibitorToLane);
+}
+
 bool
 NBNode::turnFoes(const NBEdge* from, const NBEdge* to, int fromLane,
                  const NBEdge* from2, const NBEdge* to2, int fromLane2,
