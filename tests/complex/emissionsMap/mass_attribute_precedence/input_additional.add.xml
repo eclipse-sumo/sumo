@@ -1,0 +1,5 @@
+<additional>
+    <vType id="explicit" emissionClass="Energy/unknown" mass="2500">
+        <param key="vehicleMass" value="5000"/>
+    </vType>
+</additional>

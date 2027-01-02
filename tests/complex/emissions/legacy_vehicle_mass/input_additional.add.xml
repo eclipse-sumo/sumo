@@ -1,0 +1,5 @@
+<additional>
+    <vType id="legacy" emissionClass="Energy/unknown">
+        <param key="vehicleMass" value="2500"/>
+    </vType>
+</additional>
